@@ -30,6 +30,8 @@
       "/teach/",
       "/class",
       "/class/",
+      "/pedro",
+      "/pedro/",
       "/api/*"
     ]
   },

@@ -1,8 +1,11 @@
-/* C1 Prep: search the grammar and vocabulary exercises (search.html).
-   search-index.js (window.SEARCH_INDEX) has every grammar and vocabulary page at every level: its title,
-   description, set titles and guide headings, and every sentence with the answer between | marks.
+/* C1 Prep: search the exercises (search.html).
+   search-index.js (window.SEARCH_INDEX) has every grammar, vocabulary, Use of English and Reading page at every level:
+   its title, description, set titles and guide headings, and every sentence with the answers between | marks (the
+   texts of the exam pages are cut into sentences; a sentence can have several answers, or none).
    Topics match on their titles and descriptions; sentences match on their words, answer included.
-   Words of 4 letters or more also match longer words (passiv → passive); shorter ones match whole words. */
+   Words of 4 letters or more also match longer words (passiv → passive); shorter ones match whole words.
+   Every level is searched unless a level is chosen. The search boxes on the level home pages send ?near=<level>:
+   that level's results come first, then the levels next to it. */
 (function () {
   "use strict";
   const NAMES = { a1: "A1 Beginner", a2: "A2 Elementary", b1: "B1 Intermediate", b2: "B2 First", c1: "C1 Advanced", c2: "C2 Proficiency" };
@@ -69,19 +72,23 @@
   function prepare() {
     PAGES = (window.SEARCH_INDEX || []).map((p, n) => {
       const sets = p.s.map((S) => S[1].map((raw) => {
-        const a = raw.indexOf("|"), b = raw.indexOf("|", a + 1);
-        const plain = raw.slice(0, a) + raw.slice(a + 1, b) + raw.slice(b + 1);
-        return { plain, f: fold(plain), fill: [a, b - 1] };
+        const bits = raw.split("|"), fills = [];
+        let plain = "";
+        bits.forEach((b, i) => { if (i % 2) fills.push([plain.length, plain.length + b.length]); plain += b; });
+        return { plain, f: fold(plain), fills };
       }));
       return {
         n, l: p.l, k: p.k, href: p.f, part: p.p, title: p.t, desc: p.d, sets,
-        fields: [[fold(p.t), 8], [fold(p.p), 6], [fold(p.d), 4], [fold(NAMES[p.l] + " " + p.l + " " + (p.k === "g" ? "grammar" : "vocabulary")), 3],
+        fields: [[fold(p.t), 8], [fold(p.p), 6], [fold(p.d), 4], [fold(NAMES[p.l] + " " + p.l + " " + KINDS[p.k]), 3],
                  [fold(p.g), 2], [fold(p.s.map((S) => S[0]).join(" · ")), 2]],
       };
     });
   }
 
-  function search(q, level, kind) {
+  const KINDS = { g: "grammar", v: "vocabulary", u: "use of english", r: "reading" };
+  const ORDER = ["a1", "a2", "b1", "b2", "c1", "c2"];
+  const dist = (l, near) => (near ? Math.abs(ORDER.indexOf(l) - ORDER.indexOf(near)) : 0);
+  function search(q, level, kind, near) {
     const Q = parse(q);
     const pages = PAGES.filter((p) => (!level || p.l === level) && (!kind || p.k === kind));
     // Topics: every main word somewhere in the title, description, guide headings or set titles.
@@ -100,7 +107,11 @@
       }
       topics.push({ p, score });
     });
-    topics.sort((a, b) => b.score - a.score || a.p.n - b.p.n);
+    topics.sort((a, b) => b.score - a.score || dist(a.p.l, near) - dist(b.p.l, near) || a.p.n - b.p.n);
+    if (near && topics.length) {     // good matches from the level the search came from first, then its neighbours
+      const good = (t) => t.score >= topics[0].score * 0.6;
+      topics.sort((a, b) => (good(b) - good(a)) || (good(a) && dist(a.p.l, near) - dist(b.p.l, near)) || b.score - a.score || a.p.n - b.p.n);
+    }
 
     // Sentences: the whole phrase if any sentence has it, otherwise every main word.
     const phraseMode = Q.all.length > 1 && pages.some((p) => p.sets.some((S) => S.some((x) => findPhrase(x.f, Q.all).length)));
@@ -121,13 +132,14 @@
       }));
       if (hits.length) { groups.push({ p, hits }); total += hits.length; }
     });
+    if (near) groups.sort((a, b) => dist(a.p.l, near) - dist(b.p.l, near) || a.p.n - b.p.n);
     return { topics, groups, total };
   }
 
   /* A sentence with the answer underlined and the matches marked. */
   function marked(x, marks) {
     const s = x.plain, flag = new Uint8Array(s.length);
-    for (let i = x.fill[0]; i < x.fill[1]; i++) flag[i] |= 1;
+    x.fills.forEach(([a, b]) => { for (let i = a; i < b; i++) flag[i] |= 1; });
     marks.forEach(([a, b]) => { for (let i = a; i < b; i++) flag[i] |= 2; });
     let out = "", i = 0;
     while (i < s.length) {
@@ -144,7 +156,7 @@
     let marks = [];
     words.forEach((w) => { marks = marks.concat(find(f, w)); });
     if (!marks.length) return esc(text);
-    return marked({ plain: text, fill: [0, 0] }, marks);
+    return marked({ plain: text, fills: [] }, marks);
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -160,6 +172,7 @@
     const val = (name) => { const r = form.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ""; };
     const params = new URLSearchParams(location.search);
     input.value = params.get("q") || "";
+    const near = NAMES[params.get("near")] ? params.get("near") : "";
     [["level", params.get("level")], ["kind", params.get("kind")]].forEach(([name, v]) => {
       const r = radios(name).find((x) => x.value === (v || ""));
       if (r) r.checked = true;
@@ -170,6 +183,7 @@
       if (q) u.set("q", q);
       if (level) u.set("level", level);
       if (kind) u.set("kind", kind);
+      if (near) u.set("near", near);
       const s = u.toString();
       history.replaceState(null, "", location.pathname + (s ? "?" + s : ""));
     }
@@ -227,9 +241,9 @@
       setUrl(q, level, kind);
       out.innerHTML = "";
       if (!q || !parse(q).words.length) { status.textContent = ""; out.appendChild(suggestions()); return; }
-      const r = search(q, level, kind);
+      const r = search(q, level, kind, near);
       const words = parse(q).words;
-      const where = (level ? " at " + NAMES[level].split(" ")[0] : "") ;
+      const where = level ? " at " + NAMES[level].split(" ")[0] : " across all levels" + (near ? ", " + NAMES[near].split(" ")[0] + " first" : "");
       if (!r.topics.length && !r.total) {
         status.innerHTML = "Nothing matches <b>" + esc(q) + "</b>" + esc(where) + ".";
         const tip = document.createElement("div");

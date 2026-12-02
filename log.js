@@ -161,7 +161,8 @@
 
   window.c1Log = async function (r) {
     if (apiClass()) {
-      const rec = { page: location.pathname, set: r.set || 0, part: r.part || "", title: r.title || "", score: r.score, max: r.max,
+      // c1Page: a teacher's own set (set.html) logs as /custom/<id>
+      const rec = { page: window.c1Page || location.pathname, set: r.set || 0, part: r.part || "", title: r.title || "", score: r.score, max: r.max,
                     mistakes: (r.mistakes || []).map((m) => ({ n: m.n, given: m.given, correct: m.correct })),
                     seconds: r.seconds, attempt: r.attempt, revealed: !!r.revealed, at: Math.floor(Date.now() / 1000) };
       try {

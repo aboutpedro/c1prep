@@ -128,3 +128,37 @@ export function cleanText(v, max) {
   if (typeof v !== "string") return "";
   return v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").replace(/[ \t]+/g, " ").trim().slice(0, max);
 }
+
+/* A class code: 6 characters without look-alikes (no 0/O, 1/I/L), worked out from a secret, a class id and a version. */
+export const CODE_ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+export async function classCode(key, classId, version) {
+  const b = b64urlDecode(await hmac(key, `code:${classId}:${version}`));
+  let c = "";
+  for (let i = 0; i < 6; i++) c += CODE_ABC[b[i] % CODE_ABC.length];
+  return c;
+}
+/* What a student typed as a code → the 6 characters (spaces, dashes and case ignored), or "". */
+export function cleanCode(v) {
+  const c = String(v || "").toUpperCase().replace(/[\s-]/g, "");
+  return c.length === 6 && [...c].every((ch) => CODE_ABC.includes(ch)) ? c : "";
+}
+
+/* True when `key` has already been used `max` times in its current window (nothing is counted). */
+export async function overLimit(env, key, max) {
+  const r = await env.DB.prepare("SELECT count, reset_at FROM limits WHERE key = ?").bind(key).first();
+  return !!r && r.reset_at > now() && r.count >= max;
+}
+
+/* At most `max` uses of `key` per `seconds`; false once the limit is reached. */
+export async function allow(env, key, max, seconds) {
+  const t = now();
+  const r = await env.DB.prepare("SELECT count, reset_at FROM limits WHERE key = ?").bind(key).first();
+  if (!r || r.reset_at <= t) {
+    if (Math.random() < 0.02) await env.DB.prepare("DELETE FROM limits WHERE reset_at < ?").bind(t).run();   // tidy old windows now and then
+    await env.DB.prepare("INSERT OR REPLACE INTO limits (key, count, reset_at) VALUES (?, 1, ?)").bind(key, t + seconds).run();
+    return true;
+  }
+  if (r.count >= max) return false;
+  await env.DB.prepare("UPDATE limits SET count = count + 1 WHERE key = ?").bind(key).run();
+  return true;
+}

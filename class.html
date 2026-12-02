@@ -11,24 +11,24 @@
 <link rel="apple-touch-icon" href="fp-apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/inter-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=21">
-<script src="theme.js?v=12"></script>
+<link rel="stylesheet" href="style.css?v=22">
+<script src="theme.js?v=14"></script>
 </head>
 <body>
 <div class="wrap">
   <header class="site"><a class="brand" href="./">Future Perfect English</a></header>
   <p class="kicker">For students in a class</p>
-  <h1>Join the class</h1>
-  <p class="lead">Your teacher sent you this link. Join once on each phone or computer you use, and your teacher will see your results.</p>
+  <h1>Join your class</h1>
+  <p class="lead">Your teacher gives you a class code or a personal link. Join once on each phone or computer you use, and your teacher will see your results.</p>
   <div id="class"><noscript><p>Please turn on JavaScript to join the class.</p></noscript></div>
   <div hidden><div class="levels" id="class-levels"><a class="level-btn" href="a1/"><img src="a1/favicon.svg?v=2" alt="" width="28" height="28"><span>A1 Beginner</span></a><a class="level-btn" href="a2/"><img src="a2/favicon.svg?v=2" alt="" width="28" height="28"><span>A2 Elementary</span></a><a class="level-btn" href="b1/"><img src="b1/favicon.svg?v=2" alt="" width="28" height="28"><span>B1 Intermediate</span></a><a class="level-btn" href="b2/"><img src="b2/favicon.svg?v=2" alt="" width="28" height="28"><span>B2 First</span></a><a class="level-btn" href="c1.html"><img src="favicon.svg?v=2" alt="" width="28" height="28"><span>C1 Advanced</span></a><a class="level-btn" href="c2/"><img src="c2/favicon.svg?v=2" alt="" width="28" height="28"><span>C2 Proficiency</span></a></div></div>
 
   <footer class="site-foot">
-    <p class="foot-links"><a href="./">All levels</a><a href="search.html">Search</a><a href="placement.html">Level test</a><a href="about.html">About</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></p>
+    <p class="foot-links"><a href="./">All levels</a><a href="search.html">Search</a><a href="placement.html">Level test</a><a href="about.html">About</a><a href="teach/">Teachers</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></p>
     <p class="legal">Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. A2 Key, B1 Preliminary, B2 First, C1 Advanced and C2 Proficiency (formerly KET, PET, FCE, CAE and CPE) are trademarks of Cambridge University Press &amp; Assessment.</p>
   </footer>
 </div>
-<script src="log.js?v=10"></script>
+<script src="log.js?v=11"></script>
 <style>
   .hw-card { margin-bottom: var(--s3); }
   .hw-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; }
@@ -45,14 +45,21 @@
   .todo-txt { color: var(--muted); white-space: nowrap; }
   .cl-leave { margin-top: var(--s5); color: var(--muted); font-size: 14px; }
   .cl-leave summary { cursor: pointer; font-weight: 600; }
+  .code-in { max-width: 12ch; font-size: 22px; letter-spacing: .12em; text-transform: uppercase; font-family: var(--mono, ui-monospace, monospace); }
+  .pin-in { max-width: 8ch; font-size: 22px; letter-spacing: .3em; }
+  .cl-names { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s3) 0; }
+  .cl-names button { min-width: 0; overflow-wrap: anywhere; }
 </style>
 <script>
 /* The class page. Three cases:
    - class.html#s=… : a student's personal link from a teacher's class (teacher area). After the student confirms, this
      device gets its own token from the API and keeps it (log.js reads it); their results then go to the teacher.
    - a device already in a teacher's class: "My class", with the homework and a way to leave.
-   - otherwise Pedro's original class mode: joining saves the student's name in this browser (the key log.js reads)
-     and from then on the sets they check go to his results sheet. Leaving removes the name. */
+   - otherwise: joining with a class code (code → pick your name → a 4-digit PIN).
+   Pedro's original class mode is only for his own students, from his link (/pedro = class.html#pedro) or on a device
+   that already joined it: joining saves the student's name in this browser (the key log.js reads) and from then on the
+   sets they check go to his results sheet. Leaving removes the name. Other visitors never see it, so a stranger's name
+   and results can't reach his sheet. */
 (function () {
   "use strict";
   const NAME = "c1prep-name", QUEUE = "c1prep-queue";
@@ -66,6 +73,8 @@
   const api = (path, body, token) => fetch(path, { method: body ? "POST" : "GET", cache: "no-store",
     headers: Object.assign(body ? { "content-type": "application/json" } : {}, token ? { "x-fpe-device": token } : {}),
     body: body ? JSON.stringify(body) : undefined }).then((r) => r.json().catch(() => ({})).then((d) => { d.status = r.status; return d; }));
+  /* A homework item's address: a page of the site (at its set), or a teacher's own set (/custom/<id> → set.html). */
+  const itemHref = (it) => it.page.indexOf("/custom/") === 0 ? "set.html#" + it.page.slice(8) : it.page + (it.set ? "#set-" + it.set : "");
   const titles = (h, k, l) => { h1.textContent = h; if (kicker) kicker.textContent = k; if (lead) lead.textContent = l; };
 
   /* ---------- a teacher's class ---------- */
@@ -89,18 +98,102 @@
         e.target.disabled = true;
         api("/api/s/join", { s: s }).then((j) => {
           if (j.status !== 200) { e.target.disabled = false; host.insertAdjacentHTML("afterbegin", msg("bad", j.status === 403 ? "Joining is closed. Ask your teacher to open it." : "That didn’t work. Please try again.")); return; }
-          try {
-            localStorage.setItem("fpe-class", JSON.stringify({ t: j.token, n: j.student.name, c: j.class.name, id: j.class.id, tn: j.teachers }));
-            localStorage.removeItem(NAME); localStorage.removeItem("fpe-hw");
-          } catch (err) {}
-          document.dispatchEvent(new Event("c1class"));
-          myClass(true);
+          enter(j);
         });
       });
     }, () => { host.innerHTML = msg("bad", "The class can’t be reached right now. Please check your internet connection and try again."); });
   }
 
-  function myClass(justNow) {
+  /* This device is now in the class: keep its token (log.js reads it) and show "My class". */
+  function enter(j, pinSet) {
+    try {
+      localStorage.setItem("fpe-class", JSON.stringify({ t: j.token, n: j.student.name, c: j.class.name, id: j.class.id, tn: j.teachers }));
+      localStorage.removeItem(NAME); localStorage.removeItem("fpe-hw");
+    } catch (err) {}
+    document.dispatchEvent(new Event("c1class"));
+    myClass(true, pinSet);
+  }
+
+  /* ---------- joining with a class code: the code, then your name, then your PIN ---------- */
+  function codeCard() {
+    return '<form class="card class-card" id="cl-code-form" novalidate><h2>Join with a class code</h2>' +
+      '<label class="field-label" for="cl-code">The code your teacher gave you</label>' +
+      '<input id="cl-code" class="text-in code-in" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC 234">' +
+      '<p class="move-msg bad" id="cl-code-msg" role="status"></p>' +
+      '<div class="move-actions"><button type="submit">Continue</button></div></form>';
+  }
+  function wireCode() {
+    const f = host.querySelector("#cl-code-form");
+    if (!f) return;
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = f.querySelector("#cl-code"), out = f.querySelector("#cl-code-msg"), b = f.querySelector("button");
+      const code = input.value.toUpperCase().replace(/[\s-]/g, "");
+      if (code.length !== 6) { out.textContent = "The code has 6 letters and numbers."; input.focus(); return; }
+      b.disabled = true; out.textContent = "";
+      api("/api/s/code", { code: code }).then((d) => {
+        b.disabled = false;
+        if (d.status === 200) { pickName(code, d); return; }
+        out.textContent = d.status === 404 ? "That code doesn’t work. Check it with your teacher."
+          : d.status === 429 ? "Too many tries. Please wait a few minutes."
+          : d.error === "locked" ? "Joining " + (d.class ? d.class.name : "this class") + " is closed right now. Ask your teacher to open it."
+          : "That didn’t work. Please try again.";
+      }, () => { b.disabled = false; out.textContent = "The class can’t be reached right now. Please check your internet connection."; });
+    });
+  }
+  function pickName(code, d) {
+    const t = d.teachers && d.teachers.length ? " with " + d.teachers.join(" and ") : "";
+    titles("Join your class", "For students in a class", "");
+    if (lead) lead.hidden = true;
+    host.innerHTML = '<div class="card class-card"><h2>' + esc(d.class.name) + "</h2>" +
+      "<p>" + esc(d.class.name) + esc(t) + ". Which one is you?</p>" +
+      (d.students.length ? '<div class="cl-names">' + d.students.map((s) =>
+        '<button type="button" class="secondary" data-id="' + esc(s.id) + '">' + esc(s.name) + "</button>").join("") + "</div>"
+        : '<p class="small-note">Your teacher hasn’t added any names yet.</p>') +
+      '<p class="small-note">Your name isn’t here? Ask your teacher to add it.</p>' +
+      '<div class="move-actions"><button type="button" class="secondary small" id="cl-back">Use another code</button></div></div>';
+    host.querySelector("#cl-back").addEventListener("click", () => { if (lead) lead.hidden = false; oldClass(); });
+    host.querySelectorAll(".cl-names button").forEach((b) => b.addEventListener("click", () =>
+      askPin(code, d, d.students.find((s) => s.id === b.dataset.id))));
+  }
+  function askPin(code, d, st) {
+    const first = !st.pin;
+    host.innerHTML = '<form class="card class-card" id="cl-pin-form" novalidate><h2>' + esc(st.name) + "</h2>" +
+      (first ? "<p>Choose a 4-digit PIN. You’ll type it again when you join on another phone or computer. Don’t tell anyone.</p>"
+             : "<p>Type your 4-digit PIN.</p>") +
+      '<label class="field-label" for="cl-pin">' + (first ? "Your new PIN" : "Your PIN") + "</label>" +
+      '<input id="cl-pin" class="text-in pin-in" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">' +
+      (first ? '<label class="field-label" for="cl-pin2">Type it again</label>' +
+        '<input id="cl-pin2" class="text-in pin-in" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">' : "") +
+      '<p class="move-msg bad" id="cl-pin-msg" role="status"></p>' +
+      '<div class="move-actions"><button type="submit">Join as ' + esc(st.name.split(" ")[0]) + '</button>' +
+      '<button type="button" class="secondary" id="cl-notme">That’s not me</button></div>' +
+      (first ? "" : '<p class="small-note">Forgot your PIN? Ask your teacher to reset it, then choose a new one.</p>') + "</form>";
+    const f = host.querySelector("#cl-pin-form"), out = f.querySelector("#cl-pin-msg"), pin = f.querySelector("#cl-pin");
+    f.querySelector("#cl-notme").addEventListener("click", () => pickName(code, d));
+    pin.focus();
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = pin.value.trim(), b = f.querySelector("button[type=submit]");
+      if (!/^[0-9]{4}$/.test(v)) { out.textContent = "The PIN is 4 numbers."; pin.focus(); return; }
+      if (first && f.querySelector("#cl-pin2").value.trim() !== v) { out.textContent = "The two PINs are different. Please type them again."; return; }
+      b.disabled = true; out.textContent = "";
+      api("/api/s/code-join", { code: code, student: st.id, pin: v }).then((j) => {
+        b.disabled = false;
+        if (j.status === 200) { enter(j, !!j.pin_set); return; }
+        pin.value = "";
+        out.textContent = j.error === "pin" && first ? "Someone has just chosen a PIN for this name. If it wasn’t you, tell your teacher."
+          : j.error === "pin" ? "That PIN isn’t right." + (j.left ? " " + j.left + (j.left > 1 ? " tries" : " try") + " left." : "")
+          : j.error === "pin_locked" ? "Too many wrong PINs. Try again in " + j.minutes + " minutes, or ask your teacher to reset your PIN."
+          : j.status === 429 ? "Too many tries. Please wait a few minutes."
+          : j.error === "locked" ? "Joining is closed right now. Ask your teacher to open it."
+          : j.error === "code" ? "The class code has changed. Ask your teacher for the new one."
+          : "That didn’t work. Please try again.";
+      }, () => { b.disabled = false; out.textContent = "The class can’t be reached right now. Please check your internet connection."; });
+    });
+  }
+
+  function myClass(justNow, pinSet) {
     const c = window.c1ApiClass && window.c1ApiClass();
     if (!c) { oldClass(); return; }
     titles("My class", "For students in a class", "");
@@ -117,19 +210,19 @@
             '<span class="hw-due' + (late ? " late" : "") + '">' + (done === all ? "✓ Done" : late ? "Late" : a.due_at ? "Due " + DAY.format(new Date(a.due_at * 1000)) : "") + "</span></div>" +
             (a.note ? '<p class="hw-note">' + esc(a.note) + "</p>" : "") +
             '<ul class="hw-items">' + a.items.map((it) =>
-              '<li><a href="' + esc(it.page + (it.set ? "#set-" + it.set : "")) + '">' + esc(it.label || it.page) + "</a>" +
+              '<li><a href="' + esc(itemHref(it)) + '">' + esc(it.label || it.page) + "</a>" +
               '<span class="' + (it.best ? "ok-txt" : "todo-txt") + '">' + (it.best ? "✓ " + it.best.score + "/" + it.best.max : "To do") + "</span></li>").join("") + "</ul>" +
             (a.hideKey ? '<p class="small-note">' + (a.answers === "after_due" && a.due_at ? "Answers show after " + DAY.format(new Date(a.due_at * 1000)) + "." : "Your teacher will go through the answers with you.") + "</p>" : "") +
             "</div>";
         }).join("") : '<p class="small-note">No homework right now.</p>');
       }
-      host.innerHTML = (justNow ? msg("ok", "✓ You’re in! Your results now go to your teacher.") : "") +
+      host.innerHTML = (justNow ? msg("ok", "✓ You’re in! Your results now go to your teacher." + (pinSet ? " Remember your PIN for your other devices." : "")) : "") +
         '<div class="card class-card"><h2>' + esc(cls || "Your class") + "</h2>" +
         "<p>You’re in as <b>" + esc(name || "") + "</b>" + (tn.length ? ", with " + esc(tn.join(" and ")) : "") + ". The results of the sets you check on this device go to your teacher.</p>" +
         (d && d.class.archived ? '<p class="small-note">This class has finished: results are no longer sent.</p>' : "") + "</div>" +
         (d ? hw : '<p class="small-note" id="cl-wait">Loading your homework…</p>') +
         "<h2>Practise more</h2>" + LEVELS +
-        '<details class="cl-leave"><summary>Leave the class on this device</summary><p>Your results stay with your teacher. To join again, you’ll need your link.</p>' +
+        '<details class="cl-leave"><summary>Leave the class on this device</summary><p>Your results stay with your teacher. To join again, you’ll need your link or the class code.</p>' +
         '<button type="button" class="secondary" id="cl-leave">Leave the class</button></details>';
       const lv = host.querySelector("#cl-leave");
       lv.addEventListener("click", () => {
@@ -144,16 +237,17 @@
 
   /* ---------- Pedro's original class ---------- */
   function joinForm(value, label) {
-    host.innerHTML = '<form class="card class-card" novalidate>' +
-      '<p>Type your name. From then on, the results of the sets you check on this phone or computer go to your teacher.</p>' +
+    titles("Pedro’s class", "For Pedro’s students", "Type your name once on each phone or computer you use, and Pedro will see your results.");
+    host.innerHTML = '<form class="card class-card" id="cl-name-form" novalidate>' +
+      '<p>Type your name. From then on, the results of the sets you check on this phone or computer go to Pedro.</p>' +
       '<label class="field-label" for="cl-name">First and last name</label>' +
       '<input id="cl-name" class="text-in" type="text" maxlength="60" autocomplete="name" required>' +
       '<p class="move-msg bad" id="cl-msg"></p>' +
       '<div class="move-actions"><button type="submit">' + label + '</button></div>' +
-      '<p class="small-note">Using another phone or computer too? Open this link there as well. <a href="privacy.html">Privacy</a></p></form>';
-    const input = host.querySelector("input");
+      '<p class="small-note">Using another phone or computer too? Open the same link there as well. <a href="privacy.html">Privacy</a></p></form>';
+    const input = host.querySelector("#cl-name");
     input.value = value || "";
-    host.querySelector("form").addEventListener("submit", (e) => {
+    host.querySelector("#cl-name-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const v = input.value.trim().replace(/\s+/g, " ");
       if (v.length < 2) { host.querySelector("#cl-msg").textContent = "Please type your name."; input.focus(); return; }
@@ -163,8 +257,18 @@
     });
     input.focus();
   }
+  /* Everyone else: the class code, and what to do with a personal link. */
+  function codeOnly() {
+    titles("Join your class", "For students in a class", "Your teacher gives you a class code or a personal link. Join once on each phone or computer you use, and your teacher will see your results.");
+    host.innerHTML = codeCard() +
+      '<p class="small-note">Got a personal link from your teacher? Just open it on this phone or computer. <a href="privacy.html">Privacy</a></p>' +
+      '<p class="small-note">Are you a teacher? <a href="teach/">Set up a class in the teacher area</a>.</p>';
+    wireCode();
+  }
   function joined(justNow) {
     const n = get();
+    titles("Pedro’s class", "For Pedro’s students", "");
+    if (lead) lead.hidden = true;
     host.innerHTML = '<div class="card class-card">' +
       "<h2>" + (justNow ? "Welcome, " + esc(n.split(" ")[0]) + "!" : "You’re in the class") + "</h2>" +
       "<p>You’re in the class as <b>" + esc(n) + "</b>. The results of the sets you check go to your teacher automatically.</p>" +
@@ -183,8 +287,10 @@
       "<p>Nothing more will be sent to your teacher from here. Your answers and scores stay in this browser.</p>" +
       '<div class="move-actions">' + (old ? '<button type="button" id="cl-again">Join again</button>' : "") + '<a class="btn secondary" href="./">Go to the front page</a></div></div>';
     if (old) host.querySelector("#cl-again").addEventListener("click", () => joinForm("", "Join the class"));
+    else if (!pedro) host.querySelector(".move-actions").insertAdjacentHTML("afterbegin", '<a class="btn" href="class.html">Join a class</a>');
   }
-  function oldClass() { if (get()) joined(false); else joinForm("", "Join the class"); }
+  const pedro = /^#pedro$/i.test(location.hash);
+  function oldClass() { if (get()) joined(false); else if (pedro) joinForm("", "Join the class"); else codeOnly(); }
 
   const m = location.hash.match(/^#s=([0-9A-Za-z]{12}\.[A-Za-z0-9_-]{10,60})$/);
   if (m) { history.replaceState(null, "", location.pathname); joinFromLink(m[1]); }

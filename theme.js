@@ -139,6 +139,19 @@
     menu.setAttribute("role", "menu");
     menu.setAttribute("aria-label", "Themes");
     menu.hidden = true;
+    // Phones: light/dark mode is the first item of this menu (the separate button is hidden there to keep one row).
+    const mode = document.createElement("button");
+    mode.type = "button";
+    mode.className = "skin-item mode-item";
+    mode.setAttribute("role", "menuitem");
+    mode.setAttribute("tabindex", "-1");
+    mode.innerHTML = '<span class="mode-ic" aria-hidden="true"></span><span class="skin-name"></span>';
+    menu.appendChild(mode);
+    const paintMode = () => {
+      const dark = current() === "dark";
+      mode.querySelector(".mode-ic").innerHTML = dark ? SUN : MOON;
+      mode.querySelector(".skin-name").textContent = dark ? "Light mode" : "Dark mode";
+    };
     const items = SKINS.map(([id, name, , sw]) => {
       const it = document.createElement("button");
       it.type = "button";
@@ -155,6 +168,7 @@
     box.append(btn, menu);
 
     const paint = () => {
+      paintMode();
       const cur = skin();
       items.forEach((it) => it.setAttribute("aria-checked", it.dataset.skin === cur ? "true" : "false"));
       const s = SKINS.find((x) => x[0] === cur && cur);
@@ -188,16 +202,29 @@
       if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(true); }
     });
     menu.addEventListener("click", (e) => {
+      if (e.target.closest(".mode-item")) {
+        const next = current() === "dark" ? "light" : "dark";
+        root.classList.add("theme-anim");
+        skinStore.set("");
+        root.removeAttribute("data-skin");
+        root.setAttribute("data-theme", next);
+        store.set(next);
+        document.dispatchEvent(new Event("c1skin"));
+        setTimeout(() => root.classList.remove("theme-anim"), 250);
+        close(true);
+        return;
+      }
       const it = e.target.closest(".skin-item");
       if (it) choose(it.dataset.skin);
     });
     menu.addEventListener("keydown", (e) => {
-      const i = items.indexOf(document.activeElement);
-      const go = (n) => { e.preventDefault(); items[(n + items.length) % items.length].focus(); };
+      const all = [mode].concat(items).filter((b) => b.offsetParent !== null);
+      const i = all.indexOf(document.activeElement);
+      const go = (n) => { e.preventDefault(); all[(n + all.length) % all.length].focus(); };
       if (e.key === "ArrowDown") go(i + 1);
       else if (e.key === "ArrowUp") go(i - 1);
       else if (e.key === "Home") go(0);
-      else if (e.key === "End") go(items.length - 1);
+      else if (e.key === "End") go(all.length - 1);
       else if (e.key === "Escape") { e.preventDefault(); close(true); }
       else if (e.key === "Tab") close(false);
     });
@@ -259,7 +286,14 @@
       img.src = icon.getAttribute("href");
       img.alt = "";
       img.width = 28; img.height = 28;
-      brand.prepend(img);
+      img.className = "brand-level";
+      // Phones show the site's own logo here instead: the level's logo is already on the level menu next to it.
+      const site = document.createElement("img");
+      site.src = new URL("fp-icon.svg?v=2", SITE).href;
+      site.alt = "";
+      site.width = 28; site.height = 28;
+      site.className = "brand-site";
+      brand.prepend(img, site);
     }
 
     // Level buttons next to the brand: the level's logo; on a computer the name slides out on hover.
@@ -288,6 +322,9 @@
       brand.after(sw);
     }
 
+    // Phones: the six level buttons become one "B2 ▾" menu, so the header is a single row.
+    if (brand && !header.querySelector(".level-menu")) header.querySelector(".level-switch").after(makeLevelMenu());
+
     let nav = header.querySelector("nav");
     if (!nav) { nav = document.createElement("nav"); header.appendChild(nav); }
 
@@ -302,6 +339,89 @@
       kicker.before(back);
     }
 
-    nav.append(makeClassBtn(), makeSkinPicker(), makeToggle());
+    // The generic note above sentence sets ("Each set has 15 sentences…") becomes a quiet line instead of a box.
+    const note = document.querySelector("#panel-ex > .card.instructions");
+    if (note && /^Each (set|topic)/.test(note.textContent.trim())) note.classList.add("generic");
+
+    // Phones: long topic lists on the level homes fold to their first rows, with a "Show all" button (homelayout.py).
+    const more = document.querySelectorAll(".show-more");
+    if (more.length && window.matchMedia && window.matchMedia("(max-width: 599px)").matches) {
+      root.classList.add("fold-lists");
+      more.forEach((b) => b.addEventListener("click", () => {
+        for (let el = b.previousElementSibling; el && el.tagName !== "H2"; el = el.previousElementSibling) el.classList.remove("fold", "more");
+        b.remove();
+      }));
+    }
+
+    const search = makeSearchBtn();
+    nav.append(...[search, makeClassBtn(), makeSkinPicker(), makeToggle()].filter(Boolean));
   });
+
+  // Search, always in reach: an icon in the header of every page (not in the kids' section), before the class button.
+  // On the search page itself it is marked as the current page.
+  function makeSearchBtn() {
+    if (/\/kids\//.test(location.pathname)) return null;
+    const a = document.createElement("a");
+    a.className = "icon-btn search-btn";
+    a.href = new URL("search.html", SITE).href;
+    if (new URL(a.href).pathname === location.pathname) a.setAttribute("aria-current", "page");
+    a.title = "Search all levels";
+    a.setAttribute("aria-label", "Search all levels");
+    a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>';
+    return a;
+  }
+
+  // Phones: one button with the page's level ("B2", or "Levels" on pages of no level) that opens a menu of the levels.
+  const CHEVRON = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  function makeLevelMenu() {
+    const here = pageLevel();
+    const lv = LEVELS.find((l) => l[0] === here);
+    const box = document.createElement("div");
+    box.className = "level-menu";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "lvl-btn";
+    btn.setAttribute("aria-haspopup", "true");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", lv ? "Level: " + lv[2] + ". Change level" : "Choose a level");
+    btn.innerHTML = (lv ? '<img src="' + new URL(lv[1] + "favicon.svg?v=2", SITE).href + '" alt="" width="24" height="24"><span>' + here.toUpperCase() + "</span>"
+      : "<span>Levels</span>") + CHEVRON;
+    const menu = document.createElement("div");
+    menu.className = "lvl-menu";
+    menu.setAttribute("role", "menu");
+    menu.setAttribute("aria-label", "Levels");
+    menu.hidden = true;
+    const links = LEVELS.map(([code, dir, name, page]) => {
+      const a = document.createElement("a");
+      a.className = "lvl-item";
+      a.setAttribute("role", "menuitem");
+      a.href = new URL(dir + page, SITE).href;
+      if (code === here) a.setAttribute("aria-current", "page");
+      a.innerHTML = '<img src="' + new URL(dir + "favicon.svg?v=2", SITE).href + '" alt="" width="28" height="28"><span></span>';
+      a.querySelector("span").textContent = name;
+      menu.appendChild(a);
+      return a;
+    });
+    const all = document.createElement("a");
+    all.className = "lvl-item lvl-all";
+    all.setAttribute("role", "menuitem");
+    all.href = SITE.href;
+    all.textContent = "All levels and the level test";
+    menu.appendChild(all);
+    links.push(all);
+    box.append(btn, menu);
+    const open = () => { menu.hidden = false; btn.setAttribute("aria-expanded", "true"); (links.find((a) => a.getAttribute("aria-current")) || links[0]).focus(); };
+    const close = (focusBtn) => { if (menu.hidden) return; menu.hidden = true; btn.setAttribute("aria-expanded", "false"); if (focusBtn) btn.focus(); };
+    btn.addEventListener("click", () => (menu.hidden ? open() : close(false)));
+    menu.addEventListener("keydown", (e) => {
+      const i = links.indexOf(document.activeElement);
+      const go = (n) => { e.preventDefault(); links[(n + links.length) % links.length].focus(); };
+      if (e.key === "ArrowDown") go(i + 1);
+      else if (e.key === "ArrowUp") go(i - 1);
+      else if (e.key === "Escape") { e.preventDefault(); close(true); }
+      else if (e.key === "Tab") close(false);
+    });
+    document.addEventListener("pointerdown", (e) => { if (!box.contains(e.target)) close(false); });
+    return box;
+  }
 })();

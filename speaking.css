@@ -27,6 +27,7 @@ h2 .sp-mins {
 .sp-photos { display: grid; gap: var(--s3); margin: 0 0 var(--s4); }
 .sp-photos.six { grid-template-columns: 1fr 1fr; gap: var(--s2); }
 @media (min-width: 640px) {
+  .sp-photos.two { grid-template-columns: 1fr 1fr; gap: var(--s2); }
   .sp-photos.three { grid-template-columns: repeat(3, 1fr); gap: var(--s2); }
   .sp-photos.six { grid-template-columns: repeat(3, 1fr); }
 }

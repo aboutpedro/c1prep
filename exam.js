@@ -1,5 +1,6 @@
-/* C1 Prep: exam mode (exam.html at B2, C1 and C2).
-   A full Reading and Use of English paper: one set from each part (sets not done yet come first), against the clock.
+/* C1 Prep: exam mode (exam.html at A2, B1, B2, C1 and C2).
+   A full Reading and Use of English paper (A2 and B1: the Reading paper): one set from each part (sets not done yet
+   come first), against the clock.
    Answers are saved as they are entered; the clock keeps running if the page is closed.
    - Class students (log.js, c1InClass): at the end the paper is handed in and the marks go to the teacher's sheet
      only. They see no score, no marking and no answers here, and nothing about the paper is kept in the browser
@@ -22,7 +23,29 @@
     ["use-of-english-3", "uoe3", "Word formation", 8, "U"],
     ["use-of-english-4", "uoe4", "Key word transformations", 6, "U"]
   ];
+  /* A2 Key and B1 Preliminary report one score per skill, and have no Use of English: the timed paper is the Reading
+     (A2: Parts 1–5 of the Reading and Writing paper, with 40 of its 60 minutes, the rest being for the two writing tasks). */
   const CFG = {
+    a2: {
+      minutes: 40, paper: "Reading", single: true,
+      parts: [["reading-1", "r1", "Short texts", 6, "R"], ["reading-2", "r2", "Matching", 7, "R"], ["reading-3", "r3", "Multiple choice", 5, "R"],
+        ["reading-4", "r4", "Multiple-choice cloze", 6, "R"], ["reading-5", "r5", "Open cloze", 6, "R"]],
+      scale: { R: [[7, 82], [13, 100], [20, 120], [28, 140], [30, 150]] },
+      cefr: [[140, "B1"], [120, "A2"], [100, "A1"]],
+      exam: "A2 Key", grades: [[140, "grade A (B1)"], [133, "grade B (A2)"], [120, "grade C (A2)"], [100, "Level A1 (an A1 certificate)"]],
+      note: "In the exam, this is Parts 1–5 of the Reading and Writing paper. The whole paper takes 1 hour, with two writing tasks after the reading: practise those on the Writing page.",
+      others: "In the exam you get a score for each paper (Reading and Writing, Listening, Speaking), and your result is their average."
+    },
+    b1: {
+      minutes: 45, paper: "Reading", single: true,
+      parts: [["reading-1", "r1", "Short texts", 5, "R"], ["reading-2", "r2", "Matching", 5, "R"], ["reading-3", "r3", "Multiple choice", 5, "R"],
+        ["reading-4", "r4", "Gapped text", 5, "R"], ["reading-5", "r5", "Multiple-choice cloze", 6, "R"], ["reading-6", "r6", "Open cloze", 6, "R"]],
+      scale: { R: [[5, 102], [13, 120], [23, 140], [29, 160], [32, 170]] },
+      cefr: [[160, "B2"], [140, "B1"], [120, "A2"]],
+      exam: "B1 Preliminary", grades: [[160, "grade A (B2)"], [153, "grade B (B1)"], [140, "grade C (B1)"], [120, "Level A2 (an A2 certificate)"]],
+      note: "In the exam, the Reading paper is the same: six parts, 32 questions, 45 minutes.",
+      others: "In the exam you get a score for each skill (Reading, Writing, Listening and Speaking), and your result is their average."
+    },
     b2: {
       minutes: 75,
       parts: UOE.concat([["reading-5", "r5", "Multiple choice", 6, "R"], ["reading-6", "r6", "Gapped text", 6, "R"], ["reading-7", "r7", "Multiple matching", 10, "R"]]),
@@ -47,6 +70,7 @@
   };
   const cfg = CFG[store.level];
   if (!cfg) return;
+  const PAPER = cfg.paper || "Reading and Use of English";
   const inClass = () => !!(window.c1InClass && window.c1InClass());
   const PARTS = cfg.parts.map((p, i) => ({ page: p[0], file: p[1], name: p[2], count: p[3], paper: p[4], no: i + 1 }));
   const QUESTIONS = PARTS.reduce((a, p) => a + p.count, 0);
@@ -82,6 +106,7 @@
      advises reading scores within about 3 points of a level's line with care: `near` is true when the combined
      score (the one the grade comes from) is that close to a level or grade line. */
   function together(sR, sU) {
+    if (cfg.single) sU = sR;
     if (sR == null || sU == null) return null;
     const x = Math.round((sR + sU) / 2), g = cfg.grades.find((t) => x >= t[0]);
     const lines = cfg.grades.map((t) => t[0]).concat(cfg.cefr.map((t) => t[0]));
@@ -151,8 +176,8 @@
     host.innerHTML = "";
     if (message) host.appendChild(el("p", { class: "lead" }, esc(message)));
     host.appendChild(el("p", { class: "lead" },
-      "A full Reading and Use of English paper: one set from each of the " + PARTS.length + " parts, " + QUESTIONS + " questions, " + cfg.minutes +
-      " minutes. Sets you haven't done yet are chosen first."));
+      "A full " + PAPER + " paper: one set from each of the " + PARTS.length + " parts, " + QUESTIONS + " questions, " + cfg.minutes +
+      " minutes. Sets you haven't done yet are chosen first." + (cfg.note ? " " + cfg.note : "")));
     const card = el("div", { class: "card" });
     card.appendChild(el("h3", null, "Before you start"));
     card.appendChild(el("ul", { class: "plain-list" },
@@ -308,14 +333,14 @@
       const no = store.addExam(Object.assign({ at: Date.now(), secs: secs, timeUp: timeUp ? 1 : 0, sets: state.sets }, own ? { score: score, max: max } : {}));
       store.dropExam();
 
-      const sR = scaleScore(sum.R[0], cfg.scale.R), sU = scaleScore(sum.U[0], cfg.scale.U), low = cfg.scale.R[0][1];
+      const sR = scaleScore(sum.R[0], cfg.scale.R), sU = cfg.single ? null : scaleScore(sum.U[0], cfg.scale.U), low = cfg.scale.R[0][1];
       const est = (x) => (x == null ? "below " + low : "about " + x);
       if (own) { showResult(timeUp, secs, score, max, sum, sR, sU, est); return; }
       if (window.c1Log) {
         window.c1Log({
-          part: (store.levelName ? store.levelName + " · " : "") + "Exam mode · Reading and Use of English",
+          part: (store.levelName ? store.levelName + " · " : "") + "Exam mode · " + PAPER,
           set: no,
-          title: marks.join(", ") + " · Reading " + sum.R[0] + "/" + sum.R[1] + " (" + est(sR) + "), Use of English " + sum.U[0] + "/" + sum.U[1] + " (" + est(sU) + ")" +
+          title: marks.join(", ") + " · Reading " + sum.R[0] + "/" + sum.R[1] + " (" + est(sR) + ")" + (cfg.single ? "" : ", Use of English " + sum.U[0] + "/" + sum.U[1] + " (" + est(sU) + ")") +
             " · sets " + state.sets.map((s) => s + 1).join(", ") + (timeUp ? " · time ran out" : ""),
           score: score, max: max, mistakes: mistakes, attempt: 1, revealed: false, seconds: secs
         });
@@ -351,9 +376,15 @@
       card.appendChild(el("div", { class: "table-wrap" },
         '<table class="form-table result-table"><thead><tr><th>Paper</th><th class="num">Marks</th><th class="num">Scale score</th><th class="num">Level</th></tr></thead><tbody>' +
         "<tr><td>Reading</td><td class=\"num\">" + sum.R[0] + " / " + sum.R[1] + '</td><td class="num">' + est(sR) + '</td><td class="num">' + (cefrOf(sR) || "–") + "</td></tr>" +
-        "<tr><td>Use of English</td><td class=\"num\">" + sum.U[0] + " / " + sum.U[1] + '</td><td class="num">' + est(sU) + '</td><td class="num">' + (cefrOf(sU) || "–") + "</td></tr></tbody></table>"));
+        (cfg.single ? "" : "<tr><td>Use of English</td><td class=\"num\">" + sum.U[0] + " / " + sum.U[1] + '</td><td class="num">' + est(sU) + '</td><td class="num">' + (cefrOf(sU) || "–") + "</td></tr>") + "</tbody></table>"));
       const both = together(sR, sU);
-      card.appendChild(el("p", { class: "exam-grade" }, both
+      card.appendChild(el("p", { class: "exam-grade" }, cfg.single
+        ? (both
+          ? (both.result
+            ? "Reading: about <b>" + both.score + "</b>. If your other skills were at the same level, that would be <b>" + esc(cfg.exam + ", " + both.result) + "</b>."
+            : "Reading: about <b>" + both.score + "</b>, below the scores that get a result in " + esc(cfg.exam) + ".")
+          : "These marks are below the lowest score Cambridge reports for " + esc(cfg.exam) + ", so there is no estimate yet.") + " Keep practising the parts below and try another paper."
+        : both
         ? (both.result
           ? "Reading and Use of English together: about <b>" + both.score + "</b>. If your Writing, Listening and Speaking were at the same level, that would be <b>" + esc(cfg.exam + ", " + both.result) + "</b>."
           : "Reading and Use of English together: about <b>" + both.score + "</b>, below the scores that get a result in " + esc(cfg.exam) + ".")
@@ -365,7 +396,7 @@
       card.appendChild(el("div", { class: "table-wrap" },
         '<table class="form-table result-table"><thead><tr><th>Part</th><th class="num">Marks</th></tr></thead><tbody>' + rows + "</tbody></table>"));
       card.appendChild(el("p", { class: "small-note" }, "The scores are estimates on the Cambridge English Scale, from Cambridge’s published conversion for practice tests, for this paper only. " +
-        "In the exam your grade is the average of all five scores: Reading, Use of English, Writing, Listening and Speaking. " +
+        (cfg.others || "In the exam your grade is the average of all five scores: Reading, Use of English, Writing, Listening and Speaking.") + " " +
         "Go through each part below: every answer is marked, with an explanation."));
       const acts = el("div", { class: "move-actions" });
       acts.appendChild(el("a", { class: "btn", href: "exam.html" }, "Start a new paper"));

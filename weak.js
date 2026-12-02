@@ -1,7 +1,9 @@
 /* C1 Prep: "My weak spots" (weak-spots.html at every level).
    Reads the question history kept by progress.js, groups it by what each question tests (tags.js), shows the
    skills with the lowest share of right answers, and builds practice sets from single questions:
-   first the ones last answered wrong, then ones never tried. Needs progress.js, tags.js and quiz.js. */
+   first the ones last answered wrong, then ones never tried. Needs progress.js, tags.js and quiz.js.
+   Daily review: the questions progress.js says are due today (answered wrong, back after 1, 3, 7, 16 and 35 days),
+   in sets of 10; weak-spots.html#review starts it at once (the link on the level home). */
 (function () {
   "use strict";
   const store = window.c1Store, quiz = window.c1Quiz, host = document.getElementById("exercise");
@@ -340,6 +342,52 @@
     return li;
   }
 
+  /* Due questions that can be shown one by one here (pages with a data file), at most one gap per text. */
+  function dueHere() {
+    const byKey = {};
+    PAGES.forEach((pg) => { if (pg.file) byKey[store.key(pg.page)] = pg; });
+    return (store.due ? store.due() : []).filter((d) => byKey[d.pageKey]).map((d) => ({ pg: byKey[d.pageKey], set: d.set, i: d.i }));
+  }
+  function reviewCard() {
+    const n = dueHere().length, c = el("div", { class: "card review-card", id: "review" });
+    c.appendChild(el("h3", null, "Daily review"));
+    c.appendChild(el("p", { class: "small-note" }, n
+      ? "You have " + n + " question" + (n === 1 ? "" : "s") + " to review today: ones you got wrong before, back at the right time. Each one you get right comes back later (after 3, 7, 16 and then 35 days); each one you miss comes back tomorrow."
+      : "Nothing to review today. Questions you get wrong come back the next day, then after 3, 7, 16 and 35 days, until you get them right five times in a row."));
+    if (n) {
+      const b = el("button", { type: "button" }, "Start the review");
+      b.addEventListener("click", () => review());
+      c.appendChild(b);
+    }
+    return c;
+  }
+  async function review() {
+    view.innerHTML = "";
+    view.appendChild(el("p", { class: "lead" }, "Getting your questions ready…"));
+    const due = dueHere(), out = [], used = {};
+    try { for (const d of due) await loadOne(d.pg); }
+    catch (e) { view.innerHTML = ""; view.appendChild(el("p", { class: "lead" }, "The questions could not be loaded. Check your connection and try again.")); backLink(); return; }
+    due.forEach((d) => {
+      if (out.length >= SIZE) return;
+      const EX = (DATA[d.pg.page] || [])[d.set];
+      if (!EX) return;
+      const count = EX.gaps ? Object.keys(EX.gaps).filter((x) => x !== "0").length : (EX.items || []).length;
+      if (d.i >= count) return;
+      if (EX.gaps) { const k = d.pg.page + ":" + d.set; if (used[k]) return; used[k] = true; }
+      out.push({ pg: d.pg, set: d.set, i: d.i, id: skillOf(d.pg, d.set, d.i) });
+    });
+    view.innerHTML = "";
+    backLink();
+    view.appendChild(el("h2", { class: "practice-title" }, "Daily review"));
+    if (!out.length) { view.appendChild(el("p", { class: "lead" }, "Nothing to review right now. Well done!")); return; }
+    view.appendChild(el("p", { class: "lead" }, "Questions you got wrong before. Get one right and it comes back later; miss it and it comes back tomorrow."));
+    quiz.build({ type: "mixed", items: out.map(makeItem) }, view, round++, {
+      onNew: () => { window.scrollTo(0, 0); if (dueHere().length) review(); else overview(); },
+      logPart: "Daily review", logTitle: "Daily review"
+    });
+    window.scrollTo(0, 0);
+  }
+
   function overview() {
     view.innerHTML = "";
     const data = collect(), stats = data.stats, ids = skillsHere();
@@ -353,6 +401,7 @@
     view.appendChild(el("p", { class: "lead" }, data.total
       ? "Based on the " + data.total + " question" + (data.total === 1 ? "" : "s") + " you have answered on this device. Each skill shows how many of them you got right the last time you tried them."
       : "This page fills in as you do the exercises: it shows which skills you get right and which you miss most. You haven't checked any answers on this device yet."));
+    if (data.total) view.appendChild(reviewCard());
 
     const card = el("div", { class: "card focus" });
     if (focus.length) {
@@ -414,5 +463,5 @@
     view.appendChild(a);
   }
 
-  overview();
+  if (location.hash === "#review" && dueHere().length) review(); else overview();
 })();

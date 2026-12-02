@@ -129,5 +129,355 @@ Some libraries now let you borrow e-books, so you can read them on your phone or
     24: { options: ["without", "except", "instead"], answer: 0,
           explain: "without + -ing = not doing something." }
   }
+},
+/* ---------------- Set 6 ---------------- */
+{
+ "type": "mc-cloze",
+ "textTitle": "Elephants",
+ "text": "Elephants are the biggest land animals in the [0]. An adult African elephant can weigh more [19] six thousand kilos.\n\nElephants live in family groups. The oldest female usually [20] the group, and she remembers where to find food and water, even in very dry years.\n\nAn elephant's trunk is very useful. Elephants use it to drink, to pick up food and to say hello to [21] other. They also use it to throw water or dust over their bodies to keep [22].\n\nElephants eat for up to sixteen hours a day, [23] they need a lot of food: around 150 kilos of plants every day.\n\nToday there are far fewer elephants than there were a hundred years ago, but many people are working hard to [24] them.",
+ "gaps": {
+  "0": {
+   "options": [
+    "world",
+    "earth",
+    "planet"
+   ],
+   "answer": 0
+  },
+  "19": {
+   "options": [
+    "of",
+    "than",
+    "that"
+   ],
+   "answer": 1,
+   "explain": "more than + a number: more than six thousand kilos."
+  },
+  "20": {
+   "options": [
+    "leads",
+    "takes",
+    "goes"
+   ],
+   "answer": 0,
+   "explain": "lead a group = be the one who decides where it goes."
+  },
+  "21": {
+   "options": [
+    "each",
+    "all",
+    "every"
+   ],
+   "answer": 0,
+   "explain": "each other = one another: they say hello to each other."
+  },
+  "22": {
+   "options": [
+    "fresh",
+    "cool",
+    "cold"
+   ],
+   "answer": 1,
+   "explain": "keep cool = not get too hot. 'Keep cold' and 'keep fresh' don't mean this."
+  },
+  "23": {
+   "options": [
+    "but",
+    "so",
+    "because"
+   ],
+   "answer": 2,
+   "explain": "because gives the reason: they eat for sixteen hours because they need a lot of food."
+  },
+  "24": {
+   "options": [
+    "protect",
+    "save up",
+    "keep on"
+   ],
+   "answer": 0,
+   "explain": "protect = keep safe from danger. Save up is for money; keep on = continue."
+  }
+ }
+},
+/* ---------------- Set 7 ---------------- */
+{
+ "type": "mc-cloze",
+ "textTitle": "The bicycle",
+ "text": "The first bicycles were made about two hundred years [0]. They had no pedals, so people pushed them along [19] their feet.\n\nLater, inventors added pedals and made the front wheel very big. These bicycles were fast, but they were also dangerous, because it was easy to [20] off.\n\nBy the 1890s, bicycles looked much more like the ones we ride today, and they became very [21]. For the first time, ordinary people could travel long distances without a horse. Bicycles were especially important for women, who could now go out on their [22].\n\nToday, many cities are building special lanes for cyclists. Cycling is good for your health, it doesn't [23] much, and it's better for the environment than [24] by car.",
+ "gaps": {
+  "0": {
+   "options": [
+    "ago",
+    "before",
+    "since"
+   ],
+   "answer": 0
+  },
+  "19": {
+   "options": [
+    "by",
+    "with",
+    "on"
+   ],
+   "answer": 1,
+   "explain": "with + the thing you use: pushed them with their feet."
+  },
+  "20": {
+   "options": [
+    "drop",
+    "fall",
+    "go"
+   ],
+   "answer": 1,
+   "explain": "fall off a bicycle/horse = come off it by accident."
+  },
+  "21": {
+   "options": [
+    "popular",
+    "favourite",
+    "pleased"
+   ],
+   "answer": 0,
+   "explain": "popular = liked and used by many people. Favourite needs a person (my favourite); pleased is how a person feels."
+  },
+  "22": {
+   "options": [
+    "alone",
+    "self",
+    "own"
+   ],
+   "answer": 2,
+   "explain": "on your own = without other people. 'On their alone' is not correct."
+  },
+  "23": {
+   "options": [
+    "pay",
+    "spend",
+    "cost"
+   ],
+   "answer": 2,
+   "explain": "it doesn't cost much = it isn't expensive. You pay or spend money; a thing costs money."
+  },
+  "24": {
+   "options": [
+    "travelling",
+    "driving",
+    "riding"
+   ],
+   "answer": 0,
+   "explain": "travel by car. You drive a car, not 'drive by car'; ride is for bikes and horses."
+  }
+ }
+},
+/* ---------------- Set 8 ---------------- */
+{
+ "type": "mc-cloze",
+ "textTitle": "Chocolate",
+ "text": "People have enjoyed chocolate for thousands of years. It [0] from the seeds of the cacao tree, which grows in hot countries.\n\nThe first people to make chocolate drinks lived in Central America. Their drinks were not sweet like ours. They were bitter, and people often [19] pepper to them.\n\nIn the 1500s, chocolate arrived in Europe, where people started to put sugar in it. For a long time, it was so expensive that only rich people could [20] it.\n\nThe first chocolate bar was made in England in 1847. Since [21], chocolate has become one of the most popular sweet foods in the world.\n\nDoctors say that a little dark chocolate can be good for you. But don't eat [22] much – it's full of sugar and fat! Most of the world's cacao is now produced in West Africa, where millions of farmers [23] cacao trees. Many of them earn very little money, so it's a good idea to [24] chocolate that pays farmers fairly.",
+ "gaps": {
+  "0": {
+   "options": [
+    "comes",
+    "makes",
+    "grows"
+   ],
+   "answer": 0
+  },
+  "19": {
+   "options": [
+    "put",
+    "added",
+    "mixed"
+   ],
+   "answer": 1,
+   "explain": "add something to food or drink: added pepper to them. Put needs in; mixed needs with."
+  },
+  "20": {
+   "options": [
+    "pay",
+    "afford",
+    "spend"
+   ],
+   "answer": 1,
+   "explain": "can afford something = have enough money to buy it."
+  },
+  "21": {
+   "options": [
+    "now",
+    "after",
+    "then"
+   ],
+   "answer": 2,
+   "explain": "since then = from that time until now."
+  },
+  "22": {
+   "options": [
+    "too",
+    "more",
+    "lots"
+   ],
+   "answer": 0,
+   "explain": "too much = more than is good for you."
+  },
+  "23": {
+   "options": [
+    "grow",
+    "rise",
+    "raise"
+   ],
+   "answer": 0,
+   "explain": "grow plants or trees. Rise has no object; raise is for children and animals."
+  },
+  "24": {
+   "options": [
+    "choose",
+    "decide",
+    "agree"
+   ],
+   "answer": 0,
+   "explain": "choose = take one thing instead of others. Decide and agree need to or on: decide to buy, agree on a price."
+  }
+ }
+},
+/* ---------------- Set 9 ---------------- */
+{
+ "type": "mc-cloze",
+ "textTitle": "A new swimming pool",
+ "text": "Next month, a new swimming pool will open in Riverside Park. It has [0] two years to build.\n\nThe pool is 50 metres long, and there is also a smaller pool for young children. Swimming lessons for [19] ages will start in the first week.\n\nThe pool will be open from 6 am to 10 pm every day. If you go before 8 am, you'll pay [20] than at other times – just £3 a swim.\n\nThere is a café next to the pool, where you can have a drink or a snack while you [21] for your friends. You can also hire towels at reception, so you don't [22] to bring your own.\n\nThe town hopes the pool will be popular with both locals and visitors. 'We want every child in the town to [23] to swim,' says the manager, Joe Kerr. 'It's good exercise, and it's fun.' To find out more, [24] the pool's website.",
+ "gaps": {
+  "0": {
+   "options": [
+    "taken",
+    "spent",
+    "made"
+   ],
+   "answer": 0
+  },
+  "19": {
+   "options": [
+    "all",
+    "every",
+    "each"
+   ],
+   "answer": 0,
+   "explain": "all + plural noun: all ages. Every and each need a singular noun."
+  },
+  "20": {
+   "options": [
+    "cheaper",
+    "less",
+    "lower"
+   ],
+   "answer": 1,
+   "explain": "pay less = pay a smaller amount of money. You don't 'pay cheaper'."
+  },
+  "21": {
+   "options": [
+    "stay",
+    "wait",
+    "look"
+   ],
+   "answer": 1,
+   "explain": "wait for someone = stay until they come."
+  },
+  "22": {
+   "options": [
+    "need",
+    "must",
+    "should"
+   ],
+   "answer": 0,
+   "explain": "don't need to + verb = it isn't necessary. 'Don't must' and 'don't should' are not correct."
+  },
+  "23": {
+   "options": [
+    "learn",
+    "teach",
+    "study"
+   ],
+   "answer": 0,
+   "explain": "learn to swim = get the skill. Teach needs a person after it (teach them to swim); we don't say 'study to swim'."
+  },
+  "24": {
+   "options": [
+    "visit",
+    "see",
+    "go"
+   ],
+   "answer": 0,
+   "explain": "visit a website = go to it on the internet. Go needs to."
+  }
+ }
+},
+/* ---------------- Set 10 ---------------- */
+{
+ "type": "mc-cloze",
+ "textTitle": "Robots at home",
+ "text": "Robots are not only something from films any [0]. Many homes already have one.\n\nThe most common kind is a robot vacuum cleaner. It moves around the floor on its own and [19] up dust and dirt. When its battery is low, it goes back to its charger without any help.\n\nSome people also have robots that cut the grass in their garden. You just tell the robot [20] to work, and it does the job while you relax.\n\nIn the future, scientists think robots will be able to do much more. They might cook our meals, [21] care of older people or even help children with their homework.\n\nNot everyone thinks this is a good idea. Some people worry that we will become lazy [22] robots do everything for us. Others say that robots will [23] people's jobs. But robots that help at home will probably [24] more and more common.",
+ "gaps": {
+  "0": {
+   "options": [
+    "more",
+    "much",
+    "else"
+   ],
+   "answer": 0
+  },
+  "19": {
+   "options": [
+    "picks",
+    "looks",
+    "gets"
+   ],
+   "answer": 0,
+   "explain": "pick up dust = collect it from the floor. Look up is for information; get up is out of bed."
+  },
+  "20": {
+   "options": [
+    "what",
+    "when",
+    "which"
+   ],
+   "answer": 1,
+   "explain": "tell someone when to do something = say the time."
+  },
+  "21": {
+   "options": [
+    "have",
+    "take",
+    "look"
+   ],
+   "answer": 1,
+   "explain": "take care of = look after. 'Look care' is not correct."
+  },
+  "22": {
+   "options": [
+    "if",
+    "so",
+    "than"
+   ],
+   "answer": 0,
+   "explain": "if introduces the condition: we'll become lazy if robots do everything."
+  },
+  "23": {
+   "options": [
+    "take",
+    "get",
+    "win"
+   ],
+   "answer": 0,
+   "explain": "take someone's job = do the work instead of them, so they lose it."
+  },
+  "24": {
+   "options": [
+    "become",
+    "turn",
+    "grow up"
+   ],
+   "answer": 0,
+   "explain": "become + adjective: become more common. Grow up is for people getting older."
+  }
+ }
 }
 ];

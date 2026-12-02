@@ -158,5 +158,305 @@ In the morning we had breakfast in the museum café, and then we had time to loo
       options: ["It included lunch in a restaurant.", "It was cheaper for children.", "It was high, but Ben loved the experience."], answer: 2,
       explain: "'It was expensive – €60 per person – but Ben says it was the best birthday ever.'" }
   ]
+},
+/* ---------------- Set 6 ---------------- */
+{
+ "type": "mc-reading",
+ "startAt": 14,
+ "intro": "Read the article about a girl who reads to dogs. For questions 14–18, choose the correct answer.",
+ "textTitle": "The girl who reads to dogs",
+ "text": "Every Saturday morning, twelve-year-old Maya Clarke goes to the Hilltop Animal Centre with a bag full of books. She doesn't go there to read on her own – she reads to the dogs.\n\nThe idea started last spring. Maya's teacher had told the class that dogs at animal centres are often nervous, and that a calm voice can help them relax. 'I wasn't very good at reading aloud,' Maya says. 'I always felt shy in class. So I thought: dogs won't laugh at me if I make a mistake!'\n\nThe centre agreed to let her try. Maya sits on the floor outside a dog's cage and reads for about twenty minutes. At first, most of the dogs bark and run around. 'But after a few minutes, they come and lie down near me,' she says. 'Some of them even fall asleep.'\n\nThe staff at the centre say it really works. 'The dogs are calmer, and that helps people who come to choose a pet,' says Tom Webb, who works there. 'A quiet dog has a better chance of finding a new home.'\n\nMaya's reading has improved too. Last month she read a poem in front of the whole school. 'I was still a bit nervous,' she says, 'but I imagined I was talking to the dogs.' Now three of her friends want to join her on Saturdays.",
+ "questions": [
+  {
+   "q": "Why did Maya first decide to read to the dogs?",
+   "options": [
+    "She wanted to practise without feeling worried.",
+    "Her teacher asked the class to help at the centre.",
+    "She wanted to get a dog of her own."
+   ],
+   "answer": 0,
+   "explain": "'I wasn't very good at reading aloud… dogs won't laugh at me if I make a mistake!'"
+  },
+  {
+   "q": "What do most of the dogs do when Maya starts reading?",
+   "options": [
+    "They go to sleep.",
+    "They come and sit next to her.",
+    "They are noisy and don't keep still."
+   ],
+   "answer": 2,
+   "explain": "'At first, most of the dogs bark and run around.' They lie down later."
+  },
+  {
+   "q": "According to Tom Webb, why is Maya's reading good for the dogs?",
+   "options": [
+    "It helps them learn to be friendly with children.",
+    "It makes it more likely that someone will take them home.",
+    "It means the staff have more time for other work."
+   ],
+   "answer": 1,
+   "explain": "'A quiet dog has a better chance of finding a new home.'"
+  },
+  {
+   "q": "How did Maya feel when she read the poem at school?",
+   "options": [
+    "She wasn't nervous at all.",
+    "She was a little nervous, but she managed.",
+    "She was too nervous to finish it."
+   ],
+   "answer": 1,
+   "explain": "'I was still a bit nervous, but I imagined I was talking to the dogs.' She read it in front of the whole school."
+  },
+  {
+   "q": "What is the best title for the article?",
+   "options": [
+    "A shy girl finds a way to help – and learn",
+    "How to choose the right dog",
+    "A new animal centre opens in town"
+   ],
+   "answer": 0,
+   "explain": "The article is about Maya, who was shy, helping the dogs and improving her own reading."
+  }
+ ]
+},
+/* ---------------- Set 7 ---------------- */
+{
+ "type": "mc-reading",
+ "startAt": 14,
+ "intro": "Read the article about a teenager's first job. For questions 14–18, choose the correct answer.",
+ "textTitle": "My first job",
+ "text": "When I was sixteen, I got my first job, at a small bakery in my town. I worked there on Saturdays from six in the morning until one. Getting up at half past five was terrible at first, and I nearly stopped after the first week. But I'm glad I didn't.\n\nThe owner, Mrs Rossi, was strict but kind. On my first day she showed me how to make bread rolls. Mine were all different sizes, and some were burnt! She just laughed and said, 'Everyone's first rolls look like that. Try again.'\n\nAfter a month, I was serving customers. That was the part I liked best. Most of them came every week, and I started to learn their names and what they usually bought. One old man always bought one chocolate cake 'for my wife', but Mrs Rossi told me later that he lived alone.\n\nThe money wasn't very good, but I saved most of it, and at the end of the year I bought my first laptop. More importantly, I learned to talk to people I didn't know, which I'd always found difficult.\n\nI left the bakery when I went to university, but I still visit Mrs Rossi when I go home. And I still can't make perfect bread rolls.",
+ "questions": [
+  {
+   "q": "How did the writer feel about the job at the beginning?",
+   "options": [
+    "He found the early start very hard.",
+    "He was bored on Saturdays.",
+    "He was worried about meeting customers."
+   ],
+   "answer": 0,
+   "explain": "'Getting up at half past five was terrible at first, and I nearly stopped after the first week.'"
+  },
+  {
+   "q": "What happened when the writer made bread rolls for the first time?",
+   "options": [
+    "Mrs Rossi was angry with him.",
+    "They didn't come out well.",
+    "The customers liked them."
+   ],
+   "answer": 1,
+   "explain": "'Mine were all different sizes, and some were burnt!'"
+  },
+  {
+   "q": "What do we learn about the old man who bought chocolate cake?",
+   "options": [
+    "He bought the cake for his wife.",
+    "He didn't tell the truth about the cake.",
+    "He came to the bakery every day."
+   ],
+   "answer": 1,
+   "explain": "He said the cake was 'for my wife', but he lived alone."
+  },
+  {
+   "q": "What was the most important thing the writer got from the job?",
+   "options": [
+    "enough money for a laptop",
+    "a place at university",
+    "more confidence with new people"
+   ],
+   "answer": 2,
+   "explain": "'More importantly, I learned to talk to people I didn't know, which I'd always found difficult.'"
+  },
+  {
+   "q": "What does the writer say about his life now?",
+   "options": [
+    "He still works at the bakery in the holidays.",
+    "He still sees Mrs Rossi sometimes.",
+    "He makes very good bread rolls now."
+   ],
+   "answer": 1,
+   "explain": "'I still visit Mrs Rossi when I go home.' He still can't make perfect rolls."
+  }
+ ]
+},
+/* ---------------- Set 8 ---------------- */
+{
+ "type": "mc-reading",
+ "startAt": 14,
+ "intro": "Read the article about a town's experiment. For questions 14–18, choose the correct answer.",
+ "textTitle": "The town that turned off its lights",
+ "text": "Last October, the small town of Westbury tried something unusual. For one week, it turned off all its street lights at eleven o'clock every night.\n\nThe idea came from a group of students at the local school. They had learned that light at night is bad for birds and insects, and that it also makes it hard to see the stars. 'We wanted to show people what the sky really looks like,' says Ellie, one of the students.\n\nNot everyone liked the plan. Some older people were worried about walking home in the dark, and a few shop owners thought it would be dangerous. So the town gave free torches to anyone who wanted one, and the police drove around more often than usual.\n\nOn the first clear night, hundreds of people went up to the hill above the town to look at the sky. 'I've lived here for sixty years, and I've never seen so many stars,' said one man. A teacher showed the children how to find different groups of stars.\n\nAfter the week, the town asked people what they thought. Most people wanted to do it again, and the council now plans to turn the lights off for one night every month. The students hope other towns will do the same.",
+ "questions": [
+  {
+   "q": "Why did the students want to turn off the lights?",
+   "options": [
+    "to save money for the town",
+    "partly to help nature",
+    "because the lights were old"
+   ],
+   "answer": 1,
+   "explain": "Light at night 'is bad for birds and insects' – and they also wanted people to see the stars."
+  },
+  {
+   "q": "What were some people worried about?",
+   "options": [
+    "their safety",
+    "the cost of the torches",
+    "losing money in their shops"
+   ],
+   "answer": 0,
+   "explain": "Some people were worried about walking home in the dark, and shop owners 'thought it would be dangerous'."
+  },
+  {
+   "q": "What did the town do to make people feel better about the plan?",
+   "options": [
+    "It kept some street lights on.",
+    "It changed the time to midnight.",
+    "It gave people something to light their way."
+   ],
+   "answer": 2,
+   "explain": "'The town gave free torches to anyone who wanted one.'"
+  },
+  {
+   "q": "What does the man who has lived in Westbury for sixty years say?",
+   "options": [
+    "He used to go up the hill as a child.",
+    "The sky looked different from usual.",
+    "He didn't enjoy the dark nights."
+   ],
+   "answer": 1,
+   "explain": "'I've never seen so many stars.'"
+  },
+  {
+   "q": "What will happen in the future?",
+   "options": [
+    "The lights will be off one night a month.",
+    "The lights will be off every night after eleven.",
+    "Other towns will turn off their lights."
+   ],
+   "answer": 0,
+   "explain": "'The council now plans to turn the lights off for one night every month.' Other towns are only a hope."
+  }
+ ]
+},
+/* ---------------- Set 9 ---------------- */
+{
+ "type": "mc-reading",
+ "startAt": 14,
+ "intro": "Read the article about a family holiday. For questions 14–18, choose the correct answer.",
+ "textTitle": "A holiday at home",
+ "text": "This summer, our family didn't go abroad. My dad had lost his job in the spring, so we didn't have much money. My younger brother, Owen, was really disappointed. All his friends were going to Spain or France.\n\nSo my mum had an idea: a holiday at home. For two weeks, we would be tourists in our own city. We couldn't use our phones or laptops before six in the evening, and every day one person chose what we did.\n\nOn my day, we went to the castle in the old town. I've lived here all my life, but I'd never been inside! Owen chose a boat trip on the river, and Dad took us to the market to buy food for a picnic. Mum's day was the best: she found a free concert in the park.\n\nOf course, not everything was perfect. It rained for three days, and we spent one afternoon in a museum about old machines, which was quite boring. But we laughed a lot, and we talked more than we usually do.\n\nOwen told his friends about it when he went back to school. Now two of their families want to try a holiday at home next year.",
+ "questions": [
+  {
+   "q": "Why didn't the family go abroad this summer?",
+   "options": [
+    "Owen didn't want to go.",
+    "They didn't have enough money.",
+    "Mum wanted to visit the castle."
+   ],
+   "answer": 1,
+   "explain": "'My dad had lost his job… so we didn't have much money.'"
+  },
+  {
+   "q": "What was one of the rules of the holiday?",
+   "options": [
+    "Everyone had to go out every day.",
+    "Nobody could use technology during the day.",
+    "Mum chose all the activities."
+   ],
+   "answer": 1,
+   "explain": "'We couldn't use our phones or laptops before six in the evening.' Each person chose one day."
+  },
+  {
+   "q": "What is surprising about the visit to the castle?",
+   "options": [
+    "It was the writer's first time inside.",
+    "It was very expensive.",
+    "Owen chose it."
+   ],
+   "answer": 0,
+   "explain": "'I've lived here all my life, but I'd never been inside!'"
+  },
+  {
+   "q": "What does the writer say about the museum?",
+   "options": [
+    "It was the best day.",
+    "It wasn't very interesting.",
+    "It was free."
+   ],
+   "answer": 1,
+   "explain": "'A museum about old machines, which was quite boring.'"
+  },
+  {
+   "q": "How did Owen feel after the holiday?",
+   "options": [
+    "He was still sad that he didn't go to Spain.",
+    "He was happy to tell other people about it.",
+    "He wanted to go to France next year."
+   ],
+   "answer": 1,
+   "explain": "He told his friends about it, and now two families want to try it – so he felt positive about it."
+  }
+ ]
+},
+/* ---------------- Set 10 ---------------- */
+{
+ "type": "mc-reading",
+ "startAt": 14,
+ "intro": "Read the article about an unusual skateboarder. For questions 14–18, choose the correct answer.",
+ "textTitle": "Skateboarding at seventy",
+ "text": "Most skateboarders at the park in Brookfield are teenagers. But every Thursday afternoon, they're joined by Frank Moore – who is seventy-one.\n\nFrank started skateboarding two years ago. 'My grandson, Jake, was learning, and he asked me to watch,' he says. 'Then I thought: why not try it myself?' His first attempt wasn't a success. He fell off after about two metres and hurt his arm. 'My wife told me to stop,' he laughs. 'But I'm stubborn.'\n\nNow Frank wears a helmet and pads on his knees and elbows, and he practises for an hour every week. He can't do any jumps or tricks, and he doesn't want to. 'I just like moving fast,' he says. 'It makes me feel young.'\n\nThe teenagers at the park were surprised at first, but now they're his friends. They give him tips, and he brings them cake. 'He's really brave,' says sixteen-year-old Lily. 'My grandparents just watch TV all day.'\n\nFrank's doctor is happy too. Skateboarding has made his legs stronger, and his balance is better than it was. And Jake? 'He says I'm the coolest grandad in town,' says Frank.",
+ "questions": [
+  {
+   "q": "Why did Frank start skateboarding?",
+   "options": [
+    "His doctor told him to do more exercise.",
+    "He watched his grandson and wanted to try.",
+    "His wife bought him a skateboard."
+   ],
+   "answer": 1,
+   "explain": "Jake asked him to watch, 'Then I thought: why not try it myself?'"
+  },
+  {
+   "q": "What happened the first time Frank tried?",
+   "options": [
+    "He had an accident.",
+    "He went very fast.",
+    "His wife helped him."
+   ],
+   "answer": 0,
+   "explain": "'He fell off after about two metres and hurt his arm.'"
+  },
+  {
+   "q": "What does Frank say about tricks?",
+   "options": [
+    "He wants to learn some soon.",
+    "Jake is teaching him some.",
+    "He isn't interested in them."
+   ],
+   "answer": 2,
+   "explain": "'He can't do any jumps or tricks, and he doesn't want to.'"
+  },
+  {
+   "q": "How do the teenagers at the park feel about Frank now?",
+   "options": [
+    "They think he is too old to be there.",
+    "They like him and help him.",
+    "They are still surprised to see him."
+   ],
+   "answer": 1,
+   "explain": "'Now they're his friends. They give him tips.'"
+  },
+  {
+   "q": "What has skateboarding done for Frank?",
+   "options": [
+    "It has improved his health.",
+    "It has helped him make friends with his doctor.",
+    "It has made his wife worried."
+   ],
+   "answer": 0,
+   "explain": "'Skateboarding has made his legs stronger, and his balance is better.'"
+  }
+ ]
 }
 ];

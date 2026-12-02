@@ -83,6 +83,56 @@
   .rl-score.good { color: var(--ok); } .rl-score.low { color: var(--bad); }
   .mistakes { font-size: 14px; margin: 0 0 var(--s3); padding-left: 1.2em; }
   .weak-list li { padding: 4px 0; }
+  .q-list { margin: 0 0 var(--s4); padding-left: 1.4em; }
+  .q-list > li { padding: 10px 0; border-top: 1px solid var(--border); }
+  .q-list > li:first-child { border-top: 0; }
+  .ql-text { overflow-wrap: anywhere; }
+  .q-kind { display: block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .gapmark { color: var(--primary); font-weight: 700; }
+  .ql-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .set-status { font-size: 14px; color: var(--muted); }
+  .set-status.ok { color: var(--ok); } .set-status.bad { color: var(--bad); }
+  .set-thumb { display: block; max-width: 100%; max-height: 220px; border-radius: var(--r-md); border: 1px solid var(--border); margin-bottom: var(--s2); }
+  .mc-opts { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 6px; }
+  .mc-opt { display: flex; gap: 8px; align-items: center; }
+  .mc-opt input[type=radio] { flex: none; width: 20px; height: 20px; }
+  .add-q { margin-top: var(--s3); }
+  .sp-out { margin-top: var(--s3); }
+  .sp-list { list-style: none; margin: 0; padding: 0; }
+  .sp-list li { display: flex; flex-wrap: wrap; gap: 4px var(--s3); align-items: center; padding: 8px 0; border-top: 1px solid var(--border); font-size: 15px; }
+  .sp-s { flex: 1 1 18rem; min-width: 0; overflow-wrap: anywhere; }
+  .sp-s .fill { color: var(--primary); font-weight: 650; }
+  .sp-set { margin: var(--s4) 0 var(--s2); font-size: 15px; }
+  #sp-page { max-width: 100%; }
+  .feat-grid { display: grid; grid-template-columns: 1fr; gap: var(--s3); margin-bottom: var(--s4); }
+  @media (min-width: 640px) { .feat-grid { grid-template-columns: 1fr 1fr; } }
+  .feat { padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); }
+  .feat h3 { margin: 0 0 4px; font-size: 16px; }
+  .feat p { margin: 0; font-size: 14px; color: var(--muted); }
+  .how-list { padding-left: 1.4em; margin: 0 0 var(--s4); }
+  .how-list li { margin: 6px 0; }
+  .teach-consent { display: flex; gap: 10px; align-items: flex-start; margin-top: var(--s3); font-size: 14px; color: var(--muted); }
+  .teach-consent input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--primary); }
+  .gb-table th span.gb-due { display: block; font-weight: 400; font-size: 12px; }
+  .gb-table thead th { vertical-align: bottom; white-space: normal; min-width: 6.5em; }
+  @media (min-width: 760px) {
+    .stu { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px var(--s4); }
+    .stu-acts { margin-top: 0; justify-content: flex-end; }
+    .stu-qr { grid-column: 1 / -1; }
+    .stu-more { position: relative; }
+    .stu-more[open] .stu-menu { position: absolute; right: 0; top: 100%; z-index: 20; width: 15rem; padding: 8px; flex-direction: column;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-lg); }
+  }
+  .code-card { margin: var(--s3) 0; }
+  .code-big { margin: 0 0 var(--s2); font-size: 34px; font-weight: 700; letter-spacing: .12em; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .set-mode { border: 0; padding: 0; margin: 0 0 var(--s3); min-width: 0; display: grid; gap: 6px; font-size: 15px; }
+  .set-mode label { display: flex; gap: 8px; align-items: flex-start; }
+  .tx-text { font-family: var(--font-serif, "Source Serif 4", Georgia, serif); font-size: 16px; line-height: 1.6; }
+  .tx-expl summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+  .tx-expl ol { padding-left: 1.6em; }
+  .tx-expl li { margin: 8px 0; }
+  .tx-ans { display: block; font-weight: 650; font-size: 14px; margin-bottom: 4px; overflow-wrap: anywhere; }
+  .move-msg.ok { color: var(--ok); }
   #print-sheet { display: none; }
   @media print {
     body > .wrap, body > .toast { display: none !important; }
@@ -99,8 +149,8 @@
 <link rel="apple-touch-icon" href="../fp-apple-touch-icon.png?v=2">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../fonts/inter-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=21">
-<script src="../theme.js?v=12"></script>
+<link rel="stylesheet" href="../style.css?v=22">
+<script src="../theme.js?v=14"></script>
 </head>
 <body>
 <div class="wrap">
@@ -112,13 +162,13 @@
   <div id="teach"><noscript><p>Please turn on JavaScript to use the teacher area.</p></noscript></div>
 
   <footer class="site-foot">
-    <p class="foot-links"><a href="../">All levels</a><a href="../search.html">Search</a><a href="../placement.html">Level test</a><a href="../about.html">About</a><a href="../terms.html">Terms</a><a href="../privacy.html">Privacy</a></p>
+    <p class="foot-links"><a href="../">All levels</a><a href="../search.html">Search</a><a href="../placement.html">Level test</a><a href="../about.html">About</a><a href="../teach/">Teachers</a><a href="../terms.html">Terms</a><a href="../privacy.html">Privacy</a></p>
     <p class="legal">Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. A2 Key, B1 Preliminary, B2 First, C1 Advanced and C2 Proficiency (formerly KET, PET, FCE, CAE and CPE) are trademarks of Cambridge University Press &amp; Assessment.</p>
   </footer>
 </div>
-<script>window.FP_CATALOGUE_V = "fd3f3579";</script>
+<script>window.FP_CATALOGUE_V = "8ff4a679"; window.FP_SEARCH_V = "3eade625";</script>
 <script src="qr.js?v=1"></script>
-<script src="../teach.js?v=2"></script>
+<script src="../teach.js?v=5"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e8b9cb7a7af74dd491214899812fb2fe"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

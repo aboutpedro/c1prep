@@ -98,5 +98,315 @@ window.SETS = [
     { q: "has to pay attention to safety?", answer: "A", explain: "Mia: 'There aren't many bike lanes… so I have to be very careful on the roads.'" },
     { q: "has problems with delays?", answer: "B", explain: "Ahmed: 'The trains are sometimes late, though, especially in winter.'" }
   ]
+},
+/* ---------------- Set 6 ---------------- */
+{
+ "type": "matching",
+ "startAt": 7,
+ "textTitle": "Learning a language",
+ "intro": "Three people talk about learning another language. For questions 7–13, choose the correct person (A, B or C).",
+ "sections": [
+  {
+   "label": "A",
+   "title": "Diego",
+   "text": "I'm learning Japanese because I'd like to work in Tokyo one day. I go to a class every Wednesday evening, and I also use an app on the bus every morning. The writing is very difficult – there are so many characters to remember! My teacher is great, though. She always makes us laugh."
+  },
+  {
+   "label": "B",
+   "title": "Hannah",
+   "text": "I started learning Italian last year, when my sister married an Italian man. I wanted to talk to his family at the wedding. I don't go to classes. Instead, I watch Italian films with subtitles, and I speak to my sister's husband on the phone once a week. I still make lots of mistakes, but he understands me."
+  },
+  {
+   "label": "C",
+   "title": "Marco",
+   "text": "I've been studying English at school for six years. It's my favourite subject. Last summer I went to a language school in Dublin for two weeks and lived with a family there. At first I couldn't understand their accent, but after a few days it was much easier. Now I want to go back next year."
+  }
+ ],
+ "questionsIntro": "Which person",
+ "questions": [
+  {
+   "q": "has had problems with the way people speak?",
+   "answer": "C",
+   "explain": "Marco: 'At first I couldn't understand their accent.'"
+  },
+  {
+   "q": "is learning a language because of a family member?",
+   "answer": "B",
+   "explain": "Hannah started because her sister married an Italian man."
+  },
+  {
+   "q": "practises while travelling?",
+   "answer": "A",
+   "explain": "Diego uses an app 'on the bus every morning'."
+  },
+  {
+   "q": "says one part of the language is hard to learn?",
+   "answer": "A",
+   "explain": "Diego: 'The writing is very difficult.'"
+  },
+  {
+   "q": "has stayed in someone's home abroad?",
+   "answer": "C",
+   "explain": "Marco 'lived with a family' in Dublin."
+  },
+  {
+   "q": "learns without a teacher?",
+   "answer": "B",
+   "explain": "Hannah: 'I don't go to classes.' She watches films and talks on the phone."
+  },
+  {
+   "q": "is planning another trip?",
+   "answer": "C",
+   "explain": "Marco: 'Now I want to go back next year.'"
+  }
+ ]
+},
+/* ---------------- Set 7 ---------------- */
+{
+ "type": "matching",
+ "startAt": 7,
+ "textTitle": "My favourite room",
+ "intro": "Three people talk about their favourite room at home. For questions 7–13, choose the correct person (A, B or C).",
+ "sections": [
+  {
+   "label": "A",
+   "title": "Ruby",
+   "text": "My favourite room is the kitchen. It's the biggest room in our flat, and the whole family eats there together every evening. There's a big window, so it's always light. My dad loves cooking, and I often help him at the weekend. The only problem is that it gets very hot in summer."
+  },
+  {
+   "label": "B",
+   "title": "Kenji",
+   "text": "I love my bedroom because I painted it myself last year – it's dark green now. I've got a desk by the window where I do my homework, and lots of posters of my favourite bands on the walls. I share it with my younger brother, so it's not always quiet, but I still like it."
+  },
+  {
+   "label": "C",
+   "title": "Laura",
+   "text": "The best room in our house is the living room. We've got a really comfortable old sofa and a fireplace, and in winter we sit there and read or play board games. We don't have a TV in there – my parents say it's a room for talking. My friends think that's strange!"
+  }
+ ],
+ "questionsIntro": "Which person",
+ "questions": [
+  {
+   "q": "doesn't have the room to themself?",
+   "answer": "B",
+   "explain": "Kenji shares his bedroom with his younger brother."
+  },
+  {
+   "q": "changed the colour of the room?",
+   "answer": "B",
+   "explain": "Kenji: 'I painted it myself… it's dark green now.'"
+  },
+  {
+   "q": "says other people are surprised by something in the room?",
+   "answer": "C",
+   "explain": "Laura: there's no TV, and 'my friends think that's strange!'"
+  },
+  {
+   "q": "says the room isn't always comfortable?",
+   "answer": "A",
+   "explain": "Ruby: 'it gets very hot in summer.'"
+  },
+  {
+   "q": "uses the room for school work?",
+   "answer": "B",
+   "explain": "Kenji has 'a desk… where I do my homework'."
+  },
+  {
+   "q": "does an activity there with a parent?",
+   "answer": "A",
+   "explain": "Ruby helps her dad cook at the weekend."
+  },
+  {
+   "q": "enjoys the room most at one time of year?",
+   "answer": "C",
+   "explain": "Laura: 'in winter we sit there and read or play board games.'"
+  }
+ ]
+},
+/* ---------------- Set 8 ---------------- */
+{
+ "type": "matching",
+ "startAt": 7,
+ "textTitle": "Pets",
+ "intro": "Three people talk about their pets. For questions 7–13, choose the correct person (A, B or C).",
+ "sections": [
+  {
+   "label": "A",
+   "title": "Grace",
+   "text": "We've got a big dog called Bruno. He's very friendly, but he needs a lot of exercise, so I take him for a long walk before school every day. My parents wanted a smaller dog, but I chose Bruno at the animal centre, and now everyone loves him."
+  },
+  {
+   "label": "B",
+   "title": "Felix",
+   "text": "I have two rabbits, Snow and Pepper. They live in the garden in a big wooden house that my uncle built. They're quite quiet animals, and they're not expensive to keep. I clean their house every Saturday – it's not my favourite job!"
+  },
+  {
+   "label": "C",
+   "title": "Amira",
+   "text": "My cat, Lulu, is fifteen years old, which is old for a cat. She sleeps most of the day, usually on my bed. She doesn't like other animals, so when my friend brings her dog to our house, Lulu hides under the sofa. She was my grandmother's cat before she came to live with us."
+  }
+ ],
+ "questionsIntro": "Which person",
+ "questions": [
+  {
+   "q": "got their pet from another family member?",
+   "answer": "C",
+   "explain": "Lulu 'was my grandmother's cat before she came to live with us'."
+  },
+  {
+   "q": "made the choice of pet?",
+   "answer": "A",
+   "explain": "Grace: 'I chose Bruno at the animal centre.'"
+  },
+  {
+   "q": "has a pet that lives outside?",
+   "answer": "B",
+   "explain": "Felix's rabbits 'live in the garden'."
+  },
+  {
+   "q": "says their pet is quite cheap?",
+   "answer": "B",
+   "explain": "Felix: 'they're not expensive to keep.'"
+  },
+  {
+   "q": "has a pet that doesn't move much?",
+   "answer": "C",
+   "explain": "Lulu 'sleeps most of the day'."
+  },
+  {
+   "q": "spends time with their pet every morning?",
+   "answer": "A",
+   "explain": "Grace takes Bruno for a walk 'before school every day'."
+  },
+  {
+   "q": "does something they don't enjoy for their pet?",
+   "answer": "B",
+   "explain": "Felix cleans the rabbits' house: 'it's not my favourite job!'"
+  }
+ ]
+},
+/* ---------------- Set 9 ---------------- */
+{
+ "type": "matching",
+ "startAt": 7,
+ "textTitle": "A day out",
+ "intro": "Three people talk about a day out with friends. For questions 7–13, choose the correct person (A, B or C).",
+ "sections": [
+  {
+   "label": "A",
+   "title": "Leon",
+   "text": "Last Saturday my friends and I went to a theme park. We left very early because it's two hours away by coach. The rides were amazing, but we had to wait in long queues – once for nearly an hour! It was expensive too, so next time I'll take my own lunch."
+  },
+  {
+   "label": "B",
+   "title": "Isla",
+   "text": "My friends and I spent a day at the beach last month. We went by train, and it only took forty minutes. We swam in the sea, although it was really cold, and then we had fish and chips. In the afternoon it started raining, so we came home early."
+  },
+  {
+   "label": "C",
+   "title": "Noah",
+   "text": "For my birthday, three friends and I went climbing at an indoor centre in town. None of us had done it before, so we had a lesson first. It was harder than I thought, and my arms hurt the next day! Afterwards we had pizza at my house."
+  }
+ ],
+ "questionsIntro": "Which person",
+ "questions": [
+  {
+   "q": "tried something new?",
+   "answer": "C",
+   "explain": "Noah: 'None of us had done it before, so we had a lesson first.'"
+  },
+  {
+   "q": "had a long journey?",
+   "answer": "A",
+   "explain": "Leon: 'it's two hours away by coach.'"
+  },
+  {
+   "q": "had to change their plans because of the weather?",
+   "answer": "B",
+   "explain": "Isla: 'it started raining, so we came home early.'"
+  },
+  {
+   "q": "felt pain after the day out?",
+   "answer": "C",
+   "explain": "Noah: 'my arms hurt the next day!'"
+  },
+  {
+   "q": "would like to spend less money next time?",
+   "answer": "A",
+   "explain": "Leon: 'It was expensive too, so next time I'll take my own lunch.'"
+  },
+  {
+   "q": "went out for a special day?",
+   "answer": "C",
+   "explain": "Noah went climbing 'for my birthday'."
+  },
+  {
+   "q": "spent a lot of time waiting?",
+   "answer": "A",
+   "explain": "Leon: 'we had to wait in long queues – once for nearly an hour!'"
+  }
+ ]
+},
+/* ---------------- Set 10 ---------------- */
+{
+ "type": "matching",
+ "startAt": 7,
+ "textTitle": "Helping at home",
+ "intro": "Three young people talk about the jobs they do at home. For questions 7–13, choose the correct person (A, B or C).",
+ "sections": [
+  {
+   "label": "A",
+   "title": "Chloe",
+   "text": "I do the washing-up every evening after dinner, and on Sundays I clean the bathroom. My parents give me ten euros a week for it, and I'm saving the money for a new phone. My brother doesn't do anything, which isn't fair!"
+  },
+  {
+   "label": "B",
+   "title": "Sami",
+   "text": "My mum works at night, so I often cook dinner for my two little sisters. I'm quite good at pasta now, and I've learned to make soup too. I don't get any money, but I don't mind – I like cooking, and my sisters say I'm better than Mum!"
+  },
+  {
+   "label": "C",
+   "title": "Ivy",
+   "text": "I take the rubbish out and feed our dog every day. At the weekend I help my dad in the garden – we grow tomatoes and beans. I didn't like gardening at first, but now I really enjoy it, especially when we eat the vegetables we've grown."
+  }
+ ],
+ "questionsIntro": "Which person",
+ "questions": [
+  {
+   "q": "is paid for the jobs they do?",
+   "answer": "A",
+   "explain": "Chloe: 'My parents give me ten euros a week for it.'"
+  },
+  {
+   "q": "looks after younger children?",
+   "answer": "B",
+   "explain": "Sami cooks dinner for his 'two little sisters'."
+  },
+  {
+   "q": "has changed their opinion about a job?",
+   "answer": "C",
+   "explain": "Ivy: 'I didn't like gardening at first, but now I really enjoy it.'"
+  },
+  {
+   "q": "thinks another family member should help more?",
+   "answer": "A",
+   "explain": "Chloe: 'My brother doesn't do anything, which isn't fair!'"
+  },
+  {
+   "q": "has learned new skills?",
+   "answer": "B",
+   "explain": "Sami: 'I'm quite good at pasta now, and I've learned to make soup too.'"
+  },
+  {
+   "q": "takes care of an animal?",
+   "answer": "C",
+   "explain": "Ivy feeds the dog every day."
+  },
+  {
+   "q": "is saving for something?",
+   "answer": "A",
+   "explain": "Chloe is 'saving the money for a new phone'."
+  }
+ ]
 }
 ];

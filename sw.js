@@ -5,8 +5,8 @@
    - Offline, on a page never opened here: offline.html.
    Requests to other sites (the teacher's sheet) and to the teacher area's API (/api/) are left alone. */
 "use strict";
-const CACHE = "c1prep-9a72d580";
-const CORE = ["offline.html", "style.css?v=21", "theme.js?v=12", "favicon.svg?v=2", "favicon.ico?v=2", "fp-icon.svg?v=2", "fp-icon.ico?v=2", "manifest.webmanifest", "fonts/inter-latin.woff2?v=1"];
+const CACHE = "c1prep-f848bc25";
+const CORE = ["offline.html", "style.css?v=22", "theme.js?v=14", "favicon.svg?v=2", "favicon.ico?v=2", "fp-icon.svg?v=2", "fp-icon.ico?v=2", "manifest.webmanifest", "fonts/inter-latin.woff2?v=1"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));

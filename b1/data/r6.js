@@ -115,5 +115,267 @@ Last year, [31] than 500 people took part. To join, just ask at the front desk. 
     31: { answers: ["more"], explain: "more than + number." },
     32: { answers: ["be"], explain: "don't need to + verb: be a member." }
   }
+},
+/* ---------------- Set 6 ---------------- */
+{
+ "type": "open-cloze",
+ "textTitle": "A message from Mexico",
+ "text": "Hi Ella,\n\nGreetings from Mexico City! I arrived [0] Tuesday and I'm already having an amazing time. The city is enormous – much bigger [27] I expected – and there's so much to see.\n\nYesterday I visited the pyramids at Teotihuacán, [28] are about an hour from the city. I climbed to the top of the biggest one. It was hard work, but the view was worth [29]!\n\nThe food here is incredible. I've eaten tacos every day, and I'm going to [30] a cooking class tomorrow so I can make them at home.\n\nI'll send you some photos [31] soon as I get a good internet connection. Hope everything's OK with you. [32] you started your new job yet?\n\nLove,\nMaya",
+ "gaps": {
+  "0": {
+   "answers": [
+    "on"
+   ]
+  },
+  "27": {
+   "answers": [
+    "than"
+   ],
+   "explain": "bigger than: comparative + than."
+  },
+  "28": {
+   "answers": [
+    "which"
+   ],
+   "explain": "which = the pyramids (a non-defining relative clause after a comma, so not 'that')."
+  },
+  "29": {
+   "answers": [
+    "it"
+   ],
+   "explain": "worth it = good enough to make the effort right."
+  },
+  "30": {
+   "answers": [
+    "take",
+    "do",
+    "have",
+    "join"
+   ],
+   "explain": "take a class = attend a class as a student."
+  },
+  "31": {
+   "answers": [
+    "as"
+   ],
+   "explain": "as soon as = immediately when."
+  },
+  "32": {
+   "answers": [
+    "Have"
+   ],
+   "explain": "Have you started…yet? Present perfect question with yet."
+  }
+ }
+},
+/* ---------------- Set 7 ---------------- */
+{
+ "type": "open-cloze",
+ "textTitle": "The school band",
+ "text": "Our school band needs new members! We play everything [0] pop songs to film music, and we perform at school concerts and local events.\n\nYou don't need [27] be an expert to join. As [28] as you can play an instrument a little, we'll help you improve. We practise every Thursday after school, from 3.30 [29] 5 pm, in the music room.\n\nThis year we're especially looking for drummers and singers. If you play the guitar, the keyboard or the trumpet, you're welcome [30].\n\n[31] you're interested, come along to our next practice or speak to Mrs Davies in the music department. Joining the band is a great way to make friends – and it looks good on [32] CV too!",
+ "gaps": {
+  "0": {
+   "answers": [
+    "from"
+   ]
+  },
+  "27": {
+   "answers": [
+    "to"
+   ],
+   "explain": "need to + verb."
+  },
+  "28": {
+   "answers": [
+    "long"
+   ],
+   "explain": "as long as = if, on condition that."
+  },
+  "29": {
+   "answers": [
+    "to",
+    "until",
+    "till"
+   ],
+   "explain": "from 3.30 to 5 pm."
+  },
+  "30": {
+   "answers": [
+    "too"
+   ],
+   "explain": "you're welcome too = also."
+  },
+  "31": {
+   "answers": [
+    "If"
+   ],
+   "explain": "If you're interested = in the case that you are interested."
+  },
+  "32": {
+   "answers": [
+    "your",
+    "a"
+   ],
+   "explain": "your CV."
+  }
+ }
+},
+/* ---------------- Set 8 ---------------- */
+{
+ "type": "open-cloze",
+ "textTitle": "My grandfather's garden",
+ "text": "My grandfather has [0] gardening for more than fifty years. His garden isn't very big, but he grows almost everything his family eats in summer: potatoes, beans, tomatoes and lots of different fruit.\n\nWhen I was little, I used to spend every school holiday [27] him. He taught me how to plant seeds and how to tell [28] a plant needed water. I wasn't always very helpful – once I pulled up all his carrots because I thought [29] were weeds!\n\nNow he's eighty-two, and he can't do as much as he [30] to. So every Saturday I go round and help him dig and water the plants. In return, he tells me stories about his life and gives me [31] much fruit that I can't eat it all.\n\nHe says the secret of a good garden is patience. 'You can't hurry nature,' he always tells me. I think that's good advice for life, [32].",
+ "gaps": {
+  "0": {
+   "answers": [
+    "been"
+   ]
+  },
+  "27": {
+   "answers": [
+    "with"
+   ],
+   "explain": "spend time with someone."
+  },
+  "28": {
+   "answers": [
+    "when",
+    "if",
+    "whether"
+   ],
+   "explain": "tell when a plant needed water = know at what time."
+  },
+  "29": {
+   "answers": [
+    "they"
+   ],
+   "explain": "they = the carrots."
+  },
+  "30": {
+   "answers": [
+    "used"
+   ],
+   "explain": "used to = did in the past but not now."
+  },
+  "31": {
+   "answers": [
+    "so"
+   ],
+   "explain": "so much + noun + that: so much fruit that I can't eat it all."
+  },
+  "32": {
+   "answers": [
+    "too"
+   ],
+   "explain": "too = also, at the end of a sentence."
+  }
+ }
+},
+/* ---------------- Set 9 ---------------- */
+{
+ "type": "open-cloze",
+ "textTitle": "Saving energy at home",
+ "text": "There are lots of simple ways to save energy at home, and most of them won't cost you anything [0] all.\n\nFirst of all, turn off lights and electrical devices [27] you're not using them. Leaving a TV on standby all night may not seem important, but it still uses electricity.\n\nIn winter, turn your heating down by just one degree. Most people won't notice the difference, [28] it can reduce your heating bill by up to ten per cent. Wearing a jumper is much cheaper [29] turning up the heating!\n\nIn the kitchen, put a lid on your pan when you cook, and only boil as [30] water as you need. If you have a dishwasher, wait until it's full [31] you use it.\n\nFinally, think about the way you wash your clothes. Washing [32] at 30 degrees instead of 40 uses much less energy, and your clothes will usually be just as clean.",
+ "gaps": {
+  "0": {
+   "answers": [
+    "at"
+   ]
+  },
+  "27": {
+   "answers": [
+    "when",
+    "if",
+    "while"
+   ],
+   "explain": "when you're not using them = at the times you don't use them."
+  },
+  "28": {
+   "answers": [
+    "but",
+    "yet"
+   ],
+   "explain": "but shows a contrast: people won't notice, but it saves money."
+  },
+  "29": {
+   "answers": [
+    "than"
+   ],
+   "explain": "cheaper than."
+  },
+  "30": {
+   "answers": [
+    "much"
+   ],
+   "explain": "as much water as you need (water is uncountable)."
+  },
+  "31": {
+   "answers": [
+    "before"
+   ],
+   "explain": "wait until it's full before you use it."
+  },
+  "32": {
+   "answers": [
+    "them",
+    "clothes"
+   ],
+   "explain": "washing them = your clothes."
+  }
+ }
+},
+/* ---------------- Set 10 ---------------- */
+{
+ "type": "open-cloze",
+ "textTitle": "An unusual job",
+ "text": "Hi Ana,\n\nYou asked me [0] my new job. Well, it's quite unusual – I test video games! Before a new game goes on sale, people like me play it for hours to find any problems. [27] I find a mistake, I write a report so the programmers can fix it.\n\nIt sounds like fun, and it is, but it's also harder [28] you'd think. Sometimes I have to play the same part of a game fifty times, which can get boring. And you have to be very careful – if you miss a problem, players will notice it as [29] as the game comes out!\n\nThe best thing is that I work [30] a team of really nice people. We all love games, so we have [31] lot in common. The worst thing is that I'm not allowed to tell anyone about the games I'm testing [32] they're officially announced.\n\nWrite soon!\nJoe",
+ "gaps": {
+  "0": {
+   "answers": [
+    "about"
+   ]
+  },
+  "27": {
+   "answers": [
+    "When",
+    "If",
+    "Whenever"
+   ],
+   "explain": "When I find a mistake = every time."
+  },
+  "28": {
+   "answers": [
+    "than"
+   ],
+   "explain": "harder than you'd think."
+  },
+  "29": {
+   "answers": [
+    "soon"
+   ],
+   "explain": "as soon as = immediately when."
+  },
+  "30": {
+   "answers": [
+    "with",
+    "in"
+   ],
+   "explain": "work with a team / in a team."
+  },
+  "31": {
+   "answers": [
+    "a"
+   ],
+   "explain": "have a lot in common = share many interests."
+  },
+  "32": {
+   "answers": [
+    "until",
+    "till",
+    "before"
+   ],
+   "explain": "until they're officially announced = up to the time they are."
+  }
+ }
 }
 ];

@@ -120,5 +120,264 @@ Kate`,
     29: { answers: ["Can", "Could", "Shall"], explain: "Can/Could I…? asks if something is possible or OK." },
     30: { answers: ["there"], explain: "get there = arrive at that place (the beach)." }
   }
+},
+/* ---------------- Set 6 ---------------- */
+{
+ "type": "open-cloze",
+ "textTitle": "A new student",
+ "text": "Hi Lucas,\n\nHow are you? I started [0] my new school on Monday. It's much bigger [25] my old school – there are more than a thousand students! My teachers are nice, but I don't know anyone [26] my class yet.\n\nYesterday a girl called Mei asked me to sit [27] her at lunch. She's really friendly, and she plays in the school orchestra too. [28] you remember that I play the violin? She says I should join the orchestra. I think I'll go to [29] first practice next week.\n\nWrite soon and tell me all your news. [30] are things at our old school?\n\nLove,\nPaula",
+ "gaps": {
+  "0": {
+   "answers": [
+    "at"
+   ]
+  },
+  "25": {
+   "answers": [
+    "than"
+   ],
+   "explain": "bigger than: comparative + than."
+  },
+  "26": {
+   "answers": [
+    "in"
+   ],
+   "explain": "in my class."
+  },
+  "27": {
+   "answers": [
+    "with",
+    "by",
+    "beside"
+   ],
+   "explain": "sit with her = sit together at the same table."
+  },
+  "28": {
+   "answers": [
+    "Do"
+   ],
+   "explain": "Do you remember…? Present simple question."
+  },
+  "29": {
+   "answers": [
+    "the",
+    "their",
+    "its",
+    "my"
+   ],
+   "explain": "the first practice: we need a word before the noun."
+  },
+  "30": {
+   "answers": [
+    "How"
+   ],
+   "explain": "How are things? = What is life like there?"
+  }
+ }
+},
+/* ---------------- Set 7 ---------------- */
+{
+ "type": "open-cloze",
+ "textTitle": "The school trip",
+ "text": "Dear parents,\n\nThis year, Class 6 is going [0] a trip to the science museum in London on 14 May. The coach will leave [25] the school at 8 am and we will be back [26] 5 pm.\n\nStudents will need a packed lunch [27] a drink. They should also bring a pen and a notebook, because they will have [28] answer questions about the museum.\n\nThe trip costs £15. Please pay by 30 April. [29] you have any questions, please call the school office.\n\nWe are sure the children will have a great time and learn a [30] too!\n\nBest wishes,\nMrs Hall",
+ "gaps": {
+  "0": {
+   "answers": [
+    "on"
+   ]
+  },
+  "25": {
+   "answers": [
+    "from"
+   ],
+   "explain": "leave from a place = start the journey there."
+  },
+  "27": {
+   "answers": [
+    "and",
+    "with"
+   ],
+   "explain": "a packed lunch and a drink: two things."
+  },
+  "28": {
+   "answers": [
+    "to"
+   ],
+   "explain": "have to + verb = must."
+  },
+  "29": {
+   "answers": [
+    "If"
+   ],
+   "explain": "If you have any questions… = in the case that."
+  },
+  "30": {
+   "answers": [
+    "lot"
+   ],
+   "explain": "learn a lot = learn much."
+  },
+  "26": {
+   "answers": [
+    "by"
+   ],
+   "explain": "by 5 pm = not later than 5 pm."
+  }
+ }
+},
+/* ---------------- Set 8 ---------------- */
+{
+ "type": "open-cloze",
+ "textTitle": "My grandmother",
+ "text": "My grandmother is eighty-five, [0] she is still very active. She lives in a small house near the sea, and she goes swimming [25] morning, even in winter!\n\nShe was a nurse for forty years. She often tells me stories about the people she looked [26] at the hospital. Some of them are sad, but most are very funny.\n\nShe loves cooking, and every Sunday the whole family goes to [27] house for lunch. Her apple cake is the best cake I [28] ever eaten.\n\nLast year she started learning to use a computer. Now she sends me emails every week, and she even has [29] own blog about gardening. I hope I am like her [30] I am old!",
+ "gaps": {
+  "0": {
+   "answers": [
+    "but"
+   ]
+  },
+  "25": {
+   "answers": [
+    "every",
+    "each"
+   ],
+   "explain": "every morning = all the mornings."
+  },
+  "26": {
+   "answers": [
+    "after"
+   ],
+   "explain": "look after someone = take care of them."
+  },
+  "27": {
+   "answers": [
+    "her"
+   ],
+   "explain": "her house = the house of my grandmother."
+  },
+  "28": {
+   "answers": [
+    "have"
+   ],
+   "explain": "the best… I have ever eaten: present perfect with ever."
+  },
+  "29": {
+   "answers": [
+    "her"
+   ],
+   "explain": "her own blog = a blog that belongs to her."
+  },
+  "30": {
+   "answers": [
+    "when"
+   ],
+   "explain": "when I am old = at the time I am old."
+  }
+ }
+},
+/* ---------------- Set 9 ---------------- */
+{
+ "type": "open-cloze",
+ "textTitle": "Lost phone",
+ "text": "Hi Dan,\n\nI think I left my phone [0] your car last night. It's black, and it's got a red case. Could you look [25] it when you have time? I've looked everywhere in my flat, [26] I can't find it.\n\nI'm writing this on my laptop [27] I can't call you! If it's there, can I come and get it this evening? I [28] be at home after six.\n\nThanks, and sorry for the trouble!\n\nAmy\n\nHi Amy,\n\nGood news – I've found it! It was under the seat. I'll bring it to your flat [29] my way to work tomorrow morning. Is eight o'clock too early [30] you? Let me know.\n\nDan",
+ "gaps": {
+  "0": {
+   "answers": [
+    "in"
+   ]
+  },
+  "25": {
+   "answers": [
+    "for"
+   ],
+   "explain": "look for something = try to find it."
+  },
+  "27": {
+   "answers": [
+    "because",
+    "as",
+    "since"
+   ],
+   "explain": "because gives the reason she is writing, not calling."
+  },
+  "28": {
+   "answers": [
+    "will",
+    "'ll",
+    "should",
+    "might",
+    "may"
+   ],
+   "explain": "I will be at home = future."
+  },
+  "29": {
+   "answers": [
+    "on"
+   ],
+   "explain": "on my way to work = while I am going to work."
+  },
+  "26": {
+   "answers": [
+    "but"
+   ],
+   "explain": "but shows a contrast: I've looked everywhere, but I can't find it."
+  },
+  "30": {
+   "answers": [
+    "for"
+   ],
+   "explain": "too early for you = too early in your opinion or for your plans."
+  }
+ }
+},
+/* ---------------- Set 10 ---------------- */
+{
+ "type": "open-cloze",
+ "textTitle": "Free bikes",
+ "text": "Good news for students! [0] next Monday, our school will have twenty free bikes. Any student can use them to travel between the two school buildings, which are about two kilometres [25] each other.\n\nTo borrow a bike, you just need [26] show your student card at the main office. You can keep the bike [27] up to four hours.\n\nPlease look after the bikes and always lock [28]. If a bike is damaged, tell the office [29] soon as possible.\n\nWe hope that more students will cycle and fewer parents will [30] to drive their children to school.",
+ "gaps": {
+  "0": {
+   "answers": [
+    "From"
+   ]
+  },
+  "25": {
+   "answers": [
+    "from"
+   ],
+   "explain": "two kilometres from each other = the distance between them."
+  },
+  "26": {
+   "answers": [
+    "to"
+   ],
+   "explain": "need to + verb."
+  },
+  "27": {
+   "answers": [
+    "for"
+   ],
+   "explain": "for + a length of time: for up to four hours."
+  },
+  "29": {
+   "answers": [
+    "as"
+   ],
+   "explain": "as soon as possible = very quickly."
+  },
+  "30": {
+   "answers": [
+    "have",
+    "need"
+   ],
+   "explain": "have to = must."
+  },
+  "28": {
+   "answers": [
+    "them"
+   ],
+   "explain": "them = the bikes (object pronoun)."
+  }
+ }
 }
 ];

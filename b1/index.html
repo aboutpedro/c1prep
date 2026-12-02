@@ -21,26 +21,26 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../fonts/inter-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=21">
-<script src="../theme.js?v=12"></script>
-<script src="../log.js?v=10"></script>
-<script src="../progress.js?v=1"></script>
+<link rel="stylesheet" href="../style.css?v=22">
+<script src="../theme.js?v=14"></script>
+<script src="../log.js?v=11"></script>
+<script src="../progress.js?v=2"></script>
 </head>
 <body>
 <div class="wrap">
   <header class="site"><a class="brand" href="../">Future Perfect English</a></header>
 
-  <p class="kicker">B1 Intermediate</p>
-  <h1>Practice exercises</h1>
+  <p class="kicker">Practice exercises</p>
+  <h1>B1 Intermediate</h1>
   <p class="lead">Grammar and vocabulary practice, reading tasks in the style of Cambridge B1 Preliminary, and writing tasks. Do a set, then press <b>Check answers</b> to see your score and why each answer is right.</p>
-  <p class="exam-guide-link"><a href="exam-guide.html">B1 Preliminary exam guide</a>: the papers, every part, the timings and how the score works.</p>
-  <form class="search-box" action="../search.html" role="search"><input type="hidden" name="level" value="b1"><label class="sr-only" for="home-q">Search grammar and vocabulary</label><svg class="sb-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg><input id="home-q" type="search" name="q" placeholder="Search topics and words" autocomplete="off" enterkeyhint="search"><button type="submit">Search</button></form>
+  <p class="exam-guide-link"><a href="exam-guide.html">B1 Preliminary exam guide</a><a href="plan.html">Study plan</a><a href="exam.html">Timed paper</a><a href="weak-spots.html">My weak spots</a></p>
+  <form class="search-box" action="../search.html" role="search"><input type="hidden" name="near" value="b1"><label class="sr-only" for="home-q">Search grammar and vocabulary</label><svg class="sb-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg><input id="home-q" type="search" name="q" placeholder="Search topics and words" autocomplete="off" enterkeyhint="search"><button type="submit">Search</button></form>
 
   <nav class="jump" aria-label="Sections on this page"><a href="#grammar">Grammar</a><a href="#vocabulary">Vocabulary</a><a href="#reading">Reading</a><a href="#writing">Writing</a><a href="#games">Games</a><a href="#practice">Personal practice</a></nav>
 
   <h2 id="grammar">Grammar</h2>
   <p class="sec-note">Each topic has at least 5 sets of 15 sentences.</p>
-  <div class="grid rows">
+  <div class="grid rows fold">
     <a class="tile" href="grammar-1.html"><div class="part"><span class="pk">Grammar</span> <span class="n">1</span></div><div class="name">Narrative tenses</div><div class="desc">Past simple, past continuous, past perfect and used to. <span class="sets">5 sets of 15 sentences.</span></div></a>
     <a class="tile" href="grammar-2.html"><div class="part"><span class="pk">Grammar</span> <span class="n">2</span></div><div class="name">Present perfect simple and continuous</div><div class="desc">have done or have been doing?; still, yet, already, for, since; present perfect or past simple? <span class="sets">6 sets of 15 sentences.</span></div></a>
     <a class="tile" href="grammar-3.html"><div class="part"><span class="pk">Grammar</span> <span class="n">3</span></div><div class="name">Conditionals</div><div class="desc">Zero, first and second conditionals; unless, when, as soon as, in case. <span class="sets">5 sets of 15 sentences.</span></div></a>
@@ -59,6 +59,7 @@
     <a class="tile" href="grammar-16.html"><div class="part"><span class="pk">Grammar</span> <span class="n">16</span></div><div class="name">have something done</div><div class="desc">I had my hair cut. We’re having the kitchen painted. <span class="sets">5 sets of 15 sentences.</span></div></a>
     <a class="tile" href="grammar-17.html"><div class="part"><span class="pk">Grammar</span> <span class="n">17</span></div><div class="name">should have, could have, must have</div><div class="desc">Regrets, criticism and guesses about the past. <span class="sets">5 sets of 15 sentences.</span></div></a>
   </div>
+  <button type="button" class="secondary small show-more">Show all 17 topics</button>
 
   <h2 id="vocabulary">Vocabulary</h2>
   <p class="sec-note">Each topic has at least 5 sets.</p>
@@ -75,12 +76,12 @@
 
   <h2 id="reading">Reading · B1 Preliminary style</h2>
   <div class="grid">
-    <a class="tile" href="reading-1.html"><div class="part">Part 1</div><div class="name">Short texts</div><div class="desc">Notices, messages and emails. 5 sets of 5 texts, one question each.</div></a>
-    <a class="tile" href="reading-2.html"><div class="part">Part 2</div><div class="name">Matching</div><div class="desc">Five people and eight short texts: find the best match for each person. 5 sets.</div></a>
-    <a class="tile" href="reading-3.html"><div class="part">Part 3</div><div class="name">Multiple choice</div><div class="desc">5 articles, each with 5 questions on detail, opinion and the writer's purpose.</div></a>
-    <a class="tile" href="reading-4.html"><div class="part">Part 4</div><div class="name">Gapped text</div><div class="desc">5 articles. Put 5 missing sentences back; three are extra.</div></a>
-    <a class="tile" href="reading-5.html"><div class="part">Part 5</div><div class="name">Multiple-choice cloze</div><div class="desc">5 texts with 6 gaps. Choose the word that fits: collocations, prepositions, fixed phrases.</div></a>
-    <a class="tile" href="reading-6.html"><div class="part">Part 6</div><div class="name">Open cloze</div><div class="desc">5 texts with 6 gaps. Write one word: prepositions, pronouns, auxiliaries, linking words.</div></a>
+    <a class="tile" href="reading-1.html"><div class="part">Part 1</div><div class="name">Short texts</div><div class="desc">Notices, messages and emails. 10 sets of 5 texts, one question each.</div></a>
+    <a class="tile" href="reading-2.html"><div class="part">Part 2</div><div class="name">Matching</div><div class="desc">Five people and eight short texts: find the best match for each person. 10 sets.</div></a>
+    <a class="tile" href="reading-3.html"><div class="part">Part 3</div><div class="name">Multiple choice</div><div class="desc">10 articles, each with 5 questions on detail, opinion and the writer's purpose.</div></a>
+    <a class="tile" href="reading-4.html"><div class="part">Part 4</div><div class="name">Gapped text</div><div class="desc">10 articles. Put 5 missing sentences back; three are extra.</div></a>
+    <a class="tile" href="reading-5.html"><div class="part">Part 5</div><div class="name">Multiple-choice cloze</div><div class="desc">10 texts with 6 gaps. Choose the word that fits: collocations, prepositions, fixed phrases.</div></a>
+    <a class="tile" href="reading-6.html"><div class="part">Part 6</div><div class="name">Open cloze</div><div class="desc">10 texts with 6 gaps. Write one word: prepositions, pronouns, auxiliaries, linking words.</div></a>
   </div>
 
   <h2 id="writing">Writing</h2>
@@ -103,22 +104,14 @@
   <h2 id="practice">Personal practice</h2>
   <div class="grid">
     <a class="tile" href="plan.html"><div class="part">Just for you</div><div class="name">Study plan</div><div class="desc">Enter your exam date and get a week-by-week list of sets, ticked off as you go.</div></a>
+    <a class="tile" href="exam.html"><div class="part">Exam mode</div><div class="name">Timed paper</div><div class="desc">A full Reading paper: one set from each of the six parts, 45 minutes.</div></a>
     <a class="tile" href="weak-spots.html"><div class="part">Just for you</div><div class="name">My weak spots</div><div class="desc">See which skills you miss most, and practise the questions you got wrong.</div></a>
     <a class="tile" href="progress.html"><div class="part">Just for you</div><div class="name">Move my progress</div><div class="desc">Carry on from another phone or computer: send your answers and scores there.</div></a>
   </div>
 
-  <h2 id="other-levels">Other levels</h2>
-  <div class="levels">
-    <a class="level-btn" href="../a1/"><img src="../a1/favicon.svg?v=2" alt="" width="28" height="28"><span>A1 Beginner</span></a>
-    <a class="level-btn" href="../a2/"><img src="../a2/favicon.svg?v=2" alt="" width="28" height="28"><span>A2 Elementary</span></a>
-    <a class="level-btn" href="../b2/"><img src="../b2/favicon.svg?v=2" alt="" width="28" height="28"><span>B2 First</span></a>
-    <a class="level-btn" href="../c1.html"><img src="../favicon.svg?v=2" alt="" width="28" height="28"><span>C1 Advanced</span></a>
-    <a class="level-btn" href="../c2/"><img src="../c2/favicon.svg?v=2" alt="" width="28" height="28"><span>C2 Proficiency</span></a>
-  </div>
-
   <footer class="site-foot">
     <p>All texts and tasks here are original practice material.</p>
-    <p class="foot-links"><a href="../">All levels</a><a href="../search.html">Search</a><a href="../placement.html">Level test</a><a href="../about.html">About</a><a href="../terms.html">Terms</a><a href="../privacy.html">Privacy</a></p>
+    <p class="foot-links"><a href="../">All levels</a><a href="../search.html">Search</a><a href="../placement.html">Level test</a><a href="../about.html">About</a><a href="../teach/">Teachers</a><a href="../terms.html">Terms</a><a href="../privacy.html">Privacy</a></p>
     <p class="legal">Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. A2 Key, B1 Preliminary, B2 First, C1 Advanced and C2 Proficiency (formerly KET, PET, FCE, CAE and CPE) are trademarks of Cambridge University Press &amp; Assessment.</p>
   </footer>
 </div>

@@ -103,6 +103,50 @@ export const SCHEMA = [
      created_at INTEGER NOT NULL
    )`,
   `CREATE INDEX IF NOT EXISTS assignments_class ON assignments(class_id, created_at)`,
+  // Teachers' own sets (api/sets.js): items in the shapes quiz.js draws; image = a media id; youtube = a video id.
+  `CREATE TABLE IF NOT EXISTS sets (
+     id TEXT PRIMARY KEY,
+     teacher_id INTEGER NOT NULL,
+     title TEXT NOT NULL,
+     level TEXT NOT NULL DEFAULT '',
+     intro TEXT NOT NULL DEFAULT '',
+     youtube TEXT NOT NULL DEFAULT '',
+     image TEXT,
+     items TEXT NOT NULL DEFAULT '[]',
+     created_at INTEGER NOT NULL,
+     updated_at INTEGER NOT NULL
+   )`,
+  `CREATE INDEX IF NOT EXISTS sets_teacher ON sets(teacher_id, updated_at)`,
+  // Images for teachers' sets, resized in the browser before upload (at most 450 KB each), kept as base64 text (sets.js).
+  `CREATE TABLE IF NOT EXISTS media (
+     id TEXT PRIMARY KEY,
+     teacher_id INTEGER NOT NULL,
+     type TEXT NOT NULL,
+     b64 TEXT NOT NULL,
+     size INTEGER NOT NULL,
+     created_at INTEGER NOT NULL
+   )`,
+  `CREATE INDEX IF NOT EXISTS media_teacher ON media(teacher_id)`,
+  // Class codes (joining with a code and a PIN instead of a personal link). The code itself is worked out from the
+  // class id and version with LINK_KEY; only its SHA-256 is kept, for finding the class.
+  `CREATE TABLE IF NOT EXISTS class_codes (
+     class_id TEXT PRIMARY KEY,
+     code_hash TEXT NOT NULL UNIQUE,
+     version INTEGER NOT NULL
+   )`,
+  // A student's PIN for joining with the class code: HMAC with LINK_KEY; 5 wrong PINs lock it for 15 minutes.
+  `CREATE TABLE IF NOT EXISTS pins (
+     student_id TEXT PRIMARY KEY,
+     pin_hash TEXT NOT NULL,
+     fails INTEGER NOT NULL DEFAULT 0,
+     locked_until INTEGER NOT NULL DEFAULT 0
+   )`,
+  // Rate limits (class code guesses per network address): a count per key until reset_at.
+  `CREATE TABLE IF NOT EXISTS limits (
+     key TEXT PRIMARY KEY,
+     count INTEGER NOT NULL,
+     reset_at INTEGER NOT NULL
+   )`,
   // Sign-ins, sign-outs and deletions: who (teacher id only), what, when.
   `CREATE TABLE IF NOT EXISTS audit_log (
      id INTEGER PRIMARY KEY,

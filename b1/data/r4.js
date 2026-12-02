@@ -178,5 +178,185 @@ He walked with me all the way down to his farm, where his wife gave me hot soup 
     20: "'Their' in H = the farmer and his wife."
   },
   extra: { label: "C, D and F", explain: "C contradicts 'there was no signal'. D contradicts the decision to stay in one place. F contradicts the fact that the writer didn't take a jacket." }
+},
+/* ---------------- Set 6 ---------------- */
+{
+ "type": "gapped",
+ "unit": "sentence",
+ "intro": "Five sentences have been removed from the article below. For questions 16–20, choose the correct sentence for each gap. There are three extra sentences which you do not need to use.",
+ "textTitle": "My first marathon",
+ "text": "A year ago, I couldn't run for more than five minutes without stopping. Last Sunday, I finished my first marathon.\n\nIt all started with a bet. My brother said I'd never be able to run a marathon, and I said I would. [[16]] I didn't even own a pair of running shoes.\n\nI found a training plan online that started very slowly. In the first week, I ran for one minute and walked for two, again and again, for twenty minutes. [[17]] By the end of the second month, I could run for half an hour without stopping.\n\nThe hardest part was the long runs at the weekend. Some of them took three hours. [[18]] I listened to podcasts, and sometimes my brother cycled next to me to keep me company.\n\nOn the day of the race, I was very nervous. At kilometre thirty, my legs started to hurt badly, and I wanted to stop. [[19]] I kept going, and four hours and forty minutes after the start, I crossed the finish line.\n\nMy brother was waiting for me with a big smile. [[20]] Next year, we're going to run one together.",
+ "paragraphs": {
+  "A": "Even that was difficult at first.",
+  "B": "Then I heard the crowd shouting my name.",
+  "C": "Of course, that was a silly thing to say.",
+  "D": "To stop myself getting bored, I tried different things.",
+  "E": "I decided to give up and try again next year.",
+  "F": "'OK,' he said, 'you won the bet.'",
+  "G": "Running in a group is much more fun.",
+  "H": "I had always loved running."
+ },
+ "answers": {
+  "16": "C",
+  "17": "A",
+  "18": "D",
+  "19": "B",
+  "20": "F"
+ },
+ "explain": {
+  "16": "'That' in C = saying she would run a marathon; the next sentence shows why it was silly (no running shoes).",
+  "17": "'Even that' in A = running for one minute and walking for two; the next sentence shows her progress.",
+  "18": "D introduces the things she did on long runs: podcasts and her brother cycling with her.",
+  "19": "B explains why she kept going: the crowd shouting her name.",
+  "20": "F is what her brother said when she finished; 'Next year, we're going to run one together' follows."
+ },
+ "extra": {
+  "label": "E, G and H",
+  "explain": "E contradicts 'I kept going'. G isn't mentioned: she ran alone or with her brother cycling. H contradicts the start: she couldn't run for five minutes."
+ }
+},
+/* ---------------- Set 7 ---------------- */
+{
+ "type": "gapped",
+ "unit": "sentence",
+ "intro": "Five sentences have been removed from the article below. For questions 16–20, choose the correct sentence for each gap. There are three extra sentences which you do not need to use.",
+ "textTitle": "The village shop",
+ "text": "When the only shop in our village closed three years ago, people were upset. The nearest supermarket was twelve kilometres away, and there was only one bus a day.\n\nThat's when my neighbour, Ellen, had an idea. [[16]] At first, people laughed. None of us knew anything about running a shop.\n\nBut Ellen was serious. She organised a meeting in the village hall, and more than a hundred people came. [[17]] With that money, we were able to rent the old shop building and buy our first stock.\n\nNow the shop is open seven days a week. It sells bread, milk, fruit and vegetables, newspapers and much more. [[18]] There are only two paid staff, so the rest of the work is done by volunteers like me.\n\nI work there every Wednesday morning. [[19]] For some older people who live alone, a visit to the shop is the only time they talk to anyone all day.\n\nThe shop doesn't make much money, but that isn't really the point. [[20]] It has brought the whole village closer together.",
+ "paragraphs": {
+  "A": "Each of them agreed to put in fifty pounds.",
+  "B": "Most of it comes from local farms and businesses.",
+  "C": "What I enjoy most is chatting to the customers.",
+  "D": "Why didn't we run the shop ourselves?",
+  "E": "It has done something much more important.",
+  "F": "Unfortunately, the supermarket closed too.",
+  "G": "The bus service has improved since then.",
+  "H": "Some of them didn't want to help at all."
+ },
+ "answers": {
+  "16": "D",
+  "17": "A",
+  "18": "B",
+  "19": "C",
+  "20": "E"
+ },
+ "explain": {
+  "16": "D is Ellen's idea; 'At first, people laughed' at it, because nobody knew how to run a shop.",
+  "17": "A explains where 'that money' came from: a hundred people, fifty pounds each.",
+  "18": "'It' in B = what the shop sells.",
+  "19": "C introduces the topic of talking to customers, which the next sentence develops.",
+  "20": "E contrasts with 'doesn't make much money'; the next sentence explains the more important thing."
+ },
+ "extra": {
+  "label": "F, G and H",
+  "explain": "F and G aren't supported: nothing says the supermarket closed or the bus improved. H contradicts the success of the meeting."
+ }
+},
+/* ---------------- Set 8 ---------------- */
+{
+ "type": "gapped",
+ "unit": "sentence",
+ "intro": "Five sentences have been removed from the article below. For questions 16–20, choose the correct sentence for each gap. There are three extra sentences which you do not need to use.",
+ "textTitle": "Learning to drive at sixty",
+ "text": "My mother, Rosa, had never driven a car. My father always did the driving, and in the city where we lived, she could walk or take the bus everywhere.\n\nThen, two years ago, my parents moved to a small village in the countryside. [[16]] When my father was ill last winter, she couldn't even get to the shops.\n\nSo, at sixty-one, she decided to learn. She was very nervous before her first lesson. [[17]] But her instructor, a patient young man called Sam, told her that age didn't matter.\n\nThe first few lessons were difficult. She found it hard to do so many things at the same time: steer, change gear, look in the mirrors. [[18]] She also practised with my father in a large, empty car park on Sundays.\n\nShe failed her first test because she drove too slowly on the main road. [[19]] Three weeks later, she took the test again – and passed.\n\nNow she drives to the next town every week to go swimming and visit friends. [[20]] 'I should have done this forty years ago,' she says.",
+ "paragraphs": {
+  "A": "There, everything was much further away.",
+  "B": "She was sure she would be too old to learn.",
+  "C": "But she didn't give up.",
+  "D": "So she took two lessons a week instead of one.",
+  "E": "She has never enjoyed driving.",
+  "F": "Sam had taught older people before.",
+  "G": "She feels independent for the first time in her life.",
+  "H": "The village had a good bus service."
+ },
+ "answers": {
+  "16": "A",
+  "17": "B",
+  "18": "D",
+  "19": "C",
+  "20": "G"
+ },
+ "explain": {
+  "16": "'There' in A = the village; things being far away explains why she couldn't get to the shops.",
+  "17": "B is why she was nervous; 'But' her instructor said age didn't matter.",
+  "18": "D is how she dealt with the difficulty; 'also practised' adds another way.",
+  "19": "'But' in C contrasts with failing; she then took the test again.",
+  "20": "G describes her feeling about her new freedom, which fits her words that follow."
+ },
+ "extra": {
+  "label": "E, F and H",
+  "explain": "E contradicts her happiness about driving. F could be true, but no gap needs it (17 needs her feelings before 'But'). H contradicts the problem: she couldn't get to the shops."
+ }
+},
+/* ---------------- Set 9 ---------------- */
+{
+ "type": "gapped",
+ "unit": "sentence",
+ "intro": "Five sentences have been removed from the article below. For questions 16–20, choose the correct sentence for each gap. There are three extra sentences which you do not need to use.",
+ "textTitle": "A summer on an island",
+ "text": "Last summer, I spent two months working as a volunteer on a small island off the coast of Scotland. I wanted to do something different before starting university.\n\nThe island has only forty residents, and no cars. [[16]] My job was to help count the seabirds that come there every summer to lay their eggs.\n\nEvery morning, I walked along the cliffs with a notebook and binoculars. [[17]] Some days it was so windy that I could hardly stand up!\n\nThe work was more interesting than I expected. [[18]] I learned to recognise more than twenty different kinds of seabird, and I saw dolphins and seals almost every day.\n\nIn the evenings, there wasn't much to do. There was no internet, so we played cards, read books and told stories. [[19]] I've kept in touch with most of them since.\n\nI was sad to leave when the summer ended. [[20]] I'm already planning to go back next year.",
+ "paragraphs": {
+  "A": "The weather wasn't always kind.",
+  "B": "People get around on foot or by bike.",
+  "C": "The other volunteers came from all over the world.",
+  "D": "The island became a second home to me.",
+  "E": "I had studied birds at school for years.",
+  "F": "I could take a car to the other side of the island.",
+  "G": "I'd never really noticed birds before.",
+  "H": "I spent most evenings online."
+ },
+ "answers": {
+  "16": "B",
+  "17": "A",
+  "18": "G",
+  "19": "C",
+  "20": "D"
+ },
+ "explain": {
+  "16": "B follows 'no cars': people walk or cycle.",
+  "17": "A introduces the weather; the next sentence gives an example (so windy).",
+  "18": "G explains why the work was surprisingly interesting; the next sentence shows what she learned.",
+  "19": "C introduces the people 'them' in the next sentence.",
+  "20": "D explains why she was sad to leave and wants to go back."
+ },
+ "extra": {
+  "label": "E, F and H",
+  "explain": "E contradicts G and 'more interesting than I expected'. F contradicts 'no cars'. H contradicts 'There was no internet'."
+ }
+},
+/* ---------------- Set 10 ---------------- */
+{
+ "type": "gapped",
+ "unit": "sentence",
+ "intro": "Five sentences have been removed from the article below. For questions 16–20, choose the correct sentence for each gap. There are three extra sentences which you do not need to use.",
+ "textTitle": "The school that has no homework",
+ "text": "Two years ago, Greenfield Secondary School made a big decision: it stopped giving homework. Many parents were worried. [[16]]\n\nThe head teacher, Mr Okafor, says the idea came from the students themselves. 'In a survey, most of them said they felt stressed and tired all the time,' he explains. [[17]]\n\nInstead of homework, students now have an extra hour at the end of the school day for independent study. Teachers are there to help if they have problems. [[18]] They can read, practise a musical instrument or simply rest.\n\nSo has it worked? Exam results haven't gone down – in fact, they've improved slightly. [[19]] Students say they sleep better and have more time for sport, hobbies and their families.\n\nNot everyone is convinced, though. [[20]] Mr Okafor disagrees. 'Our students still work hard,' he says. 'They just do it at school.'",
+ "paragraphs": {
+  "A": "They thought their children would fall behind.",
+  "B": "When they get home, their evenings are free.",
+  "C": "Some parents still think students should learn to work alone at home.",
+  "D": "Some said they spent four hours a night on homework.",
+  "E": "But the biggest changes have been in students' well-being.",
+  "F": "Exam results have fallen in other schools too.",
+  "G": "Teachers now give twice as much homework.",
+  "H": "The parents asked for the change."
+ },
+ "answers": {
+  "16": "A",
+  "17": "D",
+  "18": "B",
+  "19": "E",
+  "20": "C"
+ },
+ "explain": {
+  "16": "A explains why parents were worried.",
+  "17": "D adds detail to the survey: why students felt stressed and tired.",
+  "18": "B is about the evenings; 'They can read, practise…' describes what they do then.",
+  "19": "'But' in E moves from exam results to well-being; sleep and free time follow.",
+  "20": "C is the view Mr Okafor 'disagrees' with."
+ },
+ "extra": {
+  "label": "F, G and H",
+  "explain": "F isn't in the text. G contradicts 'stopped giving homework'. H contradicts 'the idea came from the students'."
+ }
 }
 ];

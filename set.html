@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-site>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A set from your teacher · Future Perfect English</title>
+<meta name="description" content="An exercise set made by a teacher on Future Perfect English.">
+<meta name="robots" content="noindex">
+<style>
+  .set-media { margin: 0 0 var(--s5); }
+  .set-media img { display: block; max-width: 100%; height: auto; border-radius: var(--r-md); border: 1px solid var(--border); }
+  .yt { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 0 0 var(--s5); border-radius: var(--r-md); overflow: hidden; background: #000; }
+  .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .mine-bar { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; padding: 10px 14px; margin-bottom: var(--s4);
+    border-radius: var(--r-md); background: var(--primary-soft); font-size: 15px; }
+</style>
+<link rel="icon" href="fp-icon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="fp-icon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="fp-apple-touch-icon.png?v=2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/inter-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=22">
+<script src="theme.js?v=14"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><a class="brand" href="./">Future Perfect English</a></header>
+  <p class="kicker">A set by your teacher</p>
+  <h1>Loading the set…</h1>
+  <div id="set-top"></div>
+  <div id="exercise"><noscript><p>Please turn on JavaScript to do this set.</p></noscript></div>
+
+  <footer class="site-foot">
+    <p class="foot-links"><a href="./">All levels</a><a href="search.html">Search</a><a href="placement.html">Level test</a><a href="about.html">About</a><a href="teach/">Teachers</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></p>
+    <p class="legal">Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. A2 Key, B1 Preliminary, B2 First, C1 Advanced and C2 Proficiency (formerly KET, PET, FCE, CAE and CPE) are trademarks of Cambridge University Press &amp; Assessment.</p>
+  </footer>
+</div>
+<script src="log.js?v=11"></script>
+<script src="quiz.js?v=17"></script>
+<script>
+/* A teacher's own set (teacher area): set.html#<id>. Asks the API for the set and draws it with quiz.js as a
+   "mixed" set. Results of students in a class go to their teacher as page /custom/<id> (log.js reads c1Page). */
+(function () {
+  "use strict";
+  const view = document.getElementById("exercise"), h1 = document.querySelector("h1"), kicker = document.querySelector(".kicker");
+  const top = document.getElementById("set-top");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const fail = (t, p) => { h1.textContent = t; view.innerHTML = '<p class="lead">' + esc(p) + "</p>"; };
+  const id = (location.hash.match(/^#([0-9A-Za-z]{12})/) || [])[1];
+  if (!id) { fail("Set not found", "This link is missing part of its address. Ask your teacher to send it again."); return; }
+  const KWT = "Complete the second sentence so that it means the same as the first, using the word given. Don’t change the word given.";
+  fetch("/api/sets/" + id, { credentials: "same-origin", cache: "no-store" }).then((r) => r.json().then((d) => ({ r, d }))).then(({ r, d }) => {
+    if (r.status === 404) { fail("Set not found", "This set doesn’t exist any more. Ask your teacher for a new link."); return; }
+    if (!r.ok) { fail("Set not available", "The set can’t be loaded right now. Please try again in a moment."); return; }
+    const S = d.set;
+    h1.textContent = S.title;
+    document.title = S.title + " · Future Perfect English";
+    kicker.textContent = (S.level ? S.level + " · " : "") + "A set by " + S.teacher;
+    let html = "";
+    if (d.mine) html += '<p class="mine-bar">This is your set. <a href="teach/#set/' + esc(S.id) + '">Edit it in the teacher area</a></p>';
+    if (S.image) html += '<figure class="set-media"><img src="/api/media/' + esc(S.image) + '" alt="" loading="lazy"></figure>';
+    if (S.youtube) html += '<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(S.youtube) + '?rel=0" title="Video for this set" ' +
+      'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>';
+    if (S.intro) html += S.intro.split(/\n\s*\n/).map((p) => '<p class="lead">' + esc(p).replace(/\n/g, "<br>") + "</p>").join("");
+    top.innerHTML = html;
+    if (!S.items.length) { view.innerHTML = '<p class="small-note">This set has no questions yet.</p>'; return; }
+    window.c1Page = "/custom/" + S.id;
+    const opt = { logPart: "Teacher’s set", logTitle: S.title, noReport: true };
+    if (S.items[0].kind === "text") {     // a whole text with gaps (open cloze, multiple-choice cloze, word formation)
+      const T = S.items[0];
+      const ex = { type: T.type, textTitle: T.title || "", text: T.text, gaps: T.gaps };
+      const buildText = () => { view.innerHTML = ""; window.c1Quiz.build(ex, view, 0, Object.assign({ onNew: () => { buildText(); window.scrollTo(0, 0); } }, opt)); };
+      buildText();
+      return;
+    }
+    const items = S.items.map((it) => {
+      const src = it.src ? '<span class="src">From <a href="' + esc(it.src.page) + "#set-" + it.src.set + '">' + esc(it.src.label) + "</a></span>" : "";
+      if (it.kind === "kwt") return { kind: "kwt", first: it.first, key: it.key, before: it.before || "", after: it.after || "", answers: it.answers, explain: it.explain, task: KWT, source: src };
+      const o = { s: it.s, explain: it.explain, source: src };
+      if (it.kind === "mc") { o.options = it.options; o.answer = it.answer; } else o.answers = it.answers;
+      return o;
+    });
+    const build = () => {
+      view.innerHTML = "";
+      window.c1Quiz.build({ type: "mixed", items: items }, view, 0, Object.assign({ onNew: () => { build(); window.scrollTo(0, 0); } }, opt));
+    };
+    build();
+  }, () => fail("Set not available", "The set can’t be loaded right now (no internet?). Please try again."));
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e8b9cb7a7af74dd491214899812fb2fe"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

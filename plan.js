@@ -116,7 +116,7 @@
       const p = PAGES[t[1]];
       return { href: t[1] + ".html#set-" + (t[2] + 1), text: p.t + " · Set " + (t[2] + 1) + (t[3] ? " again" : ""), kind: p.g };
     }
-    if (t[0] === "m") return { href: "exam.html", text: "Timed paper: Reading and Use of English, " + CFG.minutes + " minutes", kind: "Exam mode" };
+    if (t[0] === "m") return { href: "exam.html", text: "Timed paper: " + (CFG.paper || "Reading and Use of English") + ", " + CFG.minutes + " minutes", kind: "Exam mode" };
     if (t[0] === "w") return { href: "writing.html", text: "One writing task, timed, then check it with the checklist", kind: "Writing" };
     const p = PAGES[t[1]];
     return { href: t[1] + ".html", text: p.t + ", with a partner", kind: "Speaking" };

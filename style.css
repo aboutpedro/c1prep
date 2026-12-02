@@ -195,6 +195,8 @@ header.site a.brand {
   color: var(--text); text-decoration: none; white-space: nowrap;
 }
 header.site a.brand img { width: 28px; height: 28px; border-radius: 7px; display: block; }
+header.site a.brand img.brand-site { display: none; }
+@media (max-width: 699px) { header.site a.brand img.brand-level { display: none; } header.site a.brand img.brand-site { display: block; } }
 @media (max-width: 359px) { header.site a.brand { font-size: 15px; gap: 8px; letter-spacing: -.02em; } :root[data-skin="kids"] header.site a.brand { font-size: 14px; } }   /* the name and the theme buttons fit at 320 px */
 header.site nav { display: flex; align-items: center; gap: var(--s2); min-width: 0; }
 /* The "All exercises" link becomes the back link above the page title (theme.js). */
@@ -224,21 +226,47 @@ header.site nav > a { display: none; }
   .level-switch .lvl:hover .lvl-name { max-width: 160px; opacity: 1; transform: none; }
   .level-switch .lvl:hover img { transform: scale(1.08) rotate(-4deg); }
 }
-/* Phones and small tablets: the level buttons get their own row, with room between them for fingers. */
+/* Phones and small tablets: one row. The six level buttons become a single "B2 ▾" menu (.level-menu, theme.js),
+   light/dark mode moves into the themes menu, and the brand name gives way to the logo where space is short. */
+.level-menu { display: none; position: relative; margin-right: auto; min-width: 0; }
+.lvl-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 8px 0 6px; min-width: 0;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); border-radius: var(--r-md);
+  font-size: 15px; font-weight: 650; box-shadow: none; cursor: pointer;
+}
+.lvl-btn:hover, .lvl-btn[aria-expanded="true"] { background: var(--surface-2); color: var(--text); }
+.lvl-btn img { width: 24px; height: 24px; border-radius: 6px; display: block; }
+.lvl-btn .chev { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; color: var(--muted); }
+.lvl-menu {
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 45;
+  width: 260px; max-width: calc(100vw - 32px); padding: 6px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-lg);
+  animation: fadein .12s ease;
+}
+.lvl-item {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px;
+  border-radius: var(--r-md); color: var(--text); text-decoration: none; font-size: 15px; font-weight: 500;
+}
+.lvl-item img { width: 28px; height: 28px; border-radius: 7px; flex: none; }
+.lvl-item:hover, .lvl-item:focus-visible { background: var(--surface-2); color: var(--text); }
+.lvl-item:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.lvl-item[aria-current="page"] { font-weight: 700; background: var(--primary-soft); }
+.lvl-item.lvl-all { margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--border); border-radius: 0 0 var(--r-md) var(--r-md); color: var(--primary); font-weight: 600; }
+.mode-item { display: none; }
+.mode-ic { display: inline-grid; place-items: center; width: 32px; flex: none; }
+.mode-ic svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 699px) {
-  header.site { flex-wrap: wrap; row-gap: 0; padding-top: var(--s2); }
-  header.site nav { flex: 1 1 0; justify-content: flex-end; }
-  .level-switch { order: 3; flex: 1 0 100%; gap: var(--s3); margin: 0; padding: 2px 0 var(--s3); }
-  .level-switch .lvl { width: 44px; height: 44px; padding: 0; justify-content: center; }
-  .level-switch .lvl img { width: 32px; height: 32px; border-radius: 8px; }
+  .level-switch { display: none; }
+  .level-menu { display: block; }
+  header.site { gap: var(--s2); }
+  header.site nav { gap: 2px; }
+  header.site .theme-toggle { display: none; }
+  .mode-item { display: flex; border-bottom: 1px solid var(--border); border-radius: var(--r-md) var(--r-md) 0 0; margin-bottom: 4px; }
+  header.site:has(.name-chip) .class-btn { display: none; }      /* the name chip already links to the class page */
 }
-/* Phones: the brand name makes room for the class, themes and light/dark buttons; the logo stays (theme.js). */
-@media (max-width: 429px) { header.site a.brand { font-size: 0; gap: 0; } }
-@media (max-width: 599px) { header.site:has(.name-chip) a.brand { font-size: 0; gap: 0; } }
-/* Six buttons are wider than the narrowest phones allow with 12px gaps: spread them over the row instead. */
-@media (max-width: 379px) {
-  .level-switch { gap: 4px; justify-content: space-between; }
-}
+/* Phones: the brand name makes room for the level menu and the search, class and themes buttons; the logo stays. */
+@media (max-width: 519px) { header.site a.brand, :root[data-skin] header.site a.brand { font-size: 0; gap: 0; } }
+@media (max-width: 699px) { header.site:has(.name-chip) a.brand { font-size: 0; gap: 0; } }
 
 .backlink {
   display: inline-flex; align-items: center; gap: 6px; margin: 0 0 var(--s4);
@@ -259,6 +287,14 @@ header.site nav > a { display: none; }
   width: 20px; height: 20px; display: block;
   fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
 }
+
+/* Search button (theme.js), first in the header's buttons. */
+header.site nav > a.search-btn { display: inline-grid; }
+.search-btn:hover, .search-btn[aria-current="page"] { background: var(--surface-2); color: var(--text); }
+
+/* The generic note above sentence sets ("Each set has 15 sentences…", theme.js adds .generic): a quiet line, not a box. */
+.card.instructions.generic { background: none; border: 0; padding: 0; margin: 0 0 var(--s3); font-size: 14px; color: var(--muted); }
+.card.instructions.generic p { margin: 0; }
 
 /* Class mode button (theme.js), next to the themes: a dot while this browser is in a class. */
 header.site nav > a.class-btn { display: inline-grid; position: relative; }
@@ -313,6 +349,7 @@ footer {
   color: var(--muted); font-size: 14px;
 }
 @media (max-width: 599px) {
+  .backlink { margin-bottom: var(--s3); }
   h1 { font-size: 28px; }
   h2 { font-size: 20px; margin-top: var(--s6); }
   header.site { margin-bottom: var(--s5); }
@@ -356,7 +393,7 @@ footer {
 .tile .desc { font-size: 14px; line-height: 1.5; color: var(--muted); }
 
 /* ================= Home: jump bar and topic rows (generator/homelayout.py) ================= */
-/* Jump bar: one link per section. Sticks to the top on phones and under the header from 700px. */
+/* Jump bar: one link per section. Sticks to the top on phones and under the header from 600px. */
 .jump {
   position: sticky; top: 0; z-index: 25;
   display: flex; gap: var(--s2); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
@@ -373,15 +410,35 @@ footer {
 }
 .jump a:hover { border-color: var(--primary); color: var(--text); }
 @media (min-width: 600px) {
-  .jump { position: relative; flex-wrap: wrap; gap: 6px; margin: var(--s5) 0 0; padding: var(--s2) 0; }
+  .jump { position: sticky; top: var(--header-h); flex-wrap: wrap; gap: 6px; margin: var(--s5) 0 0; padding: var(--s2) 0; }
   .jump a { min-height: 36px; padding: 0 11px; }
 }
-@media (min-width: 700px) { .jump { position: sticky; top: var(--header-h); } }
 .wrap > h2[id], .wrap > h3.grp { scroll-margin-top: 76px; }
-@media (min-width: 600px) { .wrap > h2[id], .wrap > h3.grp { scroll-margin-top: 136px; } }
-@media (min-width: 700px) { .wrap > h2[id], .wrap > h3.grp { scroll-margin-top: calc(var(--header-h) + 68px); } }
+@media (min-width: 600px) { .wrap > h2[id], .wrap > h3.grp { scroll-margin-top: calc(var(--header-h) + 68px); } }
 /* seven or more links (C1, C2) wrap the bar onto a second row: land the headings under both rows */
-@media (min-width: 700px) { .wrap:has(.jump > a:nth-child(7)) > h2[id] { scroll-margin-top: calc(var(--header-h) + 112px); } }
+@media (min-width: 600px) { .wrap:has(.jump > a:nth-child(7)) > h2[id] { scroll-margin-top: calc(var(--header-h) + 112px); } }
+
+/* The row of links under the lead of a level home: exam guide, study plan, timed paper, weak spots (examguides.link). */
+.exam-guide-link { display: flex; flex-wrap: wrap; gap: var(--s2); margin: calc(-1 * var(--s2)) 0 var(--s5); }
+.exam-guide-link a {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+  border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);
+  color: var(--primary); font-size: 14px; font-weight: 600; text-decoration: none;
+}
+.exam-guide-link a:first-child { background: var(--primary-soft); border-color: transparent; }
+.exam-guide-link a:hover { border-color: var(--primary); }
+
+/* Phones: long topic lists show their first 6 rows (A2 grammar: its first 2 groups) and a "Show all" button
+   (homelayout.py marks the lists; theme.js adds .fold-lists to the page below 600 px and opens a list on request). */
+.show-more { display: none; }
+.fold-lists .grid.rows.fold > .tile:nth-child(n+7), .fold-lists .more { display: none; }
+.fold-lists .show-more { display: inline-flex; margin: var(--s3) 0 0; }
+
+/* Phones: the exam-part cards are a little tighter. */
+@media (max-width: 599px) {
+  .grid:not(.rows) a.tile { padding: 14px 44px 14px 16px; }
+  .grid:not(.rows) .tile .name { font-size: 16px; margin: 2px 0; }
+}
 
 /* "5 sets of 10 sentences", said once under a section heading; group headings (A2 grammar) */
 .sec-note { margin: calc(-1 * var(--s2)) 0 var(--s4); font-size: 14px; color: var(--muted); }
@@ -744,6 +801,9 @@ textarea::placeholder { color: var(--muted); }
 .name-card button { width: 100%; min-height: 46px; font-size: 16px; }
 /* Report a problem (log.js, under every set) */
 .report-line { margin: var(--s4) 0 0; text-align: center; font-size: 14px; color: var(--muted); }
+.print-key { display: none; }
+.print-key-list { list-style: none; padding: 0; columns: 3 10rem; font-size: 14px; }
+.print-key-list li { break-inside: avoid; padding: 2px 0; }
 .report-line .linkish { font-weight: 500; }
 .report-card label .opt { font-weight: 400; color: var(--muted); }
 .report-card textarea { min-height: 110px; margin: 0 0 var(--s4); padding: 10px 14px; font-family: inherit; font-size: 16px; line-height: 1.5; }
@@ -902,6 +962,10 @@ a.continue {
   transition: border-color .15s var(--ease);
 }
 .hello + a.continue { margin-top: calc(-1 * var(--s3)); }
+a.continue + a.continue.review, a.continue + a.continue.plan { margin-top: calc(-1 * var(--s3)); }
+a.continue.plan.all .c-t { color: var(--ok); }
+.card.review-card { border-left: 4px solid var(--primary); }
+.card.review-card h3 { margin-top: 0; }
 a.continue::after {
   content: ""; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px; margin-top: -5px;
   border-right: 2px solid var(--primary); border-top: 2px solid var(--primary); transform: rotate(45deg);
@@ -1224,9 +1288,11 @@ details.marking > p.small-note { margin: var(--s3) 0 var(--s5); font-size: 14px;
 
 /* ================= Print ================= */
 @media print {
-  :root[data-skin] body::before, .page-tabs, .bar, header.site nav, .level-switch, .jump, .setnav, .set-pager, .backlink, .confetti, .toast, .report-line, .topic-link, .next-levels { display: none !important; }
+  :root[data-skin] body::before, .page-tabs, .bar, header.site nav, .level-switch, .level-menu, .jump, .setnav, .set-pager, .backlink, .confetti, .toast, .report-line, .topic-link, .next-levels { display: none !important; }
   header.site { position: static; }
   body { background: #fff; }
+  .print-key { display: block !important; break-before: page; }
+  .explain, .notes, .no-key-note { display: none !important; }
   .card { border-color: #ccc; }
   .pane-side { position: static; max-height: none; overflow: visible; }
 }

@@ -121,5 +121,390 @@ Food safety can be a worry, [24] experts say there are simple ways to choose a g
     26: { options: ["face", "sight", "front", "view"], answer: 2,
           explain: "in front of you." }
   }
+},
+/* ---------------- Set 6 ---------------- */
+{
+ "type": "mc-cloze",
+ "textTitle": "Honey bees",
+ "text": "Bees are among the most important insects on Earth. Without them, many of the fruits and vegetables we eat would not [0].\n\nA honey bee colony can contain up to 60,000 bees, but only one of them is the queen. Her main [21] is to lay eggs – up to 2,000 a day in summer.\n\nWorker bees fly as far as five kilometres to collect food from flowers. When a bee finds a good place, it returns to the hive and does a special dance to [22] the others where to go.\n\nIn recent years, the number of bees has [23] in many countries. Scientists believe this is partly [24] to chemicals used on farms, and partly because there are fewer wild flowers.\n\nThe good news is that everyone can help. Planting flowers in your garden or on a balcony [25] bees with food. Some cities are even putting hives on the roofs of tall buildings, and the honey is sold in local shops, [26] it is very popular.",
+ "gaps": {
+  "0": {
+   "options": [
+    "grow",
+    "rise",
+    "raise",
+    "increase"
+   ],
+   "answer": 0
+  },
+  "21": {
+   "options": [
+    "work",
+    "job",
+    "career",
+    "occupation"
+   ],
+   "answer": 1,
+   "explain": "her main job = the most important thing she does. Work is uncountable; career and occupation are about people's working lives."
+  },
+  "22": {
+   "options": [
+    "tell",
+    "say",
+    "speak",
+    "talk"
+   ],
+   "answer": 0,
+   "explain": "tell someone where to go. Say, speak and talk don't take a person straight after them."
+  },
+  "23": {
+   "options": [
+    "fallen",
+    "lowered",
+    "reduced",
+    "dropped down"
+   ],
+   "answer": 0,
+   "explain": "the number has fallen (intransitive). Lower and reduce need an object; 'drop down' isn't used for numbers."
+  },
+  "24": {
+   "options": [
+    "due",
+    "because",
+    "since",
+    "caused"
+   ],
+   "answer": 0,
+   "explain": "due to = because of. 'Because' would need 'of'; since and caused don't go with 'to' here."
+  },
+  "25": {
+   "options": [
+    "gives",
+    "brings",
+    "provides",
+    "offers"
+   ],
+   "answer": 2,
+   "explain": "provide someone with something. Give, bring and offer don't use 'with' this way."
+  },
+  "26": {
+   "options": [
+    "where",
+    "which",
+    "when",
+    "what"
+   ],
+   "answer": 0,
+   "explain": "where = in the local shops (a place)."
+  }
+ }
+},
+/* ---------------- Set 7 ---------------- */
+{
+ "type": "mc-cloze",
+ "textTitle": "The history of tea",
+ "text": "Tea is the most popular drink in the world after water. According to a Chinese story, it was [0] by accident almost 5,000 years ago, when some leaves fell into a cup of hot water.\n\nFor centuries, tea was drunk mainly in China and Japan. It didn't [21] Europe until the 1600s, when traders brought it back on ships. At first it was very expensive, so only rich families could [22] to drink it.\n\nIn Britain, tea quickly became fashionable. By the 1800s, it was the national drink, and 'afternoon tea' – a light meal with sandwiches and cakes – had become an important social [23].\n\nToday, there are thousands of different kinds of tea. Green, black and white teas all [24] from the same plant; the difference is in the way the leaves are prepared.\n\nScientists have found that tea may have some health [25], but they also warn that adding lots of sugar can [26] them.",
+ "gaps": {
+  "0": {
+   "options": [
+    "discovered",
+    "invented",
+    "made",
+    "found out"
+   ],
+   "answer": 0
+  },
+  "21": {
+   "options": [
+    "arrive",
+    "reach",
+    "get",
+    "come"
+   ],
+   "answer": 1,
+   "explain": "reach a place (no preposition). Arrive needs in; get and come need to."
+  },
+  "22": {
+   "options": [
+    "afford",
+    "spend",
+    "cost",
+    "pay for"
+   ],
+   "answer": 0,
+   "explain": "can afford to do something = have enough money for it."
+  },
+  "23": {
+   "options": [
+    "occasion",
+    "situation",
+    "condition",
+    "position"
+   ],
+   "answer": 0,
+   "explain": "a social occasion = an event where people meet. Situation, condition and position don't mean an event."
+  },
+  "24": {
+   "options": [
+    "come",
+    "start",
+    "begin",
+    "arrive"
+   ],
+   "answer": 0,
+   "explain": "come from the same plant = have it as their origin."
+  },
+  "25": {
+   "options": [
+    "benefits",
+    "profits",
+    "prizes",
+    "rewards"
+   ],
+   "answer": 0,
+   "explain": "health benefits = good effects on your health. Profits are money; prizes are won."
+  },
+  "26": {
+   "options": [
+    "cancel",
+    "remove",
+    "reduce",
+    "stop"
+   ],
+   "answer": 2,
+   "explain": "reduce the benefits = make them smaller. Cancel is for plans; stop and remove don't fit with benefits."
+  }
+ }
+},
+/* ---------------- Set 8 ---------------- */
+{
+ "type": "mc-cloze",
+ "textTitle": "Working from home",
+ "text": "Since 2020, millions of people around the world have started working from home. For many, it has [0] their lives in ways they didn't expect.\n\nThe biggest advantage, most people say, is not having to travel to work. Some people [21] to spend two hours a day on buses and trains before they started working from home. Now they can use that time to exercise, cook or be with their families.\n\nHowever, working from home also has its [22]. Some people feel lonely without colleagues around them. Others find it hard to keep work and home life [23], and end up working late into the evening.\n\nExperts say it helps to have a separate place to work, even if it's just a small desk in a quiet corner. It's also important to take regular breaks and to [24] in touch with colleagues.\n\nMany companies now offer a mix: employees work at home on some days and in the office on [25]. For most people, this seems to be the best of both worlds – and few of them want to [26] to five days a week in the office.",
+ "gaps": {
+  "0": {
+   "options": [
+    "changed",
+    "moved",
+    "turned",
+    "made"
+   ],
+   "answer": 0
+  },
+  "21": {
+   "options": [
+    "used",
+    "would",
+    "use",
+    "were"
+   ],
+   "answer": 0,
+   "explain": "used to + verb = did regularly in the past, but not now."
+  },
+  "22": {
+   "options": [
+    "disadvantages",
+    "damages",
+    "harms",
+    "losses"
+   ],
+   "answer": 0,
+   "explain": "advantages and disadvantages: the paragraph contrasts with 'the biggest advantage'."
+  },
+  "23": {
+   "options": [
+    "apart",
+    "away",
+    "alone",
+    "aside"
+   ],
+   "answer": 0,
+   "explain": "keep two things apart = keep them separate."
+  },
+  "24": {
+   "options": [
+    "keep",
+    "make",
+    "hold",
+    "take"
+   ],
+   "answer": 0,
+   "explain": "keep in touch = continue to communicate."
+  },
+  "25": {
+   "options": [
+    "others",
+    "another",
+    "the others",
+    "other"
+   ],
+   "answer": 0,
+   "explain": "on some days… on others (= other days)."
+  },
+  "26": {
+   "options": [
+    "go back",
+    "return back",
+    "turn back",
+    "give back"
+   ],
+   "answer": 0,
+   "explain": "go back to = return to something you did before. 'Return back' repeats itself; turn back means change direction; give back is for things."
+  }
+ }
+},
+/* ---------------- Set 9 ---------------- */
+{
+ "type": "mc-cloze",
+ "textTitle": "A famous detective",
+ "text": "Sherlock Holmes is probably the most famous detective in the world. He first [0] in a novel by Arthur Conan Doyle in 1887.\n\nHolmes lives at 221B Baker Street in London with his friend Dr Watson, who [21] the stories. Holmes is very clever and notices small details that other people miss. He can often tell where a person has been just by [22] at their shoes or clothes.\n\nThe stories were [23] popular that when Conan Doyle killed Holmes off in 1893, readers were furious. Thousands of people wrote angry letters, and some even wore black, as if a real person had died. In the [24], Conan Doyle brought him back.\n\nSince then, Holmes has appeared in hundreds of films and TV series. Today, visitors to London can [25] a museum at 221B Baker Street, even though Holmes never [26] existed.",
+ "gaps": {
+  "0": {
+   "options": [
+    "appeared",
+    "showed",
+    "came",
+    "arrived"
+   ],
+   "answer": 0
+  },
+  "21": {
+   "options": [
+    "says",
+    "tells",
+    "speaks",
+    "talks"
+   ],
+   "answer": 1,
+   "explain": "tell a story. Say, speak and talk don't take 'stories' as an object."
+  },
+  "22": {
+   "options": [
+    "seeing",
+    "watching",
+    "looking",
+    "noticing"
+   ],
+   "answer": 2,
+   "explain": "look at something. See, watch and notice don't take 'at'."
+  },
+  "23": {
+   "options": [
+    "very",
+    "so",
+    "such",
+    "too"
+   ],
+   "answer": 1,
+   "explain": "so + adjective + that: so popular that…"
+  },
+  "24": {
+   "options": [
+    "finish",
+    "last",
+    "final",
+    "end"
+   ],
+   "answer": 3,
+   "explain": "in the end = finally, after some time."
+  },
+  "25": {
+   "options": [
+    "visit",
+    "see",
+    "go",
+    "meet"
+   ],
+   "answer": 0,
+   "explain": "visit a museum. Go needs 'to'; see a museum is unusual; meet is for people."
+  },
+  "26": {
+   "options": [
+    "really",
+    "surely",
+    "certainly",
+    "rather"
+   ],
+   "answer": 0,
+   "explain": "never really existed = was never a real person."
+  }
+ }
+},
+/* ---------------- Set 10 ---------------- */
+{
+ "type": "mc-cloze",
+ "textTitle": "Free-diving",
+ "text": "Free-diving is a sport in which divers go deep under water without any breathing equipment. Instead, they hold their breath – sometimes for several minutes.\n\nThe best free-divers can [0] more than 100 metres below the surface. To do this, they need years of training. They learn to stay calm, [21] the more nervous you are, the more oxygen your body uses.\n\nFree-diving can be dangerous, so divers never go [22] their own. There is always a partner at the surface who [23] them closely and can help if something goes wrong.\n\nMany free-divers say the sport is about much more than going deep. They describe a [24] of peace under the water, and many become very interested in protecting the ocean.\n\nIf you'd like to try free-diving, it's important to [25] a proper course with a qualified instructor. Don't try it on your own, even in a swimming pool – it's [26] worth the risk.",
+ "gaps": {
+  "0": {
+   "options": [
+    "reach",
+    "arrive",
+    "get",
+    "come"
+   ],
+   "answer": 0
+  },
+  "21": {
+   "options": [
+    "because",
+    "although",
+    "unless",
+    "so"
+   ],
+   "answer": 0,
+   "explain": "because gives the reason: staying calm matters because nervousness uses more oxygen."
+  },
+  "22": {
+   "options": [
+    "in",
+    "by",
+    "on",
+    "for"
+   ],
+   "answer": 2,
+   "explain": "on your own = alone."
+  },
+  "23": {
+   "options": [
+    "watches",
+    "looks",
+    "sees",
+    "views"
+   ],
+   "answer": 0,
+   "explain": "watch someone closely = look at them carefully for a period of time."
+  },
+  "24": {
+   "options": [
+    "sense",
+    "mind",
+    "spirit",
+    "taste"
+   ],
+   "answer": 0,
+   "explain": "a sense of peace = a feeling of peace."
+  },
+  "25": {
+   "options": [
+    "take",
+    "make",
+    "pass",
+    "give"
+   ],
+   "answer": 0,
+   "explain": "take a course = do a course as a student. Pass is for exams; give a course is what the teacher does."
+  },
+  "26": {
+   "options": [
+    "not",
+    "no",
+    "none",
+    "nothing"
+   ],
+   "answer": 0,
+   "explain": "it's not worth the risk = the danger is greater than the reward. 'No', 'none' and 'nothing' don't fit before 'worth'."
+  }
+ }
 }
 ];

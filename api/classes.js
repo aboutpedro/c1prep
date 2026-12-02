@@ -1,13 +1,14 @@
 /* The teacher's classes: students and their personal links, homework, results and co-teachers. Every route here
    starts from the signed-in teacher (auth.currentTeacher) and checks that the class is theirs (owner or co-teacher)
    before reading or changing anything. */
-import { json, newId, isId, hmac, cleanName, cleanText, randomToken, hashToken, fromThisSite, readJson, now } from "./lib.js";
+import { json, newId, isId, hmac, cleanName, cleanText, randomToken, hashToken, fromThisSite, readJson, now, classCode } from "./lib.js";
 import { currentTeacher } from "./auth.js";
+import { deleteTeacherSetStatements } from "./sets.js";
 
 const LEVELS = ["", "A1", "A2", "B1", "B2", "C1", "C2", "Kids"];
 const MAX_CLASSES = 60, MAX_STUDENTS = 100, MAX_ITEMS = 40;
 const ANSWERS = ["now", "after_due", "never"];
-const PAGE_RX = /^\/(?:[a-z0-9]+\/)?[a-z0-9-]+\.html$/;
+const PAGE_RX = /^\/(?:(?:[a-z0-9]+\/)?[a-z0-9-]+\.html|custom\/[0-9A-Za-z]{12})$/;   // a page of the site, or a teacher's own set
 const INVITE_DAYS = 7;
 
 /* ---------- shared ---------- */
@@ -57,6 +58,8 @@ function parseAssignment(a) {
 /* Everything kept for a class, as statements for one batch. */
 function deleteClassStatements(env, classId) {
   return [
+    env.DB.prepare("DELETE FROM pins WHERE student_id IN (SELECT id FROM students WHERE class_id = ?)").bind(classId),
+    env.DB.prepare("DELETE FROM class_codes WHERE class_id = ?").bind(classId),
     env.DB.prepare("DELETE FROM devices WHERE student_id IN (SELECT id FROM students WHERE class_id = ?)").bind(classId),
     env.DB.prepare("DELETE FROM results WHERE class_id = ?").bind(classId),
     env.DB.prepare("DELETE FROM students WHERE class_id = ?").bind(classId),
@@ -74,6 +77,7 @@ export async function deleteTeacherClasses(env, teacherId) {
   for (const r of owned) st.push(...deleteClassStatements(env, r.class_id));
   st.push(env.DB.prepare("DELETE FROM class_teachers WHERE teacher_id = ?").bind(teacherId));
   st.push(env.DB.prepare("DELETE FROM invites WHERE created_by = ?").bind(teacherId));
+  st.push(...deleteTeacherSetStatements(env, teacherId));
   await env.DB.batch(st);
   return owned.length;
 }
@@ -115,19 +119,22 @@ export async function get(request, env, p) {
   const a = await classOr(request, env, p.id);
   if (a.res) return a.res;
   const origin = new URL(request.url).origin;
-  const [teachers, students, assignments] = await Promise.all([
+  const [teachers, students, assignments, code] = await Promise.all([
     env.DB.prepare(`SELECT t.id, t.name, t.email, ct.role FROM class_teachers ct JOIN teachers t ON t.id = ct.teacher_id
                     WHERE ct.class_id = ? ORDER BY ct.role DESC, ct.added_at`).bind(p.id).all(),
-    env.DB.prepare(`SELECT s.*, (SELECT COUNT(*) FROM devices d WHERE d.student_id = s.id) AS devices
+    env.DB.prepare(`SELECT s.*, (SELECT COUNT(*) FROM devices d WHERE d.student_id = s.id) AS devices,
+                    EXISTS (SELECT 1 FROM pins x WHERE x.student_id = s.id) AS pin
                     FROM students s WHERE s.class_id = ? ORDER BY s.name COLLATE NOCASE`).bind(p.id).all(),
     env.DB.prepare("SELECT * FROM assignments WHERE class_id = ? ORDER BY created_at DESC").bind(p.id).all(),
+    env.DB.prepare("SELECT version FROM class_codes WHERE class_id = ?").bind(p.id).first(),
   ]);
   const studs = [];
   for (const s of students.results) {
-    studs.push({ id: s.id, name: s.name, joined_at: s.joined_at, last_seen_at: s.last_seen_at, devices: s.devices, link: await studentLink(env, origin, s) });
+    studs.push({ id: s.id, name: s.name, joined_at: s.joined_at, last_seen_at: s.last_seen_at, devices: s.devices, pin: !!s.pin, link: await studentLink(env, origin, s) });
   }
   return json({
     class: publicClass(a.c), role: a.role, linksReady: !!env.LINK_KEY,
+    code: code && env.LINK_KEY ? await classCode(env.LINK_KEY, p.id, code.version) : null,
     teachers: teachers.results.map((x) => ({ id: x.id, name: x.name, email: x.email, role: x.role, me: x.id === a.t.id })),
     students: studs,
     assignments: assignments.results.map(parseAssignment),
@@ -209,17 +216,50 @@ export async function newLink(request, env, p) {
   return json({ link: await studentLink(env, new URL(request.url).origin, s) });
 }
 
+/* POST /api/students/:sid/reset-pin — the student chooses a new PIN the next time they join with the class code. */
+export async function resetPin(request, env, p) {
+  const a = await studentOr(request, env, p.sid);
+  if (a.res) return a.res;
+  await env.DB.prepare("DELETE FROM pins WHERE student_id = ?").bind(a.s.id).run();
+  return json({ ok: true });
+}
+
 /* POST /api/students/:sid/delete — the student, their devices, their results and their own homework. */
 export async function removeStudent(request, env, p) {
   const a = await studentOr(request, env, p.sid);
   if (a.res) return a.res;
   await env.DB.batch([
     env.DB.prepare("DELETE FROM devices WHERE student_id = ?").bind(a.s.id),
+    env.DB.prepare("DELETE FROM pins WHERE student_id = ?").bind(a.s.id),
     env.DB.prepare("DELETE FROM results WHERE student_id = ?").bind(a.s.id),
     env.DB.prepare("DELETE FROM assignments WHERE student_id = ?").bind(a.s.id),
     env.DB.prepare("DELETE FROM students WHERE id = ?").bind(a.s.id),
   ]);
   return json({ deleted: true });
+}
+
+/* POST /api/classes/:id/code  {action: "on" | "new" | "off"} — the class code for joining with a PIN. */
+export async function code(request, env, p) {
+  const a = await classOr(request, env, p.id);
+  if (a.res) return a.res;
+  if (!env.LINK_KEY) return json({ error: "unavailable" }, 503);
+  const body = (await readJson(request)) || {};
+  if (body.action === "off") {
+    await env.DB.prepare("DELETE FROM class_codes WHERE class_id = ?").bind(p.id).run();
+    return json({ code: null });
+  }
+  if (body.action !== "on" && body.action !== "new") return json({ error: "action" }, 400);
+  const cur = await env.DB.prepare("SELECT version FROM class_codes WHERE class_id = ?").bind(p.id).first();
+  if (cur && body.action === "on") return json({ code: await classCode(env.LINK_KEY, p.id, cur.version) });
+  // a new code (a clash with another class's code is very unlikely; try the next version then)
+  for (let v = (cur ? cur.version : 0) + 1, tries = 0; tries < 5; v++, tries++) {
+    const c = await classCode(env.LINK_KEY, p.id, v);
+    const clash = await env.DB.prepare("SELECT class_id FROM class_codes WHERE code_hash = ? AND class_id != ?").bind(await hashToken(c), p.id).first();
+    if (clash) continue;
+    await env.DB.prepare("INSERT OR REPLACE INTO class_codes (class_id, code_hash, version) VALUES (?, ?, ?)").bind(p.id, await hashToken(c), v).run();
+    return json({ code: c });
+  }
+  return json({ error: "server" }, 500);
 }
 
 /* ---------- results ---------- */

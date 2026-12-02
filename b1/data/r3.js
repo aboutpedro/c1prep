@@ -166,5 +166,330 @@ Her advice to other people her age is simple: 'Don't listen to people who say yo
       options: ["Older people should travel more.", "Learning languages is good for your health.", "Japanese is easier than people think.", "Age should not stop you learning."], answer: 3,
       explain: "'You're only too old when you stop wanting to learn.'" }
   ]
+},
+/* ---------------- Set 6 ---------------- */
+{
+ "type": "mc-reading",
+ "startAt": 11,
+ "intro": "Read the article about a repair café. For questions 11–15, choose the correct answer.",
+ "textTitle": "The repair café",
+ "text": "Two years ago, Hannah Price noticed something that made her angry. Her neighbours kept putting things out with the rubbish – lamps, toasters, even bicycles – that only needed a small repair. 'People don't know how to fix things any more,' she says. 'Or they think it's cheaper to buy something new.'\n\nSo Hannah, who used to be an engineer, started a repair café in her town. Once a month, in a church hall, volunteers fix broken things for free while their owners wait and have a cup of tea. The volunteers include an electrician, two dressmakers and a retired bicycle mechanic.\n\nThe first café was not a great success. 'Only six people came,' Hannah remembers, 'and two of them were my friends.' But news spread through social media, and now there are often more than fifty visitors. 'We can't always repair everything, but we manage about seventy per cent.'\n\nThe owners don't just sit and watch. 'We ask them to help,' says Hannah. 'That way, next time they might be able to do it themselves.' Some visitors have enjoyed it so much that they've become volunteers.\n\nHannah's next plan is to start a café at the local secondary school. 'Young people are the future,' she says. 'If they learn to repair things, they'll throw away less – and save money too.'",
+ "questions": [
+  {
+   "q": "Why did Hannah start the repair café?",
+   "options": [
+    "She wanted to sell old things that people didn't need.",
+    "She was unhappy that people threw away things that could be fixed.",
+    "She had lost her job as an engineer.",
+    "Her neighbours asked her to help them."
+   ],
+   "answer": 1,
+   "explain": "Her neighbours put out things 'that only needed a small repair', which made her angry."
+  },
+  {
+   "q": "What does Hannah say about the first café?",
+   "options": [
+    "It was popular with her friends.",
+    "It got a lot of attention on social media.",
+    "Very few people came to it.",
+    "It was held in her home."
+   ],
+   "answer": 2,
+   "explain": "'Only six people came… and two of them were my friends.'"
+  },
+  {
+   "q": "What do we learn about the repairs?",
+   "options": [
+    "Most things that people bring can be fixed.",
+    "The volunteers can fix everything.",
+    "Visitors pay a small amount for each repair.",
+    "The repairs take a whole day."
+   ],
+   "answer": 0,
+   "explain": "'We manage about seventy per cent' – most, but not all."
+  },
+  {
+   "q": "Why do the volunteers ask owners to help with the repairs?",
+   "options": [
+    "There aren't enough volunteers.",
+    "The owners might learn to do the repairs themselves.",
+    "It makes the repairs quicker.",
+    "The owners know their things better."
+   ],
+   "answer": 1,
+   "explain": "'That way, next time they might be able to do it themselves.'"
+  },
+  {
+   "q": "What would Hannah say about her repair café?",
+   "options": [
+    "It's been hard work, and I'm thinking of stopping.",
+    "It's grown a lot, and I want young people to get involved too.",
+    "It's mainly a place for people to meet and drink tea.",
+    "It works best when only experts do the repairs."
+   ],
+   "answer": 1,
+   "explain": "It has grown from six to over fifty visitors, and she plans a café at the secondary school."
+  }
+ ]
+},
+/* ---------------- Set 7 ---------------- */
+{
+ "type": "mc-reading",
+ "startAt": 11,
+ "intro": "Read the article about a family who live on a boat. For questions 11–15, choose the correct answer.",
+ "textTitle": "Living on a boat",
+ "text": "When Sophie and Dan Turner told their friends they were selling their house to live on a canal boat, most people thought they were joking. 'Everyone asked about the children,' says Sophie. 'How would they go to school? Where would they play?'\n\nThat was three years ago. Now the Turners – Sophie, Dan, and their children, Alfie, nine, and Rose, six – live on a narrow boat called Kingfisher. It's only two metres wide, so space is a problem. 'Every time we buy something new, something old has to go,' says Dan. 'It's made us think much more carefully about what we really need.'\n\nThe family move to a new place every two weeks, which is the rule on most canals. The children go to a school near the canal for most of the year, and in the summer the family travel further. 'In August we went to five different towns,' says Alfie. 'I've made friends all over the country.'\n\nLife on the water isn't always easy. In winter the boat is cold, and the canal can freeze. They have to fill up the water tank every few days and empty the toilet, which nobody enjoys.\n\nBut the Turners have no plans to go back to a house. 'We spend so much more time outside, and together,' says Sophie. 'The children notice birds and plants that they never saw before. I don't think we'd be as happy anywhere else.'",
+ "questions": [
+  {
+   "q": "How did the Turners' friends react to their plan?",
+   "options": [
+    "They wanted to do the same.",
+    "They didn't believe it at first.",
+    "They offered to help with the children.",
+    "They thought the boat was too small."
+   ],
+   "answer": 1,
+   "explain": "'Most people thought they were joking.'"
+  },
+  {
+   "q": "What does Dan say about the size of the boat?",
+   "options": [
+    "It has made the family more careful about owning things.",
+    "It is the biggest problem they have.",
+    "It means the children can't have friends to visit.",
+    "It is bigger than it looks."
+   ],
+   "answer": 0,
+   "explain": "'It's made us think much more carefully about what we really need.'"
+  },
+  {
+   "q": "Why do the family move every two weeks?",
+   "options": [
+    "The children want to see new places.",
+    "They have to, because of the canal rules.",
+    "They are looking for a better school.",
+    "Dan works in different towns."
+   ],
+   "answer": 1,
+   "explain": "'…which is the rule on most canals.'"
+  },
+  {
+   "q": "What do the family find difficult?",
+   "options": [
+    "finding a school for the children",
+    "making friends in new places",
+    "some of the daily jobs",
+    "travelling in the summer"
+   ],
+   "answer": 2,
+   "explain": "Filling the water tank and emptying the toilet, 'which nobody enjoys', and the cold in winter."
+  },
+  {
+   "q": "What is Sophie's opinion of their life on the boat?",
+   "options": [
+    "It's good for now, but they'll move back to a house one day.",
+    "It's too difficult in winter.",
+    "It has made the family happier.",
+    "It's better for the children than for the adults."
+   ],
+   "answer": 2,
+   "explain": "'I don't think we'd be as happy anywhere else.' They have no plans to go back to a house."
+  }
+ ]
+},
+/* ---------------- Set 8 ---------------- */
+{
+ "type": "mc-reading",
+ "startAt": 11,
+ "intro": "Read the article about a young chef. For questions 11–15, choose the correct answer.",
+ "textTitle": "The youngest chef",
+ "text": "At seventeen, Luca Moretti is the youngest head chef in the city. His restaurant, Luca's Kitchen, opened in March, and already you need to book a table weeks in advance.\n\nLuca learned to cook from his grandmother, who came to England from Naples in the 1960s. 'Every Sunday I helped her make pasta,' he says. 'She never used a recipe. She said you have to cook with your eyes and your nose, not with a book.'\n\nWhen he was fifteen, Luca entered a national cooking competition for teenagers. He didn't expect to win – and he didn't. He came second. But one of the judges, a well-known restaurant owner, liked his food so much that she offered him a job in her kitchen on Saturdays. 'That's where I really learned,' says Luca. 'It was hard work, and the head chef shouted a lot, but I didn't care.'\n\nLast year the same restaurant owner decided to open a small new restaurant and asked Luca to run the kitchen. He agreed, but only if he could still finish school. So he goes to classes during the day and cooks five evenings a week.\n\nIs it too much for a teenager? 'Sometimes I'm tired,' Luca admits. 'But when I see people enjoying my food, I forget about that. My grandmother comes every Friday. She always tells me what I've done wrong!'",
+ "questions": [
+  {
+   "q": "What does the writer say about Luca's restaurant?",
+   "options": [
+    "It opened before Luca finished school.",
+    "It is very popular.",
+    "It was his grandmother's idea.",
+    "It only serves Italian food."
+   ],
+   "answer": 1,
+   "explain": "'Already you need to book a table weeks in advance.'"
+  },
+  {
+   "q": "What did Luca learn from his grandmother?",
+   "options": [
+    "to follow recipes carefully",
+    "to trust his senses when cooking",
+    "to write his own recipes",
+    "to cook food from many countries"
+   ],
+   "answer": 1,
+   "explain": "'You have to cook with your eyes and your nose, not with a book.'"
+  },
+  {
+   "q": "What happened at the cooking competition?",
+   "options": [
+    "Luca won first prize.",
+    "Luca didn't finish his dish.",
+    "Luca impressed someone important.",
+    "Luca met the head chef he later worked for."
+   ],
+   "answer": 2,
+   "explain": "A judge 'liked his food so much that she offered him a job'."
+  },
+  {
+   "q": "What does Luca say about working on Saturdays?",
+   "options": [
+    "He didn't mind the difficult conditions.",
+    "He found it too hard at first.",
+    "He wanted to leave because of the head chef.",
+    "He was paid very well."
+   ],
+   "answer": 0,
+   "explain": "'It was hard work, and the head chef shouted a lot, but I didn't care.'"
+  },
+  {
+   "q": "Which is true about Luca now?",
+   "options": [
+    "He has left school to work full-time.",
+    "He works every evening of the week.",
+    "He is studying and working at the same time.",
+    "His grandmother works in his kitchen."
+   ],
+   "answer": 2,
+   "explain": "'He goes to classes during the day and cooks five evenings a week.'"
+  }
+ ]
+},
+/* ---------------- Set 9 ---------------- */
+{
+ "type": "mc-reading",
+ "startAt": 11,
+ "intro": "Read the article about a woman who stopped buying clothes. For questions 11–15, choose the correct answer.",
+ "textTitle": "A year without buying clothes",
+ "text": "Last January, Priya Nair made a decision that surprised everyone who knew her: she wouldn't buy any new clothes for a whole year. 'I loved shopping,' she says. 'I used to buy something new almost every weekend. But one day I counted the clothes in my wardrobe and found that I hadn't worn about half of them for months.'\n\nThe first few weeks were the hardest. Priya often found herself looking at clothes online without thinking. 'It was a habit,' she says. 'So I deleted all the shopping apps from my phone.'\n\nShe also had to be creative. When a friend invited her to a wedding, she didn't have anything suitable to wear. Instead of buying a dress, she borrowed one from her sister. She also learned to repair things: 'I'd never sewn on a button before. Now I've even made a skirt from an old pair of curtains!'\n\nBy the end of the year, Priya had saved more than two thousand pounds. But that wasn't the most important thing for her. 'I feel freer,' she says. 'I spend less time worrying about what to wear, and more time doing things I enjoy.'\n\nWill she start shopping again? 'Maybe sometimes,' she says. 'But only when I really need something – and I'll try to buy second-hand first.'",
+ "questions": [
+  {
+   "q": "Why did Priya decide to stop buying clothes?",
+   "options": [
+    "She didn't have enough money.",
+    "She realised she had many clothes she didn't wear.",
+    "Her friends asked her to try it.",
+    "She wanted to start her own clothes shop."
+   ],
+   "answer": 1,
+   "explain": "She found she 'hadn't worn about half of them for months'."
+  },
+  {
+   "q": "Why did Priya delete the shopping apps?",
+   "options": [
+    "They were taking up too much space on her phone.",
+    "She wanted to stop doing something automatically.",
+    "Her sister told her to.",
+    "The apps were too expensive."
+   ],
+   "answer": 1,
+   "explain": "She looked at clothes 'without thinking. It was a habit.'"
+  },
+  {
+   "q": "What did Priya do for the wedding?",
+   "options": [
+    "She didn't go.",
+    "She made a new dress.",
+    "She wore something that belonged to someone else.",
+    "She bought a second-hand dress."
+   ],
+   "answer": 2,
+   "explain": "'She borrowed one from her sister.'"
+  },
+  {
+   "q": "What was the best thing about the year, according to Priya?",
+   "options": [
+    "the money she saved",
+    "learning to sew",
+    "feeling less worried about clothes",
+    "spending more time with her sister"
+   ],
+   "answer": 2,
+   "explain": "'That wasn't the most important thing… I spend less time worrying about what to wear.'"
+  },
+  {
+   "q": "What are Priya's plans for the future?",
+   "options": [
+    "She will never buy new clothes again.",
+    "She will go back to shopping every weekend.",
+    "She will buy clothes only when necessary.",
+    "She will only make her own clothes."
+   ],
+   "answer": 2,
+   "explain": "'Only when I really need something – and I'll try to buy second-hand first.'"
+  }
+ ]
+},
+/* ---------------- Set 10 ---------------- */
+{
+ "type": "mc-reading",
+ "startAt": 11,
+ "intro": "Read the article about a night bus driver. For questions 11–15, choose the correct answer.",
+ "textTitle": "The night bus driver",
+ "text": "Most people are asleep when Grace Adeyemi starts work. She drives the N25 night bus across the city from eleven at night until seven in the morning, four nights a week.\n\nGrace has been a bus driver for twelve years, but she only started working nights two years ago. 'At first I didn't want to,' she says. 'I thought it would be lonely and maybe dangerous. But the pay is better, and I'm free during the day to be with my children after school.'\n\nShe soon found that night passengers are very different from day passengers. 'In the day, everyone's in a hurry and nobody talks,' she says. 'At night you get nurses going home after a long shift, cleaners, bakers, students. Lots of them say hello and thank you. Some of them I've known for two years now.'\n\nOf course, there are difficult moments. Late on Saturday nights, some passengers have had too much to drink and can be noisy or rude. 'I stay calm and polite,' Grace says. 'And if there's a real problem, I can call the police with one button.'\n\nThe hardest thing, she says, is sleeping during the day. 'My body still thinks night is for sleeping. I wear an eye mask and earplugs, and I turn my phone off. My kids know not to wake me up unless it's an emergency!'",
+ "questions": [
+  {
+   "q": "Why did Grace start working nights?",
+   "options": [
+    "She was asked to by her manager.",
+    "It suited her family life and paid more.",
+    "She enjoys being alone.",
+    "She couldn't sleep at night."
+   ],
+   "answer": 1,
+   "explain": "'The pay is better, and I'm free during the day to be with my children.'"
+  },
+  {
+   "q": "How did Grace feel about night work before she started?",
+   "options": [
+    "She was looking forward to it.",
+    "She had some worries about it.",
+    "She didn't think it would be different.",
+    "She thought it would be easier than day work."
+   ],
+   "answer": 1,
+   "explain": "'I thought it would be lonely and maybe dangerous.'"
+  },
+  {
+   "q": "What does Grace say about passengers at night?",
+   "options": [
+    "They are usually in a hurry.",
+    "Most of them are students.",
+    "They are friendlier than day passengers.",
+    "She rarely sees the same people twice."
+   ],
+   "answer": 2,
+   "explain": "'Lots of them say hello and thank you', unlike day passengers who don't talk."
+  },
+  {
+   "q": "What does Grace do when passengers cause problems?",
+   "options": [
+    "She stops the bus and asks them to leave.",
+    "She doesn't react and keeps driving.",
+    "She stays calm and can get help quickly.",
+    "She calls the police every Saturday."
+   ],
+   "answer": 2,
+   "explain": "'I stay calm and polite… I can call the police with one button.'"
+  },
+  {
+   "q": "What does Grace find most difficult about her job?",
+   "options": [
+    "driving in the dark",
+    "getting enough sleep",
+    "being away from her children",
+    "dealing with noisy passengers"
+   ],
+   "answer": 1,
+   "explain": "'The hardest thing… is sleeping during the day.'"
+  }
+ ]
 }
 ];

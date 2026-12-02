@@ -87,19 +87,44 @@
   /* ---------- state ---------- */
   const S = { teacher: null, classes: null, cls: null, results: null, tab: "students", period: 30, student: "", hwOpen: null };
 
+  /* The page around the view: the paid-plan notice only on the first screen (signed out, or your classes), and a wider
+     page for one class, where the tables need the room. */
+  function chrome(view) {
+    const n = document.querySelector(".teach-notice"), w = document.querySelector(".wrap");
+    if (n) n.hidden = view !== "home";
+    if (w) w.classList.toggle("wide", view === "class");
+  }
+
   /* ---------- signed out ---------- */
+  const FEATURES = [
+    ["Classes in a minute", "Type your students’ names. Each one gets a personal link, a QR code to scan, or the class code and a PIN. Students never need an account or an email address."],
+    ["Homework from any level", "Pick sets from A1 to C2, Cambridge exam parts or a timed paper. Choose a due date, and whether students see the answers at once, after the due date or never."],
+    ["Results as they come in", "Every set a student checks: score, time, mistakes, and which parts are weakest. A grid for each homework, and CSV files for Excel or Google Sheets."],
+    ["Your own sets", "Write questions or copy them from the site’s exercises, add a picture or a YouTube video, and send the link or set it as homework."],
+    ["Co-teachers", "Invite a colleague to share a class. Archive a class at the end of the term, with everything kept."],
+    ["Privacy built in", "Only a first name and an initial are needed. Links, PINs and devices are kept as hashes. You can remove a student or delete everything at any time."],
+  ];
   function signedOut(why) {
     S.teacher = null;
+    chrome("home");
     const inv = sessionStorage.getItem("fpe-invite");
-    box.innerHTML =
-      (why && MESSAGES[why] ? note("bad", MESSAGES[why]) : "") +
-      (inv ? note("ok", "You’ve been invited to co-teach a class. Sign in to accept.") : "") +
-      '<div class="card teach-card">' +
+    const signIn = '<div class="card teach-card teach-signin">' +
       "<h2>Sign in</h2>" +
       "<p>Use your Google account. Future Perfect English receives only your name and email address from Google; no password is kept here.</p>" +
       '<div class="move-actions"><a class="btn secondary teach-google" href="/api/auth/google/start">' + GOOGLE + "<span>Continue with Google</span></a></div>" +
-      '<p class="small-note">Students never need an account: they join from a link their teacher sends them.</p>' +
+      '<p class="small-note">By signing in you agree to the <a href="../terms.html">terms</a>, which include your part in looking after your students’ data (see <a href="../privacy.html">Privacy</a>).</p>' +
       "</div>";
+    box.innerHTML =
+      (why && MESSAGES[why] ? note("bad", MESSAGES[why]) : "") +
+      (inv ? note("ok", "You’ve been invited to co-teach a class. Sign in to accept.") : "") +
+      signIn +
+      "<h2>What you can do here</h2>" +
+      '<div class="feat-grid">' + FEATURES.map(([t, d]) => '<div class="feat"><h3>' + esc(t) + "</h3><p>" + esc(d) + "</p></div>").join("") + "</div>" +
+      "<h2>How it works</h2>" +
+      '<ol class="how-list"><li>Sign in with Google and make a class.</li><li>Add your students’ names and send each one their link or QR code, or give the class the code.</li>' +
+      "<li>Students open it once on each phone or computer and tap <b>Join</b>. From then on, every set they check reaches you.</li>" +
+      "<li>Set homework, follow the results and download them when you need them.</li></ol>" +
+      '<p class="small-note">Students without a class can use every exercise on the site for free, with no sign-up.</p>';
   }
 
   /* ---------- router ---------- */
@@ -119,6 +144,8 @@
       openClass(m[1]);
       return;
     }
+    const ms = h.match(/^#set\/([0-9A-Za-z]{12})$/);
+    if (ms) { openSet(ms[1]); return; }
     home();
   }
   window.addEventListener("hashchange", route);
@@ -126,13 +153,16 @@
   /* ---------- home: classes and account ---------- */
   function home() {
     S.cls = null; S.results = null;
-    api("/api/classes").then((d) => {
+    chrome("home");
+    Promise.all([api("/api/classes"), api("/api/sets")]).then(([d, ss]) => {
       if (failed(d)) return;
       S.classes = d.classes;
+      S.sets = ss.sets || [];
       drawHome();
     }, offline);
   }
   function drawHome() {
+    box.onclick = null;
     const t = S.teacher, list = S.classes || [];
     const active = list.filter((c) => !c.archived), old = list.filter((c) => c.archived);
     const card = (c) => '<a class="class-tile" href="#class/' + esc(c.id) + '">' +
@@ -145,8 +175,17 @@
       '<form class="card teach-card" id="new-class"><h3>New class</h3>' +
       '<div class="teach-row"><input class="text-in" name="name" maxlength="80" required placeholder="Class name, e.g. B2 Monday 7pm" aria-label="Class name">' +
       '<select name="level" aria-label="Level">' + LEVELS.map((l) => '<option value="' + l + '">' + (l || "Level (optional)") + "</option>").join("") + "</select>" +
-      '<button type="submit">Create</button></div></form>' +
+      '<button type="submit">Create</button></div>' +
+      '<label class="teach-consent"><input type="checkbox" name="consent" required> My students (or, for students under 18, their parents or guardians) know that the results of their practice will reach me through Future Perfect English.</label></form>' +
       (old.length ? '<details class="teach-old"><summary>Archived classes (' + old.length + ")</summary>" + '<div class="class-tiles">' + old.map(card).join("") + "</div></details>" : "") +
+      "<h2>Your sets</h2>" +
+      '<p class="small-note">Make your own sets: write questions, copy questions from any level of the site, and add a picture or a YouTube video. Then set them as homework, or send the link.</p>' +
+      ((S.sets || []).length ? '<div class="class-tiles">' + S.sets.map((x) => '<a class="class-tile" href="#set/' + esc(x.id) + '"><span class="ct-name">' + esc(x.title) + "</span>" +
+        '<span class="ct-meta">' + (x.level ? esc(x.level) + " · " : "") + x.items + " question" + (x.items === 1 ? "" : "s") + (x.image ? " · picture" : "") + (x.youtube ? " · video" : "") + "</span></a>").join("") + "</div>" : "") +
+      '<form class="card teach-card" id="new-set"><h3>New set</h3><div class="teach-row">' +
+      '<input class="text-in" name="title" maxlength="120" required placeholder="Title, e.g. Food vocabulary" aria-label="Set title">' +
+      '<select name="level" aria-label="Level">' + LEVELS.map((l) => '<option value="' + l + '">' + (l || "Level (optional)") + "</option>").join("") + "</select>" +
+      '<button type="submit">Create</button></div></form>' +
       '<div class="card teach-card"><h2>Your account</h2>' +
       "<p>Signed in as <b>" + esc(t.name) + "</b> (" + esc(t.email) + ").</p>" +
       '<form id="teach-name" class="teach-form">' +
@@ -163,11 +202,21 @@
     $("#new-class").addEventListener("submit", (e) => {
       e.preventDefault();
       const f = e.target;
+      if (!f.consent.checked) { toast("Please tick the box about your students first.", "toast-warn"); f.consent.focus(); return; }
       api("/api/classes", { name: f.name.value, level: f.level.value }).then((d) => {
         if (failed(d)) return;
         if (!d.class) { toast(d.error === "too_many" ? "You have too many classes: archive or delete some first." : "Please type a class name.", "toast-warn"); return; }
         S.tab = "students";
         location.hash = "#class/" + d.class.id + "/students";
+      });
+    });
+    $("#new-set").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const f = e.target;
+      api("/api/sets", { title: f.title.value, level: f.level.value }).then((d) => {
+        if (failed(d)) return;
+        if (!d.set) { toast(d.error === "too_many" ? "You have too many sets: delete some first." : "Please type a title.", "toast-warn"); return; }
+        location.hash = "#set/" + d.set.id;
       });
     });
     $("#teach-name").addEventListener("submit", (e) => {
@@ -190,9 +239,10 @@
 
   /* ---------- one class ---------- */
   function openClass(id) {
+    chrome("class");
     const same = S.cls && S.cls.class.id === id;
-    if (!same) { S.results = null; S.student = ""; S.hwOpen = null; box.innerHTML = '<p class="small-note">Loading the class…</p>'; }
-    Promise.all([api("/api/classes/" + id), (same && S.results) ? Promise.resolve({ results: S.results, status: 200 }) : api("/api/classes/" + id + "/results")]).then(([d, r]) => {
+    if (!same) { S.results = null; S.student = ""; box.innerHTML = '<p class="small-note">Loading the class…</p>'; }
+    Promise.all([api("/api/classes/" + id), api("/api/classes/" + id + "/results")]).then(([d, r]) => {     // fresh on every tab
       if (failed(d)) return;
       if (d.status === 404) { flash("bad", "That class isn’t in your list."); location.hash = ""; return; }
       S.cls = d;
@@ -203,6 +253,7 @@
   function reload() { S.results = null; openClass(S.cls.class.id); }
 
   function drawClass() {
+    box.onclick = null;            // (the set editor's handler)
     const d = S.cls, c = d.class;
     const tabs = [["students", "Students"], ["homework", "Homework"], ["results", "Results"], ["settings", "Settings"]];
     box.innerHTML = takeFlash() +
@@ -230,20 +281,24 @@
       (!d.linksReady ? note("bad", "Student links aren’t switched on yet: the site needs one more setting (LINK_KEY). Your students can’t join until then.") : "") +
       '<div class="teach-bar">' +
       '<button type="button" class="secondary small" data-act="lock">' + (c.join_locked ? "Joining is closed · Open it" : "Joining is open · Close it") + "</button>" +
-      (list.length && d.linksReady ? '<button type="button" class="secondary small" data-act="print">Print QR sheet</button>' : "") +
+      (list.length && d.linksReady ? '<button type="button" class="secondary small" data-act="print">Print QR sheet</button>' +
+        '<button type="button" class="secondary small" data-act="copyall">Copy all links</button>' +
+        '<button type="button" class="secondary small" data-act="csvlinks">Download links (CSV)</button>' : "") +
       "</div>" +
+      (d.linksReady && list.length ? codeCard(d) : "") +
       (list.length ? '<ul class="stu-list">' + list.map((s) => {
-        const status = s.devices ? "✓ Joined on " + s.devices + " device" + (s.devices > 1 ? "s" : "") + (s.last_seen_at ? " · seen " + ago(s.last_seen_at) : "")
-          : s.joined_at ? "Joined, then left" : "Not joined yet";
+        const status = (s.devices ? "✓ Joined on " + s.devices + " device" + (s.devices > 1 ? "s" : "") + (s.last_seen_at ? " · seen " + ago(s.last_seen_at) : "")
+          : s.joined_at ? "Joined, then left" : "Not joined yet") + (s.pin ? " · PIN set" : "");
         return '<li class="stu" data-id="' + esc(s.id) + '">' +
           '<div class="stu-main"><b class="stu-name">' + esc(s.name) + '</b><span class="stu-status' + (s.devices ? " on" : "") + '">' + esc(status) + "</span></div>" +
           (s.link ? '<div class="stu-acts">' +
             '<button type="button" class="secondary small" data-act="copy">Copy link</button>' +
             '<button type="button" class="secondary small" data-act="qr" aria-expanded="false">QR code</button>' +
-            '<a class="btn secondary small" href="' + esc(mailto(s)) + '">Email</a>' +
             '<details class="stu-more"><summary class="btn-link small">More</summary><div class="stu-menu">' +
+            '<a class="btn secondary small" href="' + esc(mailto(s)) + '">Email the link</a>' +
             '<button type="button" class="secondary small" data-act="rename">Rename</button>' +
             '<button type="button" class="secondary small" data-act="newlink">New link</button>' +
+            (s.pin ? '<button type="button" class="secondary small" data-act="resetpin">Reset PIN</button>' : "") +
             '<button type="button" class="secondary small" data-act="recommend">Set homework</button>' +
             '<button type="button" class="danger small" data-act="remove">Remove</button></div></details>' +
             "</div>" : "") +
@@ -272,7 +327,25 @@
       const li = b.closest(".stu"), s = li && list.find((x) => x.id === li.dataset.id), act = b.dataset.act;
       if (act === "lock") api("/api/classes/" + c.id, { join_locked: !c.join_locked }).then((r) => { if (!failed(r)) { c.join_locked = r.class.join_locked; drawClass(); } });
       else if (act === "print") printSheet();
+      else if (act === "code-on" || act === "code-new" || act === "code-off") {
+        const go = () => api("/api/classes/" + c.id + "/code", { action: act.slice(5) }).then((r) => {
+          if (failed(r)) return;
+          d.code = r.code;
+          if (act === "code-new") flash("ok", "✓ New class code. The old one no longer works; students who already joined stay in.");
+          drawClass();
+        });
+        if (act === "code-on") go(); else twice(b, act === "code-new" ? "Yes, a new code" : "Yes, turn it off", go);
+      }
+      else if (act === "code-copy") copy(codeAddress() + "  ·  " + spaced(d.code));
+      else if (act === "resetpin") twice(b, "Yes, reset the PIN", () => api("/api/students/" + s.id + "/reset-pin", {}).then((r) => {
+        if (failed(r)) return;
+        flash("ok", "✓ " + s.name + " can choose a new PIN the next time they join with the class code.");
+        reload();
+      }));
       else if (act === "copy") copy(s.link);
+      else if (act === "copyall") copy(list.filter((x) => x.link).map((x) => x.name + ": " + x.link).join("\n"));
+      else if (act === "csvlinks") download(fileName(c.name) + "-links.csv", [["Student", "Link", "Joined"]].concat(
+        list.filter((x) => x.link).map((x) => [x.name, x.link, x.devices ? "yes" : "no"])));
       else if (act === "qr") {
         const q = $(".stu-qr", li), open = q.hidden;
         q.hidden = !open; b.setAttribute("aria-expanded", String(open));
@@ -296,6 +369,22 @@
     });
   }
 
+  /* The class code: students open the class page, type it, pick their name and choose a 4-digit PIN. */
+  const spaced = (code) => code.slice(0, 3) + " " + code.slice(3);
+  const codeAddress = () => location.origin + "/class.html";
+  function codeCard(d) {
+    if (!d.code) return '<div class="card teach-card code-card"><h3>Class code</h3>' +
+      '<p class="small-note">Instead of personal links, students can join with a class code: they open the class page, type the code, pick their name and choose a 4-digit PIN.</p>' +
+      '<div class="move-actions"><button type="button" class="secondary small" data-act="code-on">Use a class code</button></div></div>';
+    return '<div class="card teach-card code-card"><h3>Class code</h3>' +
+      '<p class="code-big" aria-label="Class code ' + esc(d.code.split("").join(" ")) + '">' + esc(spaced(d.code)) + "</p>" +
+      '<p class="small-note">Students go to <b>' + esc(codeAddress().replace(/^https?:\/\//, "")) + "</b>, type this code, pick their name and choose a 4-digit PIN. " +
+      "Next time, on another device, they type the same PIN. Personal links keep working too.</p>" +
+      '<div class="move-actions"><button type="button" class="secondary small" data-act="code-copy">Copy</button>' +
+      '<button type="button" class="secondary small" data-act="code-new">New code</button>' +
+      '<button type="button" class="secondary small" data-act="code-off">Turn off</button></div></div>';
+  }
+
   function printSheet() {
     const d = S.cls;
     let sheet = document.getElementById("print-sheet");
@@ -303,7 +392,9 @@
     sheet.innerHTML = d.students.filter((s) => s.link).map((s) =>
       '<div class="ps-card">' + window.fpQRsvg(s.link, 150) +
       '<div class="ps-text"><b>' + esc(s.name) + "</b><span>" + esc(d.class.name) + "</span>" +
-      "<span>Scan with your phone’s camera and tap Join.</span><small>" + esc(s.link) + "</small></div></div>").join("");
+      "<span>Scan with your phone’s camera and tap Join.</span><small>" + esc(s.link) + "</small>" +
+      (d.code ? "<span>Or go to " + esc(codeAddress().replace(/^https?:\/\//, "")) + " with the class code <b>" + esc(spaced(d.code)) + "</b></span>" : "") +
+      "</div></div>").join("");
     window.print();
   }
 
@@ -319,7 +410,9 @@
       document.head.appendChild(sc);
     });
   }
-  const itemLabel = (e, set) => e.s ? e.l + " · " + e.t + " · Set " + set + (e.s[set - 1] && e.s[set - 1] !== "Set " + set ? ": " + e.s[set - 1] : "") : e.l + " · Timed paper (exam mode)";
+  /* A homework item's address: a page of the site at its set, or a teacher's own set (/custom/<id> → set.html). */
+  const itemHref = (it) => it.page.indexOf("/custom/") === 0 ? "../set.html#" + it.page.slice(8) : it.page + (it.set ? "#set-" + it.set : "");
+  const itemLabel = (e, set) => e.mine ? "My set · " + e.t : e.s ? e.l + " · " + e.t + " · Set " + set + (e.s[set - 1] && e.s[set - 1] !== "Set " + set ? ": " + e.s[set - 1] : "") : e.l + " · Timed paper (exam mode)";
   /* The best result for one homework item by one student, since the homework was set. */
   function bestFor(a, it, sid) {
     let best = null;
@@ -351,7 +444,7 @@
             const b = bestFor(a, it, s.id);
             return b ? '<td class="' + (pct(b.score, b.max) >= 70 ? "good" : "low") + '">' + b.score + "/" + b.max + "</td>" : '<td class="none">–</td>';
           }).join("") + "</tr>").join("") + "</tbody></table></div>" +
-          '<ol class="hw-key">' + a.items.map((it) => '<li><a href="' + esc(it.page + (it.set ? "#set-" + it.set : "")) + '" target="_blank" rel="noopener">' + esc(it.label) + "</a></li>").join("") + "</ol>" +
+          '<ol class="hw-key">' + a.items.map((it) => '<li><a href="' + esc(itemHref(it)) + '" target="_blank" rel="noopener">' + esc(it.label) + "</a></li>").join("") + "</ol>" +
           '<div class="move-actions"><button type="button" class="secondary small" data-act="csv">Download CSV</button>' +
           '<button type="button" class="danger small" data-act="del">Delete</button></div></details>';
       }).join("") : '<p class="small-note">No homework yet.</p>');
@@ -374,9 +467,11 @@
     const d = S.cls, pre = S.hwOpen || {};
     const items = [];
     host.innerHTML = '<p class="small-note">Loading the exercises…</p>';
-    loadCatalogue().then((cat) => {
+    Promise.all([loadCatalogue(), api("/api/sets")]).then(([site, mine]) => {
+      const own = (mine.sets || []).map((x) => ({ l: "My sets", f: "/custom/" + x.id, k: "My sets", t: x.title, s: ["The whole set (" + x.items + " questions)"], mine: true }));
+      const cat = own.concat(site);
       const levels = Array.from(new Set(cat.map((e) => e.l)));
-      const lv0 = levels.includes(d.class.level) ? d.class.level : levels[0];
+      const lv0 = pre.set_id && own.length ? "My sets" : levels.includes(d.class.level) ? d.class.level : levels.filter((l) => l !== "My sets")[0];
       host.innerHTML = '<form class="card teach-card" id="hw-new"><h3>Set homework</h3>' +
         '<label class="field-label" for="hw-for">For</label><select id="hw-for" name="for"><option value="">The whole class</option>' +
         d.students.map((s) => '<option value="' + esc(s.id) + '"' + (pre.student_id === s.id ? " selected" : "") + ">" + esc(s.name) + "</option>").join("") + "</select>" +
@@ -409,7 +504,8 @@
       };
       const fillSets = () => {
         const e = cat[+$("#hw-page").value];
-        $("#hw-sets").innerHTML = !e ? "" : e.s ? e.s.map((t, i) => '<label><input type="checkbox" value="' + (i + 1) + '"> Set ' + (i + 1) + (t !== "Set " + (i + 1) ? ": " + esc(t) : "") + "</label>").join("")
+        $("#hw-sets").innerHTML = !e ? "" : e.mine ? '<label><input type="checkbox" value="1" checked> ' + esc(e.s[0]) + "</label>"
+          : e.s ? e.s.map((t, i) => '<label><input type="checkbox" value="' + (i + 1) + '"> Set ' + (i + 1) + (t !== "Set " + (i + 1) ? ": " + esc(t) : "") + "</label>").join("")
           : '<label><input type="checkbox" value="0" checked> A timed paper (any)</label>';
       };
       const drawItems = () => {
@@ -423,7 +519,7 @@
           const set = +x.value;
           if (!items.some((it) => it.page === e.f && it.set === set)) items.push({ page: e.f, set, label: itemLabel(e, set) });
         });
-        $$("#hw-sets input").forEach((x) => { x.checked = !e.s; });
+        $$("#hw-sets input").forEach((x) => { x.checked = !e.s || !!e.mine; });
         if (!$("#hw-title").value && items.length) $("#hw-title").placeholder = e.t;
         drawItems();
       });
@@ -451,6 +547,10 @@
         });
       });
       fillPages();
+      if (pre.set_id) {
+        const k = cat.findIndex((e) => e.f === "/custom/" + pre.set_id);
+        if (k >= 0) { $("#hw-page").value = String(k); fillSets(); $("#hw-add").click(); $("#hw-title").value = cat[k].t; }
+      }
       host.scrollIntoView({ behavior: "smooth", block: "start" });
     }, () => { host.innerHTML = note("bad", "The list of exercises couldn’t be loaded. Please reload the page."); });
   }
@@ -487,7 +587,7 @@
       (!one ? (d.students.length ? '<div class="table-wrap"><table class="res-table"><thead><tr><th>Student</th><th>Sets</th><th>Average</th><th>Last active</th></tr></thead><tbody>' +
         per.map((x) => '<tr><th><button type="button" class="linkish" data-who="' + esc(x.s.id) + '">' + esc(x.s.name) + "</button></th><td>" + x.n + "</td>" +
           '<td class="' + (x.p == null ? "none" : x.p >= 70 ? "good" : "low") + '">' + (x.p == null ? "–" : x.p + "%") + "</td><td>" + esc(x.last ? ago(x.last) : "–") + "</td></tr>").join("") +
-        "</tbody></table></div>" : '<p class="small-note">Add students first: their results appear here.</p>') : detail) +
+        "</tbody></table></div>" : '<p class="small-note">Add students first: their results appear here.</p>') + gradebook() : detail) +
       "<h3>" + (one ? "Sets checked" : "Latest results") + "</h3>" +
       (rows.length ? '<ul class="res-list">' + rows.slice(0, one ? 300 : 60).map((r) =>
         '<li><details><summary><span class="rl-main">' + (one ? "" : "<b>" + esc(sname(r.student_id)) + "</b> · ") + esc(r.part || r.page) + " · Set " + r.set_no +
@@ -504,9 +604,38 @@
       const b = e.target.closest("[data-act]");
       if (!b) return;
       if (b.dataset.act === "csv") csvResults(rows);
+      else if (b.dataset.act === "gbcsv") csvGradebook();
       else if (b.dataset.act === "refresh") reload();
       else if (b.dataset.act === "recommend") { S.hwOpen = { student_id: S.student }; location.hash = "#class/" + d.class.id + "/homework"; }
     };
+  }
+
+  /* The class gradebook: every student against every homework, newest homework first: how many of its sets they
+     did and their average on them. (Each homework's own grid, set by set, is in the Homework tab.) */
+  function gbCell(a, s) {
+    if (a.student_id && a.student_id !== s.id) return null;
+    const bs = a.items.map((it) => bestFor(a, it, s.id)), got = bs.filter(Boolean);
+    const sc = got.reduce((x, b) => x + b.score, 0), mx = got.reduce((x, b) => x + b.max, 0);
+    return { done: got.length, all: a.items.length, p: mx ? pct(sc, mx) : null };
+  }
+  function gradebook() {
+    const d = S.cls, hw = d.assignments.slice(0, 12);
+    if (!hw.length || !d.students.length) return "";
+    return '<h3>Homework</h3><div class="table-wrap"><table class="res-table gb-table"><thead><tr><th>Student</th>' +
+      hw.map((a) => '<th title="' + esc(a.title) + '">' + esc(a.title.length > 18 ? a.title.slice(0, 17) + "…" : a.title) +
+        (a.due_at ? '<span class="gb-due">' + esc(fmt(DAY, a.due_at)) + "</span>" : "") + "</th>").join("") + "</tr></thead><tbody>" +
+      d.students.map((s) => "<tr><th>" + esc(s.name) + "</th>" + hw.map((a) => {
+        const c = gbCell(a, s);
+        if (!c) return '<td class="none">·</td>';
+        if (!c.done) return '<td class="' + (a.due_at && nowS() > a.due_at ? "low" : "none") + '">' + (a.due_at && nowS() > a.due_at ? "missing" : "–") + "</td>";
+        return '<td class="' + (c.p >= 70 ? "good" : "low") + '">' + c.done + "/" + c.all + (c.p != null ? " · " + c.p + "%" : "") + "</td>";
+      }).join("") + "</tr>").join("") + "</tbody></table></div>" +
+      '<div class="move-actions"><button type="button" class="secondary small" data-act="gbcsv">Download the gradebook (CSV)</button></div>';
+  }
+  function csvGradebook() {
+    const d = S.cls, hw = d.assignments;
+    download(fileName(d.class.name) + "-gradebook.csv", [["Student"].concat(hw.map((a) => a.title + (a.due_at ? " (due " + stamp(a.due_at).slice(0, 10) + ")" : "")))].concat(
+      d.students.map((s) => [s.name].concat(hw.map((a) => { const c = gbCell(a, s); return !c ? "" : c.done + "/" + c.all + (c.p != null ? " " + c.p + "%" : ""); })))));
   }
 
   /* ---------- CSV (for Excel and Google Sheets; semicolons and a BOM so Excel in Portuguese keeps columns and accents) ---------- */
@@ -591,6 +720,404 @@
       }));
     };
     host.addEventListener("click", (e) => { const cp = e.target.closest("[data-copy]"); if (cp) copy(cp.dataset.copy); });
+  }
+
+  /* ---------- a teacher's own set: the editor ---------- */
+  const KIND = { mc: "Multiple choice", gap: "Write the answer", kwt: "Key word transformation", text: "Text with gaps" };
+  const MAX_UP = 450 * 1024;     // the API's limit (api/sets.js MAX_IMAGE)
+  let E = null, saveTimer = 0, saving = null;
+  function openSet(id) {
+    chrome("set");
+    box.innerHTML = '<p class="small-note">Loading the set…</p>';
+    api("/api/sets/" + id).then((d) => {
+      if (failed(d)) return;
+      if (d.status === 404 || !d.mine) { flash("bad", "That set isn’t in your list."); location.hash = ""; return; }
+      E = Object.assign({}, d.set, { youtube: d.set.youtube || "" });
+      drawSet();
+    }, offline);
+  }
+  const lines = (v) => v.split(/\n/).map((x) => x.trim()).filter(Boolean);
+  function preview(it) {
+    if (it.kind === "kwt") return esc(it.first) + ' <span class="ct-meta">→ ' + esc(it.before) + " <b>[" + esc(it.key) + "]</b> " + esc(it.after) + " · " + esc(it.answers.join(" / ")) + "</span>";
+    const ans = it.kind === "mc" ? it.options.map((o, i) => (i === it.answer ? "<b>" + esc(o) + "</b>" : esc(o))).join(" / ") : esc(it.answers.join(" / "));
+    return esc(it.s).replace(/_{3,}/, '<span class="gapmark">___</span>') + ' <span class="ct-meta">· ' + ans + "</span>";
+  }
+  function setStatus(t, kind) { const st = $("#set-status"); if (st) { st.textContent = t; st.className = "set-status " + (kind || ""); } }
+  function saveSet(now) {
+    clearTimeout(saveTimer);
+    const go = () => {
+      setStatus("Saving…");
+      const body = { title: E.title, level: E.level, intro: E.intro, youtube: E.youtube, image: E.image, items: E.items };
+      saving = api("/api/sets/" + E.id, body).then((r) => {
+        saving = null;
+        if (r.saved) setStatus("✓ Saved", "ok");
+        else if (r.status === 401) signedOut();
+        else setStatus(r.error === "youtube" ? "That isn’t a YouTube link: the set wasn’t saved." : r.error === "title" ? "The set needs a title." : "Couldn’t save. Check your connection.", "bad");
+      }, () => { saving = null; setStatus("Couldn’t save. Check your connection.", "bad"); });
+    };
+    if (now) go(); else { setStatus("Unsaved changes…"); saveTimer = setTimeout(go, 700); }
+  }
+  function drawSet() {
+    const link = location.origin + "/set.html#" + E.id;
+    const textMode = E.mode === "text" || (E.items[0] && E.items[0].kind === "text");
+    box.innerHTML = takeFlash() +
+      '<p class="teach-back"><a href="#">← Classes and sets</a></p>' +
+      '<div class="class-head"><h2>' + esc(E.title) + '</h2><span class="set-status" id="set-status" aria-live="polite"></span></div>' +
+      '<div class="teach-bar"><a class="btn secondary small" href="../set.html#' + esc(E.id) + '" target="_blank" rel="noopener">Preview</a>' +
+      '<button type="button" class="secondary small" data-act="copylink">Copy link</button>' +
+      '<button type="button" class="secondary small" data-act="assign">Set as homework</button>' +
+      '<button type="button" class="secondary small" data-act="dup">Duplicate</button></div>' +
+      '<div id="assign-out"></div>' +
+      '<div class="card teach-card"><h3>About the set</h3>' +
+      '<label class="field-label" for="set-title">Title</label><input class="text-in" id="set-title" maxlength="120" value="' + esc(E.title) + '">' +
+      '<label class="field-label" for="set-level">Level</label><select id="set-level">' + LEVELS.map((l) => '<option value="' + l + '"' + (l === E.level ? " selected" : "") + ">" + (l || "Not set") + "</option>").join("") + "</select>" +
+      '<label class="field-label" for="set-intro">Instructions for students (optional)</label><textarea class="text-in" id="set-intro" rows="3" maxlength="1500">' + esc(E.intro) + "</textarea></div>" +
+      '<div class="card teach-card"><h3>Picture and video (optional)</h3>' +
+      '<div id="set-image">' + (E.image ? '<img class="set-thumb" src="/api/media/' + esc(E.image) + '" alt=""><div class="move-actions"><button type="button" class="secondary small" data-act="noimg">Remove the picture</button></div>'
+        : '<label class="field-label" for="set-file">A picture (JPEG, PNG or WebP; it’s made smaller before upload)</label><input type="file" id="set-file" accept="image/jpeg,image/png,image/webp">') + "</div>" +
+      '<label class="field-label" for="set-yt">YouTube video (paste its link)</label><input class="text-in" id="set-yt" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" value="' + esc(E.youtube ? "https://youtu.be/" + E.youtube : "") + '">' +
+      '<p class="small-note">The video plays from youtube-nocookie.com, above the questions.</p></div>' +
+      '<fieldset class="set-mode"><legend class="field-label">What kind of set?</legend>' +
+      '<label><input type="radio" name="set-mode" value="questions"' + (textMode ? "" : " checked") + "> Separate questions</label>" +
+      '<label><input type="radio" name="set-mode" value="text"' + (textMode ? " checked" : "") + "> One text with gaps (like Use of English Parts 1–3)</label></fieldset>" +
+      (textMode ? '<div id="text-editor"></div>' :
+      "<h3>Questions (<span class=\"q-count\">" + E.items.length + "</span>)</h3>" +
+      (E.items.length ? '<ol class="q-list">' + E.items.map((it, i) => '<li data-i="' + i + '"><div class="ql-text"><span class="q-kind">' + KIND[it.kind] + (it.src ? " · from " + esc(it.src.label) : "") + "</span>" + preview(it) + "</div>" +
+        '<div class="ql-acts"><button type="button" class="secondary small" data-act="up"' + (i ? "" : " disabled") + ' aria-label="Move up">↑</button>' +
+        '<button type="button" class="secondary small" data-act="down"' + (i < E.items.length - 1 ? "" : " disabled") + ' aria-label="Move down">↓</button>' +
+        '<button type="button" class="secondary small" data-act="edit">Edit</button><button type="button" class="danger small" data-act="del">Delete</button></div>' +
+        '<div class="q-edit"></div></li>').join("") + "</ol>" : '<p class="small-note">No questions yet.</p>') +
+      '<div class="teach-bar add-q"><span class="field-label">Add:</span>' +
+      '<button type="button" class="secondary small" data-new="mc">Multiple choice</button><button type="button" class="secondary small" data-new="gap">Write the answer</button>' +
+      '<button type="button" class="secondary small" data-new="kwt">Key word transformation</button><button type="button" data-act="site" class="small">From the site’s exercises</button></div>' +
+      '<div id="q-new"></div><div id="site-pick"></div>') +
+      '<details class="teach-danger"><summary>Delete this set</summary><p>Homework that uses it will show “set not found”. It can’t be undone.</p>' +
+      '<div class="move-actions"><button type="button" class="danger" data-act="delset">Delete this set</button></div></details>';
+
+    $("#set-title").addEventListener("input", (e) => { E.title = e.target.value; $(".class-head h2").textContent = E.title || "Untitled"; saveSet(); });
+    $("#set-level").addEventListener("change", (e) => { E.level = e.target.value; saveSet(); });
+    $("#set-intro").addEventListener("input", (e) => { E.intro = e.target.value; saveSet(); });
+    $("#set-yt").addEventListener("change", (e) => { E.youtube = e.target.value.trim(); saveSet(true); });
+    const file = $("#set-file");
+    if (file) file.addEventListener("change", () => { if (file.files[0]) uploadImage(file.files[0]); });
+    if (textMode) textEditor($("#text-editor"));
+    $$("input[name=set-mode]").forEach((r) => r.addEventListener("change", () => {
+      const want = r.value;
+      if (E.items.length) {     // switching throws away what is there: ask first
+        const ok = window.confirm(want === "text" ? "Switch to one text with gaps? The questions in this set will be removed." : "Switch to separate questions? The text in this set will be removed.");
+        if (!ok) { drawSet(); return; }
+        E.items = [];
+        saveSet(true);
+      }
+      E.mode = want;
+      drawSet();
+    }));
+    box.onclick = (e) => {
+      const nb = e.target.closest("[data-new]");
+      if (nb) { questionForm($("#q-new"), { kind: nb.dataset.new }, -1); return; }
+      const b = e.target.closest("[data-act]");
+      if (!b) return;
+      const li = b.closest("li[data-i]"), i = li ? +li.dataset.i : -1, act = b.dataset.act;
+      if (act === "up" || act === "down") {
+        const j = act === "up" ? i - 1 : i + 1;
+        [E.items[i], E.items[j]] = [E.items[j], E.items[i]];
+        saveSet(true); drawSet();
+      } else if (act === "edit") questionForm($(".q-edit", li), E.items[i], i);
+      else if (act === "del") twice(b, "Yes, delete", () => { E.items.splice(i, 1); saveSet(true); drawSet(); });
+      else if (act === "site") sitePicker($("#site-pick"));
+      else if (act === "noimg") { E.image = null; saveSet(true); drawSet(); }
+      else if (act === "copylink") copy(link);
+      else if (act === "dup") api("/api/sets", { copy: E.id }).then((r) => { if (!failed(r) && r.set) { flash("ok", "✓ Copy made: you’re editing the copy now."); location.hash = "#set/" + r.set.id; } });
+      else if (act === "assign") api("/api/classes").then((r) => {
+        if (failed(r)) return;
+        const cl = (r.classes || []).filter((c) => !c.archived);
+        $("#assign-out").innerHTML = cl.length ? '<div class="card teach-card"><p>Set “' + esc(E.title) + '” as homework for:</p><div class="teach-bar">' +
+          cl.map((c) => '<button type="button" class="secondary small" data-cls="' + esc(c.id) + '">' + esc(c.name) + "</button>").join("") + "</div></div>"
+          : note("warn", "Make a class first (Classes and sets → New class).");
+      });
+      else if (act === "delset") twice(b, "Yes, delete the set", () => api("/api/sets/" + E.id + "/delete", {}).then((r) => {
+        if (failed(r)) return;
+        flash("ok", "✓ The set was deleted."); location.hash = "";
+      }));
+    };
+    $("#assign-out").addEventListener("click", (e) => {
+      const c = e.target.closest("[data-cls]");
+      if (!c) return;
+      S.hwOpen = { set_id: E.id }; S.tab = "homework";
+      location.hash = "#class/" + c.dataset.cls + "/homework";
+    });
+  }
+
+  /* A set that is one text with gaps (Use of English Parts 1–3). The teacher writes the answers in the text in square
+     brackets; the text is kept with [1] … [n] and the gaps apart, as the site's own cloze sets are. */
+  const TEXT_TYPES = {
+    "open-cloze": { name: "Open cloze: students write one word in each gap", help: "Put each answer in square brackets: She has lived here [since] 2015. Several right answers: [Although / Though] it rained…" },
+    "mc-cloze": { name: "Multiple-choice cloze: students choose A, B, C or D", help: "Put 2 to 4 options in square brackets, the right one first: It was a [huge / large / big / great] success. Students see them in another order." },
+    "word-form": { name: "Word formation: students change the word in capitals", help: "Put the word to change, a colon, then the answer: The [CREATE: creation] of the park took ten years. Several right answers: [ACCEPT: acceptable / accepted]." },
+  };
+  const codeSum = (t) => { let h = 0; for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) % 9973; return h; };
+  function parseText(type, src, expl) {
+    const gaps = {}, errors = [];
+    let n = 0;
+    const text = src.replace(/\[([^\[\]\n]*)\]/g, (m, c) => {
+      n++;
+      const parts = (x) => x.split("/").map((y) => y.trim()).filter(Boolean);
+      const g = {};
+      if (type === "word-form") {
+        const k = c.indexOf(":");
+        g.stem = k > 0 ? c.slice(0, k).trim().toUpperCase() : "";
+        g.answers = k > 0 ? parts(c.slice(k + 1)) : [];
+        if (!g.stem || !g.answers.length) errors.push("Gap " + n + ": write the word in capitals, a colon and the answer, like [CREATE: creation].");
+      } else if (type === "mc-cloze") {
+        const o = parts(c);
+        if (o.length < 2 || o.length > 4) errors.push("Gap " + n + ": write 2 to 4 options, the right one first.");
+        const pos = codeSum(c) % Math.max(1, o.length);
+        const others = o.slice(1);
+        g.options = others.slice(0, pos).concat([o[0]], others.slice(pos));
+        g.answer = pos;
+      } else {
+        g.answers = parts(c);
+        if (!g.answers.length) errors.push("Gap " + n + ": the brackets are empty.");
+      }
+      if (expl[n - 1]) g.explain = expl[n - 1];
+      gaps[n] = g;
+      return "[" + n + "]";
+    });
+    if (!n) errors.push("Put at least one answer in square brackets.");
+    if (n > 60) errors.push("A text can have up to 60 gaps.");
+    if (/[\[\]]/.test(text.replace(/\[\d+\]/g, ""))) errors.push("A square bracket isn’t closed (or one is inside another).");
+    return { text, gaps, n, errors };
+  }
+  function unparseText(T) {
+    return T.text.replace(/\[(\d+)\]/g, (m, d) => {
+      const g = T.gaps[d];
+      if (!g) return "";
+      if (T.type === "word-form") return "[" + g.stem + ": " + g.answers.join(" / ") + "]";
+      if (T.type === "mc-cloze") return "[" + [g.options[g.answer]].concat(g.options.filter((o, i) => i !== g.answer)).join(" / ") + "]";
+      return "[" + g.answers.join(" / ") + "]";
+    });
+  }
+  function textEditor(host) {
+    const T0 = E.items[0] && E.items[0].kind === "text" ? E.items[0] : null;
+    let type = T0 ? T0.type : "open-cloze";
+    const expl = T0 ? Object.keys(T0.gaps).sort((a, b) => a - b).map((k) => T0.gaps[k].explain || "") : [];
+    host.innerHTML = '<div class="card teach-card"><h3>The text</h3>' +
+      '<label class="field-label" for="tx-type">Type</label><select id="tx-type">' + Object.entries(TEXT_TYPES).map(([k, v]) => '<option value="' + k + '"' + (k === type ? " selected" : "") + ">" + esc(v.name) + "</option>").join("") + "</select>" +
+      '<label class="field-label" for="tx-title">Title of the text (optional)</label><input class="text-in" id="tx-title" maxlength="120" value="' + esc(T0 ? T0.title : "") + '">' +
+      '<label class="field-label" for="tx-text">Text</label><p class="small-note" id="tx-help"></p>' +
+      '<textarea class="text-in tx-text" id="tx-text" rows="12" maxlength="9000">' + esc(T0 ? unparseText(T0) : "") + "</textarea>" +
+      '<p class="move-msg" id="tx-msg" aria-live="polite"></p>' +
+      '<details class="tx-expl"><summary>Explanations for each gap (optional)</summary><ol id="tx-gaps"></ol></details></div>';
+    const help = () => { $("#tx-help").textContent = TEXT_TYPES[type].help; };
+    const run = (save, keepList) => {
+      const r = parseText(type, $("#tx-text").value, expl);
+      const msg = $("#tx-msg");
+      msg.className = "move-msg " + (r.errors.length ? "bad" : "ok");
+      msg.textContent = r.errors.length ? r.errors[0] : "✓ " + r.n + " gap" + (r.n > 1 ? "s" : "");
+      if (!keepList) $("#tx-gaps").innerHTML = Object.keys(r.gaps).map((k) => {
+        const g = r.gaps[k];
+        const ans = type === "mc-cloze" ? g.options[g.answer] : (type === "word-form" ? g.stem + " → " : "") + g.answers.join(" / ");
+        return '<li><span class="tx-ans">' + esc(ans || "?") + '</span><input class="text-in" data-gap="' + (k - 1) + '" maxlength="400" placeholder="Why this answer?" value="' + esc(expl[k - 1] || "") + '"></li>';
+      }).join("");
+      if (!save) return;
+      if (r.errors.length) { clearTimeout(saveTimer); setStatus("Not saved yet: " + r.errors[0], "bad"); return; }
+      E.items = [{ kind: "text", type, title: $("#tx-title").value.trim(), text: r.text, gaps: r.gaps }];
+      saveSet();
+    };
+    help(); run(false);
+    $("#tx-type").addEventListener("change", (e) => { type = e.target.value; help(); run(true); });
+    $("#tx-title").addEventListener("input", () => run(true));
+    $("#tx-text").addEventListener("input", () => run(true));
+    $("#tx-gaps").addEventListener("input", (e) => { const x = e.target.closest("[data-gap]"); if (!x) return; expl[+x.dataset.gap] = x.value.trim(); run(true, true); });
+  }
+
+  function questionForm(host, it, index) {
+    const k = it.kind;
+    $$(".q-form").forEach((f) => f.remove());
+    const opts = (it.options || []).concat(["", "", "", ""]).slice(0, Math.max(4, (it.options || []).length));
+    const f = document.createElement("form");
+    f.className = "card teach-card q-form";
+    f.innerHTML = "<h3>" + (index < 0 ? "New question: " : "Edit: ") + KIND[k].toLowerCase() + "</h3>" +
+      (k === "kwt" ?
+        '<label class="field-label">First sentence</label><input class="text-in" name="first" maxlength="300" value="' + esc(it.first || "") + '" placeholder="I started learning English two years ago.">' +
+        '<label class="field-label">Key word</label><input class="text-in" name="key" maxlength="30" value="' + esc(it.key || "") + '" placeholder="BEEN">' +
+        '<label class="field-label">Second sentence: before the gap</label><input class="text-in" name="before" maxlength="200" value="' + esc(it.before || "") + '" placeholder="I">' +
+        '<label class="field-label">Second sentence: after the gap</label><input class="text-in" name="after" maxlength="200" value="' + esc(it.after || "") + '" placeholder="English for two years.">'
+      : '<label class="field-label">Sentence, with ___ (three underscores) where the gap is</label><input class="text-in" name="s" maxlength="400" value="' + esc(it.s || "") + '" placeholder="I’d like ___ apple, please.">') +
+      (k === "mc" ? '<fieldset class="mc-opts"><legend class="field-label">Options: tick the right one</legend>' + opts.map((o, i) =>
+          '<label class="mc-opt"><input type="radio" name="right" value="' + i + '"' + (i === (it.answer || 0) ? " checked" : "") + ' aria-label="Option ' + (i + 1) + ' is right">' +
+          '<input class="text-in" name="opt" maxlength="150" value="' + esc(o) + '" placeholder="Option ' + (i + 1) + '"></label>').join("") + "</fieldset>"
+        : '<label class="field-label">Right answers, one per line (all are accepted)</label><textarea class="text-in" name="answers" rows="2" maxlength="1500">' + esc((it.answers || []).join("\n")) + "</textarea>") +
+      '<label class="field-label">Explanation (shown after checking; optional)</label><textarea class="text-in" name="explain" rows="2" maxlength="600">' + esc(it.explain || "") + "</textarea>" +
+      '<p class="move-msg bad q-msg"></p><div class="move-actions"><button type="submit">' + (index < 0 ? "Add the question" : "Save") + '</button><button type="button" class="secondary" data-cancel>Cancel</button></div>';
+    host.appendChild(f);
+    f.querySelector("input, textarea").focus();
+    f.querySelector("[data-cancel]").addEventListener("click", () => f.remove());
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = (n) => (f.elements[n] ? f.elements[n].value.trim() : "");
+      const msg = f.querySelector(".q-msg");
+      const out = { kind: k };
+      if (it.src) out.src = it.src;
+      if (k === "kwt") {
+        Object.assign(out, { first: v("first"), key: v("key").toUpperCase(), before: v("before"), after: v("after"), answers: lines(v("answers")) });
+        if (!out.first || !out.key) { msg.textContent = "Write the first sentence and the key word."; return; }
+      } else {
+        out.s = v("s");
+        if (out.s.split(/_{3,}/).length !== 2) { msg.textContent = "Put exactly one gap in the sentence: three underscores, ___"; return; }
+        if (k === "mc") {
+          const all = $$('input[name=opt]', f).map((x) => x.value.trim()), right = +(f.querySelector("input[name=right]:checked") || { value: 0 }).value;
+          if (!all[right]) { msg.textContent = "The option you ticked as right is empty."; return; }
+          const kept = all.map((o, i) => [o, i]).filter(([o]) => o);
+          if (kept.length < 2) { msg.textContent = "Write at least two options."; return; }
+          out.options = kept.map(([o]) => o); out.answer = kept.findIndex(([, i]) => i === right);
+        } else out.answers = lines(v("answers"));
+      }
+      if (k !== "mc" && !out.answers.length) { msg.textContent = "Write at least one right answer."; return; }
+      const ex = v("explain");
+      if (ex) out.explain = ex;
+      if (index < 0) E.items.push(out); else E.items[index] = out;
+      saveSet(true); drawSet();
+      if (index < 0) toast("✓ Question added");
+    });
+  }
+
+  function uploadImage(fileObj) {
+    setStatus("Making the picture smaller…");
+    const fail = (t) => setStatus(t, "bad");
+    const img = new Image();
+    const url = URL.createObjectURL(fileObj);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const encode = (max, q) => new Promise((ok) => {
+        const sc = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(img.naturalWidth * sc)); c.height = Math.max(1, Math.round(img.naturalHeight * sc));
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);   // a re-drawn copy: no camera data (location) goes with it
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob((b) => (b && b.type === "image/webp" ? ok(b) : c.toBlob(ok, "image/jpeg", q)), "image/webp", q);
+      });
+      (async () => {
+        let b = null;
+        for (const [m, q] of [[1600, 0.82], [1280, 0.75], [1024, 0.7], [800, 0.65]]) { b = await encode(m, q); if (b && b.size <= MAX_UP) break; }
+        if (!b || b.size > MAX_UP) { fail("That picture is too big, even made smaller. Try another one."); return; }
+        setStatus("Uploading the picture…");
+        const r = await fetch("/api/media", { method: "POST", credentials: "same-origin", headers: { "content-type": b.type }, body: b });
+        const d = await r.json().catch(() => ({}));
+        if (!d.id) { fail(d.error === "too_many" ? "You have too many pictures: delete some sets first." : "The picture couldn’t be uploaded."); return; }
+        E.image = d.id;
+        saveSet(true); drawSet();
+      })().catch(() => fail("The picture couldn’t be uploaded. Check your connection."));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); fail("That file isn’t a picture this browser can open."); };
+    img.src = url;
+  }
+
+  /* Copying questions from the site's exercises: search every level (search-index.js), or browse a level's pages. */
+  let searchIdx = null;
+  const dataCache = {};
+  function loadIndex() {
+    if (searchIdx) return Promise.resolve(searchIdx);
+    return new Promise((ok, no) => {
+      const sc = document.createElement("script");
+      sc.src = "../search-index.js?v=" + (window.FP_SEARCH_V || 1);
+      sc.onload = () => { searchIdx = window.SEARCH_INDEX || []; ok(searchIdx); };
+      sc.onerror = no;
+      document.head.appendChild(sc);
+    });
+  }
+  function loadData(path) {
+    if (dataCache[path]) return dataCache[path];
+    dataCache[path] = fetch(path, { cache: "force-cache" }).then((r) => r.text()).then((src) => {
+      const w = {};
+      new Function("window", src)(w);    // the site's own data file: window.SETS = [...]
+      return w.SETS || [];
+    });
+    return dataCache[path];
+  }
+  /* A question of a site set, in the shape a teacher's set keeps. */
+  function copyItem(EX, i, e, set) {
+    const it = EX.items[i];
+    const src = { page: e.f, set, label: e.l + " · " + e.t + " · Set " + set };
+    if (EX.type === "kwt") return { kind: "kwt", first: it.first, key: it.key, before: it.before || "", after: it.after || "", answers: it.answers.slice(0, 12), explain: it.explain || "", src };
+    if (it.options) return { kind: "mc", s: it.s, options: it.options.slice(0, 6), answer: it.answer, explain: it.explain || "", src };
+    return { kind: "gap", s: it.s, answers: (it.answers || []).slice(0, 12), explain: it.explain || "", src };
+  }
+  const fold = (t) => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’‘]/g, "'");
+  function sitePicker(host) {
+    host.innerHTML = '<p class="small-note">Loading the exercises…</p>';
+    Promise.all([loadIndex(), loadCatalogue()]).then(([idx, cat]) => {
+      const byPage = {};
+      cat.forEach((e) => { byPage[e.f] = e; });
+      const levels = ["", "A1", "A2", "B1", "B2", "C1", "C2"];
+      host.innerHTML = '<div class="card teach-card site-pick"><h3>Copy questions from the site</h3>' +
+        '<div class="teach-row"><input class="text-in" type="search" id="sp-q" placeholder="Search every level: a topic, a word or a phrase" aria-label="Search the exercises">' +
+        '<select id="sp-level" aria-label="Level">' + levels.map((l) => '<option value="' + l + '">' + (l || "All levels") + "</option>").join("") + "</select></div>" +
+        '<p class="small-note">Or browse: <select id="sp-page" aria-label="Page"><option value="">Choose a grammar, vocabulary or key word page…</option></select></p>' +
+        '<div id="sp-out" class="sp-out"></div><div class="move-actions"><button type="button" class="secondary small" data-close>Close</button></div></div>';
+      const pages = cat.filter((e) => e.y === "sentences" || e.y === "kwt");
+      const fillPages = () => {
+        const l = $("#sp-level").value;
+        $("#sp-page").innerHTML = '<option value="">Choose a grammar, vocabulary or key word page…</option>' +
+          pages.filter((e) => !l || e.l === l).map((e) => '<option value="' + esc(e.f) + '">' + esc(e.l + " · " + e.k.replace(/^Reading and Use of English, /, "") + " · " + e.t) + "</option>").join("");
+      };
+      fillPages();
+      const out = $("#sp-out");
+      const row = (e, set, i, text, already) => '<li><span class="sp-s">' + text + '</span><span class="ct-meta">' + esc(e.l + " · " + e.t + " · Set " + set) + "</span>" +
+        '<button type="button" class="secondary small" data-add="' + esc(e.f + "|" + set + "|" + i) + '"' + (already ? " disabled" : "") + ">" + (already ? "Added" : "Add") + "</button></li>";
+      const has = () => false;
+      const fill = (raw) => { const a = raw.indexOf("|"), b = raw.indexOf("|", a + 1); return esc(raw.slice(0, a)) + '<span class="fill">' + esc(raw.slice(a + 1, b)) + "</span>" + esc(raw.slice(b + 1)); };
+      const runSearch = () => {
+        const q = fold($("#sp-q").value.trim()), l = $("#sp-level").value;
+        if (q.length < 2) { out.innerHTML = ""; return; }
+        const words = q.split(/\s+/);
+        const hits = [];
+        for (const p of idx) {
+          const e = byPage["/" + p.f];
+          if (!e || (e.y !== "sentences" && e.y !== "kwt") || (l && e.l !== l)) continue;     // whole texts can't be copied question by question
+          const topic = fold(p.t + " " + p.p + " " + (p.d || ""));
+          p.s.forEach((S, si) => {
+            const about = topic + " " + fold(S[0]);      // the page's topic and the set's title count too ("present perfect")
+            S[1].forEach((raw, i) => {
+              if (hits.length >= 80) return;
+              const t = fold(raw.replace(/\|/g, "")) + " " + about;
+              if (words.every((w) => t.includes(w))) hits.push(row(e, si + 1, i, fill(raw), has(e.f, si + 1, i)));
+            });
+          });
+        }
+        out.innerHTML = hits.length ? '<ul class="sp-list">' + hits.join("") + "</ul>" + (hits.length >= 80 ? '<p class="small-note">Showing the first 80: add a word to narrow it down.</p>' : "")
+          : '<p class="small-note">Nothing found. Try one or two words.</p>';
+      };
+      let t = 0;
+      $("#sp-q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(runSearch, 200); });
+      $("#sp-level").addEventListener("change", () => { fillPages(); runSearch(); });
+      $("#sp-page").addEventListener("change", () => {
+        const e = byPage[$("#sp-page").value];
+        if (!e) return;
+        out.innerHTML = '<p class="small-note">Loading…</p>';
+        loadData(e.d).then((SETS) => {
+          out.innerHTML = SETS.map((EX, si) => (EX.items || []).length ? '<h4 class="sp-set">Set ' + (si + 1) + (EX.textTitle ? ": " + esc(EX.textTitle) : "") + "</h4><ul class=\"sp-list\">" +
+            EX.items.map((it, i) => row(e, si + 1, i, EX.type === "kwt" ? esc(it.first) + " <b>[" + esc(it.key) + "]</b>" : esc(it.s).replace(/_{3,}/, '<span class="fill">' + esc(it.options ? it.options[it.answer] : (it.answers || [""])[0]) + "</span>"), has(e.f, si + 1, i))).join("") + "</ul>" : "").join("");
+        }, () => { out.innerHTML = note("bad", "That page couldn’t be loaded."); });
+      });
+      host.onclick = (ev) => {
+        if (ev.target.closest("[data-close]")) { drawSet(); return; }
+        const a = ev.target.closest("[data-add]");
+        if (!a) return;
+        const [f, set, i] = a.dataset.add.split("|"), e = byPage[f];
+        if (E.items.length >= 60) { toast("A set can have up to 60 questions.", "toast-warn"); return; }
+        a.disabled = true;
+        loadData(e.d).then((SETS) => {
+          const it = copyItem(SETS[+set - 1], +i, e, +set);
+          E.items.push(it);
+          a.textContent = "Added";
+          saveSet(true);
+          const h = $(".q-count"); if (h) h.textContent = E.items.length;
+          toast("✓ Added (" + E.items.length + " questions)");
+        }, () => { a.disabled = false; toast("That question couldn’t be copied.", "toast-warn"); });
+      };
+    }, () => { host.innerHTML = note("bad", "The exercises couldn’t be loaded. Please reload the page."); });
   }
 
   /* ---------- start ---------- */

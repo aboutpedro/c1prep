@@ -1148,7 +1148,7 @@
     root.appendChild(bar);
     /* Homework whose answers the teacher keeps hidden (log.js, teacher area): no "Show answers", and checking shows the
        score and which answers are wrong, but not the right answers or the explanations. */
-    if (window.c1KeyHidden && window.c1KeyHidden(location.pathname, setIndex + 1)) {
+    if (window.c1KeyHidden && window.c1KeyHidden(window.c1Page || location.pathname, setIndex + 1)) {
       root.classList.add("no-key");
       bShow.hidden = true;
       if (!document.getElementById("no-key-style")) {
@@ -1160,10 +1160,33 @@
       onShow.push(() => root.querySelectorAll("label.ok").forEach((l) => { if (!l.querySelector("input:checked")) l.classList.remove("ok"); }));
       root.appendChild(el("p", { class: "small-note no-key-note" }, "This set is homework: your teacher will show the answers later."));
     }
-    if (window.c1Report) {   // log.js: anyone can report a mistake in this set
+    if (window.c1Report && !opt.noReport) {   // log.js: anyone can report a mistake in this set (not in a teacher's own set)
       const rep = el("p", { class: "report-line" }, 'Something wrong in this set? <button type="button" class="linkish">Report a problem</button>');
       rep.querySelector("button").addEventListener("click", () => window.c1Report({ set: setIndex + 1, title: opt.logTitle || EX.textTitle || "", part: opt.logPart || "" }));
       root.appendChild(rep);
+    }
+    /* Print this set (for a lesson without screens): the questions as they are now, and an answer key on a page of its own,
+       unless this set is homework whose answers the teacher keeps for later. */
+    if (!opt.embedded && typeof window.print === "function") {
+      const line = root.querySelector(".report-line") || root.appendChild(el("p", { class: "report-line" }, ""));
+      if (line.textContent) line.appendChild(document.createTextNode(" · "));
+      const pr = el("button", { type: "button", class: "linkish print-btn" }, "Print this set");
+      line.appendChild(pr);
+      pr.addEventListener("click", () => {
+        const key = el("div", { class: "print-key" });
+        if (!root.classList.contains("no-key")) {
+          key.appendChild(el("h3", {}, "Answer key" + (opt.logTitle ? " · " + esc(opt.logTitle) : "")));
+          const ol = el("ul", { class: "print-key-list" });
+          items.forEach((it) => { const inf = it.info(); const li = document.createElement("li"); li.textContent = inf.n + ". " + inf.correct; ol.appendChild(li); });
+          key.appendChild(ol);
+          key.appendChild(el("p", { class: "small-note" }, "Where a gap has more than one right answer, the key gives one of them."));
+        }
+        root.appendChild(key);
+        const done = () => { key.remove(); window.removeEventListener("afterprint", done); };
+        window.addEventListener("afterprint", done);
+        window.print();
+        setTimeout(done, 60000);
+      });
     }
 
     const pageKey = opt.pageKey || "";

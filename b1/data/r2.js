@@ -133,5 +133,390 @@ window.SETS = [
     { q: "Zoe would like to learn how to grow her own vegetables, but she lives in a flat with no garden.",
       answer: "C", explain: "Vegetable plots for people without gardens, with advice for beginners." }
   ]
+},
+/* ---------------- Set 6 ---------------- */
+{
+ "type": "matching",
+ "startAt": 6,
+ "allowUnused": true,
+ "textTitle": "Films",
+ "intro": "The people in questions 6–10 all want to see a film. There are eight film reviews from a local magazine. Decide which film would be the most suitable for each person.",
+ "sections": [
+  {
+   "label": "A",
+   "title": "The Last Lighthouse",
+   "text": "A slow, beautiful drama about an old man who lives alone on an island. There's little action, but the photography of the sea is amazing. In English with subtitles."
+  },
+  {
+   "label": "B",
+   "title": "Speed Zone 3",
+   "text": "The third film in the popular car-racing series. Non-stop action and great special effects, but the story is weak. Not suitable for under-15s."
+  },
+  {
+   "label": "C",
+   "title": "Professor Paws",
+   "text": "A funny animated film about a cat who runs a school. Children will love the jokes, and there are clever ones for adults too. 85 minutes."
+  },
+  {
+   "label": "D",
+   "title": "The Silent Witness",
+   "text": "A clever crime story set in 1950s London. You won't guess who did it until the very last minute. Showing only at the late-night screening, 10.30 pm."
+  },
+  {
+   "label": "E",
+   "title": "Wild Africa",
+   "text": "A documentary that follows a family of lions for a whole year. Fascinating for anyone interested in nature. Narrated by a famous scientist. Suitable for all ages."
+  },
+  {
+   "label": "F",
+   "title": "Summer in Rome",
+   "text": "A romantic comedy about two strangers who meet on holiday. Light and enjoyable, with a great soundtrack. Perfect for an evening out with friends."
+  },
+  {
+   "label": "G",
+   "title": "Mountain Rescue",
+   "text": "Based on a true story, this exciting film follows a team rescuing climbers in a snowstorm. Some scenes may be too frightening for young children."
+  },
+  {
+   "label": "H",
+   "title": "The Inventor",
+   "text": "The life story of a woman who changed the world of science. Well acted, but at three hours long, you'll need to be patient!"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Paul and his eight-year-old twins want to see something they will all find funny on Saturday afternoon.",
+   "answer": "C",
+   "explain": "An animated comedy with jokes for children and adults. F is a romantic comedy for an evening out; E isn't funny."
+  },
+  {
+   "q": "Rachel loves mystery stories and enjoys trying to work out the ending. She works late and can only go to the cinema after ten.",
+   "answer": "D",
+   "explain": "A crime story where 'you won't guess who did it', shown at 10.30 pm."
+  },
+  {
+   "q": "Omar is fourteen. He loves exciting films about real events, but he doesn't like films about cars.",
+   "answer": "G",
+   "explain": "Exciting and based on a true story. B is about car racing and is not for under-15s."
+  },
+  {
+   "q": "Lucy wants to learn something about animals and is taking her younger brother, who is six.",
+   "answer": "E",
+   "explain": "A nature documentary about lions, suitable for all ages. G may be too frightening for young children."
+  },
+  {
+   "q": "Tom enjoys films that make him think. He doesn't mind if not much happens, but he can't sit through very long films.",
+   "answer": "A",
+   "explain": "A slow drama with little action. H is also serious, but it is three hours long."
+  }
+ ]
+},
+/* ---------------- Set 7 ---------------- */
+{
+ "type": "matching",
+ "startAt": 6,
+ "allowUnused": true,
+ "textTitle": "Places to stay",
+ "intro": "The people in questions 6–10 are all looking for somewhere to stay. There are eight descriptions of places on a travel website. Decide which place would be the most suitable for each person.",
+ "sections": [
+  {
+   "label": "A",
+   "title": "Harbour View Hotel",
+   "text": "A modern hotel by the sea, with a pool and a gym. All rooms have sea views. Breakfast included. Pets not allowed."
+  },
+  {
+   "label": "B",
+   "title": "Pine Forest Cabins",
+   "text": "Simple wooden cabins in the middle of a forest, 20 km from the nearest town. Perfect for walkers. No Wi-Fi – this is a place to switch off. Dogs welcome."
+  },
+  {
+   "label": "C",
+   "title": "The City Hostel",
+   "text": "Cheap dormitory beds in the city centre, close to bars, museums and the train station. Shared kitchen. Popular with young travellers."
+  },
+  {
+   "label": "D",
+   "title": "Old Mill Farm",
+   "text": "A working farm where children can help feed the animals every morning. Family rooms available. Home-cooked dinners using the farm's own food."
+  },
+  {
+   "label": "E",
+   "title": "Business Point Hotel",
+   "text": "Next to the airport, with fast Wi-Fi in every room, meeting rooms and a 24-hour restaurant. Free bus to the city centre every half hour."
+  },
+  {
+   "label": "F",
+   "title": "Lakeside Camping",
+   "text": "Space for tents and campervans next to a beautiful lake. Boats for hire. Shop and showers on site. Open April to October only."
+  },
+  {
+   "label": "G",
+   "title": "The Castle Hotel",
+   "text": "Stay in a real castle! Elegant rooms, a famous restaurant and beautiful gardens. Very popular for weddings – book well in advance."
+  },
+  {
+   "label": "H",
+   "title": "Sunny Studio",
+   "text": "A small, quiet flat with its own kitchen, in a peaceful village. A ten-minute walk to the beach. Minimum stay: one week."
+  }
+ ],
+ "questions": [
+  {
+   "q": "Ingrid and her husband want a few days' walking holiday in the countryside. They're taking their dog, and they want a break from their phones and computers.",
+   "answer": "B",
+   "explain": "Cabins in a forest, perfect for walkers, no Wi-Fi, dogs welcome. A has no pets allowed."
+  },
+  {
+   "q": "Dev is travelling alone around Europe on a small budget. He wants to meet other young people and see the sights.",
+   "answer": "C",
+   "explain": "Cheap beds in the city centre, popular with young travellers."
+  },
+  {
+   "q": "The Clarks want a weekend away with their two young children. They'd like the children to do something different from city life.",
+   "answer": "D",
+   "explain": "Children can help feed the animals on the farm; family rooms."
+  },
+  {
+   "q": "Rosa is flying to a conference and has an early flight home the next morning. She needs to do some work in the evening.",
+   "answer": "E",
+   "explain": "Next to the airport, with fast Wi-Fi and a restaurant open all the time."
+  },
+  {
+   "q": "Leo and Sam want to spend two weeks by the sea, cooking their own meals and relaxing somewhere calm.",
+   "answer": "H",
+   "explain": "A quiet flat with a kitchen, near the beach; minimum stay one week, so two weeks is fine."
+  }
+ ]
+},
+/* ---------------- Set 8 ---------------- */
+{
+ "type": "matching",
+ "startAt": 6,
+ "allowUnused": true,
+ "textTitle": "Apps",
+ "intro": "The people in questions 6–10 all want to download an app. There are eight descriptions of apps. Decide which app would be the most suitable for each person.",
+ "sections": [
+  {
+   "label": "A",
+   "title": "WordPlay",
+   "text": "Learn a new language with short games every day. Choose from 20 languages. The app reminds you to practise and shows your progress."
+  },
+  {
+   "label": "B",
+   "title": "Budget Buddy",
+   "text": "Keep track of everything you spend. The app sorts your spending into groups, such as food and travel, and warns you when you're spending too much."
+  },
+  {
+   "label": "C",
+   "title": "Fit in 15",
+   "text": "Fifteen-minute workouts you can do at home without any equipment. A video coach shows you each exercise."
+  },
+  {
+   "label": "D",
+   "title": "Green Thumb",
+   "text": "Take a photo of any plant and the app tells you its name and how to look after it. It also reminds you when to water your plants."
+  },
+  {
+   "label": "E",
+   "title": "Night Sky",
+   "text": "Point your phone at the sky to find out the names of stars and planets. Works even without an internet connection."
+  },
+  {
+   "label": "F",
+   "title": "Recipe Box",
+   "text": "Thousands of recipes, which you can search by the ingredients you already have in your fridge. Includes shopping lists."
+  },
+  {
+   "label": "G",
+   "title": "Trail Finder",
+   "text": "Maps of walking routes in the countryside, with information on how difficult they are. Download the maps before you go."
+  },
+  {
+   "label": "H",
+   "title": "Study Timer",
+   "text": "Helps you concentrate by blocking games and social media while you study. Take a short break every 25 minutes."
+  }
+ ],
+ "questions": [
+  {
+   "q": "Nadia wants to save money for a holiday, but she never knows where all her money goes.",
+   "answer": "B",
+   "explain": "The app tracks spending, sorts it into groups and warns when you spend too much."
+  },
+  {
+   "q": "Pete has just moved to a flat with a balcony and has bought some plants, but he doesn't know anything about them.",
+   "answer": "D",
+   "explain": "It identifies plants and explains how to look after them."
+  },
+  {
+   "q": "Maria has exams soon, but she keeps looking at her phone instead of revising.",
+   "answer": "H",
+   "explain": "It blocks games and social media while you study."
+  },
+  {
+   "q": "Jamal wants to get fit, but he doesn't have time to go to a gym and doesn't want to buy equipment.",
+   "answer": "C",
+   "explain": "Short home workouts without equipment."
+  },
+  {
+   "q": "Chen often goes camping in the mountains, where there's no phone signal, and he's interested in astronomy.",
+   "answer": "E",
+   "explain": "It names stars and planets and works without an internet connection. G is about walking routes."
+  }
+ ]
+},
+/* ---------------- Set 9 ---------------- */
+{
+ "type": "matching",
+ "startAt": 6,
+ "allowUnused": true,
+ "textTitle": "Volunteering",
+ "intro": "The people in questions 6–10 all want to do some volunteering. There are eight adverts from a volunteering website. Decide which would be the most suitable for each person.",
+ "sections": [
+  {
+   "label": "A",
+   "title": "Beach Clean-Up",
+   "text": "Join us on the first Sunday of every month to collect rubbish from the beach. Gloves and bags provided. Families welcome."
+  },
+  {
+   "label": "B",
+   "title": "Reading Buddies",
+   "text": "Help primary school children improve their reading. One hour a week, during school hours. Training given."
+  },
+  {
+   "label": "C",
+   "title": "Food Bank",
+   "text": "Sort and pack food for families in need. Evening and weekend shifts available. Must be able to lift heavy boxes."
+  },
+  {
+   "label": "D",
+   "title": "Hospital Radio",
+   "text": "Present music programmes for patients at the local hospital. Evening shifts. Experience in radio is useful but not essential."
+  },
+  {
+   "label": "E",
+   "title": "Tech Help Café",
+   "text": "Help older people use their phones and computers. Every Tuesday morning at the library. You need to be patient!"
+  },
+  {
+   "label": "F",
+   "title": "Wildlife Park",
+   "text": "Help look after injured birds and animals. Weekday shifts only. Volunteers must be 18 or over."
+  },
+  {
+   "label": "G",
+   "title": "Charity Shop",
+   "text": "Serve customers and sort donated clothes and books. Flexible hours, Monday to Saturday. Great for learning shop skills."
+  },
+  {
+   "label": "H",
+   "title": "Tree Planting",
+   "text": "Help us plant 10,000 trees this winter. Outdoor work in all weathers. Groups of friends and colleagues welcome."
+  }
+ ],
+ "questions": [
+  {
+   "q": "Gemma, 17, loves music and would like to talk to an audience one day. She's at school until four every day.",
+   "answer": "D",
+   "explain": "Presenting music programmes on hospital radio, in the evenings; experience not essential."
+  },
+  {
+   "q": "Mr and Mrs Kaplan want to do something for the environment with their two children once a month.",
+   "answer": "A",
+   "explain": "A monthly beach clean-up where families are welcome. H is in winter only and every weather."
+  },
+  {
+   "q": "Raj is good with technology and is free on weekday mornings. He'd like to help older people.",
+   "answer": "E",
+   "explain": "Helping older people with phones and computers on Tuesday mornings."
+  },
+  {
+   "q": "Lisa wants to work with customers to get experience for a job in retail, but she can only volunteer at different times each week.",
+   "answer": "G",
+   "explain": "Serving customers in a shop, with flexible hours."
+  },
+  {
+   "q": "Ahmed, 25, is a strong, fit man who works during the day. He wants to help people who don't have enough to eat.",
+   "answer": "C",
+   "explain": "Packing food for families in need; evening and weekend shifts; lifting heavy boxes."
+  }
+ ]
+},
+/* ---------------- Set 10 ---------------- */
+{
+ "type": "matching",
+ "startAt": 6,
+ "allowUnused": true,
+ "textTitle": "Sports clubs",
+ "intro": "The people in questions 6–10 all want to join a sports club. There are eight adverts from a sports centre website. Decide which club would be the most suitable for each person.",
+ "sections": [
+  {
+   "label": "A",
+   "title": "Tennis for Beginners",
+   "text": "Learn tennis from scratch in small groups. Rackets provided. Tuesday and Thursday evenings, 6–7 pm."
+  },
+  {
+   "label": "B",
+   "title": "Masters Swimming",
+   "text": "Training sessions for experienced swimmers aged 25 and over. Early mornings, 6–7 am. Some members take part in competitions."
+  },
+  {
+   "label": "C",
+   "title": "Climbing Wall",
+   "text": "Indoor climbing for all levels, with instructors. Open every day until 10 pm. Equipment can be hired."
+  },
+  {
+   "label": "D",
+   "title": "Walking Football",
+   "text": "A gentle version of football – no running allowed! Ideal for older players or anyone coming back after an injury."
+  },
+  {
+   "label": "E",
+   "title": "Junior Athletics",
+   "text": "Running, jumping and throwing for children aged 8–14. Saturday mornings. Parents can watch from the stands."
+  },
+  {
+   "label": "F",
+   "title": "Women's Rugby",
+   "text": "A friendly team that welcomes new players, whatever their experience. Matches on Sundays. We'll teach you the rules!"
+  },
+  {
+   "label": "G",
+   "title": "Table Tennis Club",
+   "text": "Casual games every Friday night. Bring a friend or meet new people. Tables free for members at weekends."
+  },
+  {
+   "label": "H",
+   "title": "Kayaking",
+   "text": "Paddle on the river with a qualified guide. Weekend trips. You must be able to swim 50 metres."
+  }
+ ],
+ "questions": [
+  {
+   "q": "Rob, 68, played football for years, but his knees are not as good as they were. He'd still like to play with a team.",
+   "answer": "D",
+   "explain": "Walking football: gentle, no running, ideal for older players."
+  },
+  {
+   "q": "Kate, 30, swam for her university and wants to start training seriously again before work.",
+   "answer": "B",
+   "explain": "Training for experienced swimmers aged 25 and over, at 6 am, before work."
+  },
+  {
+   "q": "Lily, 11, is very energetic and wants to try different sports at the weekend.",
+   "answer": "E",
+   "explain": "Athletics (running, jumping and throwing) for 8–14-year-olds on Saturdays."
+  },
+  {
+   "q": "Megan has never played a team sport, but she'd like to join a friendly team and play matches at the weekend.",
+   "answer": "F",
+   "explain": "A friendly team that welcomes new players, teaches the rules and plays on Sundays."
+  },
+  {
+   "q": "Sergio wants to try a new sport he can do on his own when he finishes work, which is often late.",
+   "answer": "C",
+   "explain": "Climbing for all levels, with instructors, open every day until 10 pm. A and G are at fixed times."
+  }
+ ]
 }
 ];

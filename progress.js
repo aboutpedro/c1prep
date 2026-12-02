@@ -1,7 +1,9 @@
 /* C1 Prep: saved progress, kept in this browser only (localStorage, keys starting "c1p:").
    - answers in progress for each set, so a reload or a closed tab loses nothing
    - the score of every finished set (done marks on the home page and in the set menu)
-   - whether each question was last answered right or wrong (used by "My weak spots")
+   - whether each question was last answered right or wrong (used by "My weak spots"), and when it is due for review:
+     a question answered wrong comes back after 1 day, then 3, 7, 16 and 35 days each time it is answered right
+     (a wrong answer starts it again), until it has been right five times in a row ("Daily review" in weak.js)
    Also paints the home pages: progress on the tiles and the "Continue" link. Loaded in <head>, after log.js. */
 (function () {
   "use strict";
@@ -14,6 +16,20 @@
     try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf(P + prefix) === 0) out.push(k.slice(P.length)); } } catch (e) {}
     return out;
   };
+
+  const today = () => Math.floor(Date.now() / 86400000);
+  const STEPS = [1, 3, 7, 16, 35];              // days until the next review, after 0, 1, 2… right answers in a row
+  /* One answer to a question: [times right, times wrong, last answer right?, day of the last answer, review step] */
+  function mark(a, ok) {
+    if (ok) a[0]++; else a[1]++;
+    a[2] = ok ? 1 : 0;
+    a[3] = today();
+    if (!ok) a[4] = 0;
+    else if (a[4] != null) a[4] = Math.min(a[4] + 1, STEPS.length);
+    return a;
+  }
+  /* Whole-text reading parts: their questions can't be practised one by one, so they are never "due". */
+  const WHOLE = { a2: [1, 2, 3], b1: [1, 2, 3, 4], b2: [5, 6, 7], c1: [5, 6, 7, 8], c2: [5, 6, 7] };
 
   const levelName = document.documentElement.getAttribute("data-level") || "";
   const level = (levelName.split(" ")[0] || "C1").toLowerCase();          // a2, b1, b2, c1, c2
@@ -46,8 +62,25 @@
       pg.n = n; write("r", R);
     },
 
-    /* ----- questions: { pageKey: { "set:position": [times right, times wrong, last answer right? 1 : 0] } } ----- */
+    /* ----- questions: { pageKey: { "set:position": [times right, times wrong, last answer right? 1 : 0, day, step] } } ----- */
     allHistory() { return read("h", {}); },
+    /* Questions due for review at this level: [{pageKey, set, i}], the longest overdue first. Answers saved before
+       reviews existed have no day: a question last answered wrong is due now. */
+    due() {
+      const H = read("h", {}), out = [], now = today(), whole = (WHOLE[level] || []).map((n) => level + "/reading-" + n);
+      Object.keys(H).forEach((pk) => {
+        if (pk.indexOf(level + "/") !== 0 || whole.indexOf(pk) >= 0) return;
+        Object.keys(H[pk]).forEach((k) => {
+          const a = H[pk][k];
+          if (!a[1]) return;                                        // never wrong: nothing to review
+          const step = a[4] != null ? a[4] : a[2] ? null : 0;
+          if (step == null || step >= STEPS.length) return;
+          const when = (a[3] || 0) + STEPS[step];
+          if (now >= when) out.push({ pageKey: pk, set: Number(k.split(":")[0]), i: Number(k.split(":")[1]), late: now - when });
+        });
+      });
+      return out.sort((a, b) => b.late - a.late);
+    },
 
     /* A finished set. `sig` identifies the set's answer key: if the set has been rewritten since the last attempt,
        the old answers to it are forgotten. `per` is [{i, ok}] for every question (i = its position in the set). */
@@ -59,12 +92,7 @@
       const same = !!old && old[5] === sig;
       if (old && !same) Object.keys(hp).forEach((k) => { if (k.split(":")[0] === String(set)) delete hp[k]; });
       pg.s[set] = [score, max, same ? Math.max(old[2], score) : score, same ? old[3] + 1 : 1, Date.now(), sig];
-      per.forEach((p) => {
-        const k = set + ":" + p.i, a = hp[k] || [0, 0, 0];
-        if (p.ok) a[0]++; else a[1]++;
-        a[2] = p.ok ? 1 : 0;
-        hp[k] = a;
-      });
+      per.forEach((p) => { const k = set + ":" + p.i; hp[k] = mark(hp[k] || [0, 0, 0], p.ok); });
       write("r", R); write("h", H);
     },
     /* Single questions answered again in a practice set: [{pageKey, set, i, ok}]. */
@@ -72,10 +100,8 @@
       const H = read("h", {});
       list.forEach((p) => {
         const hp = H[p.pageKey] || (H[p.pageKey] = {});
-        const k = p.set + ":" + p.i, a = hp[k] || [0, 0, 0];
-        if (p.ok) a[0]++; else a[1]++;
-        a[2] = p.ok ? 1 : 0;
-        hp[k] = a;
+        const k = p.set + ":" + p.i;
+        hp[k] = mark(hp[k] || [0, 0, 0], p.ok);
       });
       write("h", H);
     },
@@ -128,7 +154,7 @@
     const drafts = store.drafts(level + "/").filter((d) => !d.c && d.a > 0 && d.l).sort((a, b) => b.t - a.t);
     const last = store.getLast();
     if (exam && exam.end > Date.now() && document.querySelector('a.tile[href="exam.html"]')) {
-      href = "exam.html"; kind = "Exam in progress"; title = "Reading and Use of English paper";
+      href = "exam.html"; kind = "Exam in progress"; title = "Timed paper";
       sub = Math.max(1, Math.round((exam.end - Date.now()) / 60000)) + " min left";
     } else if (drafts.length) {
       const d = drafts[0];
@@ -147,16 +173,64 @@
     a.innerHTML = '<span class="c-k">' + esc(kind) + '</span><span class="c-t">' + esc(title) + "</span>" + (sub ? '<span class="c-s">' + esc(sub) + "</span>" : "");
     anchor.after(a);
   }
+  /* The study plan's week (plan.js keeps the plan in "c1p:plan:<level>"): how many of this week's tasks are done.
+     Ticks follow plan.js: a set counts when it was checked after the plan was made; timed papers in order; writing and
+     speaking tasks when the student ticked them. */
+  function paintPlan() {
+    if (!document.querySelector('a[href="plan.html"]')) return;
+    let plan = null;
+    try { plan = JSON.parse(localStorage.getItem(P + "plan:" + level)); } catch (e) {}
+    if (!plan || plan.v !== 1 || !Array.isArray(plan.w)) return;
+    const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+    const wi = Math.floor(Math.round((d0.getTime() - plan.s) / 864e5) / 7);
+    if (wi < 0 || wi >= plan.w.length) return;
+    const R = store.allResults(), papers = store.examLog().filter((x) => x.at >= plan.t).length;
+    let mocks = 0, done = 0;
+    for (let i = 0; i < wi; i++) plan.w[i].forEach((t) => { if (t[0] === "m") mocks++; });
+    const tasks = plan.w[wi];
+    tasks.forEach((t, ti) => {
+      if (t[0] === "s") { const r = (R[key(t[1])] || { s: {} }).s[t[2]]; if (r && r[4] >= plan.t) done++; }
+      else if (t[0] === "m") { if (papers > mocks++) done++; }
+      else if (plan.k && plan.k[wi + "-" + ti]) done++;
+    });
+    if (!tasks.length) return;
+    const anchor = [...document.querySelectorAll(".wrap > a.continue")].pop() || document.querySelector(".wrap > .hello") || document.querySelector(".wrap > .lead");
+    if (!anchor) return;
+    const exam = /^\d{4}-\d{2}-\d{2}$/.test(plan.d || "") ? new Date(plan.d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" }) : "";
+    const a = document.createElement("a");
+    a.className = "continue plan" + (done >= tasks.length ? " all" : "");
+    a.href = "plan.html";
+    a.innerHTML = '<span class="c-k">Study plan · week ' + (wi + 1) + " of " + plan.w.length + '</span><span class="c-t">' +
+      (done >= tasks.length ? "This week’s tasks are done ✓" : done + " of " + tasks.length + " tasks done this week") + "</span>" +
+      (exam ? '<span class="c-s">exam on ' + esc(exam) + "</span>" : "");
+    anchor.after(a);
+  }
+
+  /* Questions due for review today, under the Continue link: one tap starts the review on My weak spots. */
+  function paintReview() {
+    if (!document.querySelector('a[href="weak-spots.html"]')) return;
+    const n = store.due().length;
+    if (!n) return;
+    const anchor = document.querySelector(".wrap > a.continue") || document.querySelector(".wrap > .hello") || document.querySelector(".wrap > .lead");
+    if (!anchor) return;
+    const a = document.createElement("a");
+    a.className = "continue review";
+    a.href = "weak-spots.html#review";
+    a.innerHTML = '<span class="c-k">Daily review</span><span class="c-t">' + n + " question" + (n === 1 ? "" : "s") + ' to review today</span><span class="c-s">the ones you got wrong, back at the right time</span>';
+    anchor.after(a);
+  }
 
   document.addEventListener("DOMContentLoaded", () => {
     if (document.getElementById("exercise") || !document.querySelector(".grid a.tile")) return;
     paintTiles();
     paintContinue();
+    paintReview();
+    paintPlan();
   });
   // Coming back with the browser's Back button: show the progress just made.
   window.addEventListener("pageshow", (e) => {
     if (!e.persisted || document.getElementById("exercise")) return;
     document.querySelectorAll(".tile-progress, a.continue").forEach((n) => n.remove());
-    paintTiles(); paintContinue();
+    paintTiles(); paintContinue(); paintReview(); paintPlan();
   });
 })();

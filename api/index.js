@@ -5,6 +5,7 @@ import { ensureSchema } from "./db.js";
 import * as auth from "./auth.js";
 import * as classes from "./classes.js";
 import * as student from "./student.js";
+import * as sets from "./sets.js";
 
 const ROUTES = [
   ["GET", "/api/auth/google/start", auth.start],
@@ -26,12 +27,24 @@ const ROUTES = [
   ["POST", "/api/classes/:id/teachers/remove", classes.removeTeacher],
   ["POST", "/api/students/:sid", classes.renameStudent],
   ["POST", "/api/students/:sid/new-link", classes.newLink],
+  ["POST", "/api/students/:sid/reset-pin", classes.resetPin],
+  ["POST", "/api/classes/:id/code", classes.code],
   ["POST", "/api/students/:sid/delete", classes.removeStudent],
   ["POST", "/api/assignments/:aid/delete", classes.removeAssignment],
   ["POST", "/api/invites/accept", classes.acceptInvite],
 
+  ["GET", "/api/sets", sets.list],
+  ["POST", "/api/sets", sets.create],
+  ["GET", "/api/sets/:id", sets.get],
+  ["POST", "/api/sets/:id", sets.save],
+  ["POST", "/api/sets/:id/delete", sets.remove],
+  ["POST", "/api/media", sets.upload],
+  ["GET", "/api/media/:id", sets.media],
+
   ["POST", "/api/s/join-info", student.joinInfo],
   ["POST", "/api/s/join", student.join],
+  ["POST", "/api/s/code", student.codeInfo],
+  ["POST", "/api/s/code-join", student.codeJoin],
   ["GET", "/api/s/me", student.me],
   ["POST", "/api/s/result", student.result],
   ["POST", "/api/s/leave", student.leave],
@@ -49,7 +62,8 @@ export async function handleApi(request, env, ctx) {
     if (!m) continue;
     if (r.method !== request.method) { other = true; continue; }
     const params = {};
-    r.names.forEach((n, i) => { params[n] = decodeURIComponent(m[i + 1]); });
+    try { r.names.forEach((n, i) => { params[n] = decodeURIComponent(m[i + 1]); }); }
+    catch (e) { return json({ error: "not_found" }, 404); }      // a broken %-escape in the address
     found = { fn: r.fn, params };
     break;
   }
