@@ -1,0 +1,107 @@
+/* Small helpers for the teacher area's API (api/). No outside packages: everything uses the Web Crypto and fetch
+   that Cloudflare Workers provide. */
+
+const enc = new TextEncoder();
+
+/* A JSON answer that is never cached (by the browser, the offline helper or Cloudflare). */
+export function json(data, status = 200, headers = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+      ...headers,
+    },
+  });
+}
+
+/* A redirect that may also set cookies (Response.redirect can't take headers). */
+export function redirect(location, cookies = [], status = 303) {
+  const h = new Headers({ location, "cache-control": "no-store" });
+  for (const c of cookies) h.append("set-cookie", c);
+  return new Response(null, { status, headers: h });
+}
+
+export function b64url(bytes) {
+  let s = "";
+  for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+export function b64urlDecode(str) {
+  const s = str.replace(/-/g, "+").replace(/_/g, "/");
+  const bin = atob(s + "===".slice((s.length + 3) % 4));
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+/* A random value that can't be guessed: 32 bytes = 256 bits, written as 43 URL-safe characters. */
+export function randomToken(bytes = 32) {
+  return b64url(crypto.getRandomValues(new Uint8Array(bytes)));
+}
+
+export async function sha256Bytes(text) {
+  return new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(text)));
+}
+
+/* What the database keeps instead of a token: its SHA-256, as hex. The token itself can't be worked out from it. */
+export async function hashToken(token) {
+  const b = await sha256Bytes(token);
+  let h = "";
+  for (const x of b) h += x.toString(16).padStart(2, "0");
+  return h;
+}
+
+/* Compares two strings in constant time (no early exit that would hint how many characters matched). */
+export function sameString(a, b) {
+  if (typeof a !== "string" || typeof b !== "string") return false;
+  const x = enc.encode(a), y = enc.encode(b);
+  let diff = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) diff |= (x[i] || 0) ^ (y[i] || 0);
+  return diff === 0;
+}
+
+export function readCookies(request) {
+  const out = {};
+  const raw = request.headers.get("cookie") || "";
+  for (const part of raw.split(";")) {
+    const i = part.indexOf("=");
+    if (i < 0) continue;
+    const k = part.slice(0, i).trim();
+    if (k && !(k in out)) out[k] = part.slice(i + 1).trim();
+  }
+  return out;
+}
+
+/* Cookies are "__Host-": only ever sent back to this exact site, over HTTPS, for every path. HttpOnly keeps them away
+   from the page's scripts; SameSite=Lax keeps other sites from sending them along with their own forms. */
+export function cookie(name, value, maxAge) {
+  return `__Host-${name}=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
+}
+export const clearCookie = (name) => cookie(name, "", 0);
+
+/* Anything that changes data must come from a page of this site: the browser says where a request comes from in
+   Origin, and other sites can't fake it. */
+export function fromThisSite(request) {
+  const origin = request.headers.get("origin");
+  return !!origin && origin === new URL(request.url).origin;
+}
+
+/* The body of a POST as JSON, at most 16 KB (null if it isn't valid JSON). */
+export async function readJson(request, limit = 16384) {
+  const len = Number(request.headers.get("content-length") || 0);
+  if (len > limit) return null;
+  const text = await request.text();
+  if (text.length > limit) return null;
+  try { return JSON.parse(text || "{}"); } catch (e) { return null; }
+}
+
+export const now = () => Math.floor(Date.now() / 1000);
+
+/* A name typed by a person: spaces tidied, control characters removed, 1–60 characters. */
+export function cleanName(v) {
+  if (typeof v !== "string") return "";
+  return v.replace(/[\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim().slice(0, 60);
+}

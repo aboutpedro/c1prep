@@ -3,9 +3,9 @@
    - Files with a version in the address (style.css?v=14, data/g1.js?v=2, …) never change: cache first.
    - Pages and everything else: network first, keeping a copy; the copy when offline.
    - Offline, on a page never opened here: offline.html.
-   Requests to other sites (the teacher's sheet) are left alone. */
+   Requests to other sites (the teacher's sheet) and to the teacher area's API (/api/) are left alone. */
 "use strict";
-const CACHE = "c1prep-c92b9e86";
+const CACHE = "c1prep-d147d564";
 const CORE = ["offline.html", "style.css?v=21", "theme.js?v=11", "favicon.svg?v=2", "favicon.ico?v=2", "fp-icon.svg?v=2", "fp-icon.ico?v=2", "manifest.webmanifest", "fonts/inter-latin.woff2?v=1"];
 
 self.addEventListener("install", (e) => {
@@ -57,6 +57,7 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/api/")) return;              // sign-in and class data: always live, never kept
   if (/\.(mp3|m4a|ogg|wav)$/i.test(url.pathname)) return;   // recordings stream straight from the network (range requests)
   e.respondWith(url.searchParams.has("v") ? cacheFirst(req) : networkFirst(req));
 });
