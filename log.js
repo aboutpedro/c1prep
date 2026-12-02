@@ -257,7 +257,40 @@
     }
   }
 
+  /* The front page: a class student with homework still to do sees it first, each task linking straight to its next set. */
+  const itemHref = (it) => (it.page.indexOf("/custom/") === 0 ? "set.html#" + it.page.slice(8) : it.page + (it.set ? "#set-" + it.set : ""));
+  function paintHwAlert() {
+    const box = document.getElementById("hw-alert");
+    if (!box) return;
+    const c = apiClass(), hw = homework(), now = Date.now() / 1000;
+    const open = c && hw && Array.isArray(hw.list) ? hw.list.filter((a) => (a.items || []).some((it) => !it.best)) : [];
+    if (!open.length) { box.hidden = true; box.innerHTML = ""; return; }
+    open.sort((a, b) => (a.due_at || Infinity) - (b.due_at || Infinity));
+    const day = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" });
+    const rows = open.slice(0, 3).map((a) => {
+      const items = a.items, next = items.find((it) => !it.best), done = items.filter((it) => it.best).length;
+      const late = a.due_at && now > a.due_at;
+      const when = late ? '<span class="hw-late">Late</span>' : a.due_at ? "Due " + esc(day.format(new Date(a.due_at * 1000))) : "";
+      return '<li><a href="' + esc(new URL(itemHref(next), CLASS_PAGE).href) + '"><span class="hw-t">' + esc(a.title || "Homework") + "</span>" +
+        '<span class="hw-m">' + (when ? when + " · " : "") + done + " of " + items.length + " done · next: " + esc(next.label || next.page) + "</span></a></li>";
+    }).join("");
+    box.innerHTML = '<p class="hw-k">' + esc(c.c || "Your class") + "</p>" +
+      '<h2 id="hw-alert-h">' + (open.length > 1 ? open.length + " homework tasks to do" : "Homework to do") + "</h2>" +
+      '<ul class="hw-list">' + rows + "</ul>" +
+      '<a class="hw-all" href="' + CLASS_PAGE + '">' + (open.length > 3 ? "See all " + open.length + " in My class" : "My class") + "</a>";
+    box.hidden = false;
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    if (document.getElementById("hw-alert")) {          // the front page: only the homework card (no name chip or banner)
+      if (apiClass()) {
+        paintHwAlert();
+        window.c1RefreshClass().then(paintHwAlert, () => {});
+        flushApi();
+      }
+      flush();
+      return;
+    }
     const nav = document.querySelector("header.site nav");
     const isExercise = !!document.getElementById("exercise");
     if (apiClass()) {

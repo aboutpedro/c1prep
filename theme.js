@@ -296,7 +296,7 @@
       brand.prepend(img, site);
     }
 
-    // Level buttons next to the brand: the level's logo; on a computer the name slides out on hover.
+    // Level buttons next to the brand: the level's logo; on a computer the name shows in a label under it on hover (style.css).
     if (brand && !header.querySelector(".level-switch")) {
       const here = pageLevel();
       const sw = document.createElement("div");
@@ -307,7 +307,6 @@
         const a = document.createElement("a");
         a.className = "lvl";
         a.href = new URL(dir + page, SITE).href;
-        a.title = name;
         if (code === here) a.setAttribute("aria-current", "page");
         const img = document.createElement("img");
         img.src = new URL(dir + "favicon.svg?v=2", SITE).href;

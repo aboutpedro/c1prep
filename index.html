@@ -24,8 +24,8 @@
 <link rel="apple-touch-icon" href="fp-apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/inter-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=22">
-<script src="theme.js?v=14"></script>
+<link rel="stylesheet" href="style.css?v=23">
+<script src="theme.js?v=15"></script>
 <script src="pt.js?v=2" data-dict="78768bf3"></script>
 </head>
 <body>
@@ -35,6 +35,7 @@
   <p class="kicker">Free English practice</p>
   <h1>Practise English at your level, from A1 to C2</h1>
   <p class="lead">Grammar, vocabulary, reading and writing tasks that mark themselves, practice for every Cambridge exam from A2 Key to C2 Proficiency, and word games. Do a set, press <b>Check answers</b>, and see your score, the right answers and why they are right. Your progress is saved in this browser.</p>
+  <section class="hw-alert" id="hw-alert" aria-labelledby="hw-alert-h" aria-live="polite" hidden></section>
   <form class="search-box" action="search.html" role="search"><label class="sr-only" for="home-q">Search grammar and vocabulary</label><svg class="sb-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg><input id="home-q" type="search" name="q" placeholder="Search topics and words" autocomplete="off" enterkeyhint="search"><button type="submit">Search</button></form>
 
   <div class="card cta" id="cta">
@@ -69,6 +70,7 @@
     <p class="legal">Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. A2 Key, B1 Preliminary, B2 First, C1 Advanced and C2 Proficiency (formerly KET, PET, FCE, CAE and CPE) are trademarks of Cambridge University Press &amp; Assessment.</p>
   </footer>
 </div>
+<script src="log.js?v=12"></script>
 <script>
 /* Front page: the level test result and a link back to the level last used, both from this browser. */
 (function () {

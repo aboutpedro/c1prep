@@ -107,9 +107,9 @@
       });
     });
     if (Object.keys(rM).length) M.r = rM;
-    /* Questions: { pageKey: { "set:position": [times right, times wrong, last answer right] } }.
-       Counts take the larger of the two (so adding the same link twice counts nothing twice); "last answer right"
-       comes from the newer attempt. */
+    /* Questions: { pageKey: { "set:position": [times right, times wrong, last answer right, day of the last answer, review step] } }
+       (progress.js; the last two drive the daily review). Counts take the larger of the two (so adding the same link
+       twice counts nothing twice); "last answer right", its day and the review step come from the newer attempt. */
     const hL = isObj(L.h) ? L.h : {}, hI = isObj(I.h) ? I.h : {};
     const hM = copy(hL);
     Object.keys(hI).forEach((pk) => {
@@ -123,7 +123,12 @@
         const x = a[k];
         if (!Array.isArray(x)) { a[k] = y.slice(); return; }
         const incNewer = m ? (m === "inc" || m === "incOnly") : (y[0] + y[1]) > (x[0] + x[1]);
-        a[k] = [Math.max(x[0], y[0]), Math.max(x[1], y[1]), incNewer ? y[2] : x[2]];
+        const nw = incNewer ? y : x, od = incNewer ? x : y;
+        const q = [Math.max(x[0], y[0]), Math.max(x[1], y[1]), nw[2]];
+        const day = nw[3] != null ? nw[3] : od[3];
+        if (day != null) q[3] = day;
+        if (nw[4] != null) { q[3] = day != null ? day : 0; q[4] = nw[4]; }
+        a[k] = q;
       });
     });
     if (Object.keys(hM).length) M.h = hM;
