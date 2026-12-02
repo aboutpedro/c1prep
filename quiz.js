@@ -1146,6 +1146,20 @@
     const bCheck = el("button", { type: "button" }, "Check answers");
     bar.append(status, bReset, bShow, bCheck);
     root.appendChild(bar);
+    /* Homework whose answers the teacher keeps hidden (log.js, teacher area): no "Show answers", and checking shows the
+       score and which answers are wrong, but not the right answers or the explanations. */
+    if (window.c1KeyHidden && window.c1KeyHidden(location.pathname, setIndex + 1)) {
+      root.classList.add("no-key");
+      bShow.hidden = true;
+      if (!document.getElementById("no-key-style")) {
+        const st = document.createElement("style");
+        st.id = "no-key-style";
+        st.textContent = ".no-key .explain, .no-key .notes { display: none !important; }";
+        document.head.appendChild(st);
+      }
+      onShow.push(() => root.querySelectorAll("label.ok").forEach((l) => { if (!l.querySelector("input:checked")) l.classList.remove("ok"); }));
+      root.appendChild(el("p", { class: "small-note no-key-note" }, "This set is homework: your teacher will show the answers later."));
+    }
     if (window.c1Report) {   // log.js: anyone can report a mistake in this set
       const rep = el("p", { class: "report-line" }, 'Something wrong in this set? <button type="button" class="linkish">Report a problem</button>');
       rep.querySelector("button").addEventListener("click", () => window.c1Report({ set: setIndex + 1, title: opt.logTitle || EX.textTitle || "", part: opt.logPart || "" }));

@@ -1,0 +1,134 @@
+/* The student's side: joining a class with a personal link, sending results, and their homework. Students have no
+   account: a device that joined keeps a random token (header x-fpe-device); the database keeps only its SHA-256. */
+import { json, isId, randomToken, hashToken, sameString, fromThisSite, readJson, now, cleanText } from "./lib.js";
+import { joinSig } from "./classes.js";
+
+const PAGE_RX = /^\/(?:[a-z0-9]+\/)?[a-z0-9-]+\.html$/;
+const SEEN_EVERY = 3600;   // last_seen is written at most once an hour per device (fewer database writes)
+
+/* "id.signature" from the link → the student and their class, if the signature is right for the current link. */
+async function fromLink(env, s) {
+  if (!env.LINK_KEY || typeof s !== "string") return null;
+  const [id, sig] = s.split(".");
+  if (!isId(id) || !sig) return null;
+  const st = await env.DB.prepare(
+    `SELECT s.id, s.name, s.link_version, s.joined_at, c.id AS class_id, c.name AS class_name, c.level, c.join_locked, c.archived
+     FROM students s JOIN classes c ON c.id = s.class_id WHERE s.id = ?`).bind(id).first();
+  if (!st || !sameString(sig, await joinSig(env, st.id, st.link_version))) return null;
+  return st;
+}
+
+async function teacherNames(env, classId) {
+  const r = await env.DB.prepare(
+    `SELECT t.name FROM class_teachers ct JOIN teachers t ON t.id = ct.teacher_id WHERE ct.class_id = ? ORDER BY ct.role DESC, ct.added_at`)
+    .bind(classId).all();
+  return r.results.map((x) => x.name);
+}
+
+/* The device's student, from the x-fpe-device header (or null). */
+async function device(request, env) {
+  const token = request.headers.get("x-fpe-device") || "";
+  if (!token || token.length > 100) return null;
+  const hash = await hashToken(token);
+  const d = await env.DB.prepare(
+    `SELECT d.token_hash, d.last_seen_at, s.id, s.name, c.id AS class_id, c.name AS class_name, c.level, c.archived
+     FROM devices d JOIN students s ON s.id = d.student_id JOIN classes c ON c.id = s.class_id WHERE d.token_hash = ?`).bind(hash).first();
+  if (!d) return null;
+  const t = now();
+  if (t - d.last_seen_at > SEEN_EVERY) {
+    await env.DB.batch([
+      env.DB.prepare("UPDATE devices SET last_seen_at = ? WHERE token_hash = ?").bind(t, hash),
+      env.DB.prepare("UPDATE students SET last_seen_at = ? WHERE id = ?").bind(t, d.id),
+    ]);
+  }
+  return d;
+}
+
+/* POST /api/s/join-info  {s} — what the link is for, before the student confirms. */
+export async function joinInfo(request, env) {
+  if (!fromThisSite(request)) return json({ error: "origin" }, 403);
+  if (!env.LINK_KEY) return json({ error: "unavailable" }, 503);
+  const body = await readJson(request);
+  const st = await fromLink(env, body && body.s);
+  if (!st) return json({ error: "link" }, 404);
+  return json({ student: { name: st.name }, class: { name: st.class_name, level: st.level }, teachers: await teacherNames(env, st.class_id),
+                locked: !!st.join_locked || !!st.archived });
+}
+
+/* POST /api/s/join  {s} — this device joins: it gets its own token. */
+export async function join(request, env) {
+  if (!fromThisSite(request)) return json({ error: "origin" }, 403);
+  if (!env.LINK_KEY) return json({ error: "unavailable" }, 503);
+  const body = await readJson(request);
+  const st = await fromLink(env, body && body.s);
+  if (!st) return json({ error: "link" }, 404);
+  if (st.join_locked || st.archived) return json({ error: "locked" }, 403);
+  const token = randomToken(), t = now();
+  await env.DB.batch([
+    env.DB.prepare("INSERT INTO devices (token_hash, student_id, created_at, last_seen_at) VALUES (?, ?, ?, ?)").bind(await hashToken(token), st.id, t, t),
+    env.DB.prepare("UPDATE students SET joined_at = COALESCE(joined_at, ?), last_seen_at = ? WHERE id = ?").bind(t, t, st.id),
+  ]);
+  return json({ token, student: { name: st.name }, class: { id: st.class_id, name: st.class_name, level: st.level }, teachers: await teacherNames(env, st.class_id) });
+}
+
+/* GET /api/s/me — the student, their class and their homework (with how far they got). */
+export async function me(request, env) {
+  const d = await device(request, env);
+  if (!d) return json({ error: "device" }, 401);
+  const t = now();
+  const hw = (await env.DB.prepare(
+    `SELECT * FROM assignments WHERE class_id = ? AND (student_id IS NULL OR student_id = ?)
+     AND (due_at IS NULL OR due_at > ?) ORDER BY COALESCE(due_at, created_at + 3153600000), created_at`)
+    .bind(d.class_id, d.id, t - 21 * 86400).all()).results;
+  let done = [];
+  if (hw.length) {
+    const since = Math.min(...hw.map((a) => a.created_at));
+    done = (await env.DB.prepare("SELECT page, set_no, score, max, at FROM results WHERE student_id = ? AND at >= ?").bind(d.id, since).all()).results;
+  }
+  const homework = hw.map((a) => {
+    let items = [];
+    try { items = JSON.parse(a.items); } catch (e) {}
+    items = items.map((it) => {
+      let best = null;
+      for (const r of done) {
+        if (r.page !== it.page || r.at < a.created_at || (it.set && r.set_no !== it.set)) continue;
+        if (!best || r.score / (r.max || 1) > best.score / (best.max || 1)) best = { score: r.score, max: r.max };
+      }
+      return { ...it, best };
+    });
+    const hideKey = !d.archived && (a.answers === "never" || (a.answers === "after_due" && (a.due_at == null || t < a.due_at)));
+    return { id: a.id, title: a.title, note: a.note, due_at: a.due_at, answers: a.answers, mine: !!a.student_id, hideKey, items };
+  });
+  return json({ student: { name: d.name }, class: { id: d.class_id, name: d.class_name, level: d.level, archived: !!d.archived },
+                teachers: await teacherNames(env, d.class_id), homework, now: t });
+}
+
+/* POST /api/s/result  {page, set, part, title, score, max, mistakes, seconds, attempt, revealed} */
+export async function result(request, env) {
+  if (!fromThisSite(request)) return json({ error: "origin" }, 403);
+  const d = await device(request, env);
+  if (!d) return json({ error: "device" }, 401);
+  if (d.archived) return json({ error: "archived" }, 409);
+  const b = await readJson(request, 32768);
+  if (!b || typeof b.page !== "string" || !PAGE_RX.test(b.page)) return json({ error: "page" }, 400);
+  const int = (v, lo, hi) => { const n = Number(v); return Number.isInteger(n) && n >= lo && n <= hi ? n : null; };
+  const set = int(b.set, 0, 1000), score = int(b.score, 0, 1000), max = int(b.max, 0, 1000);
+  if (set === null || score === null || max === null || score > max) return json({ error: "score" }, 400);
+  const mistakes = (Array.isArray(b.mistakes) ? b.mistakes.slice(0, 120) : []).map((m) => ({
+    n: cleanText(String(m && m.n != null ? m.n : ""), 12), given: cleanText(String((m && m.given) || ""), 200), correct: cleanText(String((m && m.correct) || ""), 200) }));
+  const at = int(b.at, now() - 30 * 86400, now() + 300) || now();     // results saved offline keep their own time
+  await env.DB.prepare(
+    `INSERT INTO results (student_id, class_id, page, set_no, part, title, score, max, mistakes, seconds, attempt, revealed, at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    .bind(d.id, d.class_id, b.page, set, cleanText(b.part, 200), cleanText(b.title, 300), score, max, JSON.stringify(mistakes),
+          int(b.seconds, 0, 86400), int(b.attempt, 0, 10000), b.revealed ? 1 : 0, at).run();
+  return json({ saved: true });
+}
+
+/* POST /api/s/leave — this device leaves the class (the student's results stay with the teacher). */
+export async function leave(request, env) {
+  if (!fromThisSite(request)) return json({ error: "origin" }, 403);
+  const d = await device(request, env);
+  if (d) await env.DB.prepare("DELETE FROM devices WHERE token_hash = ?").bind(d.token_hash).run();
+  return json({ left: true });
+}

@@ -1,6 +1,10 @@
-/* Future Perfect English: class mode, and the problem reports (window.c1Report). Pedro's students join once per device with the class link (class.html), which saves their
-   name; only then are finished sets sent to the teacher's results sheet. Everyone else is never asked for a name
-   and nothing is sent. Students who typed a name before class mode existed simply stay in the class. */
+/* Future Perfect English: class mode, and the problem reports (window.c1Report).
+   Two kinds of class:
+   - A teacher's class in the teacher area: the student opened their personal link (class.html#s=…), and this device
+     keeps a token ("fpe-class"). Finished sets go to the site's API (/api/s/result) and the student sees their
+     homework. Answers to homework the teacher hides are hidden here too (window.c1KeyHidden, read by quiz.js).
+   - Pedro's original class: the student typed a name on class.html; finished sets go to his results sheet.
+   Everyone else is never asked for a name and nothing is sent. */
 (function () {
   "use strict";
   const ENDPOINT = "https://script.google.com/macros/s/AKfycbwuvbTw5zPsGFrT2ouLKdMJxhaNGn3Gim2-yS_Q-_LXWK8skkK0uVeUgOUG8HUPnjw/exec";
@@ -15,7 +19,45 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
   const getName = () => (ls.get(NAME_KEY) || "").trim();
-  const inClass = () => !!getName();
+
+  /* ---------- a teacher's class (teacher area) ---------- */
+  const API_KEY = "fpe-class", HW_KEY = "fpe-hw", AQ_KEY = "fpe-queue";
+  const apiClass = () => { try { const c = JSON.parse(ls.get(API_KEY) || "null"); return c && c.t ? c : null; } catch (e) { return null; } };
+  const homework = () => { try { return JSON.parse(ls.get(HW_KEY) || "null"); } catch (e) { return null; } };
+  function dropApiClass() {
+    try { localStorage.removeItem(API_KEY); localStorage.removeItem(HW_KEY); localStorage.removeItem(AQ_KEY); } catch (e) {}
+    document.dispatchEvent(new Event("c1class"));
+  }
+  window.c1ApiClass = apiClass;
+  window.c1DropApiClass = dropApiClass;
+  /* Homework whose answers the teacher keeps hidden: true for that page and set (set numbers from 1). */
+  window.c1KeyHidden = function (page, set) {
+    if (!apiClass()) return false;
+    const hw = homework();
+    if (!hw || !Array.isArray(hw.list)) return false;
+    const t = Date.now() / 1000;
+    return hw.list.some((a) => a.hideKey && !(a.answers === "after_due" && a.due_at && t >= a.due_at) &&
+      (a.items || []).some((it) => it.page === page && (!it.set || it.set === set)));
+  };
+  /* The student's class and homework from the API (also used by class.html). Keeps a copy for the pages. */
+  window.c1RefreshClass = async function () {
+    const c = apiClass();
+    if (!c) return null;
+    const r = await fetch("/api/s/me", { headers: { "x-fpe-device": c.t }, cache: "no-store" });
+    if (r.status === 401) { dropApiClass(); toast("You’re no longer in the class on this device. Ask your teacher for your link.", "toast-warn"); return null; }
+    if (!r.ok) throw new Error("status " + r.status);
+    const d = await r.json();
+    ls.set(API_KEY, JSON.stringify(Object.assign(c, { n: d.student.name, c: d.class.name, id: d.class.id, tn: d.teachers })));
+    ls.set(HW_KEY, JSON.stringify({ at: Date.now(), list: d.homework }));
+    return d;
+  };
+  const todo = () => {
+    const hw = homework();
+    return hw && Array.isArray(hw.list) ? hw.list.filter((a) => (a.items || []).some((it) => !it.best)).length : 0;
+  };
+
+  const studentName = () => (apiClass() ? apiClass().n || "" : getName());
+  const inClass = () => !!(apiClass() || getName());
   window.c1InClass = inClass;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -98,8 +140,40 @@
     writeQueue(left);
   }
 
+  /* Results for a teacher's class: to the API, kept on the device while offline. */
+  function readApiQueue() { try { return JSON.parse(ls.get(AQ_KEY) || "[]"); } catch (e) { return []; } }
+  async function sendApi(rec) {
+    const c = apiClass();
+    if (!c) return "gone";
+    const r = await fetch("/api/s/result", { method: "POST", keepalive: true, headers: { "content-type": "application/json", "x-fpe-device": c.t }, body: JSON.stringify(rec) });
+    if (r.status === 401) { dropApiClass(); return "gone"; }
+    if (r.status === 409 || r.status === 400) return "dropped";     // class archived, or a record the API won't take
+    if (!r.ok) throw new Error("status " + r.status);
+    return "sent";
+  }
+  async function flushApi() {
+    const q = readApiQueue();
+    if (!q.length) return;
+    const left = [];
+    for (const rec of q) { try { if ((await sendApi(rec)) === "gone") return; } catch (e) { left.push(rec); } }
+    ls.set(AQ_KEY, JSON.stringify(left.slice(-50)));
+  }
+
   window.c1Log = async function (r) {
-    if (!inClass()) return;                 // not in a class: nothing leaves the browser
+    if (apiClass()) {
+      const rec = { page: location.pathname, set: r.set || 0, part: r.part || "", title: r.title || "", score: r.score, max: r.max,
+                    mistakes: (r.mistakes || []).map((m) => ({ n: m.n, given: m.given, correct: m.correct })),
+                    seconds: r.seconds, attempt: r.attempt, revealed: !!r.revealed, at: Math.floor(Date.now() / 1000) };
+      try {
+        const how = await sendApi(rec);
+        if (how === "sent") { toast("✓ Result sent to your teacher", "toast-ok"); window.c1RefreshClass().catch(() => {}); }
+      } catch (e) {
+        const q = readApiQueue(); q.push(rec); ls.set(AQ_KEY, JSON.stringify(q.slice(-50)));
+        toast("Saved. It will be sent when you're back online.", "toast-warn");
+      }
+      return;
+    }
+    if (!getName()) return;                 // not in a class: nothing leaves the browser
     const rec = Object.assign({ key: SITE_KEY, name: getName(), page: location.pathname, at: new Date().toISOString() }, r);
     rec.mistakes = (r.mistakes || []).map((m) => ({ n: m.n, given: m.given, correct: m.correct }));
     try {
@@ -149,7 +223,7 @@
       const h1 = document.querySelector("h1"), kicker = document.querySelector(".kicker");
       const rec = {
         key: SITE_KEY, type: "report", page: location.pathname, at: new Date().toISOString(),
-        name: inClass() ? getName() : "",
+        name: studentName(),
         level: document.documentElement.getAttribute("data-level") || "",
         part: info.part || ((kicker ? kicker.textContent.trim() + " · " : "") + (h1 ? h1.textContent.trim() : "")),
         set: info.set || "", title: info.title || "",
@@ -166,9 +240,45 @@
     });
   };
 
+  const CLASS_PAGE = new URL("class.html", document.currentScript ? document.currentScript.src : location.href).href;
+  function paintApiClass() {
+    const c = apiClass();
+    if (!c) return;
+    document.querySelectorAll(".name-chip").forEach((chip) => {
+      chip.innerHTML = '<span class="avatar" aria-hidden="true">' + esc((c.n || "?").charAt(0).toUpperCase()) + '</span><span class="who">' + esc(c.n || "") + "</span>";
+      chip.title = "My class: " + (c.c || "");
+    });
+    const hello = document.querySelector(".hello");
+    if (hello) {
+      const n = todo();
+      hello.innerHTML = "Hi, <b>" + esc((c.n || "").split(" ")[0]) + "</b>! You’re in <b>" + esc(c.c || "your class") + "</b>, and your results go to your teacher. " +
+        '<a href="' + CLASS_PAGE + '">' + (n ? n + " homework task" + (n > 1 ? "s" : "") + " to do" : "My class") + "</a>";
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const nav = document.querySelector("header.site nav");
     const isExercise = !!document.getElementById("exercise");
+    if (apiClass()) {
+      if (nav && isExercise) {
+        const chip = document.createElement("a");
+        chip.className = "name-chip";
+        chip.href = CLASS_PAGE;
+        nav.insertBefore(chip, nav.firstChild);
+      }
+      const lead = document.querySelector(".wrap > .lead");
+      if (!isExercise && document.querySelector(".grid") && lead) {
+        const hello = document.createElement("p");
+        hello.className = "hello";
+        lead.after(hello);
+      }
+      paintApiClass();
+      const hw = homework();
+      if (!hw || Date.now() - hw.at > 10 * 60 * 1000) window.c1RefreshClass().then(paintApiClass, () => {});
+      flushApi();
+      flush();
+      return;
+    }
     if (!inClass()) { flush(); return; }    // (queued problem reports) the name chip and banner are for class students only
     if (nav && isExercise) {
       const chip = document.createElement("button");

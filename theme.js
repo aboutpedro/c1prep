@@ -110,14 +110,15 @@
     const paint = () => {
       let n = "";
       try { n = (localStorage.getItem("c1prep-name") || "").trim(); } catch (e) {}
+      try { const c = JSON.parse(localStorage.getItem("fpe-class") || "null"); if (c && c.t) n = c.n || "you"; } catch (e) {}   // a teacher's class (log.js)
       a.classList.toggle("on", !!n);
-      const t = n ? "Class mode: you’re in as " + n : "Class mode: join your teacher’s class";
+      const t = n ? "My class: you’re in as " + n : "Class mode: join your teacher’s class";
       a.title = t;
       a.setAttribute("aria-label", t);
     };
     paint();
     document.addEventListener("c1class", paint);
-    window.addEventListener("storage", (e) => { if (!e.key || e.key === "c1prep-name") paint(); });
+    window.addEventListener("storage", (e) => { if (!e.key || e.key === "c1prep-name" || e.key === "fpe-class") paint(); });
     return a;
   }
 

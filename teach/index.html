@@ -10,17 +10,89 @@
   .teach-notice { margin: var(--s4) 0 var(--s5); padding: 12px 16px; border-radius: var(--r-md);
     background: var(--primary-soft); color: var(--text); font-size: 15px; }
   .teach-card { margin-bottom: var(--s4); }
-  .teach-card h2 { margin-top: 0; }
+  .teach-card h2, .teach-card h3 { margin-top: 0; }
   .teach-row { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
-  .teach-row input { flex: 1 1 16rem; min-width: 0; }
+  .teach-row input { flex: 1 1 14rem; min-width: 0; }
+  .teach-row select, .teach-bar select, #teach select { min-height: 42px; max-width: 100%; padding: 0 10px; font: inherit; font-size: 15px;
+    color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-md); }
+  #teach textarea.text-in { width: 100%; min-height: 0; padding: 10px 12px; }
+  #teach .text-in { width: 100%; }
+  #teach .teach-row .text-in { width: auto; }
   a.btn.teach-google svg { width: 18px; height: 18px; flex: none; }
   .move-msg.warn { color: var(--warn); }
-  .teach-danger { margin-top: var(--s5); color: var(--muted); }
-  .teach-danger summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+  .teach-danger, .teach-old { margin-top: var(--s5); color: var(--muted); }
+  .teach-danger summary, .teach-old summary { cursor: pointer; font-size: 14px; font-weight: 600; }
   .teach-danger p { font-size: 14px; }
   button.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
   button.danger:hover { background: var(--bad); border-color: var(--bad); filter: brightness(.92); }
   :root[data-theme="dark"] button.danger { color: #17191c; }
+  a.btn.small { min-height: 36px; padding: 0 14px; font-size: 14px; }
+  .class-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--s3); margin-bottom: var(--s4); }
+  .class-tile { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-lg, 12px); text-decoration: none; color: var(--text); }
+  .class-tile:hover { border-color: var(--primary); }
+  .ct-name { font-weight: 650; font-size: 17px; overflow-wrap: anywhere; }
+  .ct-meta { color: var(--muted); font-size: 14px; font-weight: 400; }
+  .teach-back { margin: 0 0 var(--s2); font-size: 15px; }
+  .teach-back a { font-weight: 600; text-decoration: none; }
+  .class-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--s3); margin-bottom: var(--s3); }
+  .class-head h2 { margin: 0; overflow-wrap: anywhere; }
+  .teach-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: var(--s4); overflow-x: auto; max-width: 100%; }
+  .teach-tabs a { flex: none; }
+  @media (max-width: 399px) { .teach-tabs a { padding: 10px 9px; font-size: 14px; } }
+  .table-wrap { max-width: 100%; overflow-x: auto; }
+  .teach-tabs a { padding: 10px 14px; font-weight: 600; font-size: 15px; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .teach-tabs a[aria-selected="true"] { color: var(--primary); border-bottom-color: var(--primary); }
+  .teach-bar { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin-bottom: var(--s4); }
+  .stu-list, .res-list, .teach-list, .weak-list { list-style: none; margin: 0 0 var(--s4); padding: 0; }
+  .stu { padding: 12px 0; border-top: 1px solid var(--border); }
+  .stu:first-child { border-top: 0; }
+  .stu-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--s3); }
+  .stu-name { overflow-wrap: anywhere; }
+  .stu-status { color: var(--muted); font-size: 14px; }
+  .stu-status.on { color: var(--ok); }
+  .stu-acts { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2); align-items: flex-start; }
+  .stu-more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px; font-size: 14px; font-weight: 600; color: var(--primary); }
+  .stu-more summary::-webkit-details-marker { display: none; }
+  .stu-menu { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2); }
+  .stu-qr { margin-top: var(--s3); }
+  .stu-qr svg { display: block; border-radius: 8px; }
+  .stu-link { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; margin: var(--s2) 0 0; }
+  .teach-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s2); padding: 8px 0; border-top: 1px solid var(--border); }
+  .teach-list li:first-child { border-top: 0; }
+  details.hw summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 2px var(--s3); align-items: baseline; }
+  .hw-title { font-weight: 650; font-size: 17px; overflow-wrap: anywhere; }
+  .hw-note { color: var(--muted); margin: var(--s3) 0 0; }
+  .hw-table, .res-table { border-collapse: collapse; font-size: 14px; margin: var(--s3) 0; }
+  .hw-table th, .hw-table td, .res-table th, .res-table td { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  .hw-table thead th, .res-table thead th { color: var(--muted); font-weight: 600; }
+  td.good { color: var(--ok); font-weight: 600; } td.low { color: var(--bad); font-weight: 600; } td.none { color: var(--muted); }
+  .hw-key { font-size: 14px; padding-left: 1.4em; }
+  .hw-key a { overflow-wrap: anywhere; }
+  .hw-pick, .hw-answers { border: 0; padding: 0; margin: 0; min-width: 0; }
+  #hw-page { flex: 1 1 12rem; min-width: 0; width: 100%; }
+  .hw-sets { display: grid; gap: 6px; margin: var(--s3) 0; font-size: 15px; }
+  .hw-sets label, .hw-answers label { display: flex; gap: 8px; align-items: flex-start; }
+  .hw-answers { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 15px; }
+  .hw-chosen { font-size: 15px; margin: var(--s3) 0; padding-left: 1.4em; }
+  .hw-chosen li { margin: 4px 0; overflow-wrap: anywhere; }
+  .res-list li { border-top: 1px solid var(--border); }
+  .res-list summary { cursor: pointer; display: flex; justify-content: space-between; gap: var(--s3); padding: 10px 0; font-size: 15px; }
+  .rl-main { min-width: 0; overflow-wrap: anywhere; }
+  .rl-score { font-weight: 650; white-space: nowrap; }
+  .rl-score.good { color: var(--ok); } .rl-score.low { color: var(--bad); }
+  .mistakes { font-size: 14px; margin: 0 0 var(--s3); padding-left: 1.2em; }
+  .weak-list li { padding: 4px 0; }
+  #print-sheet { display: none; }
+  @media print {
+    body > .wrap, body > .toast { display: none !important; }
+    #print-sheet { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10mm; }
+    .ps-card { display: flex; gap: 6mm; align-items: center; padding: 6mm; border: 1px dashed #999; break-inside: avoid; color: #000; }
+    .ps-card svg { width: 38mm; height: 38mm; flex: none; }
+    .ps-text { display: flex; flex-direction: column; gap: 2mm; font-size: 11pt; }
+    .ps-text b { font-size: 14pt; }
+    .ps-text small { font-size: 7pt; word-break: break-all; color: #444; }
+  }
 </style>
 <link rel="icon" href="../fp-icon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" href="../fp-icon.svg?v=2" type="image/svg+xml">
@@ -28,7 +100,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../fonts/inter-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css?v=21">
-<script src="../theme.js?v=11"></script>
+<script src="../theme.js?v=12"></script>
 </head>
 <body>
 <div class="wrap">
@@ -44,7 +116,9 @@
     <p class="legal">Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. A2 Key, B1 Preliminary, B2 First, C1 Advanced and C2 Proficiency (formerly KET, PET, FCE, CAE and CPE) are trademarks of Cambridge University Press &amp; Assessment.</p>
   </footer>
 </div>
-<script src="../teach.js?v=1"></script>
+<script>window.FP_CATALOGUE_V = "fd3f3579";</script>
+<script src="qr.js?v=1"></script>
+<script src="../teach.js?v=2"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e8b9cb7a7af74dd491214899812fb2fe"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

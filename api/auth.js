@@ -4,6 +4,7 @@
 import { json, redirect, b64url, b64urlDecode, randomToken, sha256Bytes, hashToken, sameString,
          readCookies, cookie, clearCookie, fromThisSite, readJson, now, cleanName } from "./lib.js";
 import { audit } from "./db.js";
+import { deleteTeacherClasses } from "./classes.js";
 
 const GOOGLE_AUTH = "https://accounts.google.com/o/oauth2/v2/auth";
 const GOOGLE_TOKEN = "https://oauth2.googleapis.com/token";
@@ -141,14 +142,15 @@ export async function logout(request, env) {
   return json({ signedIn: false }, 200, { "set-cookie": clearCookie(SESSION_COOKIE) });
 }
 
-/* POST /api/account/delete  {confirm: "delete"}: the teacher's account and everything kept for it. Later tables
-   (classes, students, results …) are removed here too as they are added. */
+/* POST /api/account/delete  {confirm: "delete"}: the teacher's account and everything kept for it: the classes they
+   own (with their students, results and homework) go too; they leave the classes they co-teach. */
 export async function deleteAccount(request, env) {
   if (!fromThisSite(request)) return json({ error: "origin" }, 403);
   const t = await currentTeacher(request, env);
   if (!t) return json({ error: "signed_out" }, 401);
   const body = await readJson(request);
   if (!body || body.confirm !== "delete") return json({ error: "confirm" }, 400);
+  await deleteTeacherClasses(env, t.id);
   await env.DB.batch([
     env.DB.prepare("DELETE FROM sessions WHERE teacher_id = ?").bind(t.id),
     env.DB.prepare("DELETE FROM teachers WHERE id = ?").bind(t.id),

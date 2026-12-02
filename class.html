@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/inter-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=21">
-<script src="theme.js?v=11"></script>
+<script src="theme.js?v=12"></script>
 </head>
 <body>
 <div class="wrap">
@@ -28,17 +28,121 @@
     <p class="legal">Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. A2 Key, B1 Preliminary, B2 First, C1 Advanced and C2 Proficiency (formerly KET, PET, FCE, CAE and CPE) are trademarks of Cambridge University Press &amp; Assessment.</p>
   </footer>
 </div>
+<script src="log.js?v=10"></script>
+<style>
+  .hw-card { margin-bottom: var(--s3); }
+  .hw-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; }
+  .hw-head h3 { margin: 0; }
+  .hw-due { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .hw-due.late { color: var(--bad); }
+  .hw-done .hw-due { color: var(--ok); }
+  .hw-note { margin: var(--s2) 0 0; color: var(--muted); font-size: 15px; }
+  .hw-items { list-style: none; margin: var(--s3) 0 0; padding: 0; }
+  .hw-items li { display: flex; justify-content: space-between; gap: var(--s3); padding: 8px 0; border-top: 1px solid var(--border); font-size: 15px; }
+  .hw-items li:first-child { border-top: 0; }
+  .hw-items a { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+  .ok-txt { color: var(--ok); font-weight: 600; white-space: nowrap; }
+  .todo-txt { color: var(--muted); white-space: nowrap; }
+  .cl-leave { margin-top: var(--s5); color: var(--muted); font-size: 14px; }
+  .cl-leave summary { cursor: pointer; font-weight: 600; }
+</style>
 <script>
-/* Class mode: joining saves the student's name in this browser (the same key log.js reads), and from then on
-   the sets they check are sent to the teacher. Leaving removes the name, so nothing more is sent. */
+/* The class page. Three cases:
+   - class.html#s=… : a student's personal link from a teacher's class (teacher area). After the student confirms, this
+     device gets its own token from the API and keeps it (log.js reads it); their results then go to the teacher.
+   - a device already in a teacher's class: "My class", with the homework and a way to leave.
+   - otherwise Pedro's original class mode: joining saves the student's name in this browser (the key log.js reads)
+     and from then on the sets they check go to his results sheet. Leaving removes the name. */
 (function () {
   "use strict";
   const NAME = "c1prep-name", QUEUE = "c1prep-queue";
   const get = () => { try { return (localStorage.getItem(NAME) || "").trim(); } catch (e) { return ""; } };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const host = document.getElementById("class");
+  const h1 = document.querySelector("h1"), lead = document.querySelector(".lead"), kicker = document.querySelector(".kicker");
   const LEVELS = document.getElementById("class-levels").outerHTML;
+  const DAY = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  const msg = (kind, text) => '<p class="move-msg ' + kind + '" role="status">' + esc(text) + "</p>";
+  const api = (path, body, token) => fetch(path, { method: body ? "POST" : "GET", cache: "no-store",
+    headers: Object.assign(body ? { "content-type": "application/json" } : {}, token ? { "x-fpe-device": token } : {}),
+    body: body ? JSON.stringify(body) : undefined }).then((r) => r.json().catch(() => ({})).then((d) => { d.status = r.status; return d; }));
+  const titles = (h, k, l) => { h1.textContent = h; if (kicker) kicker.textContent = k; if (lead) lead.textContent = l; };
 
+  /* ---------- a teacher's class ---------- */
+  function joinFromLink(s) {
+    titles("Join your class", "For students in a class", "Your teacher sent you this link.");
+    host.innerHTML = '<div class="card class-card"><p>Checking your link…</p></div>';
+    api("/api/s/join-info", { s: s }).then((d) => {
+      if (d.status === 404) { host.innerHTML = '<div class="card class-card"><h2>This link doesn’t work</h2><p>It may have been replaced by a new one. Ask your teacher to send you your link again.</p></div>'; return; }
+      if (d.status !== 200) { host.innerHTML = msg("bad", "The class can’t be reached right now. Please check your internet connection and try again."); return; }
+      const t = d.teachers && d.teachers.length ? " with " + d.teachers.join(" and ") : "";
+      if (d.locked) { host.innerHTML = '<div class="card class-card"><h2>Joining is closed</h2><p>' + esc(d.class.name) + t + " isn’t taking new devices right now. Ask your teacher to open it.</p></div>"; return; }
+      const cur = window.c1ApiClass && window.c1ApiClass();
+      host.innerHTML = '<div class="card class-card">' +
+        "<h2>" + esc(d.class.name) + "</h2>" +
+        "<p>You’re joining <b>" + esc(d.class.name) + "</b>" + esc(t) + " as <b>" + esc(d.student.name) + "</b>. The results of the sets you check on this phone or computer will go to your teacher.</p>" +
+        (cur ? '<p class="small-note">This device is in ' + esc(cur.c || "another class") + " as " + esc(cur.n || "") + ". Joining moves it to this class.</p>" : "") +
+        (get() ? '<p class="small-note">This device was in Pedro’s class as ' + esc(get()) + ". Joining replaces that.</p>" : "") +
+        '<div class="move-actions"><button type="button" id="cl-join">Join as ' + esc(d.student.name.split(" ")[0]) + '</button></div>' +
+        '<p class="small-note">Not you? Don’t join: ask your teacher for your own link. <a href="privacy.html">Privacy</a></p></div>';
+      host.querySelector("#cl-join").addEventListener("click", (e) => {
+        e.target.disabled = true;
+        api("/api/s/join", { s: s }).then((j) => {
+          if (j.status !== 200) { e.target.disabled = false; host.insertAdjacentHTML("afterbegin", msg("bad", j.status === 403 ? "Joining is closed. Ask your teacher to open it." : "That didn’t work. Please try again.")); return; }
+          try {
+            localStorage.setItem("fpe-class", JSON.stringify({ t: j.token, n: j.student.name, c: j.class.name, id: j.class.id, tn: j.teachers }));
+            localStorage.removeItem(NAME); localStorage.removeItem("fpe-hw");
+          } catch (err) {}
+          document.dispatchEvent(new Event("c1class"));
+          myClass(true);
+        });
+      });
+    }, () => { host.innerHTML = msg("bad", "The class can’t be reached right now. Please check your internet connection and try again."); });
+  }
+
+  function myClass(justNow) {
+    const c = window.c1ApiClass && window.c1ApiClass();
+    if (!c) { oldClass(); return; }
+    titles("My class", "For students in a class", "");
+    if (lead) lead.hidden = true;
+    const draw = (d) => {
+      const name = d ? d.student.name : c.n, cls = d ? d.class.name : c.c, tn = d ? d.teachers : (c.tn || []);
+      let hw = "";
+      if (d) {
+        const list = d.homework;
+        hw = "<h2>Homework</h2>" + (list.length ? list.map((a) => {
+          const done = a.items.filter((it) => it.best).length, all = a.items.length, late = a.due_at && d.now > a.due_at && done < all;
+          return '<div class="card hw-card' + (done === all ? " hw-done" : "") + '">' +
+            '<div class="hw-head"><h3>' + esc(a.title) + "</h3>" +
+            '<span class="hw-due' + (late ? " late" : "") + '">' + (done === all ? "✓ Done" : late ? "Late" : a.due_at ? "Due " + DAY.format(new Date(a.due_at * 1000)) : "") + "</span></div>" +
+            (a.note ? '<p class="hw-note">' + esc(a.note) + "</p>" : "") +
+            '<ul class="hw-items">' + a.items.map((it) =>
+              '<li><a href="' + esc(it.page + (it.set ? "#set-" + it.set : "")) + '">' + esc(it.label || it.page) + "</a>" +
+              '<span class="' + (it.best ? "ok-txt" : "todo-txt") + '">' + (it.best ? "✓ " + it.best.score + "/" + it.best.max : "To do") + "</span></li>").join("") + "</ul>" +
+            (a.hideKey ? '<p class="small-note">' + (a.answers === "after_due" && a.due_at ? "Answers show after " + DAY.format(new Date(a.due_at * 1000)) + "." : "Your teacher will go through the answers with you.") + "</p>" : "") +
+            "</div>";
+        }).join("") : '<p class="small-note">No homework right now.</p>');
+      }
+      host.innerHTML = (justNow ? msg("ok", "✓ You’re in! Your results now go to your teacher.") : "") +
+        '<div class="card class-card"><h2>' + esc(cls || "Your class") + "</h2>" +
+        "<p>You’re in as <b>" + esc(name || "") + "</b>" + (tn.length ? ", with " + esc(tn.join(" and ")) : "") + ". The results of the sets you check on this device go to your teacher.</p>" +
+        (d && d.class.archived ? '<p class="small-note">This class has finished: results are no longer sent.</p>' : "") + "</div>" +
+        (d ? hw : '<p class="small-note" id="cl-wait">Loading your homework…</p>') +
+        "<h2>Practise more</h2>" + LEVELS +
+        '<details class="cl-leave"><summary>Leave the class on this device</summary><p>Your results stay with your teacher. To join again, you’ll need your link.</p>' +
+        '<button type="button" class="secondary" id="cl-leave">Leave the class</button></details>';
+      const lv = host.querySelector("#cl-leave");
+      lv.addEventListener("click", () => {
+        lv.disabled = true;
+        api("/api/s/leave", {}, c.t).catch(() => {}).then(() => { if (window.c1DropApiClass) window.c1DropApiClass(); left(); });
+      });
+    };
+    draw(null);
+    window.c1RefreshClass().then((d) => { if (d) draw(d); else oldClass(); },
+      () => { const w = host.querySelector("#cl-wait"); if (w) w.textContent = "Your homework can’t be loaded right now (no internet?)."; });
+  }
+
+  /* ---------- Pedro's original class ---------- */
   function joinForm(value, label) {
     host.innerHTML = '<form class="card class-card" novalidate>' +
       '<p>Type your name. From then on, the results of the sets you check on this phone or computer go to your teacher.</p>' +
@@ -71,16 +175,21 @@
     host.querySelector("#cl-leave").addEventListener("click", () => {
       try { localStorage.removeItem(NAME); localStorage.removeItem(QUEUE); } catch (e) {}
       document.dispatchEvent(new Event("c1class"));
-      left();
+      left(true);
     });
   }
-  function left() {
+  function left(old) {
     host.innerHTML = '<div class="card class-card"><h2>You’ve left the class on this device</h2>' +
       "<p>Nothing more will be sent to your teacher from here. Your answers and scores stay in this browser.</p>" +
-      '<div class="move-actions"><button type="button" id="cl-again">Join again</button><a class="btn secondary" href="./">Go to the front page</a></div></div>';
-    host.querySelector("#cl-again").addEventListener("click", () => joinForm("", "Join the class"));
+      '<div class="move-actions">' + (old ? '<button type="button" id="cl-again">Join again</button>' : "") + '<a class="btn secondary" href="./">Go to the front page</a></div></div>';
+    if (old) host.querySelector("#cl-again").addEventListener("click", () => joinForm("", "Join the class"));
   }
-  if (get()) joined(false); else joinForm("", "Join the class");
+  function oldClass() { if (get()) joined(false); else joinForm("", "Join the class"); }
+
+  const m = location.hash.match(/^#s=([0-9A-Za-z]{12}\.[A-Za-z0-9_-]{10,60})$/);
+  if (m) { history.replaceState(null, "", location.pathname); joinFromLink(m[1]); }
+  else if (window.c1ApiClass && window.c1ApiClass()) myClass(false);
+  else oldClass();
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e8b9cb7a7af74dd491214899812fb2fe"}'></script><!-- End Cloudflare Web Analytics -->

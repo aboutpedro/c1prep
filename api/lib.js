@@ -105,3 +105,26 @@ export function cleanName(v) {
   if (typeof v !== "string") return "";
   return v.replace(/[\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim().slice(0, 60);
 }
+
+/* A short random ID for classes, students and homework (base62, 12 characters = 71 bits): unguessable, URL-safe. */
+const B62 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+export function newId(len = 12) {
+  const bytes = crypto.getRandomValues(new Uint8Array(len * 2));
+  let s = "";
+  for (let i = 0; i < bytes.length && s.length < len; i++) if (bytes[i] < 248) s += B62[bytes[i] % 62];
+  return s.length === len ? s : newId(len);
+}
+export const isId = (v) => typeof v === "string" && /^[0-9A-Za-z]{12}$/.test(v);
+
+/* HMAC-SHA256 of a message with a secret key, URL-safe. Used for student links: the link can be shown again at any
+   time (it is worked out, not stored), and nobody can make one without the key. */
+export async function hmac(key, message) {
+  const k = await crypto.subtle.importKey("raw", enc.encode(key), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return b64url(new Uint8Array(await crypto.subtle.sign("HMAC", k, enc.encode(message))));
+}
+
+/* Short free text typed by a teacher (titles, notes): control characters removed, cut to max. */
+export function cleanText(v, max) {
+  if (typeof v !== "string") return "";
+  return v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").replace(/[ \t]+/g, " ").trim().slice(0, max);
+}
