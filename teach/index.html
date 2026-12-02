@@ -115,6 +115,28 @@
   .teach-consent input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--primary); }
   .gb-table th span.gb-due { display: block; font-weight: 400; font-size: 12px; }
   .gb-table thead th { vertical-align: bottom; white-space: normal; min-width: 6.5em; }
+  .gb-table td button.linkish, .hw-table td button.linkish { color: inherit; font-weight: 600; }
+  .mistakes li { margin: 0 0 6px; }
+  .mistakes .mq { display: block; color: var(--text); }
+  .mistakes .mg { color: var(--muted); }
+  .mistakes .mw { font-style: normal; font-weight: 650; color: var(--bad); }
+  .mistakes .mr { font-style: normal; font-weight: 650; color: var(--ok); }
+  /* a checked set, as the student left it (teach.js review) */
+  .rv-dialog { width: min(780px, calc(100vw - 20px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; overflow: auto;
+    border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--bg); color: var(--text); box-shadow: var(--shadow-lg); }
+  .rv-dialog::backdrop { background: rgba(0, 0, 0, .45); }
+  .rv-head { position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s3);
+    padding: var(--s3) var(--s4); background: var(--surface); border-bottom: 1px solid var(--border); }
+  .rv-head h3 { margin: 2px 0; font-size: 17px; }
+  .rv-k { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--primary); }
+  .rv-score { margin: 0; font-size: 14px; color: var(--muted); }
+  .rv-body { padding: var(--s4); }
+  .rv-body .rv-set .card { margin-bottom: var(--s3); }
+  .rv-items { list-style: none; margin: 0; padding: 0; }
+  .rv-items li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--s3); padding: 10px 0; border-top: 1px solid var(--border); font-size: 15px; }
+  .rv-items li:first-child { border-top: 0; }
+  .rv-items li > span:first-child { flex: 1 1 14em; min-width: 0; }
+  .rv-items .good { color: var(--ok); font-weight: 650; } .rv-items .low { color: var(--bad); font-weight: 650; } .rv-items .none { color: var(--muted); }
   @media (min-width: 760px) {
     .stu { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px var(--s4); }
     .stu-acts { margin-top: 0; justify-content: flex-end; }
@@ -168,7 +190,7 @@
 </div>
 <script>window.FP_CATALOGUE_V = "8ff4a679"; window.FP_SEARCH_V = "edd81b79";</script>
 <script src="qr.js?v=1"></script>
-<script src="../teach.js?v=5"></script>
+<script src="../teach.js?v=6"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e8b9cb7a7af74dd491214899812fb2fe"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

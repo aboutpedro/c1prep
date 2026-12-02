@@ -154,6 +154,12 @@ export const SCHEMA = [
      action TEXT NOT NULL,
      at INTEGER NOT NULL
    )`,
+  // The answers a student gave in a checked set, as quiz.js saw them (one value per box or option, in order), so the
+  // teacher can open the set exactly as the student left it. One row per result; deleted with the result.
+  `CREATE TABLE IF NOT EXISTS result_answers (
+     result_id INTEGER PRIMARY KEY,
+     answers TEXT NOT NULL
+   )`,
 ];
 
 let ready = null;   // once per running copy of the Worker (the tests start a new database: resetSchema)

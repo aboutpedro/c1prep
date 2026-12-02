@@ -9,6 +9,9 @@
   "use strict";
   const box = document.getElementById("teach");
   if (!box) return;
+  const ROOT = new URL("./", document.currentScript ? document.currentScript.src : location.href).href;   // teach.js is at the site root
+  const QUIZ_SRC = ROOT + "quiz.js?v=18";
+  const KWT = "Complete the second sentence so that it means the same as the first, using the word given. Don’t change the word given.";   // as set.html
 
   /* ---------- helpers ---------- */
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -442,13 +445,16 @@
           '<div class="table-wrap"><table class="hw-table"><thead><tr><th>Student</th>' + a.items.map((it, i) => '<th title="' + esc(it.label) + '">' + (i + 1) + "</th>").join("") + "</tr></thead><tbody>" +
           studs.map((s) => "<tr><th>" + esc(s.name) + "</th>" + a.items.map((it) => {
             const b = bestFor(a, it, s.id);
-            return b ? '<td class="' + (pct(b.score, b.max) >= 70 ? "good" : "low") + '">' + b.score + "/" + b.max + "</td>" : '<td class="none">–</td>';
+            return b ? '<td class="' + (pct(b.score, b.max) >= 70 ? "good" : "low") + '">' + (b.has_answers ? '<button type="button" class="linkish" data-rv="' + b.id + '" title="See the set as ' +
+              esc(first(s.name)) + ' left it">' + b.score + "/" + b.max + "</button>" : b.score + "/" + b.max) + "</td>" : '<td class="none">–</td>';
           }).join("") + "</tr>").join("") + "</tbody></table></div>" +
           '<ol class="hw-key">' + a.items.map((it) => '<li><a href="' + esc(itemHref(it)) + '" target="_blank" rel="noopener">' + esc(it.label) + "</a></li>").join("") + "</ol>" +
           '<div class="move-actions"><button type="button" class="secondary small" data-act="csv">Download CSV</button>' +
           '<button type="button" class="danger small" data-act="del">Delete</button></div></details>';
       }).join("") : '<p class="small-note">No homework yet.</p>');
     host.addEventListener("click", (e) => {
+      const rv = e.target.closest("[data-rv]");
+      if (rv) { review(S.results.find((x) => String(x.id) === rv.dataset.rv)); return; }
       const b = e.target.closest("[data-act]");
       if (!b) return;
       const card = b.closest(".hw"), a = card && list.find((x) => x.id === card.dataset.id);
@@ -594,11 +600,16 @@
         (r.title ? " · " + esc(r.title) : "") + '</span><span class="rl-score ' + (pct(r.score, r.max) >= 70 ? "good" : "low") + '">' + r.score + "/" + r.max + "</span></summary>" +
         '<p class="small-note">' + esc(fmt(TIME, r.at)) + (r.seconds ? " · " + Math.max(1, Math.round(r.seconds / 60)) + " min" : "") + (r.attempt > 1 ? " · attempt " + r.attempt : "") +
         (r.revealed ? " · looked at the answers" : "") + "</p>" +
-        (r.mistakes.length ? '<ul class="mistakes">' + r.mistakes.map((m) => "<li><b>" + esc(m.n) + ".</b> " + (m.given ? "wrote <i>" + esc(m.given) + "</i>" : "left blank") + " · answer <i>" + esc(m.correct) + "</i></li>").join("") + "</ul>" : '<p class="small-note">No mistakes.</p>') +
+        (r.mistakes.length ? '<ul class="mistakes">' + r.mistakes.map(mistakeLine).join("") + "</ul>" : '<p class="small-note">No mistakes.</p>') +
+        (r.has_answers ? '<div class="move-actions"><button type="button" class="secondary small" data-rv="' + r.id + '">See the set as ' + esc(first(sname(r.student_id))) + " left it</button></div>" : "") +
         "</details></li>").join("") + "</ul>" : '<p class="small-note">No results in this period yet.</p>');
     $("#res-who").addEventListener("change", (e) => { S.student = e.target.value; drawResults(host); });
     $("#res-period").addEventListener("change", (e) => { S.period = +e.target.value; drawResults(host); });
     host.onclick = (e) => {
+      const rv = e.target.closest("[data-rv]");
+      if (rv) { review(S.results.find((x) => String(x.id) === rv.dataset.rv)); return; }
+      const gb = e.target.closest("[data-gb]");
+      if (gb) { const [aid, sid] = gb.dataset.gb.split("|"); reviewHomework(S.cls.assignments.find((x) => x.id === aid), S.cls.students.find((x) => x.id === sid)); return; }
       const w = e.target.closest("[data-who]");
       if (w) { S.student = w.dataset.who; drawResults(host); return; }
       const b = e.target.closest("[data-act]");
@@ -628,7 +639,8 @@
         const c = gbCell(a, s);
         if (!c) return '<td class="none">·</td>';
         if (!c.done) return '<td class="' + (a.due_at && nowS() > a.due_at ? "low" : "none") + '">' + (a.due_at && nowS() > a.due_at ? "missing" : "–") + "</td>";
-        return '<td class="' + (c.p >= 70 ? "good" : "low") + '">' + c.done + "/" + c.all + (c.p != null ? " · " + c.p + "%" : "") + "</td>";
+        return '<td class="' + (c.p >= 70 ? "good" : "low") + '"><button type="button" class="linkish" data-gb="' + esc(a.id + "|" + s.id) + '" title="See ' + esc(first(s.name)) + '’s sets">' +
+          c.done + "/" + c.all + (c.p != null ? " · " + c.p + "%" : "") + "</button></td>";
       }).join("") + "</tr>").join("") + "</tbody></table></div>" +
       '<div class="move-actions"><button type="button" class="secondary small" data-act="gbcsv">Download the gradebook (CSV)</button></div>';
   }
@@ -655,10 +667,114 @@
   }
   const stamp = (t) => { const d = new Date(t * 1000), p = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes()); };
   const fileName = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase() || "class";
+  /* ---------- a checked set, as the student left it ----------
+     The set is built with quiz.js from the page's own data file (or the teacher's set), the student's answers are put
+     back (results sent since the answers were kept: has_answers) and it is marked, as the student saw it. */
+  let quizReady = null, dataQueue = Promise.resolve();
+  const setCache = {};
+  function needQuiz() {
+    if (window.c1Quiz) return Promise.resolve();
+    if (!quizReady) quizReady = new Promise((ok, no) => {
+      const sc = document.createElement("script");
+      sc.src = QUIZ_SRC; sc.onload = ok; sc.onerror = () => { quizReady = null; no(new Error("quiz")); };
+      document.head.appendChild(sc);
+    });
+    return quizReady;
+  }
+  /* A data file sets window.SETS: load one at a time and take its sets. */
+  function dataSets(src) {
+    const run = () => new Promise((ok, no) => {
+      const keep = window.SETS;
+      window.SETS = undefined;
+      const sc = document.createElement("script");
+      sc.src = src;
+      sc.onload = () => { const v = window.SETS; window.SETS = keep; sc.remove(); Array.isArray(v) ? ok(v) : no(new Error("data")); };
+      sc.onerror = () => { window.SETS = keep; sc.remove(); no(new Error("data")); };
+      document.head.appendChild(sc);
+    });
+    const p = dataQueue.then(run, run);
+    dataQueue = p.catch(() => {});
+    return p;
+  }
+  function customEX(S) {
+    if (S.items[0] && S.items[0].kind === "text") { const T = S.items[0]; return { type: T.type, textTitle: T.title || "", text: T.text, gaps: T.gaps }; }
+    return { type: "mixed", items: S.items.map((it) => {
+      if (it.kind === "kwt") return { kind: "kwt", first: it.first, key: it.key, before: it.before || "", after: it.after || "", answers: it.answers, explain: it.explain, task: KWT };
+      const o = { s: it.s, explain: it.explain };
+      if (it.kind === "mc") { o.options = it.options; o.answer = it.answer; } else o.answers = it.answers;
+      return o;
+    }) };
+  }
+  function loadSets(page) {
+    if (setCache[page]) return setCache[page];
+    let p;
+    if (page.indexOf("/custom/") === 0) {
+      p = api("/api/sets/" + encodeURIComponent(page.slice(8))).then((d) => { if (d.status !== 200 || !d.set) throw new Error("set"); return [customEX(d.set)]; });
+    } else {
+      const url = new URL(page.replace(/^\//, ""), ROOT).href;
+      p = fetch(url, { cache: "no-store" }).then((r) => (r.ok ? r.text() : Promise.reject(new Error("page")))).then((html) => {
+        const m = html.match(/<script src="((?:\.\.\/)*data\/[^"]+\.js[^"]*)"/);
+        if (!m) throw new Error("data");
+        return dataSets(new URL(m[1], url).href);
+      });
+    }
+    setCache[page] = p.catch((e) => { delete setCache[page]; throw e; });
+    return setCache[page];
+  }
+  function reviewDialog(head) {
+    const dlg = document.createElement("dialog");
+    dlg.className = "rv-dialog";
+    dlg.innerHTML = '<div class="rv-head"><div class="rv-title">' + head + '</div><button type="button" class="secondary small rv-close">Close</button></div><div class="rv-body"></div>';
+    document.body.appendChild(dlg);
+    dlg.addEventListener("close", () => dlg.remove());
+    dlg.querySelector(".rv-close").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.showModal();
+    return dlg.querySelector(".rv-body");
+  }
+  function review(r) {
+    if (!r) return;
+    const who = sname(r.student_id);
+    const body = reviewDialog('<p class="rv-k">' + esc(who) + " · " + esc(fmt(TIME, r.at)) + "</p><h3>" + esc(r.part || r.page) + " · Set " + r.set_no +
+      (r.title ? " · " + esc(r.title) : "") + '</h3><p class="rv-score"><b>' + r.score + "/" + r.max + "</b>" + (r.attempt > 1 ? " · attempt " + r.attempt : "") +
+      (r.revealed ? " · looked at the answers" : "") + "</p>");
+    body.innerHTML = '<p class="small-note">Loading the set…</p>';
+    const custom = r.page.indexOf("/custom/") === 0, idx = custom ? 0 : r.set_no - 1;
+    Promise.all([needQuiz(), loadSets(r.page), api("/api/classes/" + S.cls.class.id + "/results/" + r.id + "/answers")]).then(([, sets, d]) => {
+      const EX = sets[idx];
+      if (!EX || !Array.isArray(d.answers)) throw new Error("gone");
+      body.innerHTML = "";
+      const view = document.createElement("div");
+      view.className = "rv-set";
+      body.appendChild(view);
+      const c = window.c1Quiz.build(EX, view, idx, { embedded: true, noReport: true });
+      if (!c.restore(d.answers)) throw new Error("changed");
+      const m = c.mark();
+      body.insertAdjacentHTML("afterbegin", '<p class="small-note">' + esc(first(who)) + "’s answers, marked as " + esc(first(who)) + " saw them: " +
+        "wrong answers in red, with the right answer and the explanation under each question." +
+        (m.score !== r.score ? " (This set has been changed a little since then, so the marks may differ.)" : "") + "</p>");
+    }).catch((e) => {
+      body.innerHTML = note("bad", e && e.message === "changed" ? "This set has been rewritten since " + first(who) + " did it, so it can’t be shown as it was. The mistakes are listed under the result."
+        : "This set can’t be shown right now. The mistakes are listed under the result.");
+    });
+  }
+  /* The gradebook: one student's sets for one homework. */
+  function reviewHomework(a, s) {
+    const body = reviewDialog('<p class="rv-k">' + esc(s.name) + "</p><h3>" + esc(a.title) + "</h3>");
+    body.innerHTML = '<ul class="rv-items">' + a.items.map((it) => {
+      const b = bestFor(a, it, s.id);
+      return "<li><span>" + esc(it.label || it.page) + "</span>" + (b ? '<span class="' + (pct(b.score, b.max) >= 70 ? "good" : "low") + '">' + b.score + "/" + b.max + "</span>" +
+        (b.has_answers ? '<button type="button" class="secondary small" data-rv="' + b.id + '">See it</button>' : "") : '<span class="none">not done</span>') + "</li>";
+    }).join("") + "</ul>";
+    body.addEventListener("click", (e) => { const rv = e.target.closest("[data-rv]"); if (rv) review(S.results.find((x) => String(x.id) === rv.dataset.rv)); });
+  }
+  const mistakeLine = (m) => "<li><b>" + esc(m.n) + ".</b> " + (m.q ? '<span class="mq">' + esc(m.q) + "</span> " : "") +
+    '<span class="mg">' + (m.given ? 'wrote <i class="mw">' + esc(m.given) + "</i>" : "left it blank") + ' · answer <i class="mr">' + esc(m.correct) + "</i></span></li>";
+
   function csvResults(rows) {
     download(fileName(S.cls.class.name) + "-results.csv", [["Student", "Date", "Part", "Set", "Title", "Score", "Max", "Percent", "Minutes", "Attempt", "Looked at the answers", "Mistakes"]].concat(
       rows.map((r) => [sname(r.student_id), stamp(r.at), r.part || r.page, r.set_no, r.title, r.score, r.max, pct(r.score, r.max), r.seconds ? Math.max(1, Math.round(r.seconds / 60)) : "",
-        r.attempt || "", r.revealed ? "yes" : "", r.mistakes.map((m) => m.n + ": " + (m.given || "—") + " → " + m.correct).join(" | ")])));
+        r.attempt || "", r.revealed ? "yes" : "", r.mistakes.map((m) => m.n + ". " + (m.q ? m.q + ": " : "") + (m.given || "—") + " → " + m.correct).join(" | ")])));
   }
   function csvAssignment(a) {
     const head = ["Student"].concat(a.items.map((it) => it.label)).concat(["Done", "Average %"]);

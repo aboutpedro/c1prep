@@ -186,25 +186,35 @@ export async function me(request, env) {
                 teachers: await teacherNames(env, d.class_id), homework, now: t });
 }
 
-/* POST /api/s/result  {page, set, part, title, score, max, mistakes, seconds, attempt, revealed} */
+/* POST /api/s/result  {page, set, part, title, score, max, mistakes, seconds, attempt, revealed, answers}
+   mistakes: [{n, given, correct, q}] (q: the question, as text). answers: the set's boxes and options as the student left
+   them (quiz.js snapshot: 0/1 for an option, the text of a box), kept in result_answers for the teacher. */
 export async function result(request, env) {
   if (!fromThisSite(request)) return json({ error: "origin" }, 403);
   const d = await device(request, env);
   if (!d) return json({ error: "device" }, 401);
   if (d.archived) return json({ error: "archived" }, 409);
-  const b = await readJson(request, 32768);
+  const b = await readJson(request, 65536);
   if (!b || typeof b.page !== "string" || !PAGE_RX.test(b.page)) return json({ error: "page" }, 400);
   const int = (v, lo, hi) => { const n = Number(v); return Number.isInteger(n) && n >= lo && n <= hi ? n : null; };
   const set = int(b.set, 0, 1000), score = int(b.score, 0, 1000), max = int(b.max, 0, 1000);
   if (set === null || score === null || max === null || score > max) return json({ error: "score" }, 400);
   const mistakes = (Array.isArray(b.mistakes) ? b.mistakes.slice(0, 120) : []).map((m) => ({
-    n: cleanText(String(m && m.n != null ? m.n : ""), 12), given: cleanText(String((m && m.given) || ""), 200), correct: cleanText(String((m && m.correct) || ""), 200) }));
+    n: cleanText(String(m && m.n != null ? m.n : ""), 12), given: cleanText(String((m && m.given) || ""), 200), correct: cleanText(String((m && m.correct) || ""), 200),
+    q: cleanText(String((m && m.q) || ""), 300) }));
+  let answers = null;
+  if (Array.isArray(b.answers) && b.answers.length <= 400 &&
+      b.answers.every((v) => v === 0 || v === 1 || (typeof v === "string" && v.length <= 200))) {
+    answers = JSON.stringify(b.answers);
+    if (answers.length > 24000) answers = null;
+  }
   const at = int(b.at, now() - 30 * 86400, now() + 300) || now();     // results saved offline keep their own time
-  await env.DB.prepare(
+  const row = await env.DB.prepare(
     `INSERT INTO results (student_id, class_id, page, set_no, part, title, score, max, mistakes, seconds, attempt, revealed, at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`)
     .bind(d.id, d.class_id, b.page, set, cleanText(b.part, 200), cleanText(b.title, 300), score, max, JSON.stringify(mistakes),
-          int(b.seconds, 0, 86400), int(b.attempt, 0, 10000), b.revealed ? 1 : 0, at).run();
+          int(b.seconds, 0, 86400), int(b.attempt, 0, 10000), b.revealed ? 1 : 0, at).first();
+  if (answers && row && row.id) await env.DB.prepare("INSERT INTO result_answers (result_id, answers) VALUES (?, ?)").bind(row.id, answers).run();
   return json({ saved: true });
 }
 

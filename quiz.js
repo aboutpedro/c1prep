@@ -333,6 +333,7 @@
           const right = EX.type === "mc-cloze" ? LETTERS[g.answer] + " " + g.options[g.answer] : g.answers.join(" / ");
           const note = addNote(n, right, g.explain);
           items.push({
+            el: wrap,
             info() {
               const given = EX.type === "mc-cloze" ? (input.value === "" ? "" : LETTERS[+input.value] + " " + g.options[+input.value]) : input.value.trim();
               return { n, given, correct: right };
@@ -375,6 +376,7 @@
         q.appendChild(ex);
         card.appendChild(q);
         items.push({
+          el: q,
           info() { return { n, given: input.value.trim(), correct: it.answers[0] }; },
           check() {
             // contractions count as the full form: didn't = did not (both are two words in the exam)
@@ -432,6 +434,7 @@
         q.appendChild(ex);
         card.appendChild(q);
         items.push({
+          el: q,
           info() {
             const sel = q.querySelector("input:checked");
             return { n, given: sel ? LETTERS[+sel.value] + " " + qq.options[+sel.value] : "", correct: LETTERS[qq.answer] + " " + qq.options[qq.answer] };
@@ -471,6 +474,7 @@
         card.appendChild(row);
         const note = addNote(n, qq.answer, qq.explain);
         items.push({
+          el: row,
           info() { return { n, given: sel.value, correct: qq.answer }; },
           check() {
             const ok = sel.value === qq.answer;
@@ -499,6 +503,7 @@
         const ans = EX.answers[n];
         const note = addNote(n, ans, EX.explain && EX.explain[n]);
         items.push({
+          el: sel,
           info() { return { n, given: sel.value, correct: ans }; },
           check() {
             const ok = sel.value === ans;
@@ -615,6 +620,7 @@
           return sel ? it.options[+sel.value] : "";
         };
         items.push({
+          el: q,
           info() { return { n, given: given(), correct }; },
           check() {
             let ok;
@@ -701,6 +707,7 @@
         q.appendChild(ex);
         card.appendChild(q);
         items.push({
+          el: q,
           info() {
             const sel = q.querySelector("input:checked");
             return { n, given: sel ? LETTERS[+sel.value] + " " + it.options[+sel.value] : "", correct: LETTERS[it.answer] + " " + it.options[it.answer] };
@@ -777,6 +784,7 @@
       q.appendChild(ex);
       card.appendChild(q);
       items.push({
+        el: q,
         info() {
           const sel = q.querySelector("input:checked");
           return { n, given: sel ? LETTERS[+sel.value] + " " + qq.options[+sel.value] : "", correct: LETTERS[qq.answer] + " " + qq.options[qq.answer] };
@@ -816,6 +824,7 @@
       q.appendChild(ex);
       card.appendChild(q);
       items.push({
+        el: q,
         info() { return { n, given: input.value.trim(), correct: it.answers[0] }; },
         check() {
           const v = norm(input.value);
@@ -951,6 +960,7 @@
         zone.addEventListener("pointerdown", (e) => { if (sel.value) grab(e, sel.value, zone); });
         const note = addNote(num, ans + " · " + text[ans], t.explain && t.explain[k]);
         items.push({
+          el: row,
           info() { return { n: num, given: sel.value, correct: ans }; },
           check() {
             const ok = sel.value === ans;
@@ -1097,6 +1107,41 @@
       root.appendChild(pager);
     }
 
+    /* A question as text, for the teacher's list of mistakes: its sentence with ___ for the gap (in a longer text, only
+       the sentence around the gap), and the choices of a multiple-choice question. */
+    function qText(it) {
+      const e = it.el;
+      if (!e) return "";
+      const block = e.classList.contains("q") || e.classList.contains("match-row");
+      const box = block ? e : (e.closest("p") || e.parentNode);
+      if (!box) return "";
+      e.setAttribute("data-qt", "");
+      const c = box.cloneNode(true);
+      e.removeAttribute("data-qt");
+      c.removeAttribute("data-qt");
+      c.querySelectorAll(".explain, .n, .src, .source, .also, .tile-progress").forEach((x) => x.remove());
+      const opts = [];
+      c.querySelectorAll(".opts label, .chips label").forEach((l) => {
+        const L = l.querySelector(".letter");
+        const t = Array.from(l.querySelectorAll("span")).filter((x) => x !== L).map((x) => x.textContent).join(" ").replace(/\s+/g, " ").trim();
+        if (t) opts.push((L ? L.textContent + " " : "") + t);
+      });
+      c.querySelectorAll(".opts, .chips").forEach((x) => x.remove());
+      c.querySelectorAll("[data-qt], .blank").forEach((x) => x.replaceWith(" ___ "));
+      c.querySelectorAll("input, select").forEach((x) => x.replaceWith(block ? " ___ " : " … "));
+      c.querySelectorAll("p, div, li, h3, h4, br").forEach((x) => x.after(" "));
+      let t = c.textContent.replace(/\s+/g, " ").trim();
+      const i = t.indexOf("___");
+      if (!block && i >= 0) {
+        const a = Math.max(t.lastIndexOf(". ", i), t.lastIndexOf("! ", i), t.lastIndexOf("? ", i));
+        const ends = [". ", "! ", "? "].map((x) => t.indexOf(x, i + 3)).filter((x) => x >= 0);
+        const b = ends.length ? Math.min.apply(null, ends) + 1 : t.length;
+        t = (a >= 0 ? "… " : "") + t.slice(a >= 0 ? a + 2 : 0, b).trim() + (b < t.length ? " …" : "");
+      }
+      if (opts.length) t += " (" + opts.join(" / ") + ")";
+      return t.length > 300 ? t.slice(0, 299) + "…" : t;
+    }
+
     const pts = EX.pointsEach || 1;
     const answered = () => items.filter((it) => it.info().given !== "").length;
     const controls = () => Array.from(root.querySelectorAll("input:not([data-ui]), select:not([data-ui])"));
@@ -1111,7 +1156,7 @@
         const mistakes = [], per = [];
         items.forEach((it, i) => {
           const ok = it.check(), inf = it.info();
-          if (ok) right++; else mistakes.push(inf);
+          if (ok) right++; else mistakes.push(Object.assign({ q: qText(it) }, inf));
           per.push({ n: inf.n, i: i, ok: ok, ref: it.ref });
         });
         drawNotes();
@@ -1252,7 +1297,7 @@
           set: setIndex + 1,
           title: opt.logTitle || EX.textTitle || "",
           score: r.score, max: r.max,
-          mistakes: r.mistakes, attempt, revealed,
+          mistakes: r.mistakes, attempt, revealed, answers: ctrl.snapshot(),
           seconds: Math.round((Date.now() - startedAt) / 1000)
         });
       }

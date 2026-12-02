@@ -163,8 +163,9 @@
     if (apiClass()) {
       // c1Page: a teacher's own set (set.html) logs as /custom/<id>
       const rec = { page: window.c1Page || location.pathname, set: r.set || 0, part: r.part || "", title: r.title || "", score: r.score, max: r.max,
-                    mistakes: (r.mistakes || []).map((m) => ({ n: m.n, given: m.given, correct: m.correct })),
+                    mistakes: (r.mistakes || []).map((m) => ({ n: m.n, given: m.given, correct: m.correct, q: m.q || "" })),
                     seconds: r.seconds, attempt: r.attempt, revealed: !!r.revealed, at: Math.floor(Date.now() / 1000) };
+      if (Array.isArray(r.answers)) rec.answers = r.answers;     // the set as the student left it, for the teacher
       try {
         const how = await sendApi(rec);
         if (how === "sent") { toast("✓ Result sent to your teacher", "toast-ok"); window.c1RefreshClass().catch(() => {}); }
@@ -176,6 +177,7 @@
     }
     if (!getName()) return;                 // not in a class: nothing leaves the browser
     const rec = Object.assign({ key: SITE_KEY, name: getName(), page: location.pathname, at: new Date().toISOString() }, r);
+    delete rec.answers;                     // Pedro's Google Sheet takes the same columns as before
     rec.mistakes = (r.mistakes || []).map((m) => ({ n: m.n, given: m.given, correct: m.correct }));
     try {
       await send(rec);

@@ -22,6 +22,7 @@ const ROUTES = [
   ["POST", "/api/classes/:id/delete", classes.remove],
   ["POST", "/api/classes/:id/students", classes.addStudents],
   ["GET", "/api/classes/:id/results", classes.results],
+  ["GET", "/api/classes/:id/results/:rid/answers", classes.resultAnswers],
   ["POST", "/api/classes/:id/assignments", classes.addAssignment],
   ["POST", "/api/classes/:id/invites", classes.invite],
   ["POST", "/api/classes/:id/teachers/remove", classes.removeTeacher],

@@ -61,6 +61,7 @@ function deleteClassStatements(env, classId) {
     env.DB.prepare("DELETE FROM pins WHERE student_id IN (SELECT id FROM students WHERE class_id = ?)").bind(classId),
     env.DB.prepare("DELETE FROM class_codes WHERE class_id = ?").bind(classId),
     env.DB.prepare("DELETE FROM devices WHERE student_id IN (SELECT id FROM students WHERE class_id = ?)").bind(classId),
+    env.DB.prepare("DELETE FROM result_answers WHERE result_id IN (SELECT id FROM results WHERE class_id = ?)").bind(classId),
     env.DB.prepare("DELETE FROM results WHERE class_id = ?").bind(classId),
     env.DB.prepare("DELETE FROM students WHERE class_id = ?").bind(classId),
     env.DB.prepare("DELETE FROM assignments WHERE class_id = ?").bind(classId),
@@ -231,6 +232,7 @@ export async function removeStudent(request, env, p) {
   await env.DB.batch([
     env.DB.prepare("DELETE FROM devices WHERE student_id = ?").bind(a.s.id),
     env.DB.prepare("DELETE FROM pins WHERE student_id = ?").bind(a.s.id),
+    env.DB.prepare("DELETE FROM result_answers WHERE result_id IN (SELECT id FROM results WHERE student_id = ?)").bind(a.s.id),
     env.DB.prepare("DELETE FROM results WHERE student_id = ?").bind(a.s.id),
     env.DB.prepare("DELETE FROM assignments WHERE student_id = ?").bind(a.s.id),
     env.DB.prepare("DELETE FROM students WHERE id = ?").bind(a.s.id),
@@ -269,9 +271,26 @@ export async function results(request, env, p) {
   const a = await classOr(request, env, p.id);
   if (a.res) return a.res;
   const rows = (await env.DB.prepare(
-    `SELECT id, student_id, page, set_no, part, title, score, max, mistakes, seconds, attempt, revealed, at
+    `SELECT id, student_id, page, set_no, part, title, score, max, mistakes, seconds, attempt, revealed, at,
+            EXISTS (SELECT 1 FROM result_answers WHERE result_id = results.id) AS has_answers
      FROM results WHERE class_id = ? AND at > ? ORDER BY at DESC LIMIT 20000`).bind(p.id, now() - 400 * 86400).all()).results;
-  return json({ results: rows.map((r) => { let m = []; try { m = JSON.parse(r.mistakes); } catch (e) {} return { ...r, mistakes: m, revealed: !!r.revealed }; }) });
+  return json({ results: rows.map((r) => { let m = []; try { m = JSON.parse(r.mistakes); } catch (e) {}
+    return { ...r, mistakes: m, revealed: !!r.revealed, has_answers: !!r.has_answers }; }) });
+}
+
+/* GET /api/classes/:id/results/:rid/answers — the answers a student gave in one checked set, so the teacher can open
+   the set as the student left it. */
+export async function resultAnswers(request, env, p) {
+  const a = await classOr(request, env, p.id);
+  if (a.res) return a.res;
+  const rid = Number(p.rid);
+  if (!Number.isInteger(rid) || rid < 1) return json({ error: "not_found" }, 404);
+  const r = await env.DB.prepare(
+    "SELECT ra.answers FROM result_answers ra JOIN results r ON r.id = ra.result_id WHERE r.id = ? AND r.class_id = ?").bind(rid, p.id).first();
+  if (!r) return json({ error: "not_found" }, 404);
+  let v = null;
+  try { v = JSON.parse(r.answers); } catch (e) {}
+  return json({ answers: Array.isArray(v) ? v : null });
 }
 
 /* ---------- homework ---------- */
