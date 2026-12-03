@@ -153,7 +153,7 @@ window.SETS = [
 },
 /* ---------------- Set 5 ---------------- */
 {
-  type: "sentences",
+  type: "sentences", shuffle: 15,
   textTitle: "A story: Julia goes skiing",
   intro: "The sentences tell a story. Choose the correct option or complete them with the past simple, past continuous or past perfect form of the verbs in brackets.",
   items: [

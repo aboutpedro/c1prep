@@ -115,7 +115,7 @@ window.SETS = [
 },
 /* ---------------- Set 4 ---------------- */
 {
-  type: "sentences",
+  type: "sentences", shuffle: 15,
   textTitle: "have and get something done",
   intro: "Choose the correct option or complete the sentences with have or get in the correct form and the words in brackets.",
   items: [

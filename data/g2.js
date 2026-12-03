@@ -39,7 +39,7 @@ window.SETS = [
 },
 /* ---------------- Set 2 ---------------- */
 {
-  type: "sentences",
+  type: "sentences", shuffle: 2,
   textTitle: "Future continuous and future perfect",
   intro: "Choose the correct option or complete the sentences with the future continuous, future perfect simple or future perfect continuous of the verbs in brackets.",
   items: [

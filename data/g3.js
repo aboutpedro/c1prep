@@ -1,7 +1,7 @@
 window.SETS = [
 /* ---------------- Set 1 ---------------- */
 {
-  type: "sentences",
+  type: "sentences", shuffle: 4935,
   textTitle: "Mixed conditionals",
   intro: "Choose the correct option or complete the mixed conditional sentences with the correct form of the verbs in brackets.",
   items: [

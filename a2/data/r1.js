@@ -481,10 +481,10 @@ window.SETS = [
    "text": "Number 12 does not stop here on Sundays.\nPlease use the stop in Market Square.",
    "options": [
     "The number 12 bus doesn't run on Sundays.",
-    "On Sundays you get the number 12 in a different place.",
-    "This bus stop is closed every day."
+    "This bus stop is closed every day.",
+    "On Sundays you get the number 12 in a different place."
    ],
-   "answer": 1,
+   "answer": 2,
    "explain": "The bus still runs on Sundays, but it stops in Market Square instead."
   },
   {
@@ -492,11 +492,11 @@ window.SETS = [
    "head": "From: Sun Air · To: Paul Grant",
    "text": "Your flight to Madrid tomorrow is on time. Online check-in is now open. Remember: one small bag only in the cabin.",
    "options": [
-    "Paul's flight is late.",
     "Paul can check in on the internet now.",
+    "Paul's flight is late.",
     "Paul can take two bags in the cabin."
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": "'Online check-in is now open.' The flight is on time and one small bag only is allowed."
   },
   {
@@ -517,10 +517,10 @@ window.SETS = [
    "text": "Mark, my car isn't working so I'll come by bike. I might be 10 minutes late. Start the meeting without me!",
    "options": [
     "Lucy can't come to the meeting.",
-    "Lucy is going to take the bus.",
-    "Lucy may arrive after the start."
+    "Lucy may arrive after the start.",
+    "Lucy is going to take the bus."
    ],
-   "answer": 2,
+   "answer": 1,
    "explain": "'I might be 10 minutes late. Start the meeting without me!' She is still coming."
   },
   {
@@ -528,11 +528,11 @@ window.SETS = [
    "title": "CAR PARK",
    "text": "Pay at the machine before you return to your car.\nThe machine takes cards only.",
    "options": [
-    "You pay when you drive out of the car park.",
     "You can't pay with coins.",
+    "You pay when you drive out of the car park.",
     "Parking is free with a card."
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": "'The machine takes cards only' = you can't use coins or notes."
   },
   {
@@ -541,10 +541,10 @@ window.SETS = [
    "text": "Thank you for your booking. You can arrive from 3 pm. If you come earlier, you can leave your bags at reception.",
    "options": [
     "Mr Ito can go to his room before 3 pm.",
-    "Mr Ito can leave his bags at the hotel if he arrives early.",
-    "Mr Ito must arrive at 3 pm."
+    "Mr Ito must arrive at 3 pm.",
+    "Mr Ito can leave his bags at the hotel if he arrives early."
    ],
-   "answer": 1,
+   "answer": 2,
    "explain": "Rooms are ready from 3 pm, but guests who come earlier can leave their bags at reception."
   }
  ]

@@ -1,7 +1,7 @@
 window.SETS = [
 /* ---------------- Set 1 ---------------- */
 {
-  type: "sentences",
+  type: "sentences", shuffle: 1,
   textTitle: "Zero and first conditional",
   intro: "Choose the correct option or complete the sentences with the correct form of the verbs in brackets.",
   items: [
@@ -39,7 +39,7 @@ window.SETS = [
 },
 /* ---------------- Set 2 ---------------- */
 {
-  type: "sentences",
+  type: "sentences", shuffle: 4949,
   textTitle: "Second conditional",
   intro: "Choose the correct option or complete the sentences with the correct form of the verbs in brackets.",
   items: [

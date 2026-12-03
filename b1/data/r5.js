@@ -293,52 +293,52 @@ Food safety can be a worry, [24] experts say there are simple ways to choose a g
   },
   "21": {
    "options": [
-    "used",
     "would",
+    "used",
     "use",
     "were"
    ],
-   "answer": 0,
+   "answer": 1,
    "explain": "used to + verb = did regularly in the past, but not now."
   },
   "22": {
    "options": [
-    "disadvantages",
     "damages",
     "harms",
+    "disadvantages",
     "losses"
    ],
-   "answer": 0,
+   "answer": 2,
    "explain": "advantages and disadvantages: the paragraph contrasts with 'the biggest advantage'."
   },
   "23": {
    "options": [
-    "apart",
     "away",
     "alone",
-    "aside"
+    "aside",
+    "apart"
    ],
-   "answer": 0,
+   "answer": 3,
    "explain": "keep two things apart = keep them separate."
   },
   "24": {
    "options": [
-    "keep",
     "make",
     "hold",
-    "take"
+    "take",
+    "keep"
    ],
-   "answer": 0,
+   "answer": 3,
    "explain": "keep in touch = continue to communicate."
   },
   "25": {
    "options": [
-    "others",
     "another",
     "the others",
+    "others",
     "other"
    ],
-   "answer": 0,
+   "answer": 2,
    "explain": "on some days… on others (= other days)."
   },
   "26": {
@@ -447,12 +447,12 @@ Food safety can be a worry, [24] experts say there are simple ways to choose a g
   },
   "21": {
    "options": [
-    "because",
     "although",
+    "because",
     "unless",
     "so"
    ],
-   "answer": 0,
+   "answer": 1,
    "explain": "because gives the reason: staying calm matters because nervousness uses more oxygen."
   },
   "22": {
@@ -467,22 +467,22 @@ Food safety can be a worry, [24] experts say there are simple ways to choose a g
   },
   "23": {
    "options": [
-    "watches",
     "looks",
     "sees",
-    "views"
+    "views",
+    "watches"
    ],
-   "answer": 0,
+   "answer": 3,
    "explain": "watch someone closely = look at them carefully for a period of time."
   },
   "24": {
    "options": [
-    "sense",
     "mind",
+    "sense",
     "spirit",
     "taste"
    ],
-   "answer": 0,
+   "answer": 1,
    "explain": "a sense of peace = a feeling of peace."
   },
   "25": {
@@ -497,12 +497,12 @@ Food safety can be a worry, [24] experts say there are simple ways to choose a g
   },
   "26": {
    "options": [
-    "not",
     "no",
     "none",
+    "not",
     "nothing"
    ],
-   "answer": 0,
+   "answer": 2,
    "explain": "it's not worth the risk = the danger is greater than the reward. 'No', 'none' and 'nothing' don't fit before 'worth'."
   }
  }

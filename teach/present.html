@@ -73,11 +73,13 @@
 <main class="pr-stage" id="pr-stage" aria-live="polite"><noscript><p>Please turn on JavaScript.</p></noscript></main>
 <p class="pr-help"><kbd>Space</kbd> show the answer, then the next question · <kbd>←</kbd> <kbd>→</kbd> move · <kbd>F</kbd> full screen · <kbd>+</kbd> <kbd>−</kbd> text size</p>
 <footer class="site-foot"><p class="legal">Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. A2 Key, B1 Preliminary, B2 First, C1 Advanced and C2 Proficiency (formerly KET, PET, FCE, CAE and CPE) are trademarks of Cambridge University Press &amp; Assessment.</p></footer>
+<script src="setcopy.js?v=3"></script>
 <script>
 /* A set on the class screen (teacher area): teach/present.html#p=<page>&s=<set>, or #p=/custom/<id> for a teacher's own
    set. One question at a time in big type; Space shows the answer (with the explanation), Space again goes on. Sentence
    sets, key word transformations, short texts (A2 Part 1) and texts with gaps (one gap at a time). Nothing is saved or
-   sent: it is for showing in class. Options are shown in a fixed mixed order (the site keeps the right one first). */
+   sent: it is for showing in class. Options are shown in a fixed mixed order, with the right answers spread over the
+   letters A, B, C… across the set (teach/setcopy.js: spread). */
 (function () {
   "use strict";
   const $ = (s) => document.querySelector(s);
@@ -89,21 +91,16 @@
   const say = (t) => { stage.innerHTML = '<p class="pr-msg">' + esc(t) + "</p>"; count.textContent = ""; };
   let slides = [], i = 0, shown = false;
 
-  /* a fixed mixed order for options (the same every time for the same question) */
-  function order(n, seed) {
-    const ix = Array.from({ length: n }, (_, k) => k);
-    let h = 7;
-    for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-    for (let k = n - 1; k > 0; k--) { h = (h * 1103515245 + 12345) >>> 0; const j = h % (k + 1); [ix[k], ix[j]] = [ix[j], ix[k]]; }
-    return ix;
-  }
+  /* the order of each question's options: set for the whole set in slidesOf, so the right answers are spread over the letters */
+  let ORD = new Map();
   const gapHTML = (txt, ok) => '<span class="pr-gap' + (ok ? " shown" : "") + '">' + (ok ? esc(txt) : "&nbsp;") + "</span>";
   const withGap = (s, fill) => esc(s).replace(/_{3,}/, fill);
   const alsoLine = (ans) => ans.length > 1 ? ' <span class="also">(also: ' + esc(ans.slice(1, 4).join(" / ")) + ")</span>" : "";
   const explain = (e) => (e ? "<br>" + esc(e) : "");
 
-  function opts(options, answer, seed, show, compact) {
-    const ix = order(options.length, seed), long = !compact && options.some((o) => o.length > 28);
+  function opts(q, show, compact) {
+    const options = q.options, answer = q.answer;
+    const ix = ORD.get(q) || options.map((_, k) => k), long = !compact && options.some((o) => o.length > 28);
     return '<ol class="pr-opts' + (long ? " long" : "") + (compact ? " compact" : "") + '">' + ix.map((k, n) =>
       '<li class="' + (show ? (k === answer ? "right" : "dim") : "") + '"><b>' + LETTERS[n] + "</b><span>" + esc(options[k]) + "</span></li>").join("") + "</ol>";
   }
@@ -114,7 +111,7 @@
       let h = (S.intro && n === 0 ? '<p class="pr-intro">' + esc(S.intro) + "</p>" : "") +
         (S.bank ? '<p class="pr-intro">' + esc([].concat(S.bank).join(" · ")) + "</p>" : "") +
         '<p class="pr-q">' + withGap(it.s, gapHTML(right, show)) + "</p>";
-      if (it.options) h += opts(it.options, it.answer, it.s, show);
+      if (it.options) h += opts(it, show);
       if (show) h += '<p class="pr-ans"><b>' + esc(right) + "</b>" + (it.options ? "" : alsoLine(it.answers || [])) + explain(it.explain) + "</p>";
       return h;
     } }));
@@ -130,7 +127,7 @@
     return S.items.map((it) => ({ draw: (show) =>
       '<div class="pr-notice">' + (it.head ? '<span class="nh">' + esc(it.head) + "</span>" : "") + (it.title ? '<span class="nt">' + esc(it.title) + "</span>" : "") +
       (/^[0-9A-Za-z]{12}$/.test(it.image || "") ? '<img class="pr-pic" src="/api/media/' + it.image + '" alt="">' : "") + esc(it.text || "") + "</div>" +
-      opts(it.options, it.answer, it.text, show) + (show && it.explain ? '<p class="pr-ans">' + esc(it.explain) + "</p>" : "") }));
+      opts(it, show) + (show && it.explain ? '<p class="pr-ans">' + esc(it.explain) + "</p>" : "") }));
   }
   /* a text with gaps: one slide per gap, the text with the gaps before it filled in */
   function textSlides(S) {
@@ -146,13 +143,17 @@
         return '<span class="tg' + (n === cur ? " now" : done ? " done" : "") + '" data-g="' + n + '">' + (done ? esc(right(gg)) : n === 0 ? "" : "(" + n + ")") + "</span>" + stem;
       }).replace(/\n/g, "<br>") + "</p>").join("");
       let h = (S.textTitle ? '<h2 class="pr-texttitle">' + esc(S.textTitle) + "</h2>" : "") + '<div class="pr-text">' + body + "</div>";
-      if (g.options) h += opts(g.options, g.answer, S.text + cur, show, true);
+      if (g.options) h += opts(g, show, true);
       if (show) h += '<p class="pr-ans"><b>' + cur + ". " + esc(right(g)) + "</b>" + (g.answers ? alsoLine(g.answers) : "") + explain(g.explain) + "</p>";
       return h;
     }, after: () => { const now = stage.querySelector(".tg.now"); if (now) now.scrollIntoView({ block: "center" }); } }));
   }
   function slidesOf(S) {
     if (!S) return [];
+    const qs = ["mc-cloze", "open-cloze", "word-form"].includes(S.type)
+      ? (String(S.text || "").match(/\[(\d+)\]/g) || []).map((m) => +m.slice(1, -1)).filter((n) => n !== 0).map((n) => (S.gaps || {})[n])
+      : (S.items || []);
+    ORD = window.fpSetCopy ? window.fpSetCopy.spread(qs, page + "|" + setNo) : new Map();
     if (S.type === "sentences" || S.type === "mixed") {
       const out = [];
       (S.items || []).forEach((it) => {

@@ -1,7 +1,7 @@
 window.SETS = [
 /* ---------------- Set 1 ---------------- */
 {
-  type: "sentences",
+  type: "sentences", shuffle: 1437,
   textTitle: "Present perfect simple or continuous?",
   intro: "Choose the correct option or complete the sentences with the present perfect simple or continuous of the verbs in brackets.",
   items: [

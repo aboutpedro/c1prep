@@ -115,7 +115,7 @@ window.SETS = [
 },
 /* ---------------- Set 4 ---------------- */
 {
-  type: "sentences",
+  type: "sentences", shuffle: 4949,
   textTitle: "have / get something done",
   intro: "Choose the correct option or complete the sentences with the correct form of have or get + object + past participle. Use the words in brackets.",
   items: [

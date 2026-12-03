@@ -1,7 +1,7 @@
 window.SETS = [
 /* ---------------- Set 1 ---------------- */
 {
-  type: "sentences",
+  type: "sentences", shuffle: 1437,
   textTitle: "Present simple: positive and negative",
   intro: "Choose the correct option or complete the sentences with the present simple form of the verbs in brackets.",
   items: [

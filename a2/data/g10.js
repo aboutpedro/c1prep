@@ -115,7 +115,7 @@ window.SETS = [
 },
 /* ---------------- Set 4 ---------------- */
 {
-  type: "sentences",
+  type: "sentences", shuffle: 2,
   textTitle: "myself, yourself, themselves…",
   intro: "Choose the correct option or complete each sentence with a reflexive pronoun: myself, yourself, himself, herself, itself, ourselves, yourselves or themselves.",
   items: [

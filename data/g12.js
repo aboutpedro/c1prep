@@ -77,7 +77,7 @@ window.SETS = [
 },
 /* ---------------- Set 3 ---------------- */
 {
-  type: "sentences",
+  type: "sentences", shuffle: 3,
   textTitle: "Discourse markers",
   intro: "Choose the correct option or write one word in each gap.",
   items: [

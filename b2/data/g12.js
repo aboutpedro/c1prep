@@ -115,7 +115,7 @@ window.SETS = [
 },
 /* ---------------- Set 4 ---------------- */
 {
-  type: "sentences",
+  type: "sentences", shuffle: 2,
   textTitle: "One missing word",
   intro: "Choose the correct option or write one word in each gap, as in Part 2 of the exam.",
   items: [

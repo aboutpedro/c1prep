@@ -29,7 +29,7 @@ window.SETS = [
 },
 /* ---------------- Set 2 ---------------- */
 {
-  type: "sentences", shuffle: true,
+  type: "sentences", shuffle: 23047,
   textTitle: "rob or steal? win, beat or earn?",
   intro: "Choose the correct word. You steal a thing, but you rob a person or a place. You win a game or a prize, beat a person or team, and earn money by working.",
   items: [

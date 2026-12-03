@@ -39,7 +39,7 @@ window.SETS = [
 },
 /* ---------------- Set 2 ---------------- */
 {
-  type: "sentences",
+  type: "sentences", shuffle: 2,
   textTitle: "ever, never, just, already, yet",
   intro: "Choose or write the correct word.",
   items: [

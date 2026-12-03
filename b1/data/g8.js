@@ -39,7 +39,7 @@ window.SETS = [
 },
 /* ---------------- Set 2 ---------------- */
 {
-  type: "sentences",
+  type: "sentences", shuffle: 3,
   textTitle: "Reported statements: the tense moves back",
   intro: "Choose the correct option or complete the reported sentences. Move the verb one step back into the past.",
   items: [

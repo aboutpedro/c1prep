@@ -412,11 +412,11 @@ window.SETS = [
    "title": "PLATFORM 4",
    "text": "Due to engineering work, trains to the airport will leave from Platform 7 this weekend.\nAllow extra time.",
    "options": [
-    "There are no trains to the airport this weekend.",
     "Airport trains will leave from a different platform this weekend.",
+    "There are no trains to the airport this weekend.",
     "Platform 4 is closed until further notice."
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": "This weekend, airport trains leave from Platform 7 instead of Platform 4."
   },
   {
@@ -424,11 +424,11 @@ window.SETS = [
    "head": "From: City Bikes · To: Sara Neill",
    "text": "We've noticed your bike has been out for 26 hours. Please return it as soon as possible to avoid a further daily charge.",
    "options": [
-    "Sara will pay more if she keeps the bike longer.",
     "Sara has lost the bike.",
+    "Sara will pay more if she keeps the bike longer.",
     "Sara must return the bike within 26 hours."
    ],
-   "answer": 0,
+   "answer": 1,
    "explain": "'To avoid a further daily charge' = she will pay again for each extra day."
   },
   {
@@ -449,10 +449,10 @@ window.SETS = [
    "text": "Josh, the taxi's booked for 5.30 tomorrow morning. The driver says he can't wait if we're late, so set two alarms!",
    "options": [
     "Josh needs to book the taxi.",
-    "Anna is worried they might miss the taxi.",
-    "The taxi driver will wait for them."
+    "The taxi driver will wait for them.",
+    "Anna is worried they might miss the taxi."
    ],
-   "answer": 1,
+   "answer": 2,
    "explain": "'He can't wait if we're late, so set two alarms!' = she wants to be sure they're ready on time."
   },
   {
@@ -461,10 +461,10 @@ window.SETS = [
    "text": "This lift is out of order.\nPlease use the lift at the other end of the corridor, or the stairs.",
    "options": [
     "Guests can't reach the upper floors at the moment.",
-    "There is another lift guests can use.",
-    "Guests must use the stairs."
+    "Guests must use the stairs.",
+    "There is another lift guests can use."
    ],
-   "answer": 1,
+   "answer": 2,
    "explain": "Guests can use the other lift 'at the other end of the corridor', or the stairs."
   }
  ]

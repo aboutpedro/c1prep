@@ -77,7 +77,7 @@ window.SETS = [
 },
 /* ---------------- Set 3 ---------------- */
 {
-  type: "sentences",
+  type: "sentences", shuffle: 1,
   textTitle: "Prepositions and which for a whole idea",
   intro: "Choose the correct option or complete each sentence with one word: which, whom, whose, what or where.",
   items: [

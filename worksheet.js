@@ -120,6 +120,9 @@
   /* Each set → {html(mode), key(), count}: mode "student" or "teacher"; v = 0 (Version A) or 1 (B). */
   function build(S, meta, n, v) {
     const T = S.type, seed = (k) => (v ? "B" : "A") + "|" + k;
+    // the options' order: the right answers spread over the letters across the set (teach/setcopy.js); Version B has its own
+    const spread = (qs) => window.fpSetCopy.spread(qs, seed("letters|" + (meta.url || meta.src || n)));
+    const ordOf = (P, q) => P.get(q) || q.options.map((_, k) => k);
     const intro = S.intro ? '<p class="ws-inst">' + esc(S.intro) + "</p>" : "";
     const sub = S.textSub ? '<p class="ws-sub">' + esc(S.textSub) + "</p>" : "";
     const ttl = S.textTitle && T !== "sentences" && S.textTitle !== (meta.title || "") ? "<h3>" + esc(S.textTitle) + "</h3>" : "";
@@ -130,8 +133,7 @@
       const ord = v ? mixed(items.length, seed("q" + n)).map((k) => items[k]) : items;
       const start = S.startAt || 1;
       const kwt = (it) => T === "kwt" || it.kwt;
-      // the options: as on the site (sets marked shuffle are mixed there, the others keep their order); Version B mixes them
-      const so = (it) => v || S.shuffle ? mixed(it.options.length, seed(it.s)) : it.options.map((_, k) => k);
+      const P = spread(ord.map((o) => o.it).filter((it) => !kwt(it))), so = (it) => ordOf(P, it);
       const line = (it, k, show) => {
         const no = '<span class="ws-n">' + (start + k) + "</span>";
         if (kwt(it)) {
@@ -160,7 +162,7 @@
       const items = S.items.map((it, i) => ({ it, i })), ord = v ? mixed(items.length, seed("q" + n)).map((k) => items[k]) : items;
       const start = S.startAt || 1;
       x.count = ord.length;
-      const oo = (it) => v ? mixed(it.options.length, seed(it.text)) : it.options.map((_, k) => k);
+      const P = spread(ord.map((o) => o.it)), oo = (it) => ordOf(P, it);
       x.html = (show) => '<p class="ws-inst">For each question, choose the correct answer.</p><ol class="ws-qs">' + ord.map((o, k) =>
         '<li><span class="ws-n">' + (start + k) + '</span><div class="ws-body"><div class="ws-notice">' + (o.it.head ? '<span class="nh">' + esc(o.it.head) + "</span>" : "") +
         (o.it.title ? '<span class="nt">' + esc(o.it.title) + "</span>" : "") + pic(o.it.image) + esc(o.it.text || "").replace(/\n/g, "<br>") + "</div>" +
@@ -170,7 +172,7 @@
     }
     if (T === "mc-reading") {
       const start = S.startAt || 1;
-      const oo = (q) => v ? mixed(q.options.length, seed(q.q)) : q.options.map((_, k) => k);
+      const P = spread(S.questions), oo = (q) => ordOf(P, q);
       x.count = S.questions.length;
       x.html = (show) => intro + ttl + sub + '<div class="ws-text">' + paras(esc(S.text)) + "</div>" +
         '<ol class="ws-qs">' + S.questions.map((q, k) => '<li><span class="ws-n">' + (start + k) + '</span><div class="ws-body"><p>' + esc(q.q) + "</p>" +
@@ -207,7 +209,7 @@
       const nums = (S.text.match(/\[(\d+)\]/g) || []).map((m) => +m.slice(1, -1));
       const ask = nums.filter((d) => d !== 0);
       const right = (g) => (g.options ? g.options[g.answer] : (g.answers || [""])[0]);
-      const oo = (d) => { const g = S.gaps[d]; return v ? mixed(g.options.length, seed("c" + d)) : g.options.map((_, k) => k); };
+      const P = T === "mc-cloze" ? spread(ask.map((d) => S.gaps[d])) : new Map(), oo = (d) => ordOf(P, S.gaps[d]);
       x.count = ask.length;
       const inst = { "mc-cloze": "For each question, choose the correct answer (A, B, C or D). There is an example at the beginning (0).",
         "open-cloze": "For each question, write the correct answer. Write one word in each gap. There is an example at the beginning (0).",

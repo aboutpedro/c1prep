@@ -1,7 +1,7 @@
 window.SETS = [
 /* ---------------- Set 1 ---------------- */
 {
-  type: "sentences",
+  type: "sentences", shuffle: 3,
   textTitle: "Relative words",
   intro: "Choose the correct option or write one word in each gap.",
   items: [

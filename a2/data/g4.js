@@ -1,7 +1,7 @@
 window.SETS = [
 /* ---------------- Set 1 ---------------- */
 {
-  type: "sentences",
+  type: "sentences", shuffle: 1,
   textTitle: "going to",
   intro: "Choose the correct option or complete the sentences with the correct form of going to and the verbs in brackets.",
   items: [
@@ -39,7 +39,7 @@ window.SETS = [
 },
 /* ---------------- Set 2 ---------------- */
 {
-  type: "sentences",
+  type: "sentences", shuffle: 15,
   textTitle: "will and won't",
   intro: "Choose the correct option or complete the sentences with will or won't and the verbs in brackets.",
   items: [

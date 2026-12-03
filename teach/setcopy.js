@@ -3,7 +3,8 @@
    questions. Used by the worksheet builder ("Edit a copy") and the teacher area ("Copy a set from the site").
    window.fpSetCopy.fromSite(S, {page, set, label, level, title}) → {title, level, intro, items, skipped} or null.
    Also: toData (a teacher's set in the data's shape), replace (find and replace in a set: the worksheet's "change a name"
-   and the set editor's find and replace), names (the names in a set, to suggest). */
+   and the set editor's find and replace), names (the names in a set, to suggest), spread (the right answers spread over
+   the letters, for the class screen and worksheets). */
 (function () {
   "use strict";
   const LV = ["A1", "A2", "B1", "B2", "C1", "C2"];
@@ -130,5 +131,48 @@
     walk(obj, "");
     return Object.keys(seen).sort((a, b) => seen[b] - seen[a] || a.localeCompare(b));
   }
-  window.fpSetCopy = { fromSite, plain, writingTask, toData, replace, names };
+  /* Where the right answers go, over a whole set (the class screen and worksheets, which show letters): qs, the questions
+     with options in the order shown → Map question → the order to show its options in. In each group of questions with
+     the same number of options, each letter is right about as often as the others and never three times in a row; the
+     wrong options are mixed too. The same seed gives the same orders every time. */
+  function spread(qs, seed) {
+    let h = 2166136261;
+    for (const ch of String(seed)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+    const r = () => {               // mulberry32
+      h = (h + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(h ^ (h >>> 15), h | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const mix = (a) => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+    const out = new Map(), byK = new Map();
+    for (const q of qs || []) {
+      if (!q || !Array.isArray(q.options) || q.options.length < 2 || !(q.answer >= 0 && q.answer < q.options.length) || out.has(q)) continue;
+      const k = q.options.length;
+      if (!byK.has(k)) byK.set(k, []);
+      byK.get(k).push(q);
+      out.set(q, null);
+    }
+    const triple = (p) => p.some((x, i) => i > 1 && x === p[i - 1] && x === p[i - 2]);
+    byK.forEach((list, k) => {
+      let pos;
+      for (let tries = 0; tries < 30; tries++) {
+        const off = Math.floor(r() * k);
+        pos = mix(list.map((_, i) => (i + off) % k));
+        for (let i = 2; i < pos.length; i++) if (pos[i] === pos[i - 1] && pos[i] === pos[i - 2]) {
+          const j = pos.findIndex((x, y) => y > i && x !== pos[i]);
+          if (j > 0) [pos[i], pos[j]] = [pos[j], pos[i]];
+        }
+        if (!triple(pos)) break;
+      }
+      list.forEach((q, i) => {
+        const o = mix(q.options.map((_, x) => x).filter((x) => x !== q.answer));
+        o.splice(pos[i], 0, q.answer);
+        out.set(q, o);
+      });
+    });
+    return out;
+  }
+
+  window.fpSetCopy = { fromSite, plain, writingTask, toData, replace, names, spread };
 })();

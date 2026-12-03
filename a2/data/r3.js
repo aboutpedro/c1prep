@@ -350,31 +350,31 @@ In the morning we had breakfast in the museum café, and then we had time to loo
   {
    "q": "Why didn't the family go abroad this summer?",
    "options": [
-    "Owen didn't want to go.",
     "They didn't have enough money.",
+    "Owen didn't want to go.",
     "Mum wanted to visit the castle."
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": "'My dad had lost his job… so we didn't have much money.'"
   },
   {
    "q": "What was one of the rules of the holiday?",
    "options": [
     "Everyone had to go out every day.",
-    "Nobody could use technology during the day.",
-    "Mum chose all the activities."
+    "Mum chose all the activities.",
+    "Nobody could use technology during the day."
    ],
-   "answer": 1,
+   "answer": 2,
    "explain": "'We couldn't use our phones or laptops before six in the evening.' Each person chose one day."
   },
   {
    "q": "What is surprising about the visit to the castle?",
    "options": [
-    "It was the writer's first time inside.",
     "It was very expensive.",
-    "Owen chose it."
+    "Owen chose it.",
+    "It was the writer's first time inside."
    ],
-   "answer": 0,
+   "answer": 2,
    "explain": "'I've lived here all my life, but I'd never been inside!'"
   },
   {
@@ -390,11 +390,11 @@ In the morning we had breakfast in the museum café, and then we had time to loo
   {
    "q": "How did Owen feel after the holiday?",
    "options": [
-    "He was still sad that he didn't go to Spain.",
     "He was happy to tell other people about it.",
+    "He was still sad that he didn't go to Spain.",
     "He wanted to go to France next year."
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": "He told his friends about it, and now two families want to try it – so he felt positive about it."
   }
  ]

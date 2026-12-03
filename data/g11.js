@@ -39,7 +39,7 @@ window.SETS = [
 },
 /* ---------------- Set 2 ---------------- */
 {
-  type: "sentences",
+  type: "sentences", shuffle: 1,
   textTitle: "the more…, the better; twice as… as",
   intro: "Choose the correct option or write one word in each gap. Use the word in brackets in the correct form where one is given.",
   items: [

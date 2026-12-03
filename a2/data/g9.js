@@ -153,7 +153,7 @@ window.SETS = [
 },
 /* ---------------- Set 5 ---------------- */
 {
-  type: "sentences",
+  type: "sentences", shuffle: 1,
   textTitle: "Mixed practice",
   intro: "Choose the correct option or complete the sentences with words from the box. Use each one once. There are two you don't need.",
   bank: ["some", "any", "much", "many", "a lot of", "a few", "a little", "a piece of", "a bottle of", "how much", "how many", "too"],
