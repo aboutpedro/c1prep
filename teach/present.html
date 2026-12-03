@@ -40,6 +40,7 @@
   .pr-ans { font-size: calc(clamp(18px, 2vw, 30px) * var(--pf)); line-height: 1.45; padding: .5em .8em; border-left: 6px solid var(--ok); background: var(--ok-soft); border-radius: var(--r-sm); margin: 0; }
   .pr-ans .also { color: var(--muted); }
   .pr-notice { font-size: calc(clamp(20px, 2.4vw, 36px) * var(--pf)); line-height: 1.4; padding: .6em .9em; margin: 0 0 .8em; border: 3px solid var(--text); border-radius: var(--r-md); background: var(--surface); white-space: pre-line; }
+  .pr-pic { display: block; max-width: 100%; max-height: 45vh; margin: .2em 0 .4em; border-radius: var(--r-sm, 6px); }
   .pr-notice .nt { display: block; font-weight: 800; letter-spacing: .03em; margin-bottom: .2em; }
   .pr-notice .nh { display: block; font-size: .7em; color: var(--muted); margin-bottom: .2em; }
   .pr-text { font-size: calc(clamp(18px, 2.1vw, 32px) * var(--pf)); line-height: 1.6; margin: 0 0 .6em; max-height: 52vh; overflow-y: auto; padding-right: .3em; }
@@ -127,7 +128,8 @@
   }
   function noticeSlides(S) {
     return S.items.map((it) => ({ draw: (show) =>
-      '<div class="pr-notice">' + (it.head ? '<span class="nh">' + esc(it.head) + "</span>" : "") + (it.title ? '<span class="nt">' + esc(it.title) + "</span>" : "") + esc(it.text) + "</div>" +
+      '<div class="pr-notice">' + (it.head ? '<span class="nh">' + esc(it.head) + "</span>" : "") + (it.title ? '<span class="nt">' + esc(it.title) + "</span>" : "") +
+      (/^[0-9A-Za-z]{12}$/.test(it.image || "") ? '<img class="pr-pic" src="/api/media/' + it.image + '" alt="">' : "") + esc(it.text || "") + "</div>" +
       opts(it.options, it.answer, it.text, show) + (show && it.explain ? '<p class="pr-ans">' + esc(it.explain) + "</p>" : "") }));
   }
   /* a text with gaps: one slide per gap, the text with the gaps before it filled in */
@@ -211,7 +213,9 @@
       if (!r.ok || !d.set) { say("This set can’t be found."); return; }
       const T = d.set, it0 = T.items[0];
       if (it0 && it0.kind === "write") { say("A writing task isn’t shown here: open its link on the class screen instead."); return; }
-      const S = it0 && it0.kind === "text" ? { type: it0.type, textTitle: it0.title, text: it0.text, gaps: it0.gaps }
+      if (it0 && ["reading", "matching", "gapped"].includes(it0.kind)) { say("This kind of exercise can’t be shown one question at a time. Open the set itself on the class screen instead."); return; }
+      const S = it0 && it0.kind === "notice" ? { type: "mc-texts", items: T.items }
+        : it0 && it0.kind === "text" ? { type: it0.type, textTitle: it0.title, text: it0.text, gaps: it0.gaps }
         : { type: "mixed", intro: T.intro, items: T.items.map((it) => it.kind === "kwt" ? it : { s: it.s, options: it.options, answer: it.answer, answers: it.answers, explain: it.explain }) };
       start(S, esc(T.title) + "<small>" + esc((T.level ? T.level + " · " : "") + "a set by " + T.teacher) + "</small>");
     }, () => say("No connection: the set can’t be loaded."));

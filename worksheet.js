@@ -5,7 +5,9 @@
    the answer key (none, on its own page, or a teacher's copy with the answers written in), explanations, a second
    version (Version B: questions and options in another order, with its own key), the header, a QR code to each set
    online, and the text size. Several sets, from any level and the teacher's own sets, can go on one worksheet: the
-   address keeps the list (#w=<page>:<set>,…&t=<title>), so a worksheet can be shared or opened again.
+   address keeps the list (#w=<page>:<set>,…&t=<title>), so a worksheet can be shared or opened again. A name (or any
+   word) can be changed in every set on the worksheet at once, the key too (&r=[[find, replace], …]&rw=0 for parts of
+   words&rc=1 for capital letters to match): only on the worksheet, the sets themselves stay as they are.
    Nothing is sent anywhere; the sets are read from the site's data files (or a teacher's set from the API). */
 (function () {
   "use strict";
@@ -23,7 +25,7 @@
   let O = Object.assign({}, DEF);
   try { Object.assign(O, JSON.parse(localStorage.getItem("fpe-ws-opts") || "{}")); } catch (e) {}
   const saveO = () => { try { localStorage.setItem("fpe-ws-opts", JSON.stringify(O)); } catch (e) {} };
-  let W = { title: "", items: [] };
+  let W = { title: "", items: [], r: [], rw: true, rc: false };
   function readHash() {
     const P = new URLSearchParams(location.hash.slice(1));
     const items = (P.get("w") || "").split(",").map((x) => {
@@ -31,12 +33,17 @@
       const page = i > 0 ? x.slice(0, i) : x, set = i > 0 ? parseInt(x.slice(i + 1), 10) || 1 : 1;
       return /^\/(?:(?:[a-z0-9]+\/)?[a-z0-9-]+\.html|custom\/[0-9A-Za-z]{12})$/.test(page) ? { page, set } : null;
     }).filter(Boolean).slice(0, 30);
-    W = { title: (P.get("t") || "").slice(0, 120), items };
+    let r = [];
+    try { r = JSON.parse(P.get("r") || "[]"); } catch (e) {}
+    r = (Array.isArray(r) ? r : []).filter((p) => Array.isArray(p) && typeof p[0] === "string" && typeof p[1] === "string" && p[0].trim())
+      .map((p) => [p[0].trim().slice(0, 60), p[1].trim().slice(0, 60)]).slice(0, 20);
+    W = { title: (P.get("t") || "").slice(0, 120), items, r, rw: P.get("rw") !== "0", rc: P.get("rc") === "1" };
   }
   function writeHash() {
     const P = new URLSearchParams();
     if (W.items.length) P.set("w", W.items.map((it) => it.page + ":" + it.set).join(","));
     if (W.title) P.set("t", W.title);
+    if (W.r.length) { P.set("r", JSON.stringify(W.r)); if (!W.rw) P.set("rw", "0"); if (W.rc) P.set("rc", "1"); }
     history.replaceState(null, "", location.pathname + (P.toString() ? "#" + P.toString() : ""));
   }
 
@@ -65,11 +72,9 @@
     if (it.page.indexOf("/custom/") === 0) {
       const id = it.page.slice(8);
       return getText("/api/sets/" + id).then((t) => {
-        const d = JSON.parse(t), T = d.set, x = T.items[0] || {};
-        const meta = { level: T.level || "", src: (T.level ? T.level + " · " : "") + "A set by " + T.teacher, title: T.title, url: location.origin + "/set.html#" + T.id };
-        if (x.kind === "write") return { meta, S: { type: "writing", task: x.task, min: x.min, max: x.max, checks: x.checks || [], intro: T.intro } };
-        if (x.kind === "text") return { meta, S: { type: x.type, textTitle: x.title, text: x.text, gaps: x.gaps, intro: T.intro } };
-        return { meta, S: { type: "sentences", shuffle: true, intro: T.intro, items: T.items.map((q) => q.kind === "kwt" ? Object.assign({ kwt: true }, q) : q) } };
+        const d = JSON.parse(t), T = d.set;
+        const meta = { level: T.level || "", src: (T.level ? T.level + " · " : "") + "A set by " + T.teacher, title: T.title, url: location.origin + "/set.html#" + T.id, mine: !!d.mine, custom: T.id };
+        return { meta, S: window.fpSetCopy.toData(T) };
       });
     }
     const url = new URL(it.page.replace(/^\//, ""), ROOT).href;
@@ -77,7 +82,7 @@
       const e = cat.find((c) => c.f === it.page) || {};
       const level = e.l || levelOf(it.page);
       const pageTitle = e.t || ((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, ""])[1].replace(/<[^>]+>/g, "").trim());
-      if (/\/writing\.html$/.test(it.page)) return { meta: { level, url: url + "#task-" + it.set }, S: writingTask(html, it.set, level) };
+      if (/\/writing\.html$/.test(it.page)) return { meta: { level, url: url + "#task-" + it.set }, S: window.fpSetCopy.writingTask(html, it.set, level) };
       return dataSets(it.page, html).then((sets) => {
         const S = sets[it.set - 1];
         if (!S) throw new Error("set");
@@ -86,25 +91,6 @@
       });
     });
   }
-  /* A task on a writing page: its text (the site's own page), the number of words, the checklist and the model answer. */
-  function writingTask(html, n, level) {
-    const d = new DOMParser().parseFromString(html, "text/html");
-    const task = d.querySelectorAll(".task[data-id]")[n - 1];
-    if (!task) throw new Error("set");
-    let card = task.previousElementSibling;
-    while (card && !card.classList.contains("card")) card = card.previousElementSibling;
-    const sec = task.closest(".tabpanel"), tab = sec && d.querySelector('.tabs [data-tab="' + sec.id + '"]');
-    let h2 = null;
-    for (let el = (sec || task).previousElementSibling; el; el = el.previousElementSibling) if (el.tagName === "H2") { h2 = el; break; }
-    const part = h2 ? (h2.textContent.match(/^Part \d+/) || [h2.textContent.split("·")[0].trim()])[0] : "";
-    let min = Number(task.dataset.min) || 0, max = Number(task.dataset.max) || 0;
-    if (!min) { const m = html.match(/const MIN = (\d+), MAX = (\d+)/); if (m) { min = +m[1]; max = +m[2]; } }
-    const model = sec && sec.querySelector(".model-text");
-    if (card) card.querySelectorAll("button, script, input").forEach((x) => x.remove());
-    return { type: "writing", title: [part, tab ? tab.textContent.trim() : ""].filter(Boolean).join(" · "), taskHTML: card ? card.innerHTML : "",
-             min, max, checks: (task.dataset.checks || "").split("|").filter(Boolean), modelHTML: model ? model.innerHTML : "", src: level + " · Writing" };
-  }
-
   /* ---------- order: a fixed mixed order from a seed (Version A and B differ) ---------- */
   function rng(seed) {
     let h = 2166136261;
@@ -123,6 +109,7 @@
   const gapIn = (s, fill) => esc(s).replace(/_{3,}/, fill);
   const also = (ans, show) => show && ans && ans.length > 1 ? ' <span class="ws-also">also: ' + esc(ans.slice(1, 5).join(" / ")) + "</span>" : "";
   const why = (e, show) => show && e ? '<span class="ws-why">' + esc(e) + "</span>" : "";
+  const pic = (id) => id && /^[0-9A-Za-z]{12}$/.test(id) ? '<img class="ws-pic" src="/api/media/' + id + '" alt="">' : "";
   const paras = (t) => String(t || "").split(/\n\s*\n/).map((p) => "<p>" + p + "</p>").join("");
   /* options to circle: letters a, b, c (sentences) or A, B, C, D (exam parts); the right one marked in a teacher's copy */
   function opts(options, answer, order, show, upper, stack) {
@@ -176,7 +163,7 @@
       const oo = (it) => v ? mixed(it.options.length, seed(it.text)) : it.options.map((_, k) => k);
       x.html = (show) => '<p class="ws-inst">For each question, choose the correct answer.</p><ol class="ws-qs">' + ord.map((o, k) =>
         '<li><span class="ws-n">' + (start + k) + '</span><div class="ws-body"><div class="ws-notice">' + (o.it.head ? '<span class="nh">' + esc(o.it.head) + "</span>" : "") +
-        (o.it.title ? '<span class="nt">' + esc(o.it.title) + "</span>" : "") + esc(o.it.text).replace(/\n/g, "<br>") + "</div>" +
+        (o.it.title ? '<span class="nt">' + esc(o.it.title) + "</span>" : "") + pic(o.it.image) + esc(o.it.text || "").replace(/\n/g, "<br>") + "</div>" +
         opts(o.it.options, o.it.answer, oo(o.it), show, true, true) + why(o.it.explain, show && O.explain) + "</div></li>").join("") + "</ol>";
       x.key = () => keyList(ord.map((o, k) => [start + k, LETTERS[oo(o.it).indexOf(o.it.answer)], o.it.explain]));
       return x;
@@ -195,7 +182,7 @@
       const start = S.startAt || 1;
       const qs = S.questions.map((q, i) => ({ q, i })), ord = v ? mixed(qs.length, seed("q" + n)).map((k) => qs[k]) : qs;
       x.count = ord.length;
-      x.html = (show) => intro + ttl + S.sections.map((s) => '<div class="ws-section"><p class="ws-sec-h"><b>' + esc(s.label) + "</b>" + (s.title ? " " + esc(s.title) : "") + "</p>" + paras(esc(s.text)) + "</div>").join("") +
+      x.html = (show) => intro + ttl + S.sections.map((s) => '<div class="ws-section"><p class="ws-sec-h"><b>' + esc(s.label) + "</b>" + (s.title ? " " + esc(s.title) : "") + "</p>" + pic(s.image) + (s.text ? paras(esc(s.text)) : "") + "</div>").join("") +
         (S.questionsIntro ? '<p class="ws-inst"><b>' + esc(S.questionsIntro) + "</b></p>" : "") +
         '<ol class="ws-qs ws-match">' + ord.map((o, k) => '<li><span class="ws-n">' + (start + k) + '</span><div class="ws-body"><p>' + esc(o.q.q) + ' <span class="ws-box">' + (show ? esc(o.q.answer) : "") + "</span></p>" +
           why(o.q.explain, show && O.explain) + "</div></li>").join("") + "</ol>";
@@ -265,7 +252,18 @@
   }
 
   /* ---------- the document ---------- */
-  let loaded = [];          // [{it, meta, S} | {it, error}]
+  let loaded = [];          // [{it, meta, S, S0, meta0} | {it, error}]: S and meta with the names changed, S0 and meta0 as loaded
+  let RC = [];              // how many times each change was made
+  function applyR() {
+    RC = W.r.map(() => 0);
+    loaded.forEach((L) => {
+      if (L.error) return;
+      let v = { S: L.S0, t: L.meta0.title || "" };
+      W.r.forEach((p, k) => { const x = window.fpSetCopy.replace(v, [p], W.rw, W.rc); v = x.value; RC[k] += x.count; });
+      L.S = v.S;
+      L.meta = Object.assign({}, L.meta0, { title: v.t });
+    });
+  }
   function qr(url) {
     if (!O.qr || !window.fpQRsvg) return "";
     try { return '<div class="ws-qr">' + window.fpQRsvg(url, 72) + "<span>Do it online</span></div>"; } catch (e) { return ""; }
@@ -317,11 +315,21 @@
     out.innerHTML = W.items.length ? '<p class="ws-empty">Making the worksheet…</p>' : "";
     return Promise.all(W.items.map((it) => load(it).then((r) => Object.assign({ it }, r), () => ({ it, error: true })))).then((list) => {
       if (mine !== loading) return;
-      loaded = list;
+      loaded = list.map((L) => (L.error ? L : Object.assign(L, { S0: L.S, meta0: L.meta })));
+      applyR();
       render();
       drawList();
+      drawNames();
       document.title = (W.title || defaultTitle()) + " · Worksheet · Future Perfect English";
     });
+  }
+
+  /* Print once the pictures are in (at most 4 seconds). */
+  function printNow() {
+    const imgs = Array.from(out.querySelectorAll("img")).filter((im) => !im.complete);
+    if (!imgs.length) { window.print(); return; }
+    Promise.race([Promise.all(imgs.map((im) => new Promise((ok) => { im.addEventListener("load", ok, { once: true }); im.addEventListener("error", ok, { once: true }); }))),
+      new Promise((ok) => setTimeout(ok, 4000))]).then(() => window.print());
   }
 
   /* ---------- the builder (on screen only) ---------- */
@@ -330,6 +338,17 @@
       '<div class="ws-topbar"><button type="button" id="ws-print-top">Print or save as PDF</button><a href="#ws-doc" id="ws-jump">See the preview</a></div>' +
       '<div class="ws-panel">' +
       '<div class="ws-col"><h2>Sets on this worksheet</h2><ol id="ws-list" class="ws-list"></ol>' +
+      '<p class="small-note ws-edit-note">To change names, sentences or answers, or to add questions, use <b>Edit a copy</b>: it makes a copy that is yours, opens it in the set editor, and puts it on this worksheet. Come back here and the worksheet shows your changes.</p>' +
+      '<div class="ws-row"><button type="button" class="secondary small" id="ws-own">Write your own questions</button></div>' +
+      '<p class="move-msg" id="ws-emsg" aria-live="polite"></p>' +
+      '<details class="ws-add ws-rn" id="ws-rn"' + (W.r.length ? " open" : "") + '><summary>Change a name in the whole worksheet</summary>' +
+      '<p class="small-note">In every set on this worksheet, and in the answer key. Only on this worksheet: the sets themselves don’t change.</p>' +
+      '<div id="ws-names" class="ws-names"></div>' +
+      '<form id="ws-rform" class="ws-row ws-rrow"><input class="text-in" id="ws-rf" maxlength="60" placeholder="Change… (e.g. Ana)" aria-label="The name or word to change" autocomplete="off">' +
+      '<span aria-hidden="true">→</span><input class="text-in" id="ws-rt" maxlength="60" placeholder="to… (e.g. Maria)" aria-label="The new name or word" autocomplete="off">' +
+      '<button type="submit" class="secondary small">Change</button></form>' +
+      '<div class="ws-ropts"><label><input type="checkbox" id="ws-rw"' + (W.rw ? " checked" : "") + '> Whole words only</label> <label><input type="checkbox" id="ws-rc"' + (W.rc ? " checked" : "") + '> Capital letters must match</label></div>' +
+      '<p class="move-msg" id="ws-rmsg" aria-live="polite"></p><ul id="ws-rlist" class="ws-rlist"></ul></details>' +
       '<details class="ws-add" id="ws-add"' + (W.items.length ? "" : " open") + '><summary>Add sets</summary>' +
       '<div class="ws-row"><select id="ws-lv" aria-label="Level"></select><select id="ws-pg" aria-label="Exercise"></select></div><div id="ws-sets" class="ws-sets"></div>' +
       '<button type="button" class="secondary small" id="ws-addbtn">Add the sets I ticked</button></details></div>' +
@@ -349,6 +368,7 @@
     $("#ws-title").addEventListener("input", (e) => { W.title = e.target.value.trim(); writeHash(); render(); });
     app.addEventListener("change", (e) => {
       const t = e.target;
+      if (t.id === "ws-rw" || t.id === "ws-rc") { W[t.id.slice(3)] = t.checked; changed(); return; }
       if (t.name === "ws-key") O.key = t.value;
       else if (t.name === "ws-ver") O.versions = +t.value;
       else if (t.id === "ws-explain") O.explain = t.checked;
@@ -358,23 +378,58 @@
       else return;
       saveO(); render();
     });
-    $("#ws-print").addEventListener("click", () => window.print());
-    $("#ws-print-top").addEventListener("click", () => window.print());
+    $("#ws-print").addEventListener("click", printNow);
+    $("#ws-print-top").addEventListener("click", printNow);
     $("#ws-jump").addEventListener("click", (e) => { e.preventDefault(); out.scrollIntoView({ behavior: "smooth" }); });
     $("#ws-share").addEventListener("click", () => {
       const link = location.href;
       const done = () => { $("#ws-msg").textContent = "✓ Link copied: it opens this worksheet with the same sets."; };
       if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, () => window.prompt("Copy this link:", link)); else window.prompt("Copy this link:", link);
     });
+    $("#ws-own").addEventListener("click", () => ownSet());
+    $("#ws-rform").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const f = $("#ws-rf").value.trim(), t = $("#ws-rt").value.trim(), m = $("#ws-rmsg");
+      m.className = "move-msg bad";
+      if (!f) { m.textContent = "Write the name or word to change."; $("#ws-rf").focus(); return; }
+      if (!t) { m.textContent = "Write the new name or word."; $("#ws-rt").focus(); return; }
+      if (/^[\d\s\[\]]+$/.test(f)) { m.textContent = "Numbers can’t be changed here: they number the questions."; return; }
+      const k = W.r.findIndex((p) => p[0].toLowerCase() === f.toLowerCase());
+      if (k >= 0) W.r[k] = [f, t]; else if (W.r.length < 20) W.r.push([f, t]); else { m.textContent = "That’s 20 changes already: remove one first."; return; }
+      $("#ws-rf").value = $("#ws-rt").value = "";
+      changed();
+      const n = RC[k >= 0 ? k : W.r.length - 1];
+      m.className = "move-msg " + (n ? "ok" : "bad");
+      m.textContent = n ? "✓ " + f + " → " + t + ": changed " + n + (n === 1 ? " time." : " times.") : "“" + f + "” isn’t on this worksheet" + (W.rw ? " as a whole word" : "") + ". Check the spelling.";
+    });
+    $("#ws-rn").addEventListener("click", (e) => {
+      const c = e.target.closest("[data-name]"), x = e.target.closest("[data-r-rm]");
+      if (c) { $("#ws-rf").value = c.dataset.name; $("#ws-rt").focus(); }
+      if (x) { W.r.splice(+x.dataset.rRm, 1); $("#ws-rmsg").textContent = ""; changed(); }
+    });
     $("#ws-list").addEventListener("click", (e) => {
       const b = e.target.closest("[data-mv]");
       if (!b) return;
       const i = +b.closest("li").dataset.i, act = b.dataset.mv;
+      if (act === "copy") { editCopy(i); return; }
       if (act === "rm") W.items.splice(i, 1);
       else { const j = act === "up" ? i - 1 : i + 1; if (j < 0 || j >= W.items.length) return; [W.items[i], W.items[j]] = [W.items[j], W.items[i]]; }
       writeHash(); reload();
     });
     picker();
+  }
+  /* The names change: the sets are drawn again from the loaded data (nothing is loaded again). */
+  function changed() { writeHash(); applyR(); render(); drawList(); drawNames(); }
+  function drawNames() {
+    const box = $("#ws-names"), ul = $("#ws-rlist");
+    if (!box) return;
+    const ok = loaded.filter((L) => !L.error);
+    const to = new Set(W.r.map((p) => p[1].toLowerCase()));
+    const found = ok.length ? window.fpSetCopy.names(ok.map((L) => ({ S: L.S, t: L.meta.title }))).filter((w) => !to.has(w.toLowerCase())).slice(0, 16) : [];
+    box.innerHTML = found.length ? '<span class="small-note">Names in these sets (choose one):</span> ' + found.map((w) => '<button type="button" class="ws-chip" data-name="' + esc(w) + '">' + esc(w) + "</button>").join("")
+      : ok.length ? '<span class="small-note">No names found in these sets: you can still change any word.</span>' : "";
+    ul.innerHTML = W.r.map((p, k) => "<li><b>" + esc(p[0]) + '</b> <span aria-hidden="true">→</span><span class="sr-only">changed to</span> <b>' + esc(p[1]) + '</b> <span class="ct-meta">' +
+      (RC[k] ? RC[k] + (RC[k] === 1 ? " change" : " changes") : "not found") + '</span> <button type="button" class="secondary small" data-r-rm="' + k + '" aria-label="Undo: ' + esc(p[0]) + " → " + esc(p[1]) + '">✕</button></li>').join("");
   }
   function drawList() {
     const ul = $("#ws-list");
@@ -382,8 +437,11 @@
     ul.innerHTML = W.items.length ? W.items.map((it, i) => {
       const L = loaded.find((x) => x.it === it);
       const name = L && !L.error ? (L.S.title || L.meta.title || "") + ' <span class="ct-meta">' + esc(L.S.src || L.meta.src || "") + "</span>" : esc(it.page + " · set " + it.set);
+      const custom = it.page.indexOf("/custom/") === 0;
+      const edit = custom ? (L && L.meta && L.meta.mine ? '<a class="btn secondary small" href="' + ROOT + "teach/#set/" + esc(it.page.slice(8)) + '" target="_blank" rel="noopener">Edit</a>' : "")
+        : L && !L.error ? '<button type="button" class="secondary small" data-mv="copy" title="Make your own copy of this set, to change names, sentences and answers, or add questions">Edit a copy</button>' : "";
       return '<li data-i="' + i + '"><span class="ws-li"><b class="ws-li-n">' + (i + 1) + ".</b> " + name + "</span>" +
-        '<span class="ws-li-acts"><button type="button" class="secondary small" data-mv="up" aria-label="Move up"' + (i ? "" : " disabled") + ">↑</button>" +
+        '<span class="ws-li-acts">' + edit + '<button type="button" class="secondary small" data-mv="up" aria-label="Move up"' + (i ? "" : " disabled") + ">↑</button>" +
         '<button type="button" class="secondary small" data-mv="down" aria-label="Move down"' + (i < W.items.length - 1 ? "" : " disabled") + ">↓</button>" +
         '<button type="button" class="secondary small" data-mv="rm" aria-label="Remove">✕</button></span></li>';
     }).join("") : '<li class="small-note">No sets yet: add some below.</li>';
@@ -425,6 +483,55 @@
       pages();
     });
   }
+
+  /* ---------- your own copy to edit (teacher area: the set editor) ---------- */
+  let me = null;
+  const signedIn = () => me ? Promise.resolve(me) : fetch("/api/me", { credentials: "same-origin", cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d) => (me = d && d.teacher ? d.teacher : null), () => null);
+  function post(path, body) {
+    return fetch(path, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then((r) => r.json().then((d) => { d.status = r.status; return d; }));
+  }
+  const emsg = (t, kind) => { const m = $("#ws-emsg"); if (m) { m.className = "move-msg " + (kind || ""); m.innerHTML = t; } };
+  const NEED = 'Sign in to the <a href="' + ROOT + 'teach/" target="_blank" rel="noopener">teacher area</a> (free) to make your own copies, then try again.';
+  /* A new set of the teacher's own (empty, or a copy), put on the worksheet in place of index i (or at the end), and
+     opened in the set editor in a new tab (opened at once, so the browser doesn't block it). */
+  function makeSet(body, i, label) {
+    const tab = window.open("about:blank", "_blank");
+    return signedIn().then((t) => {
+      if (!t) { if (tab) tab.close(); emsg(NEED, "bad"); return; }
+      emsg(label + "…");
+      return post("/api/sets", { title: body.title, level: body.level }).then((c) => {
+        if (!c.set) throw new Error(c.error || "create");
+        if (!body.items) return c.set.id;
+        return post("/api/sets/" + c.set.id, body).then((sv) => { if (!sv.saved) throw new Error(sv.error || "save"); return c.set.id; });
+      }).then((id) => {
+        const it = { page: "/custom/" + id, set: 1 };
+        if (i == null) W.items.push(it); else W.items[i] = it;
+        writeHash(); reload();
+        if (tab) tab.location = ROOT + "teach/#set/" + id; else window.open(ROOT + "teach/#set/" + id, "_blank");
+        emsg("✓ Your copy is open in the set editor, in another tab. Change what you like; it saves by itself. Back here, the worksheet shows your changes.", "ok");
+      });
+    }).catch(() => { if (tab) tab.close(); emsg("That didn’t work. Please try again.", "bad"); });
+  }
+  function editCopy(i) {
+    const L = loaded.find((x) => x.it === W.items[i]);
+    if (!L || L.error) return;
+    const body = window.fpSetCopy.fromSite(L.S, { page: L.it.page, set: L.it.set, label: L.S.src || L.meta.src || "", level: L.meta.level, title: L.S.title || L.meta.title });
+    if (!body) { emsg("This kind of set can’t be copied.", "bad"); return; }
+    delete body.skipped;
+    makeSet(body, i, W.r.length ? "Making your copy, with the names changed" : "Making your copy");
+  }
+  function ownSet() {
+    const lv = W.items.length ? levelOf(W.items[0].page) : "";
+    makeSet({ title: "My questions", level: lv }, null, "Making a new set");
+  }
+  /* Back from the set editor: the teacher's sets are read again, so the worksheet shows the changes. */
+  function fresh() {
+    if (!W.items.some((it) => it.page.indexOf("/custom/") === 0)) return;
+    Object.keys(cache).forEach((k) => { if (k.indexOf("/api/sets/") === 0) delete cache[k]; });
+    reload();
+  }
+  window.addEventListener("focus", fresh);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") fresh(); });
 
   readHash();
   drawPanel();

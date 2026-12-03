@@ -19,6 +19,20 @@ async function teacherOr(request, env) {
 }
 
 const str = (v, max) => cleanText(typeof v === "string" ? v : "", max);
+/* A longer text typed by a teacher (paragraphs kept): control characters out, at most max characters. */
+const longText = (v, max) => typeof v === "string" ? v.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim().slice(0, max) : "";
+/* A multiple-choice question {q, options, answer, explain} (reading parts). */
+function mcQuestion(q, qMax) {
+  if (!q || typeof q !== "object") return null;
+  const o = { q: str(q.q, qMax), options: strList(q.options, 300, 4) };
+  const a = Number(q.answer);
+  if (!o.q || o.options.length < 2 || !Number.isInteger(a) || a < 0 || a >= o.options.length) return null;
+  o.answer = a;
+  const e = str(q.explain, 600);
+  if (e) o.explain = e;
+  return o;
+}
+const startOf = (v) => { const n = Number(v); return Number.isInteger(n) && n >= 1 && n <= 99 ? n : 1; };
 const strList = (v, max, n) => (Array.isArray(v) ? v.map((x) => str(x, max)).filter(Boolean).slice(0, n) : []);
 
 /* One question, checked and cleaned. The shapes are the ones quiz.js draws ("mixed" sets):
@@ -54,15 +68,77 @@ export function cleanItem(it) {
     if (out.max && out.max < out.min) return null;
     out.checks = strList(it.checks, 200, 12);
     return out;
+  } else if (it.kind === "notice") {
+    // a short text (a notice, a message) with one multiple-choice question, as in A2 Key / B1 Preliminary Reading Part 1;
+    // a set of these is a set of its own (no other kinds mixed in)
+    out.title = str(it.title, 80); out.head = str(it.head, 120); out.text = longText(it.text, 800);
+    if (isId(it.image)) out.image = it.image;                      // a picture (e.g. a photo of the sign): then the text may be empty
+    out.options = strList(it.options, 200, 4);
+    const a = Number(it.answer);
+    if ((!out.text && !out.image) || out.options.length < 2 || !Number.isInteger(a) || a < 0 || a >= out.options.length) return null;
+    out.answer = a;
+    const e = str(it.explain, 600);
+    if (e) out.explain = e;
+    return out;
+  } else if (it.kind === "reading") {
+    // a reading text with multiple-choice questions (a set of its own)
+    out.title = str(it.title, 120); out.sub = str(it.sub, 300); out.text = longText(it.text, 12000); out.start = startOf(it.start);
+    out.questions = (Array.isArray(it.questions) ? it.questions.slice(0, 15) : []).map((q) => mcQuestion(q, 400));
+    if (!out.text || !out.questions.length || out.questions.some((q) => !q)) return null;
+    return out;
+  } else if (it.kind === "matching") {
+    // short texts A, B, C … and questions answered with their letters (a set of its own)
+    out.title = str(it.title, 120); out.start = startOf(it.start); out.questionsIntro = str(it.questionsIntro, 200);
+    const secs = Array.isArray(it.sections) ? it.sections.slice(0, 10) : [];
+    out.sections = secs.map((x, i) => {
+      const o = { label: "ABCDEFGHIJ"[i], title: str(x && x.title, 120), text: longText(x && x.text, 3000) };
+      if (x && isId(x.image)) o.image = x.image;                  // a picture for this text (a person, a place); the text may then be short or empty
+      return o;
+    });
+    if (out.sections.length < 2 || out.sections.some((x) => !x.text && !x.image)) return null;
+    const labels = out.sections.map((x) => x.label);
+    out.questions = (Array.isArray(it.questions) ? it.questions.slice(0, 20) : []).map((q) => {
+      const o = { q: str(q && q.q, 300), answer: str(q && q.answer, 2).toUpperCase() };
+      const e = str(q && q.explain, 600);
+      if (e) o.explain = e;
+      return o.q && labels.includes(o.answer) ? o : null;
+    });
+    if (!out.questions.length || out.questions.some((q) => !q)) return null;
+    return out;
+  } else if (it.kind === "gapped") {
+    // a text with sentences taken out ([[n]] where each was), the sentences to put back (A, B, C …, with extra ones)
+    out.title = str(it.title, 120); out.sub = str(it.sub, 300); out.text = longText(it.text, 12000);
+    const marks = (out.text.match(/\[\[(\d+)\]\]/g) || []).map((m) => Number(m.slice(2, -2)));
+    if (!marks.length || marks.length > 10 || marks[0] < 1 || marks[0] > 99 || marks.some((n, i) => n !== marks[0] + i)) return null;
+    const P = it.paragraphs && typeof it.paragraphs === "object" ? it.paragraphs : {};
+    const letters = Object.keys(P).sort();
+    if (letters.length < marks.length || letters.length > 12 || letters.some((l, i) => l !== "ABCDEFGHIJKL"[i])) return null;
+    out.paragraphs = {};
+    for (const l of letters) { out.paragraphs[l] = longText(P[l], 1500); if (!out.paragraphs[l]) return null; }
+    out.answers = {}; out.explain = {};
+    for (const n of marks) {
+      const l = str(it.answers && it.answers[n], 2).toUpperCase();
+      if (!out.paragraphs[l]) return null;
+      out.answers[n] = l;
+      const e = str(it.explain && it.explain[n], 600);
+      if (e) out.explain[n] = e;
+    }
+    if (new Set(Object.values(out.answers)).size !== marks.length) return null;    // each sentence goes back once
+    const unused = letters.filter((l) => !Object.values(out.answers).includes(l));
+    const xe = str(it.extra && it.extra.explain, 600);
+    if (unused.length && xe) out.extra = { label: unused.join(", ").replace(/, ([A-L])$/, " and $1"), explain: xe };
+    return out;
   } else if (it.kind === "text") {
     // a whole text with gaps, as in Use of English Parts 1–3: text has [1] … [n]; gaps = {n: …} in the shape of
     // that part (mc-cloze {options, answer}, open-cloze {answers}, word-form {answers, stem}), each with an explanation
     if (!["open-cloze", "mc-cloze", "word-form"].includes(it.type)) return null;
     out.type = it.type;
     out.title = str(it.title, 120);
-    out.text = typeof it.text === "string" ? it.text.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim().slice(0, 8000) : "";
+    out.text = longText(it.text, 8000);
     const marks = (out.text.match(/\[(\d+)\]/g) || []).map((m) => Number(m.slice(1, -1)));
-    if (!marks.length || marks.length > 60 || marks.some((n, i) => n !== i + 1)) return null;     // [1], [2] … in order, once each
+    // [1], [2] … in order, once each; or numbered from another number (as in the exam: [9] … [16]), with an example [0] first
+    const asked = marks[0] === 0 ? marks.slice(1) : marks;
+    if (!asked.length || marks.length > 61 || asked[0] < 1 || asked[0] > 99 || asked.some((n, i) => n !== asked[0] + i)) return null;
     if (/\[(?!\d+\])/.test(out.text.replace(/\[\d+\]/g, ""))) return null;                    // no other brackets
     out.gaps = {};
     for (const n of marks) {
@@ -111,8 +187,9 @@ export function youtubeId(v) {
 
 function summary(r) {
   let n = 0, kind = "";
-  try { const it = JSON.parse(r.items); kind = it[0] && (it[0].kind === "text" || it[0].kind === "write") ? it[0].kind : "";
-        n = kind === "text" ? Object.keys(it[0].gaps).length : it.length; } catch (e) {}   // a text: its gaps; a writing task: 1
+  try { const it = JSON.parse(r.items); kind = it[0] && ["text", "write", "notice", "reading", "matching", "gapped"].includes(it[0].kind) ? it[0].kind : "";
+        n = kind === "text" ? Object.keys(it[0].gaps).filter((k) => k !== "0").length : kind === "reading" || kind === "matching" ? it[0].questions.length
+          : kind === "gapped" ? Object.keys(it[0].answers).length : it.length; } catch (e) {}   // a text: its gaps; a writing task: 1
   return { id: r.id, title: r.title, level: r.level, items: n, kind, image: r.image || null, youtube: r.youtube || null, updated_at: r.updated_at };
 }
 
@@ -161,7 +238,7 @@ export async function save(request, env, p) {
   const a = await teacherOr(request, env);
   if (a.res) return a.res;
   if (!isId(p.id)) return json({ error: "not_found" }, 404);
-  const r = await env.DB.prepare("SELECT id, image FROM sets WHERE id = ? AND teacher_id = ?").bind(p.id, a.t.id).first();
+  const r = await env.DB.prepare("SELECT id, image, items FROM sets WHERE id = ? AND teacher_id = ?").bind(p.id, a.t.id).first();
   if (!r) return json({ error: "not_found" }, 404);
   const body = await readJson(request, 160 * 1024);
   if (!body) return json({ error: "body" }, 400);
@@ -176,6 +253,14 @@ export async function save(request, env, p) {
   }
   if (items.some((x) => x.kind === "text") && items.length > 1) return json({ error: "text_alone" }, 400);   // a text is a set of its own
   if (items.some((x) => x.kind === "write") && items.length > 1) return json({ error: "write_alone" }, 400); // so is a writing task
+  if (items.some((x) => ["reading", "matching", "gapped"].includes(x.kind)) && items.length > 1) return json({ error: "text_alone" }, 400);
+  if (items.some((x) => x.kind === "notice") && items.some((x) => x.kind !== "notice")) return json({ error: "notices_alone" }, 400);
+  const pics = itemImages(items);
+  if (pics.length > 40) return json({ error: "images" }, 400);
+  if (pics.length) {
+    const own = (await env.DB.prepare(`SELECT id FROM media WHERE teacher_id = ? AND id IN (${pics.map(() => "?").join(",")})`).bind(a.t.id, ...pics).all()).results;
+    if (own.length !== pics.length) return json({ error: "image" }, 400);
+  }
   const yt = youtubeId(body.youtube);
   if (yt === null) return json({ error: "youtube" }, 400);
   let image = null;
@@ -187,11 +272,26 @@ export async function save(request, env, p) {
   }
   const st = [env.DB.prepare(`UPDATE sets SET title = ?, level = ?, intro = ?, youtube = ?, image = ?, items = ?, updated_at = ? WHERE id = ?`)
     .bind(title, LEVELS.includes(body.level) ? body.level : "", str(body.intro, 1500), yt, image, JSON.stringify(items), now(), r.id)];
-  if (r.image && r.image !== image) st.push(env.DB.prepare(
-    "DELETE FROM media WHERE id = ? AND NOT EXISTS (SELECT 1 FROM sets WHERE image = ? AND id != ?)").bind(r.image, r.image, r.id));
+  let before = [];
+  try { before = itemImages(JSON.parse(r.items)); } catch (e) {}
+  const keep = new Set([image, ...pics].filter(Boolean));
+  for (const id of new Set([r.image, ...before].filter(Boolean))) if (!keep.has(id)) st.push(dropUnused(env, id, r.id));
   await env.DB.batch(st);
   return json({ saved: true, items: items.length });
 }
+
+/* The pictures used inside a set's questions (short texts, matching texts), each once. */
+export function itemImages(items) {
+  const ids = new Set();
+  for (const it of items || []) {
+    if (it && isId(it.image)) ids.add(it.image);
+    for (const x of (it && Array.isArray(it.sections) ? it.sections : [])) if (x && isId(x.image)) ids.add(x.image);
+  }
+  return [...ids];
+}
+/* A picture no other set of the teacher uses any more (as its picture or inside its questions) is deleted. */
+const dropUnused = (env, id, setId) => env.DB.prepare(
+  "DELETE FROM media WHERE id = ? AND NOT EXISTS (SELECT 1 FROM sets WHERE id != ? AND (image = ? OR items LIKE ?))").bind(id, setId, id, '%"' + id + '"%');
 
 /* POST /api/sets/:id/delete */
 export async function remove(request, env, p) {
@@ -199,8 +299,11 @@ export async function remove(request, env, p) {
   if (a.res) return a.res;
   const r = isId(p.id) && await env.DB.prepare("SELECT id, image FROM sets WHERE id = ? AND teacher_id = ?").bind(p.id, a.t.id).first();
   if (!r) return json({ error: "not_found" }, 404);
+  const full = await env.DB.prepare("SELECT items FROM sets WHERE id = ?").bind(r.id).first();
+  let old = [];
+  try { old = itemImages(JSON.parse(full.items)); } catch (e) {}
   const st = [env.DB.prepare("DELETE FROM sets WHERE id = ?").bind(r.id)];
-  if (r.image) st.push(env.DB.prepare("DELETE FROM media WHERE id = ? AND NOT EXISTS (SELECT 1 FROM sets WHERE image = ? AND id != ?)").bind(r.image, r.image, r.id));
+  for (const id of new Set([r.image, ...old].filter(Boolean))) st.push(dropUnused(env, id, r.id));
   await env.DB.batch(st);
   return json({ deleted: true });
 }
@@ -231,8 +334,15 @@ export async function upload(request, env) {
   const isWebp = buf.length > 12 && String.fromCharCode(...buf.slice(0, 4)) === "RIFF" && String.fromCharCode(...buf.slice(8, 12)) === "WEBP";
   const type = isWebp ? "image/webp" : (SNIFF.find(([, sig]) => sig && sig.every((b, i) => buf[i] === b)) || [])[0];
   if (!type) return json({ error: "type" }, 415);
-  const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM media WHERE teacher_id = ?").bind(a.t.id).first();
-  if (n.n >= MAX_MEDIA) return json({ error: "too_many" }, 400);
+  const count = async () => (await env.DB.prepare("SELECT COUNT(*) AS n FROM media WHERE teacher_id = ?").bind(a.t.id).first()).n;
+  let n = await count();
+  if (n >= MAX_MEDIA) {
+    // pictures uploaded more than a day ago and never used in a set (a form closed without saving) are deleted first
+    await env.DB.prepare(`DELETE FROM media WHERE teacher_id = ? AND created_at < ? AND NOT EXISTS
+      (SELECT 1 FROM sets WHERE sets.teacher_id = media.teacher_id AND (sets.image = media.id OR sets.items LIKE '%"' || media.id || '"%'))`).bind(a.t.id, now() - 86400).run();
+    n = await count();
+  }
+  if (n >= MAX_MEDIA) return json({ error: "too_many" }, 400);
   const id = newId();
   await env.DB.prepare("INSERT INTO media (id, teacher_id, type, b64, size, created_at) VALUES (?, ?, ?, ?, ?, ?)")
     .bind(id, a.t.id, type, toBase64(buf), buf.length, now()).run();

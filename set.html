@@ -13,6 +13,7 @@
   .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .mine-bar { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; padding: 10px 14px; margin-bottom: var(--s4);
     border-radius: var(--r-md); background: var(--primary-soft); font-size: 15px; }
+  .item-pic { display: block; max-width: 100%; max-height: 360px; height: auto; margin: 8px 0; border-radius: var(--r-sm, 6px); border: 1px solid var(--border); }
 </style>
 <link rel="icon" href="fp-icon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" href="fp-icon.svg?v=2" type="image/svg+xml">
@@ -48,6 +49,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fail = (t, p) => { h1.textContent = t; view.innerHTML = '<p class="lead">' + esc(p) + "</p>"; };
   const id = (location.hash.match(/^#([0-9A-Za-z]{12})/) || [])[1];
+  window.addEventListener("hashchange", () => location.reload());       // another set's link opened in this tab
   if (!id) { fail("Set not found", "This link is missing part of its address. Ask your teacher to send it again."); return; }
   const KWT = "Complete the second sentence so that it means the same as the first, using the word given. Don’t change the word given.";
   fetch("/api/sets/" + id, { credentials: "same-origin", cache: "no-store" }).then((r) => r.json().then((d) => ({ r, d }))).then(({ r, d }) => {
@@ -90,6 +92,31 @@
       upd();
       if (window.fpeWriting) window.fpeWriting.attach(ctr.parentNode, { page: "/custom/" + S.id, task: 1, title: S.title, text: () => ta.value, min: W.min, max: W.max, openFeedback: true });
       view.insertAdjacentHTML("beforeend", '<p class="report-line"><a class="print-btn" target="_blank" rel="noopener" href="worksheet.html#w=' + encodeURIComponent("/custom/" + S.id + ":1") + '">Print this task as a worksheet</a></p>');
+      return;
+    }
+    const K0 = S.items[0].kind, it0 = S.items[0];
+    if (K0 === "notice" || K0 === "reading" || K0 === "matching" || K0 === "gapped") {     // reading parts, in the site's own shapes
+      const ex = K0 === "notice" ? { type: "mc-texts", startAt: 1, items: S.items }
+        : K0 === "reading" ? { type: "mc-reading", textTitle: it0.title, textSub: it0.sub, text: it0.text, questions: it0.questions, startAt: it0.start || 1 }
+        : K0 === "matching" ? { type: "matching", textTitle: it0.title, sections: it0.sections, questionsIntro: it0.questionsIntro, questions: it0.questions, startAt: it0.start || 1, allowUnused: true }
+        : { type: "gapped", unit: "sentence", textTitle: it0.title, textSub: it0.sub, text: it0.text, paragraphs: it0.paragraphs, answers: it0.answers, explain: it0.explain || {}, extra: it0.extra };
+      /* pictures in the short texts (after their title) and in the matching texts (after the letter and title) */
+      const img = (pid) => { const im = document.createElement("img"); im.className = "item-pic"; im.alt = ""; im.loading = "lazy"; im.src = "/api/media/" + pid; return im; };
+      const pics = () => {
+        if (K0 === "notice") view.querySelectorAll(".short-text").forEach((b, k) => {
+          const it = S.items[k];
+          if (!it || !/^[0-9A-Za-z]{12}$/.test(it.image || "")) return;
+          const hd = b.querySelectorAll(".st-head, .st-title");
+          if (hd.length) hd[hd.length - 1].after(img(it.image)); else b.prepend(img(it.image));
+          if (!it.text) b.querySelectorAll("p:not(.st-head):not(.st-title)").forEach((p) => { if (!p.textContent.trim()) p.remove(); });
+        });
+        if (K0 === "matching") Array.from(view.querySelectorAll(".text-title .sec-badge")).forEach((bd, k) => {
+          const x = it0.sections[k];
+          if (x && /^[0-9A-Za-z]{12}$/.test(x.image || "")) bd.parentNode.after(img(x.image));
+        });
+      };
+      const buildPart = () => { view.innerHTML = ""; window.c1Quiz.build(ex, view, 0, Object.assign({ onNew: () => { buildPart(); window.scrollTo(0, 0); } }, opt)); pics(); };
+      buildPart();
       return;
     }
     if (S.items[0].kind === "text") {     // a whole text with gaps (open cloze, multiple-choice cloze, word formation)
