@@ -1,0 +1,170 @@
+window.SETS = [
+/* ---------------- Set 1 ---------------- */
+{
+  type: "sentences", shuffle: true,
+  textTitle: "Adding: moreover, furthermore, on top of that, not to mention",
+  intro: "Choose the correct word or phrase.",
+  items: [
+    { s: "The plan is too expensive. ___, it would take years to complete.", options: ["Moreover", "Whereas", "Nevertheless"], answer: 0,
+      explain: "Moreover, … = and another point (formal)." },
+    { s: "___ to her salary, she gets a company car.", options: ["In addition", "Moreover", "Besides"], answer: 0,
+      explain: "In addition to + noun. Moreover can't be followed by to." },
+    { s: "Not ___ is the flat small, but it's also noisy.", options: ["only", "even", "also"], answer: 0,
+      explain: "Not only … but also. After Not only at the start, the verb comes first: Not only is the flat…" },
+    { s: "We got lost, it started raining, and on top of ___, the car broke down.", options: ["that", "it", "this"], answer: 0,
+      explain: "on top of that = and also (informal, often for problems)." },
+    { s: "The new system is faster. ___, it's easier to use.", options: ["Furthermore", "Further", "Further more"], answer: 0,
+      explain: "Furthermore, … = moreover. It's one word." },
+    { s: "___ being a talented singer, she writes all her own songs.", options: ["Besides", "Moreover", "Furthermore"], answer: 0,
+      explain: "Besides + -ing or noun = in addition to. Moreover and Furthermore are followed by a sentence." },
+    { s: "The course covers writing ___ speaking skills.", options: ["as well as", "as well", "moreover"], answer: 0,
+      explain: "as well as + noun = and also." },
+    { s: "The hotel was dirty and noisy, ___ the terrible food.", options: ["not to mention", "not mentioning", "without mentioning"], answer: 0,
+      explain: "not to mention = and also (something even worse or better)." },
+    { s: "___ with the main prize, the winner gets a trip to Paris.", options: ["Along", "Apart", "Besides"], answer: 0,
+      explain: "Along with + noun = together with." },
+    { s: "Exercise is good for the body. ___, reading is good for the mind.", options: ["Similarly", "Likely", "Alike"], answer: 0,
+      explain: "Similarly, … = in the same way." }
+  ]
+},
+/* ---------------- Set 2 ---------------- */
+{
+  type: "sentences", shuffle: true,
+  textTitle: "Contrast: nevertheless, even so, whereas, on the contrary",
+  intro: "Choose the correct word or phrase.",
+  items: [
+    { s: "The test was difficult. ___, most students passed.", options: ["Nevertheless", "Whereas", "Despite"], answer: 0,
+      explain: "Nevertheless, … = but, despite this (formal)." },
+    { s: "My brother is very tidy, ___ I'm quite messy.", options: ["whereas", "nevertheless", "despite"], answer: 0,
+      explain: "whereas compares two different things in one sentence." },
+    { s: "It's a small company. ___, it has offices in six countries.", options: ["Even so", "Even though", "Even if"], answer: 0,
+      explain: "Even so, … = despite that. Even though needs a sentence after it: Even though it's small, …" },
+    { s: "The idea sounds simple, ___ nobody has tried it before.", options: ["yet", "despite", "in spite"], answer: 0,
+      explain: "yet = but (surprisingly)." },
+    { s: "In ___, the north of the country is very dry.", options: ["contrast", "contrary", "opposite"], answer: 0,
+      explain: "In contrast (or By contrast) = showing a big difference. In contrary and In opposite aren't used." },
+    { s: "I don't dislike him. On the ___, I think he's great.", options: ["contrary", "contrast", "opposite"], answer: 0,
+      explain: "On the contrary = the opposite is true. On the other hand adds a different point; it doesn't say the first idea is wrong." },
+    { s: "___ all her efforts, she didn't get the job.", options: ["Despite", "Although", "Even though"], answer: 0,
+      explain: "Despite + noun. Although and even though need a sentence." },
+    { s: "Prices have risen. Salaries, ___, have stayed the same.", options: ["however", "although", "despite"], answer: 0,
+      explain: "however can go in the middle of a sentence, between commas." },
+    { s: "___, the hotel was a bit old, but the service was excellent.", options: ["Admittedly", "Admitted", "Admittance"], answer: 0,
+      explain: "Admittedly = I accept this point (before the main point)." },
+    { s: "The weather was awful. ___, we had a great time.", options: ["Still", "Even", "Though"], answer: 0,
+      explain: "Still, … = but, all the same (informal)." }
+  ]
+},
+/* ---------------- Set 3 ---------------- */
+{
+  type: "sentences", shuffle: true,
+  textTitle: "Cause and effect: consequently, owing to, lead to, result in",
+  intro: "Choose the correct word or phrase.",
+  items: [
+    { s: "Sales fell sharply. ___, the company had to cut jobs.", options: ["Consequently", "Owing to", "Due to"], answer: 0,
+      explain: "Consequently, … = as a result. Owing to and due to need a noun." },
+    { s: "The match was postponed ___ the heavy rain.", options: ["owing to", "owing", "as a consequence"], answer: 0,
+      explain: "owing to + noun = because of." },
+    { s: "He broke the rules and was ___ disqualified.", options: ["therefore", "because", "due"], answer: 0,
+      explain: "therefore can go before the main verb: was therefore disqualified." },
+    { s: "___ a result of the strike, all flights were cancelled.", options: ["As", "For", "With"], answer: 0,
+      explain: "As a result of + noun." },
+    { s: "The museum is free, ___ is why it's always crowded.", options: ["which", "that", "what"], answer: 0,
+      explain: "…, which is why … = and that is the reason." },
+    { s: "___ the circumstances, I think we did quite well.", options: ["Given", "Giving", "Considered"], answer: 0,
+      explain: "Given + noun = considering." },
+    { s: "___ nobody objected, the proposal was accepted.", options: ["Since", "Due to", "Owing to"], answer: 0,
+      explain: "Since + sentence = because. Due to and owing to need a noun." },
+    { s: "The new law has ___ in fewer road accidents.", options: ["resulted", "led", "caused"], answer: 0,
+      explain: "result in = cause (something)." },
+    { s: "Poor diet can ___ to serious health problems.", options: ["lead", "result", "cause"], answer: 0,
+      explain: "lead to = cause (something)." },
+    { s: "The bridge is closed, ___ drivers must use the ring road.", options: ["so", "owing to", "because of"], answer: 0,
+      explain: "so + result." }
+  ]
+},
+/* ---------------- Set 4 ---------------- */
+{
+  type: "sentences", shuffle: true,
+  textTitle: "Condition and time: unless, as long as, in case, otherwise, meanwhile",
+  intro: "Choose the correct word or phrase.",
+  items: [
+    { s: "You can borrow my car ___ you drive carefully.", options: ["as long as", "unless", "in case"], answer: 0,
+      explain: "as long as = only if." },
+    { s: "We'll miss the train ___ we leave now.", options: ["unless", "if", "in case"], answer: 0,
+      explain: "unless = if … not: if we don't leave now." },
+    { s: "Take an umbrella ___ it rains.", options: ["in case", "unless", "otherwise"], answer: 0,
+      explain: "in case = because it might happen (a precaution)." },
+    { s: "Hurry up, ___ we'll be late.", options: ["otherwise", "unless", "in case"], answer: 0,
+      explain: "otherwise = if not, or else." },
+    { s: "___ that everyone agrees, the plan will go ahead.", options: ["Provided", "Provide", "Proving"], answer: 0,
+      explain: "Provided (that) = only if. (Providing that is also correct.)" },
+    { s: "I'll cook dinner. ___, you can set the table.", options: ["Meanwhile", "Whereas", "Eventually"], answer: 0,
+      explain: "Meanwhile = at the same time." },
+    { s: "After months of searching, we ___ found a flat.", options: ["eventually", "lastly", "actually"], answer: 0,
+      explain: "eventually = in the end, after a long time. It is not \"eventualmente\" (= occasionally)." },
+    { s: "___ as I got home, it started to rain.", options: ["As soon", "So soon", "Soon"], answer: 0,
+      explain: "As soon as = immediately after." },
+    { s: "Call me ___ you've finished.", options: ["once", "unless", "otherwise"], answer: 0,
+      explain: "once = as soon as, when." },
+    { s: "By the ___ we arrived, the film had started.", options: ["time", "moment", "point"], answer: 0,
+      explain: "By the time = before or when." }
+  ]
+},
+/* ---------------- Set 5 ---------------- */
+{
+  type: "sentences", shuffle: true,
+  textTitle: "Examples, clarifying and summing up: namely, in other words, overall",
+  intro: "Choose the correct word or phrase.",
+  items: [
+    { s: "Some foods, ___ nuts and eggs, can cause allergies.", options: ["such as", "as such", "so as"], answer: 0,
+      explain: "such as + examples." },
+    { s: "Two students, ___ Ana and Leo, got full marks.", options: ["namely", "for example", "such as"], answer: 0,
+      explain: "namely = and these are exactly the ones (the full list). for example and such as suggest there are more." },
+    { s: "He's \"between jobs\". In other ___, he's unemployed.", options: ["words", "terms", "ways"], answer: 0,
+      explain: "In other words = to say it more clearly or directly." },
+    { s: "I love Italian food, ___ pasta.", options: ["especially", "specially", "special"], answer: 0,
+      explain: "especially = more than the others." },
+    { s: "I liked all the paintings, but one in ___ caught my eye.", options: ["particular", "special", "specific"], answer: 0,
+      explain: "in particular = especially, more than the others." },
+    { s: "___, the trip was a success, despite a few problems.", options: ["Overall", "At all", "Over"], answer: 0,
+      explain: "Overall = in general, considering everything." },
+    { s: "All ___ all, it was a great evening.", options: ["in", "over", "for"], answer: 0,
+      explain: "All in all = considering everything." },
+    { s: "The course is for beginners, ___ is, people with no experience.", options: ["that", "this", "it"], answer: 0,
+      explain: "that is = in other words, to be exact." },
+    { s: "The hotel was dirty, noisy and expensive. In ___, avoid it.", options: ["short", "small", "little"], answer: 0,
+      explain: "In short = to say it in a few words." },
+    { s: "Cities are getting greener. ___ Copenhagen, for example, where half of people cycle to work.", options: ["Take", "Look", "Get"], answer: 0,
+      explain: "Take X, for example, … = here is an example." }
+  ]
+},
+/* ---------------- Set 6 ---------------- */
+{
+  type: "sentences", shuffle: true,
+  textTitle: "In conversation and opinion essays: after all, in any case, on the whole, mind you",
+  intro: "Choose the correct word or phrase.",
+  items: [
+    { s: "Don't be too hard on him. ___, he's only six.", options: ["After all", "At last", "Finally"], answer: 0,
+      explain: "After all = remember that (an important reason)." },
+    { s: "I'm not sure I can come. In any ___, I'll call you tomorrow.", options: ["case", "way", "time"], answer: 0,
+      explain: "In any case = whatever happens." },
+    { s: "On the ___, I enjoyed the course.", options: ["whole", "total", "general"], answer: 0,
+      explain: "On the whole = in general." },
+    { s: "\"You don't know Rome, do you?\" \"As a matter of ___, I lived there for two years.\"", options: ["fact", "truth", "true"], answer: 0,
+      explain: "As a matter of fact = actually (often to correct someone)." },
+    { s: "The food was great. ___, it wasn't cheap.", options: ["Mind you", "Never mind", "Mind"], answer: 0,
+      explain: "Mind you = but I must say (informal)." },
+    { s: "We should book the hotel. ___ of which, have you got your passport yet?", options: ["Speaking", "Saying", "Telling"], answer: 0,
+      explain: "Speaking of which = that reminds me." },
+    { s: "___, the concert has been cancelled. I read it online.", options: ["Apparently", "Obviously", "Certainly"], answer: 0,
+      explain: "Apparently = I've heard or read this." },
+    { s: "___, the shop opens at nine, but check online.", options: ["As far as I know", "As long as I know", "As soon as I know"], answer: 0,
+      explain: "As far as I know = I think so, but I'm not sure." },
+    { s: "He made a mistake, but to be ___, he apologised immediately.", options: ["fair", "right", "just"], answer: 0,
+      explain: "to be fair = to be honest and balanced about someone." },
+    { s: "It isn't easy. ___, it's worth trying.", options: ["All the same", "At the same", "The same all"], answer: 0,
+      explain: "All the same = even so, despite that." }
+  ]
+}
+];

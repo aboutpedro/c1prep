@@ -39,6 +39,10 @@
 
   /* the paper: the same on screen (a preview) and in print */
   #ws-doc { --ink: #111; --soft: #555; --line: #333; --ans: #0b4f9c; }
+  /* the paper is always light: the site's colours (dark theme, seasonal skins) don't reach what is copied onto it from a page */
+  .ws-page { color-scheme: light; --bg: #fff; --surface: #fff; --surface-2: #f1f1ee; --border: #c8c8c2; --border-strong: #8f8e87; --text: #111; --muted: #555;
+    --primary: #1f4e79; --primary-hover: #173d60; --primary-soft: #e7eef6; --on-primary: #fff; --ok: #17784b; --ok-soft: #e5f3ec; --bad: #b42318; --bad-soft: #fcebe9;
+    --warn: #8a5300; --warn-soft: #fdf3e2; }
   .ws-page { box-sizing: border-box; width: 210mm; max-width: 100%; margin: 0 auto 28px; padding: 14mm 15mm; background: #fff; color: var(--ink);
     box-shadow: 0 1px 3px rgba(0,0,0,.18), 0 8px 24px rgba(0,0,0,.08); border-radius: 2px; font-family: Inter, system-ui, sans-serif; font-size: var(--ws-size, 11pt); line-height: 1.45;
     -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow-wrap: anywhere; }
@@ -90,7 +94,7 @@
   .ws-removed { border: 1px dashed #777; border-radius: 3px; padding: 2mm 3mm; margin: 2mm 0; } .ws-removed p { margin: 1mm 0; }
   .ws-whys { font-size: .88em; padding-left: 4mm; } .ws-whys li { margin: 1mm 0; }
   .ws-task { border: 1px solid #bbb; border-radius: 3px; padding: 2mm 3mm; margin: 0 0 2mm; }
-  .ws-task .notes-box { border: 1px solid #999; padding: 1.5mm 2.5mm; margin: 1.5mm 0; } .ws-task ul { margin: 1mm 0; padding-left: 5mm; }
+  .ws-task .notes-box { background: #f1f1ee; color: var(--ink); border: 1px solid #999; padding: 1.5mm 2.5mm; margin: 1.5mm 0; } .ws-task .small-note { color: var(--soft); } .ws-task ul { margin: 1mm 0; padding-left: 5mm; }
   .ws-lines { margin: 3mm 0 2mm; background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(9mm - 1px), #9a9a9a calc(9mm - 1px), #9a9a9a 9mm); }
   .ws-lines.short { height: 27mm; }
   .ws-checks { font-size: .9em; margin: 2mm 0; } .ws-checks span { display: block; }
@@ -131,7 +135,7 @@
     <p class="legal">Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. A2 Key, B1 Preliminary, B2 First, C1 Advanced and C2 Proficiency (formerly KET, PET, FCE, CAE and CPE) are trademarks of Cambridge University Press &amp; Assessment.</p>
   </footer>
 </div>
-<script>window.FP_CATALOGUE_V = "6f395f94";</script>
+<script>window.FP_CATALOGUE_V = "d08961eb";</script>
 <script src="teach/qr.js?v=1"></script>
 <script src="teach/setcopy.js?v=3"></script>
 <script src="worksheet.js?v=4"></script>

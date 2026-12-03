@@ -1,0 +1,170 @@
+window.SETS = [
+/* ---------------- Set 1 ---------------- */
+{
+  type: "sentences", shuffle: true,
+  textTitle: "Adding and reinforcing: let alone, not to mention, by the same token",
+  intro: "Choose the correct word or phrase.",
+  items: [
+    { s: "He can barely boil an egg, ___ cook a three-course meal.", options: ["let alone", "not to mention", "as well as"], answer: 0,
+      explain: "let alone = and certainly not. It follows a negative idea." },
+    { s: "The job is demanding, ___ the long hours.", options: ["not to mention", "let alone", "let aside"], answer: 0,
+      explain: "not to mention = and also (adding something even stronger)." },
+    { s: "Rising rents, ___ with stagnant wages, have left many families struggling.", options: ["coupled", "added", "joined"], answer: 0,
+      explain: "coupled with = together with (often two problems)." },
+    { s: "If we expect students to be punctual, then, by the same ___, teachers should be on time too.", options: ["token", "sign", "reason"], answer: 0,
+      explain: "by the same token = for the same reason, following the same logic." },
+    { s: "Smoking is banned indoors. ___, vaping is not allowed.", options: ["Likewise", "Alike", "Likely"], answer: 0,
+      explain: "Likewise = in the same way." },
+    { s: "Good teachers need patience; ___ important is a sense of humour.", options: ["equally", "equal", "equality"], answer: 0,
+      explain: "equally + adjective: equally important." },
+    { s: "The report was badly written, and ___, it contained several factual errors.", options: ["what's more", "let alone", "whereas"], answer: 0,
+      explain: "what's more = and, more importantly." },
+    { s: "___ to that, the house needs a new roof.", options: ["Added", "Adding", "Add"], answer: 0,
+      explain: "Added to that = in addition." },
+    { s: "She's an accomplished pianist, and a gifted painter ___.", options: ["to boot", "to book", "for boot"], answer: 0,
+      explain: "to boot = as well (informal)." },
+    { s: "Not only ___ he late, but he also forgot the documents.", options: ["was", "did", "had"], answer: 0,
+      explain: "Not only + inversion: Not only was he late…" }
+  ]
+},
+/* ---------------- Set 2 ---------------- */
+{
+  type: "sentences", shuffle: true,
+  textTitle: "Contrast and concession: albeit, conversely, that said, much as",
+  intro: "Choose the correct word or phrase.",
+  items: [
+    { s: "The hotel was rather basic. ___, the staff couldn't have been more helpful.", options: ["That said", "Even though", "Whereas"], answer: 0,
+      explain: "That said, … = even so, despite what I've just said." },
+    { s: "The project was a success, ___ a costly one.", options: ["albeit", "although", "despite"], answer: 0,
+      explain: "albeit + adjective or noun phrase = although it was (formal)." },
+    { s: "Some people thrive under pressure; ___, others find it paralysing.", options: ["conversely", "inversely", "contrarily"], answer: 0,
+      explain: "conversely = in the opposite way." },
+    { s: "I know the risks. I'm going to do it all the ___.", options: ["same", "equal", "way"], answer: 0,
+      explain: "all the same = anyway, despite this." },
+    { s: "___ the poor reviews, the film was a box-office hit.", options: ["Notwithstanding", "Nevertheless", "Whereas"], answer: 0,
+      explain: "notwithstanding + noun = despite (formal). Nevertheless is followed by a comma and a sentence." },
+    { s: "I really enjoyed the book. ___, the ending was a bit disappointing.", options: ["Having said that", "Having that said", "Said that"], answer: 0,
+      explain: "Having said that, … = even so." },
+    { s: "___ as I admire her talent, I can't stand her attitude.", options: ["Much", "Many", "Such"], answer: 0,
+      explain: "Much as + sentence = although (I really)." },
+    { s: "___ though it may seem, the plan actually worked.", options: ["Strange", "Strangely", "Strangeness"], answer: 0,
+      explain: "Adjective + though/as + subject + verb = although it may seem strange." },
+    { s: "On the one ___, working from home saves time; on the other, it can be lonely.", options: ["hand", "side", "part"], answer: 0,
+      explain: "On the one hand … on the other (hand) …" },
+    { s: "___ all its faults, the city has a charm that's hard to resist.", options: ["For", "Of", "By"], answer: 0,
+      explain: "For all + noun = despite." }
+  ]
+},
+/* ---------------- Set 3 ---------------- */
+{
+  type: "sentences", shuffle: true,
+  textTitle: "Cause, result and inference: thereby, hence, in view of, stem from",
+  intro: "Choose the correct word or phrase.",
+  items: [
+    { s: "The company cut its prices, ___ attracting thousands of new customers.", options: ["thereby", "whereby", "thereafter"], answer: 0,
+      explain: "thereby + -ing = and in this way." },
+    { s: "The road is prone to flooding; ___ the need for a new drainage system.", options: ["hence", "thereby", "whereby"], answer: 0,
+      explain: "hence + noun phrase = and that is the reason for." },
+    { s: "The rules have changed, and we must act ___.", options: ["accordingly", "according", "according to"], answer: 0,
+      explain: "act accordingly = in a suitable way, as a result." },
+    { s: "In ___ of the recent complaints, we are reviewing our policy.", options: ["view", "sight", "regard"], answer: 0,
+      explain: "in view of = because of, considering." },
+    { s: "The match was called off on ___ of the weather.", options: ["account", "behalf", "cause"], answer: 0,
+      explain: "on account of = because of (formal)." },
+    { s: "If all mammals are warm-blooded and whales are mammals, it ___ that whales are warm-blooded.", options: ["follows", "results", "means"], answer: 0,
+      explain: "it follows that = so we can conclude that." },
+    { s: "___ as you're going to the shop, could you get some milk?", options: ["Seeing", "Seen", "Given"], answer: 0,
+      explain: "seeing as / seeing that = since (informal)." },
+    { s: "The evidence was weak, and the jury ___ acquitted him.", options: ["consequently", "consequent", "consequence"], answer: 0,
+      explain: "consequently (adverb) = as a result." },
+    { s: "Her sudden departure gave ___ to a lot of rumours.", options: ["rise", "raise", "arise"], answer: 0,
+      explain: "give rise to = cause." },
+    { s: "The decline in bee numbers ___ from the use of pesticides.", options: ["stems", "leads", "causes"], answer: 0,
+      explain: "stem from = be caused by." }
+  ]
+},
+/* ---------------- Set 4 ---------------- */
+{
+  type: "sentences", shuffle: true,
+  textTitle: "Attitude markers: admittedly, arguably, presumably, needless to say",
+  intro: "Choose the correct word.",
+  items: [
+    { s: "This is ___ the best film of the decade, though not everyone would agree.", options: ["arguably", "admittedly", "presumably"], answer: 0,
+      explain: "arguably = you could give good reasons for saying this." },
+    { s: "___, the plan has some weaknesses, but it's still the best option we have.", options: ["Admittedly", "Arguably", "Presumably"], answer: 0,
+      explain: "Admittedly = I accept this (before a stronger point)." },
+    { s: "He's not answering his phone. ___ he's still on the plane.", options: ["Presumably", "Arguably", "Admittedly"], answer: 0,
+      explain: "Presumably = I suppose, it's likely." },
+    { s: "She was ___ upset when she heard the news.", options: ["understandably", "understanding", "understandable"], answer: 0,
+      explain: "understandably = as you would expect." },
+    { s: "___ to say, the picnic was ruined by the rain.", options: ["Needless", "Useless", "Pointless"], answer: 0,
+      explain: "Needless to say = as you'd expect, obviously." },
+    { s: "___, the fire station was destroyed by fire.", options: ["Ironically", "Hopefully", "Admittedly"], answer: 0,
+      explain: "Ironically = in a way that is the opposite of what you'd expect." },
+    { s: "Prices ___ rose after the tax increase.", options: ["inevitably", "inevitable", "avoidably"], answer: 0,
+      explain: "inevitably = as was certain to happen." },
+    { s: "___, nobody was injured in the crash.", options: ["Miraculously", "Hopefully", "Supposedly"], answer: 0,
+      explain: "Miraculously = surprisingly and luckily." },
+    { s: "The drug is ___ safe, but some doctors have their doubts.", options: ["supposedly", "admittedly", "needlessly"], answer: 0,
+      explain: "supposedly = people say so, but it may not be true." },
+    { s: "___ speaking, the experiment was a failure, but we learned a lot.", options: ["Strictly", "Strict", "Strongly"], answer: 0,
+      explain: "Strictly speaking = if we are completely exact." }
+  ]
+},
+/* ---------------- Set 5 ---------------- */
+{
+  type: "sentences", shuffle: true,
+  textTitle: "Organising an argument: as regards, in terms of, on balance",
+  intro: "Choose the correct word or phrase.",
+  items: [
+    { s: "___ regards the budget, we need to cut costs by 10%.", options: ["As", "With", "In"], answer: 0,
+      explain: "As regards = about, concerning." },
+    { s: "The project was a success ___ terms of sales.", options: ["in", "on", "by"], answer: 0,
+      explain: "in terms of = when we consider (this aspect)." },
+    { s: "In the ___ of new evidence, the case has been reopened.", options: ["light", "view", "sight"], answer: 0,
+      explain: "in the light of (or in light of) = considering." },
+    { s: "On ___, I think the advantages outweigh the disadvantages.", options: ["balance", "weight", "measure"], answer: 0,
+      explain: "On balance = after considering both sides." },
+    { s: "___ now to the question of funding, the picture is less positive.", options: ["Turning", "Turned", "Turn"], answer: 0,
+      explain: "Turning (now) to … = introducing a new point." },
+    { s: "___ regard to your complaint, we have issued a full refund.", options: ["With", "By", "For"], answer: 0,
+      explain: "With regard to = about, concerning." },
+    { s: "In the first ___, we need to decide who is responsible.", options: ["place", "point", "step"], answer: 0,
+      explain: "In the first place = firstly." },
+    { s: "To ___, the evidence suggests the policy has worked.", options: ["conclude", "concluding", "conclusion"], answer: 0,
+      explain: "To conclude, … = finally, to sum up." },
+    { s: "With this in ___, I would recommend option B.", options: ["mind", "head", "thought"], answer: 0,
+      explain: "With this in mind = considering this." },
+    { s: "Last but not ___, I'd like to thank the organisers.", options: ["least", "last", "less"], answer: 0,
+      explain: "Last but not least = the final point, but just as important." }
+  ]
+},
+/* ---------------- Set 6 ---------------- */
+{
+  type: "sentences", shuffle: true,
+  textTitle: "Easily confused linkers",
+  intro: "Choose the correct word or phrase.",
+  items: [
+    { s: "At the ___ of the meeting, everyone left quickly.", options: ["end", "final", "ending"], answer: 0,
+      explain: "at the end of = when something finishes." },
+    { s: "We had lots of problems, but ___ the end everything worked out.", options: ["in", "at", "by"], answer: 0,
+      explain: "in the end = finally, after a long time." },
+    { s: "I've ___ finished my essay! It took me ages.", options: ["at last", "lastly", "at least"], answer: 0,
+      explain: "at last = finally, after a long wait." },
+    { s: "___, I'd like to thank my family.", options: ["Lastly", "At last", "At least"], answer: 0,
+      explain: "Lastly = my final point." },
+    { s: "The weather was bad, but ___ nobody got hurt.", options: ["at least", "at last", "lastly"], answer: 0,
+      explain: "at least = the good thing is that…" },
+    { s: "___ he was rich, he wasn't happy.", options: ["Even though", "Even if", "Even so"], answer: 0,
+      explain: "Even though + fact = although." },
+    { s: "___ he offered me double the salary, I wouldn't take the job.", options: ["Even if", "Even though", "Even so"], answer: 0,
+      explain: "Even if = whether or not this happens (imaginary)." },
+    { s: "She's ___ working on her second novel.", options: ["currently", "actually", "eventually"], answer: 0,
+      explain: "currently = now. actually = in fact; eventually = in the end." },
+    { s: "___ being a great actor, he's a talented director.", options: ["Besides", "Beside", "Despite"], answer: 0,
+      explain: "Besides = in addition to. Beside = next to." },
+    { s: "We introduced a scheme ___ employees can work from home two days a week.", options: ["whereby", "whereas", "thereby"], answer: 0,
+      explain: "whereby = by which, through which (formal)." }
+  ]
+}
+];

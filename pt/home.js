@@ -11,5 +11,5 @@ window.FPPT_LOAD({
 "Every grammar topic, with a short explanation and exercises at each level.": "Todos os tópicos de gramática, com uma explicação curta e exercícios em cada nível.",
 "A2 Key to C2 Proficiency: every paper and part, the timings and how the score works.": "Do A2 Key ao C2 Proficiency: cada prova e cada parte, os tempos e como funciona a nota.",
 "Picture games with sound for young learners: listen, look, read and spell.": "Jogos com imagens e som para crianças: ouvir, olhar, ler e soletrar.",
-"Classes, homework from any level, results, and your own sets. Free until 31 January 2027.": "Turmas, lição de casa de qualquer nível, resultados e suas próprias séries. Grátis até 31 de janeiro de 2027."
+"Classes, homework from any level, results, writing you mark, your own sets and the class screen. Free until 31 January 2027.": "Turmas, lição de casa de qualquer nível, resultados, textos que você corrige, suas próprias séries e a tela da turma. Grátis até 31 de janeiro de 2027."
 });
