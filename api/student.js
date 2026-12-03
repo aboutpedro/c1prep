@@ -26,7 +26,7 @@ async function teacherNames(env, classId) {
 }
 
 /* The device's student, from the x-fpe-device header (or null). */
-async function device(request, env) {
+export async function device(request, env) {
   const token = request.headers.get("x-fpe-device") || "";
   if (!token || token.length > 100) return null;
   const hash = await hashToken(token);
@@ -149,6 +149,14 @@ export async function codeJoin(request, env) {
   return newDevice(env, st);
 }
 
+/* A writing's marks out of 20 (null if not marked). */
+export function total(marks) {
+  let m = null;
+  try { m = typeof marks === "string" ? JSON.parse(marks) : marks; } catch (e) {}
+  if (!m) return null;
+  return ["c", "a", "o", "l"].reduce((n, k) => n + (Number(m[k]) || 0), 0);
+}
+
 async function withFlag(res, extra) {
   const data = await res.json();
   return json({ ...data, ...extra });
@@ -163,10 +171,13 @@ export async function me(request, env) {
     `SELECT * FROM assignments WHERE class_id = ? AND (student_id IS NULL OR student_id = ?)
      AND (due_at IS NULL OR due_at > ?) ORDER BY COALESCE(due_at, created_at + 3153600000), created_at`)
     .bind(d.class_id, d.id, t - 21 * 86400).all()).results;
-  let done = [];
+  let done = [], wr = [];
   if (hw.length) {
     const since = Math.min(...hw.map((a) => a.created_at));
-    done = (await env.DB.prepare("SELECT page, set_no, score, max, at FROM results WHERE student_id = ? AND at >= ?").bind(d.id, since).all()).results;
+    [done, wr] = (await Promise.all([
+      env.DB.prepare("SELECT page, set_no, score, max, at FROM results WHERE student_id = ? AND at >= ?").bind(d.id, since).all(),
+      env.DB.prepare("SELECT page, task, sent_at, marks, returned_at FROM writings WHERE student_id = ? AND sent_at >= ?").bind(d.id, since).all(),
+    ])).map((r) => r.results);
   }
   const homework = hw.map((a) => {
     let items = [];
@@ -177,13 +188,21 @@ export async function me(request, env) {
         if (r.page !== it.page || r.at < a.created_at || (it.set && r.set_no !== it.set)) continue;
         if (!best || r.score / (r.max || 1) > best.score / (best.max || 1)) best = { score: r.score, max: r.max };
       }
+      // a writing task: done once sent; its score once the teacher has returned it (best keeps "done" for every page)
+      for (const w of wr) {
+        if (w.page !== it.page || w.sent_at < a.created_at || (it.set && w.task !== it.set)) continue;
+        const sc = w.returned_at ? total(w.marks) : null;
+        if (!best || (sc !== null && (best.score == null || sc > best.score))) best = sc === null ? { sent: true } : { score: sc, max: 20, sent: true };
+      }
       return { ...it, best };
     });
     const hideKey = !d.archived && (a.answers === "never" || (a.answers === "after_due" && (a.due_at == null || t < a.due_at)));
     return { id: a.id, title: a.title, note: a.note, due_at: a.due_at, answers: a.answers, mine: !!a.student_id, hideKey, items };
   });
+  const msg = await env.DB.prepare("SELECT text, by_name, updated_at FROM class_notes WHERE class_id = ?").bind(d.class_id).first();
   return json({ student: { name: d.name }, class: { id: d.class_id, name: d.class_name, level: d.level, archived: !!d.archived },
-                teachers: await teacherNames(env, d.class_id), homework, now: t });
+                teachers: await teacherNames(env, d.class_id), homework, now: t,
+                message: msg ? { text: msg.text, by: msg.by_name, at: msg.updated_at } : null });
 }
 
 /* POST /api/s/result  {page, set, part, title, score, max, mistakes, seconds, attempt, revealed, answers}

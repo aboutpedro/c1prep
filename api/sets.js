@@ -44,6 +44,16 @@ export function cleanItem(it) {
     out.before = str(it.before, 200); out.after = str(it.after, 200);
     out.answers = strList(it.answers, 150, 12);
     if (!out.first || !out.key || !out.answers.length) return null;
+  } else if (it.kind === "write") {
+    // a writing task: the task as the students read it, the word range and a checklist; students send their text to
+    // their teacher (api/writing.js). A set of its own, like a text with gaps.
+    out.task = typeof it.task === "string" ? it.task.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim().slice(0, 4000) : "";
+    if (!out.task) return null;
+    const n = (v, hi) => { const x = Number(v); return Number.isInteger(x) && x >= 0 && x <= hi ? x : 0; };
+    out.min = n(it.min, 2000); out.max = n(it.max, 3000);
+    if (out.max && out.max < out.min) return null;
+    out.checks = strList(it.checks, 200, 12);
+    return out;
   } else if (it.kind === "text") {
     // a whole text with gaps, as in Use of English Parts 1–3: text has [1] … [n]; gaps = {n: …} in the shape of
     // that part (mc-cloze {options, answer}, open-cloze {answers}, word-form {answers, stem}), each with an explanation
@@ -100,9 +110,10 @@ export function youtubeId(v) {
 }
 
 function summary(r) {
-  let n = 0;
-  try { const it = JSON.parse(r.items); n = it[0] && it[0].kind === "text" ? Object.keys(it[0].gaps).length : it.length; } catch (e) {}   // a text: its gaps
-  return { id: r.id, title: r.title, level: r.level, items: n, image: r.image || null, youtube: r.youtube || null, updated_at: r.updated_at };
+  let n = 0, kind = "";
+  try { const it = JSON.parse(r.items); kind = it[0] && (it[0].kind === "text" || it[0].kind === "write") ? it[0].kind : "";
+        n = kind === "text" ? Object.keys(it[0].gaps).length : it.length; } catch (e) {}   // a text: its gaps; a writing task: 1
+  return { id: r.id, title: r.title, level: r.level, items: n, kind, image: r.image || null, youtube: r.youtube || null, updated_at: r.updated_at };
 }
 
 /* GET /api/sets — the teacher's sets */
@@ -164,6 +175,7 @@ export async function save(request, env, p) {
     items.push(it);
   }
   if (items.some((x) => x.kind === "text") && items.length > 1) return json({ error: "text_alone" }, 400);   // a text is a set of its own
+  if (items.some((x) => x.kind === "write") && items.length > 1) return json({ error: "write_alone" }, 400); // so is a writing task
   const yt = youtubeId(body.youtube);
   if (yt === null) return json({ error: "youtube" }, 400);
   let image = null;

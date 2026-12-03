@@ -1,11 +1,12 @@
 /* The teacher area's API: every address under /api/. worker.js hands these requests here; the rest of the site is
-   served as plain files and never reaches this code. Routes may have parts in the address (:id, :sid, :aid). */
+   served as plain files and never reaches this code. Routes may have parts in the address (:id, :sid, :aid, :wid). */
 import { json } from "./lib.js";
 import { ensureSchema } from "./db.js";
 import * as auth from "./auth.js";
 import * as classes from "./classes.js";
 import * as student from "./student.js";
 import * as sets from "./sets.js";
+import * as writing from "./writing.js";
 
 const ROUTES = [
   ["GET", "/api/auth/google/start", auth.start],
@@ -30,9 +31,16 @@ const ROUTES = [
   ["POST", "/api/students/:sid/new-link", classes.newLink],
   ["POST", "/api/students/:sid/reset-pin", classes.resetPin],
   ["POST", "/api/classes/:id/code", classes.code],
+  ["POST", "/api/classes/:id/message", classes.message],
   ["POST", "/api/students/:sid/delete", classes.removeStudent],
   ["POST", "/api/assignments/:aid/delete", classes.removeAssignment],
+  ["POST", "/api/assignments/:aid", classes.updateAssignment],
+  ["POST", "/api/assignments/:aid/copy", classes.copyAssignment],
   ["POST", "/api/invites/accept", classes.acceptInvite],
+  ["GET", "/api/classes/:id/writings", writing.classList],
+  ["GET", "/api/writings/:wid", writing.get],
+  ["POST", "/api/writings/:wid", writing.mark],
+  ["POST", "/api/writings/:wid/delete", writing.remove],
 
   ["GET", "/api/sets", sets.list],
   ["POST", "/api/sets", sets.create],
@@ -49,6 +57,9 @@ const ROUTES = [
   ["GET", "/api/s/me", student.me],
   ["POST", "/api/s/result", student.result],
   ["POST", "/api/s/leave", student.leave],
+  ["POST", "/api/s/writing", writing.send],
+  ["GET", "/api/s/writing", writing.mine],
+  ["GET", "/api/s/writing/:wid", writing.mineOne],
 ].map(([method, pattern, fn]) => {
   const names = [];
   const rx = new RegExp("^" + pattern.replace(/:([a-z]+)/g, (_, n) => { names.push(n); return "([^/]+)"; }) + "$");

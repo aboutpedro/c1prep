@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" data-site>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class screen · Future Perfect English</title>
+<meta name="description" content="Show a set on the class screen, one question at a time.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../fp-icon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../fp-icon.svg?v=2" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preload" href="../fonts/inter-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=23">
+<script src="../theme.js?v=15"></script>
+<style>
+  html, body { height: 100%; }
+  body.present { margin: 0; display: flex; flex-direction: column; min-height: 100vh; background: var(--bg); color: var(--text); --pf: 1; }
+  .pr-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .pr-title { flex: 1 1 16rem; min-width: 0; font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pr-title small { color: var(--muted); font-weight: 500; margin-left: 6px; }
+  .pr-bar button, .pr-bar a.btn { margin: 0; min-height: 40px; padding: 0 14px; font-size: 15px; }
+  .pr-count { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 4.5em; text-align: center; }
+  .pr-stage { flex: 1; display: flex; flex-direction: column; justify-content: center; width: 100%; max-width: 1200px; margin: 0 auto; padding: clamp(16px, 4vh, 48px) clamp(16px, 4vw, 56px); box-sizing: border-box; }
+  .pr-intro { font-size: calc(clamp(16px, 1.6vw, 24px) * var(--pf)); color: var(--muted); margin: 0 0 1em; }
+  .pr-q { font-size: calc(clamp(24px, 3.4vw, 52px) * var(--pf)); line-height: 1.35; font-weight: 500; margin: 0 0 .8em; }
+  .pr-gap { display: inline-block; min-width: 4em; border-bottom: 4px solid var(--primary); text-align: center; color: var(--primary); font-weight: 700; padding: 0 .15em; }
+  .pr-gap.shown { color: var(--ok); border-color: var(--ok); }
+  .pr-opts { display: grid; gap: .5em; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr)); list-style: none; padding: 0; margin: 0 0 .8em;
+    font-size: calc(clamp(20px, 2.6vw, 40px) * var(--pf)); }
+  .pr-opts.long { grid-template-columns: 1fr; font-size: calc(clamp(18px, 2vw, 32px) * var(--pf)); }
+  .pr-opts.compact { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7em), 1fr)); font-size: calc(clamp(18px, 2vw, 30px) * var(--pf)); }
+  .pr-opts.compact li { padding: .2em .5em; }
+  .pr-opts li { display: flex; gap: .5em; align-items: baseline; padding: .35em .6em; border: 2px solid var(--border-strong); border-radius: var(--r-md); background: var(--surface); }
+  .pr-opts b { color: var(--primary); }
+  .pr-opts li.right { border-color: var(--ok); background: var(--ok-soft); }
+  .pr-opts li.right b { color: var(--ok); }
+  .pr-opts li.dim { opacity: .45; }
+  .pr-key { display: inline-block; border: 3px solid var(--text); padding: 0 .3em; border-radius: 6px; font-weight: 700; letter-spacing: .04em; }
+  .pr-first { font-size: calc(clamp(22px, 3vw, 46px) * var(--pf)); line-height: 1.35; margin: 0 0 .5em; }
+  .pr-ans { font-size: calc(clamp(18px, 2vw, 30px) * var(--pf)); line-height: 1.45; padding: .5em .8em; border-left: 6px solid var(--ok); background: var(--ok-soft); border-radius: var(--r-sm); margin: 0; }
+  .pr-ans .also { color: var(--muted); }
+  .pr-notice { font-size: calc(clamp(20px, 2.4vw, 36px) * var(--pf)); line-height: 1.4; padding: .6em .9em; margin: 0 0 .8em; border: 3px solid var(--text); border-radius: var(--r-md); background: var(--surface); white-space: pre-line; }
+  .pr-notice .nt { display: block; font-weight: 800; letter-spacing: .03em; margin-bottom: .2em; }
+  .pr-notice .nh { display: block; font-size: .7em; color: var(--muted); margin-bottom: .2em; }
+  .pr-text { font-size: calc(clamp(18px, 2.1vw, 32px) * var(--pf)); line-height: 1.6; margin: 0 0 .6em; max-height: 52vh; overflow-y: auto; padding-right: .3em; }
+  .pr-text p { margin: 0 0 .7em; }
+  .pr-text .tg { display: inline-block; min-width: 3.2em; border-bottom: 3px solid var(--border-strong); text-align: center; font-weight: 700; color: var(--muted); padding: 0 .15em; }
+  .pr-text .tg.done { color: var(--ok); border-color: var(--ok); }
+  .pr-text .tg.now { color: var(--primary); border-color: var(--primary); background: var(--primary-soft); }
+  .pr-text .stem { font-size: .75em; font-weight: 700; color: var(--primary); margin-left: .2em; }
+  .pr-texttitle { font-size: calc(clamp(20px, 2.4vw, 36px) * var(--pf)); margin: 0 0 .4em; }
+  .pr-msg { font-size: 20px; text-align: center; color: var(--muted); }
+  .pr-help { padding: 6px 16px 12px; text-align: center; font-size: 13px; color: var(--muted); }
+  .pr-help kbd { font: inherit; font-weight: 700; padding: 0 5px; border: 1px solid var(--border-strong); border-radius: 4px; }
+  body.present > .site-foot { margin: 0; padding: 0 16px 10px; border: 0; text-align: center; }
+  body.present > .site-foot .legal { margin: 0 auto; max-width: none; font-size: 11px; }
+  :fullscreen body.present > .site-foot, :fullscreen .pr-help { display: none; }
+  @media (max-width: 600px) { .pr-help { display: none; } }
+</style>
+</head>
+<body class="present">
+<div class="pr-bar" role="toolbar" aria-label="Class screen">
+  <span class="pr-title" id="pr-title">Loading…</span>
+  <button type="button" class="secondary" id="pr-prev" aria-label="Previous question">‹</button>
+  <span class="pr-count" id="pr-count" aria-live="polite"></span>
+  <button type="button" class="secondary" id="pr-next" aria-label="Next question">›</button>
+  <button type="button" id="pr-show">Show answer</button>
+  <button type="button" class="secondary" id="pr-smaller" aria-label="Smaller text">A−</button>
+  <button type="button" class="secondary" id="pr-bigger" aria-label="Bigger text">A+</button>
+  <button type="button" class="secondary" id="pr-full">Full screen</button>
+</div>
+<main class="pr-stage" id="pr-stage" aria-live="polite"><noscript><p>Please turn on JavaScript.</p></noscript></main>
+<p class="pr-help"><kbd>Space</kbd> show the answer, then the next question · <kbd>←</kbd> <kbd>→</kbd> move · <kbd>F</kbd> full screen · <kbd>+</kbd> <kbd>−</kbd> text size</p>
+<footer class="site-foot"><p class="legal">Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. A2 Key, B1 Preliminary, B2 First, C1 Advanced and C2 Proficiency (formerly KET, PET, FCE, CAE and CPE) are trademarks of Cambridge University Press &amp; Assessment.</p></footer>
+<script>
+/* A set on the class screen (teacher area): teach/present.html#p=<page>&s=<set>, or #p=/custom/<id> for a teacher's own
+   set. One question at a time in big type; Space shows the answer (with the explanation), Space again goes on. Sentence
+   sets, key word transformations, short texts (A2 Part 1) and texts with gaps (one gap at a time). Nothing is saved or
+   sent: it is for showing in class. Options are shown in a fixed mixed order (the site keeps the right one first). */
+(function () {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const stage = $("#pr-stage"), count = $("#pr-count"), titleEl = $("#pr-title");
+  const P = new URLSearchParams(location.hash.slice(1));
+  const page = P.get("p") || "", setNo = Math.max(1, parseInt(P.get("s"), 10) || 1);
+  const LETTERS = "ABCDEFGH";
+  const say = (t) => { stage.innerHTML = '<p class="pr-msg">' + esc(t) + "</p>"; count.textContent = ""; };
+  let slides = [], i = 0, shown = false;
+
+  /* a fixed mixed order for options (the same every time for the same question) */
+  function order(n, seed) {
+    const ix = Array.from({ length: n }, (_, k) => k);
+    let h = 7;
+    for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    for (let k = n - 1; k > 0; k--) { h = (h * 1103515245 + 12345) >>> 0; const j = h % (k + 1); [ix[k], ix[j]] = [ix[j], ix[k]]; }
+    return ix;
+  }
+  const gapHTML = (txt, ok) => '<span class="pr-gap' + (ok ? " shown" : "") + '">' + (ok ? esc(txt) : "&nbsp;") + "</span>";
+  const withGap = (s, fill) => esc(s).replace(/_{3,}/, fill);
+  const alsoLine = (ans) => ans.length > 1 ? ' <span class="also">(also: ' + esc(ans.slice(1, 4).join(" / ")) + ")</span>" : "";
+  const explain = (e) => (e ? "<br>" + esc(e) : "");
+
+  function opts(options, answer, seed, show, compact) {
+    const ix = order(options.length, seed), long = !compact && options.some((o) => o.length > 28);
+    return '<ol class="pr-opts' + (long ? " long" : "") + (compact ? " compact" : "") + '">' + ix.map((k, n) =>
+      '<li class="' + (show ? (k === answer ? "right" : "dim") : "") + '"><b>' + LETTERS[n] + "</b><span>" + esc(options[k]) + "</span></li>").join("") + "</ol>";
+  }
+  /* one slide per question: {intro, draw(show)} */
+  function sentenceSlides(S) {
+    return (S.items || []).map((it, n) => ({ draw: (show) => {
+      const right = it.options ? it.options[it.answer] : (it.answers || [""])[0];
+      let h = (S.intro && n === 0 ? '<p class="pr-intro">' + esc(S.intro) + "</p>" : "") +
+        (S.bank ? '<p class="pr-intro">' + esc([].concat(S.bank).join(" · ")) + "</p>" : "") +
+        '<p class="pr-q">' + withGap(it.s, gapHTML(right, show)) + "</p>";
+      if (it.options) h += opts(it.options, it.answer, it.s, show);
+      if (show) h += '<p class="pr-ans"><b>' + esc(right) + "</b>" + (it.options ? "" : alsoLine(it.answers || [])) + explain(it.explain) + "</p>";
+      return h;
+    } }));
+  }
+  function kwtSlides(items) {
+    return items.map((it) => ({ draw: (show) =>
+      '<p class="pr-first">' + esc(it.first) + "</p>" +
+      '<p class="pr-q"><span class="pr-key">' + esc(it.key) + "</span></p>" +
+      '<p class="pr-q">' + esc(it.before || "") + " " + gapHTML(it.answers[0], show) + " " + esc(it.after || "") + "</p>" +
+      (show ? '<p class="pr-ans"><b>' + esc(it.answers[0]) + "</b>" + alsoLine(it.answers) + explain(it.explain) + "</p>" : "") }));
+  }
+  function noticeSlides(S) {
+    return S.items.map((it) => ({ draw: (show) =>
+      '<div class="pr-notice">' + (it.head ? '<span class="nh">' + esc(it.head) + "</span>" : "") + (it.title ? '<span class="nt">' + esc(it.title) + "</span>" : "") + esc(it.text) + "</div>" +
+      opts(it.options, it.answer, it.text, show) + (show && it.explain ? '<p class="pr-ans">' + esc(it.explain) + "</p>" : "") }));
+  }
+  /* a text with gaps: one slide per gap, the text with the gaps before it filled in */
+  function textSlides(S) {
+    const nums = (S.text.match(/\[(\d+)\]/g) || []).map((m) => +m.slice(1, -1));
+    const ask = nums.filter((n) => n !== 0);
+    const right = (g) => (g.options ? g.options[g.answer] : (g.answers || [""])[0]);
+    return ask.map((cur) => ({ draw: (show) => {
+      const g = S.gaps[cur] || {};
+      const body = S.text.split(/\n\s*\n/).map((p) => "<p>" + esc(p).replace(/\[(\d+)\]/g, (m, d) => {
+        const n = +d, gg = S.gaps[n] || {};
+        const done = n === 0 || n < cur || (n === cur && show);
+        const stem = S.type === "word-form" && gg.stem ? '<span class="stem">(' + esc(gg.stem) + ")</span>" : "";
+        return '<span class="tg' + (n === cur ? " now" : done ? " done" : "") + '" data-g="' + n + '">' + (done ? esc(right(gg)) : n === 0 ? "" : "(" + n + ")") + "</span>" + stem;
+      }).replace(/\n/g, "<br>") + "</p>").join("");
+      let h = (S.textTitle ? '<h2 class="pr-texttitle">' + esc(S.textTitle) + "</h2>" : "") + '<div class="pr-text">' + body + "</div>";
+      if (g.options) h += opts(g.options, g.answer, S.text + cur, show, true);
+      if (show) h += '<p class="pr-ans"><b>' + cur + ". " + esc(right(g)) + "</b>" + (g.answers ? alsoLine(g.answers) : "") + explain(g.explain) + "</p>";
+      return h;
+    }, after: () => { const now = stage.querySelector(".tg.now"); if (now) now.scrollIntoView({ block: "center" }); } }));
+  }
+  function slidesOf(S) {
+    if (!S) return [];
+    if (S.type === "sentences" || S.type === "mixed") {
+      const out = [];
+      (S.items || []).forEach((it) => {
+        if (it.kind === "kwt") out.push(...kwtSlides([it]));
+        else out.push(...sentenceSlides({ items: [it], intro: out.length ? "" : S.intro, bank: S.bank }));
+      });
+      return out;
+    }
+    if (S.type === "kwt") return kwtSlides(S.items || []);
+    if (S.type === "mc-texts") return noticeSlides(S);
+    if (["mc-cloze", "open-cloze", "word-form"].includes(S.type)) return textSlides(S);
+    return [];
+  }
+
+  function draw() {
+    if (!slides.length) return;
+    const sl = slides[i];
+    stage.innerHTML = sl.draw(shown);
+    count.textContent = (i + 1) + " / " + slides.length;
+    $("#pr-show").textContent = shown ? (i < slides.length - 1 ? "Next ›" : "Start again") : "Show answer";
+    $("#pr-prev").disabled = i === 0;
+    $("#pr-next").disabled = i === slides.length - 1;
+    if (sl.after) sl.after();
+  }
+  const go = (k) => { if (k < 0 || k >= slides.length) return; i = k; shown = false; draw(); };
+  function step() { if (!shown) { shown = true; draw(); } else if (i < slides.length - 1) go(i + 1); else go(0); }
+  $("#pr-show").addEventListener("click", step);
+  $("#pr-prev").addEventListener("click", () => go(i - 1));
+  $("#pr-next").addEventListener("click", () => go(i + 1));
+  let size = 1;
+  try { size = Number(localStorage.getItem("fpe-present-size")) || 1; } catch (e) {}
+  const setSize = (v) => { size = Math.min(1.6, Math.max(0.7, Math.round(v * 10) / 10)); document.body.style.setProperty("--pf", size); try { localStorage.setItem("fpe-present-size", size); } catch (e) {} };
+  setSize(size);
+  $("#pr-smaller").addEventListener("click", () => setSize(size - 0.1));
+  $("#pr-bigger").addEventListener("click", () => setSize(size + 0.1));
+  const full = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); };
+  $("#pr-full").addEventListener("click", full);
+  document.addEventListener("keydown", (e) => {
+    if (e.target.closest && e.target.closest("input, textarea, select")) return;
+    if (e.key === " " || e.key === "Enter") { if (e.target.tagName === "BUTTON" && e.key === "Enter") return; e.preventDefault(); step(); }
+    else if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(i + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(i - 1); }
+    else if (e.key === "f" || e.key === "F") full();
+    else if (e.key === "+" || e.key === "=") setSize(size + 0.1);
+    else if (e.key === "-") setSize(size - 0.1);
+  });
+
+  function start(S, title) {
+    slides = slidesOf(S);
+    titleEl.innerHTML = title;                 // already escaped where it came from
+    document.title = titleEl.textContent + " · Class screen · Future Perfect English";
+    if (!slides.length) { say("This kind of exercise can’t be shown one question at a time. Open the page itself on the class screen instead."); return; }
+    i = 0; shown = false; draw();
+  }
+  window.addEventListener("hashchange", () => location.reload());     // another set in the same tab
+  if (/^\/custom\/[0-9A-Za-z]{12}$/.test(page)) {
+    fetch("/api/sets/" + page.slice(8), { credentials: "same-origin", cache: "no-store" }).then((r) => r.json().then((d) => ({ r, d }))).then(({ r, d }) => {
+      if (!r.ok || !d.set) { say("This set can’t be found."); return; }
+      const T = d.set, it0 = T.items[0];
+      if (it0 && it0.kind === "write") { say("A writing task isn’t shown here: open its link on the class screen instead."); return; }
+      const S = it0 && it0.kind === "text" ? { type: it0.type, textTitle: it0.title, text: it0.text, gaps: it0.gaps }
+        : { type: "mixed", intro: T.intro, items: T.items.map((it) => it.kind === "kwt" ? it : { s: it.s, options: it.options, answer: it.answer, answers: it.answers, explain: it.explain }) };
+      start(S, esc(T.title) + "<small>" + esc((T.level ? T.level + " · " : "") + "a set by " + T.teacher) + "</small>");
+    }, () => say("No connection: the set can’t be loaded."));
+  } else if (/^\/(?:[a-z0-9]+\/)?[a-z0-9-]+\.html$/.test(page)) {
+    const url = new URL(page.replace(/^\//, ""), new URL("../", location.href)).href;
+    fetch(url, { cache: "no-store" }).then((r) => (r.ok ? r.text() : Promise.reject(new Error("page")))).then((html) => {
+      const m = html.match(/<script src=["']((?:\.\.\/)*data\/[^"']+\.js[^"']*)["']/);
+      if (!m) throw new Error("data");
+      const h1 = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, ""])[1].replace(/<[^>]+>/g, "").trim();
+      const level = (page.match(/^\/(a1|a2|b1|b2|c2)\//) || [, "c1"])[1].toUpperCase();
+      return fetch(new URL(m[1], url).href).then((r) => r.text()).then((src) => {
+        const w = {};
+        new Function("window", src)(w);          // the site's own data file: window.SETS = [...]
+        const S = (w.SETS || [])[setNo - 1];
+        if (!S) { say("That set isn’t on the page any more."); return; }
+        start(S, esc(level + " · " + h1 + " · Set " + setNo) + (S.textTitle ? "<small>" + esc(S.textTitle) + "</small>" : ""));
+      });
+    }).catch(() => say("The exercise can’t be loaded (no connection?)."));
+  } else say("Choose a set in the teacher area and press Present.");
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e8b9cb7a7af74dd491214899812fb2fe"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

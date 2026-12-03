@@ -1210,28 +1210,15 @@
       rep.querySelector("button").addEventListener("click", () => window.c1Report({ set: setIndex + 1, title: opt.logTitle || EX.textTitle || "", part: opt.logPart || "" }));
       root.appendChild(rep);
     }
-    /* Print this set (for a lesson without screens): the questions as they are now, and an answer key on a page of its own,
-       unless this set is homework whose answers the teacher keeps for later. */
-    if (!opt.embedded && typeof window.print === "function") {
+    /* Print a worksheet (worksheet.html): this set as a real worksheet to print, with space to write, an answer key
+       and a second version, built from the set's data (not a print of this page). Exercise pages and teachers' sets only. */
+    const wsPage = window.c1Page || location.pathname;
+    if (!opt.embedded && /(?:^\/custom\/[0-9A-Za-z]{12}$|\/(?:grammar|vocabulary|use-of-english|reading)-\d+\.html$)/.test(wsPage)) {
       const line = root.querySelector(".report-line") || root.appendChild(el("p", { class: "report-line" }, ""));
       if (line.textContent) line.appendChild(document.createTextNode(" · "));
-      const pr = el("button", { type: "button", class: "linkish print-btn" }, "Print this set");
+      const pr = el("a", { class: "print-btn", target: "_blank", rel: "noopener",
+        href: new URL("worksheet.html", SITE).href + "#w=" + encodeURIComponent(wsPage + ":" + (wsPage.indexOf("/custom/") === 0 ? 1 : setIndex + 1)) }, "Print a worksheet");
       line.appendChild(pr);
-      pr.addEventListener("click", () => {
-        const key = el("div", { class: "print-key" });
-        if (!root.classList.contains("no-key")) {
-          key.appendChild(el("h3", {}, "Answer key" + (opt.logTitle ? " · " + esc(opt.logTitle) : "")));
-          const ol = el("ul", { class: "print-key-list" });
-          items.forEach((it) => { const inf = it.info(); const li = document.createElement("li"); li.textContent = inf.n + ". " + inf.correct; ol.appendChild(li); });
-          key.appendChild(ol);
-          key.appendChild(el("p", { class: "small-note" }, "Where a gap has more than one right answer, the key gives one of them."));
-        }
-        root.appendChild(key);
-        const done = () => { key.remove(); window.removeEventListener("afterprint", done); };
-        window.addEventListener("afterprint", done);
-        window.print();
-        setTimeout(done, 60000);
-      });
     }
 
     const pageKey = opt.pageKey || "";

@@ -14,21 +14,21 @@ const INVITE_DAYS = 7;
 /* ---------- shared ---------- */
 
 /* The signed-in teacher, or an answer to send back (signed out, or a POST from another site). */
-async function teacherOr(request, env) {
+export async function teacherOr(request, env) {
   if (request.method !== "GET" && !fromThisSite(request)) return { res: json({ error: "origin" }, 403) };
   const t = await currentTeacher(request, env);
   return t ? { t } : { res: json({ error: "signed_out" }, 401) };
 }
 
 /* The teacher's role in a class ("owner" or "co"), or null when it isn't their class. */
-async function roleIn(env, classId, teacherId) {
+export async function roleIn(env, classId, teacherId) {
   if (!isId(classId)) return null;
   const r = await env.DB.prepare("SELECT role FROM class_teachers WHERE class_id = ? AND teacher_id = ?").bind(classId, teacherId).first();
   return r ? r.role : null;
 }
 
 /* For a route on one class: the teacher, their role and the class, or an answer to send back. */
-async function classOr(request, env, classId, ownerOnly) {
+export async function classOr(request, env, classId, ownerOnly) {
   const a = await teacherOr(request, env);
   if (a.res) return a;
   const role = await roleIn(env, classId, a.t.id);
@@ -60,9 +60,11 @@ function deleteClassStatements(env, classId) {
   return [
     env.DB.prepare("DELETE FROM pins WHERE student_id IN (SELECT id FROM students WHERE class_id = ?)").bind(classId),
     env.DB.prepare("DELETE FROM class_codes WHERE class_id = ?").bind(classId),
+    env.DB.prepare("DELETE FROM class_notes WHERE class_id = ?").bind(classId),
     env.DB.prepare("DELETE FROM devices WHERE student_id IN (SELECT id FROM students WHERE class_id = ?)").bind(classId),
     env.DB.prepare("DELETE FROM result_answers WHERE result_id IN (SELECT id FROM results WHERE class_id = ?)").bind(classId),
     env.DB.prepare("DELETE FROM results WHERE class_id = ?").bind(classId),
+    env.DB.prepare("DELETE FROM writings WHERE class_id = ?").bind(classId),
     env.DB.prepare("DELETE FROM students WHERE class_id = ?").bind(classId),
     env.DB.prepare("DELETE FROM assignments WHERE class_id = ?").bind(classId),
     env.DB.prepare("DELETE FROM invites WHERE class_id = ?").bind(classId),
@@ -120,7 +122,7 @@ export async function get(request, env, p) {
   const a = await classOr(request, env, p.id);
   if (a.res) return a.res;
   const origin = new URL(request.url).origin;
-  const [teachers, students, assignments, code] = await Promise.all([
+  const [teachers, students, assignments, code, msg] = await Promise.all([
     env.DB.prepare(`SELECT t.id, t.name, t.email, ct.role FROM class_teachers ct JOIN teachers t ON t.id = ct.teacher_id
                     WHERE ct.class_id = ? ORDER BY ct.role DESC, ct.added_at`).bind(p.id).all(),
     env.DB.prepare(`SELECT s.*, (SELECT COUNT(*) FROM devices d WHERE d.student_id = s.id) AS devices,
@@ -128,6 +130,7 @@ export async function get(request, env, p) {
                     FROM students s WHERE s.class_id = ? ORDER BY s.name COLLATE NOCASE`).bind(p.id).all(),
     env.DB.prepare("SELECT * FROM assignments WHERE class_id = ? ORDER BY created_at DESC").bind(p.id).all(),
     env.DB.prepare("SELECT version FROM class_codes WHERE class_id = ?").bind(p.id).first(),
+    env.DB.prepare("SELECT text, by_name, updated_at FROM class_notes WHERE class_id = ?").bind(p.id).first(),
   ]);
   const studs = [];
   for (const s of students.results) {
@@ -139,7 +142,23 @@ export async function get(request, env, p) {
     teachers: teachers.results.map((x) => ({ id: x.id, name: x.name, email: x.email, role: x.role, me: x.id === a.t.id })),
     students: studs,
     assignments: assignments.results.map(parseAssignment),
+    message: msg ? { text: msg.text, by: msg.by_name, at: msg.updated_at } : null,
   });
+}
+
+/* POST /api/classes/:id/message  {text} — the message at the top of the students' My class (empty text: no message). */
+export async function message(request, env, p) {
+  const a = await classOr(request, env, p.id);
+  if (a.res) return a.res;
+  const body = (await readJson(request)) || {};
+  const text = typeof body.text === "string" ? body.text.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim().slice(0, 1000) : "";
+  if (!text) {
+    await env.DB.prepare("DELETE FROM class_notes WHERE class_id = ?").bind(p.id).run();
+    return json({ message: null });
+  }
+  const t = now();
+  await env.DB.prepare("INSERT OR REPLACE INTO class_notes (class_id, text, by_name, updated_at) VALUES (?, ?, ?, ?)").bind(p.id, text, a.t.name, t).run();
+  return json({ message: { text, by: a.t.name, at: t } });
 }
 
 /* POST /api/classes/:id  {name?, level?, join_locked?, archived?} */
@@ -225,7 +244,7 @@ export async function resetPin(request, env, p) {
   return json({ ok: true });
 }
 
-/* POST /api/students/:sid/delete — the student, their devices, their results and their own homework. */
+/* POST /api/students/:sid/delete — the student, their devices, their results, their writing and their own homework. */
 export async function removeStudent(request, env, p) {
   const a = await studentOr(request, env, p.sid);
   if (a.res) return a.res;
@@ -234,6 +253,7 @@ export async function removeStudent(request, env, p) {
     env.DB.prepare("DELETE FROM pins WHERE student_id = ?").bind(a.s.id),
     env.DB.prepare("DELETE FROM result_answers WHERE result_id IN (SELECT id FROM results WHERE student_id = ?)").bind(a.s.id),
     env.DB.prepare("DELETE FROM results WHERE student_id = ?").bind(a.s.id),
+    env.DB.prepare("DELETE FROM writings WHERE student_id = ?").bind(a.s.id),
     env.DB.prepare("DELETE FROM assignments WHERE student_id = ?").bind(a.s.id),
     env.DB.prepare("DELETE FROM students WHERE id = ?").bind(a.s.id),
   ]);
@@ -332,6 +352,52 @@ export async function addAssignment(request, env, p) {
                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
     .bind(row.id, row.class_id, row.student_id, row.title, row.note, row.items, row.due_at, row.answers, row.created_by, row.created_at).run();
   return json({ assignment: parseAssignment(row) });
+}
+
+/* The due date as sent (null for none), or false when it isn't a date the homework can have. */
+function dueOf(v) {
+  if (v == null || v === "") return null;
+  const due = Number(v);
+  return Number.isInteger(due) && due >= now() - 86400 && due <= now() + 2 * 366 * 86400 ? due : false;
+}
+
+/* POST /api/assignments/:aid  {title?, note?, due_at?, answers?} — change homework already set (its exercises stay). */
+export async function updateAssignment(request, env, p) {
+  const a = await teacherOr(request, env);
+  if (a.res) return a.res;
+  const row = isId(p.aid) && await env.DB.prepare("SELECT * FROM assignments WHERE id = ?").bind(p.aid).first();
+  if (!row || !(await roleIn(env, row.class_id, a.t.id))) return json({ error: "not_found" }, 404);
+  const body = (await readJson(request)) || {};
+  const r = { ...row };
+  if ("title" in body) { const t = cleanText(body.title, 120); if (!t) return json({ error: "title" }, 400); r.title = t; }
+  if ("note" in body) r.note = cleanText(body.note, 1000);
+  if ("due_at" in body) {
+    if (body.due_at != null && body.due_at !== "" && Number(body.due_at) === row.due_at) r.due_at = row.due_at;   // unchanged (even if already past)
+    else { const d = dueOf(body.due_at); if (d === false) return json({ error: "due" }, 400); r.due_at = d; }
+  }
+  if ("answers" in body) { if (!ANSWERS.includes(body.answers)) return json({ error: "answers" }, 400); r.answers = body.answers; }
+  if (r.answers === "after_due" && r.due_at == null) return json({ error: "due_needed" }, 400);
+  await env.DB.prepare("UPDATE assignments SET title = ?, note = ?, due_at = ?, answers = ? WHERE id = ?").bind(r.title, r.note, r.due_at, r.answers, r.id).run();
+  return json({ assignment: parseAssignment(r) });
+}
+
+/* POST /api/assignments/:aid/copy  {class_id, due_at?} — the same homework for another of the teacher's classes (for the
+   whole class there). */
+export async function copyAssignment(request, env, p) {
+  const a = await teacherOr(request, env);
+  if (a.res) return a.res;
+  const row = isId(p.aid) && await env.DB.prepare("SELECT * FROM assignments WHERE id = ?").bind(p.aid).first();
+  if (!row || !(await roleIn(env, row.class_id, a.t.id))) return json({ error: "not_found" }, 404);
+  const body = (await readJson(request)) || {};
+  if (!(await roleIn(env, body.class_id, a.t.id))) return json({ error: "class" }, 404);
+  const due = "due_at" in body ? dueOf(body.due_at) : (row.due_at && row.due_at > now() ? row.due_at : null);
+  if (due === false) return json({ error: "due" }, 400);
+  const answers = row.answers === "after_due" && due == null ? "now" : row.answers;
+  const r = { id: newId(), class_id: body.class_id, student_id: null, title: row.title, note: row.note, items: row.items, due_at: due, answers, created_by: a.t.id, created_at: now() };
+  await env.DB.prepare(`INSERT INTO assignments (id, class_id, student_id, title, note, items, due_at, answers, created_by, created_at)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    .bind(r.id, r.class_id, r.student_id, r.title, r.note, r.items, r.due_at, r.answers, r.created_by, r.created_at).run();
+  return json({ assignment: parseAssignment(r) });
 }
 
 /* POST /api/assignments/:aid/delete */

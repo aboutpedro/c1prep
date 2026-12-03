@@ -10,7 +10,7 @@
   const box = document.getElementById("teach");
   if (!box) return;
   const ROOT = new URL("./", document.currentScript ? document.currentScript.src : location.href).href;   // teach.js is at the site root
-  const QUIZ_SRC = ROOT + "quiz.js?v=18";
+  const QUIZ_SRC = ROOT + "quiz.js?v=19";
   const KWT = "Complete the second sentence so that it means the same as the first, using the word given. Don’t change the word given.";   // as set.html
 
   /* ---------- helpers ---------- */
@@ -88,7 +88,7 @@
   }
 
   /* ---------- state ---------- */
-  const S = { teacher: null, classes: null, cls: null, results: null, tab: "students", period: 30, student: "", hwOpen: null };
+  const S = { teacher: null, classes: null, cls: null, results: null, writings: null, tab: "students", period: 30, student: "", hwOpen: null, wfilter: "tomark", wopen: null };
 
   /* The page around the view: the paid-plan notice only on the first screen (signed out, or your classes), and a wider
      page for one class, where the tables need the room. */
@@ -103,7 +103,11 @@
     ["Classes in a minute", "Type your students’ names. Each one gets a personal link, a QR code to scan, or the class code and a PIN. Students never need an account or an email address."],
     ["Homework from any level", "Pick sets from A1 to C2, Cambridge exam parts or a timed paper. Choose a due date, and whether students see the answers at once, after the due date or never."],
     ["Results as they come in", "Every set a student checks: score, time, mistakes, and which parts are weakest. A grid for each homework, and CSV files for Excel or Google Sheets."],
-    ["Your own sets", "Write questions or copy them from the site’s exercises, add a picture or a YouTube video, and send the link or set it as homework."],
+    ["Writing, marked by you", "Students write on the site and press Send. You mark each text with the four Cambridge criteria, comment on words in the text, and send it back."],
+    ["Your own sets", "Write questions, texts with gaps or writing tasks, or copy questions from the site’s exercises, add a picture or a YouTube video, and send the link or set it as homework."],
+    ["On the class screen", "Show any set on the projector, one question at a time in big type. One key shows the answer and why, the next one moves on."],
+    ["Worksheets to print", "Any sets as a real worksheet: lines to write on, options to circle, an answer key or a teacher’s copy, and Version A and B for tests."],
+    ["Progress reports", "A one-page report for each student, in English or Portuguese, to print or save as PDF for parents and schools."],
     ["Co-teachers", "Invite a colleague to share a class. Archive a class at the end of the term, with everything kept."],
     ["Privacy built in", "Only a first name and an initial are needed. Links, PINs and devices are kept as hashes. You can remove a student or delete everything at any time."],
   ];
@@ -141,9 +145,10 @@
     }
     if (!S.teacher) return;
     const h = location.hash;
-    const m = h.match(/^#class\/([0-9A-Za-z]{12})(?:\/(students|homework|results|settings))?$/);
+    const m = h.match(/^#class\/([0-9A-Za-z]{12})(?:\/(students|homework|results|writing|settings))?(?:\/([0-9A-Za-z]{12}))?$/);
     if (m) {
       if (m[2]) S.tab = m[2];
+      S.wopen = m[2] === "writing" && m[3] ? m[3] : null;
       openClass(m[1]);
       return;
     }
@@ -184,11 +189,18 @@
       "<h2>Your sets</h2>" +
       '<p class="small-note">Make your own sets: write questions, copy questions from any level of the site, and add a picture or a YouTube video. Then set them as homework, or send the link.</p>' +
       ((S.sets || []).length ? '<div class="class-tiles">' + S.sets.map((x) => '<a class="class-tile" href="#set/' + esc(x.id) + '"><span class="ct-name">' + esc(x.title) + "</span>" +
-        '<span class="ct-meta">' + (x.level ? esc(x.level) + " · " : "") + x.items + " question" + (x.items === 1 ? "" : "s") + (x.image ? " · picture" : "") + (x.youtube ? " · video" : "") + "</span></a>").join("") + "</div>" : "") +
+        '<span class="ct-meta">' + (x.level ? esc(x.level) + " · " : "") + (x.kind === "write" ? "Writing task" : x.kind === "text" ? "Text with " + x.items + " gap" + (x.items === 1 ? "" : "s") : x.items + " question" + (x.items === 1 ? "" : "s")) + (x.image ? " · picture" : "") + (x.youtube ? " · video" : "") + "</span></a>").join("") + "</div>" : "") +
       '<form class="card teach-card" id="new-set"><h3>New set</h3><div class="teach-row">' +
       '<input class="text-in" name="title" maxlength="120" required placeholder="Title, e.g. Food vocabulary" aria-label="Set title">' +
       '<select name="level" aria-label="Level">' + LEVELS.map((l) => '<option value="' + l + '">' + (l || "Level (optional)") + "</option>").join("") + "</select>" +
       '<button type="submit">Create</button></div></form>' +
+      "<h2>On the class screen</h2>" +
+      '<div class="card teach-card" id="pr-pick"><p class="small-note">Show a set on the projector or the class TV, one question at a time in big type. Press Space to show the answer and the explanation, and Space again for the next question. Nothing is saved.</p>' +
+      '<div class="teach-row"><select id="pr-level" aria-label="Level"></select><select id="pr-page" aria-label="Exercise"></select><select id="pr-set" aria-label="Set"></select>' +
+      '<a class="btn" id="pr-go" href="present.html" target="_blank" rel="noopener">Present</a></div></div>' +
+      "<h2>Worksheets to print</h2>" +
+      '<div class="card teach-card"><p class="small-note">Any sets from any level, and your own sets, as one worksheet: lines to write on, options to circle, an answer key or a teacher’s copy, and Version A and B for tests. Save it as a PDF or print it.</p>' +
+      '<a class="btn secondary" href="../worksheet.html" target="_blank" rel="noopener">Make a worksheet</a></div>' +
       '<div class="card teach-card"><h2>Your account</h2>' +
       "<p>Signed in as <b>" + esc(t.name) + "</b> (" + esc(t.email) + ").</p>" +
       '<form id="teach-name" class="teach-form">' +
@@ -202,6 +214,7 @@
       '<div class="move-actions"><button type="button" class="danger" id="teach-del">Delete my account</button></div>' +
       "</details>";
 
+    presentPicker();
     $("#new-class").addEventListener("submit", (e) => {
       e.preventDefault();
       const f = e.target;
@@ -244,12 +257,13 @@
   function openClass(id) {
     chrome("class");
     const same = S.cls && S.cls.class.id === id;
-    if (!same) { S.results = null; S.student = ""; box.innerHTML = '<p class="small-note">Loading the class…</p>'; }
-    Promise.all([api("/api/classes/" + id), api("/api/classes/" + id + "/results")]).then(([d, r]) => {     // fresh on every tab
+    if (!same) { S.results = null; S.writings = null; S.student = ""; box.innerHTML = '<p class="small-note">Loading the class…</p>'; }
+    Promise.all([api("/api/classes/" + id), api("/api/classes/" + id + "/results"), api("/api/classes/" + id + "/writings"), loadCatalogue().catch(() => null)]).then(([d, r, w]) => {     // fresh on every tab
       if (failed(d)) return;
       if (d.status === 404) { flash("bad", "That class isn’t in your list."); location.hash = ""; return; }
       S.cls = d;
       S.results = r.results || [];
+      S.writings = w.writings || [];
       drawClass();
     }, offline);
   }
@@ -258,7 +272,9 @@
   function drawClass() {
     box.onclick = null;            // (the set editor's handler)
     const d = S.cls, c = d.class;
-    const tabs = [["students", "Students"], ["homework", "Homework"], ["results", "Results"], ["settings", "Settings"]];
+    const toMark = (S.writings || []).filter((w) => !w.returned_at).length;
+    if (toMark) writingStyles();
+    const tabs = [["students", "Students"], ["homework", "Homework"], ["results", "Results"], ["writing", "Writing" + (toMark ? ' <span class="tab-count" aria-label="' + toMark + ' to mark">' + toMark + "</span>" : "")], ["settings", "Settings"]];
     box.innerHTML = takeFlash() +
       '<p class="teach-back"><a href="#">← All classes</a></p>' +
       '<div class="class-head"><h2>' + esc(c.name) + "</h2>" +
@@ -268,7 +284,8 @@
       '<div class="teach-tabs" role="tablist">' + tabs.map(([k, l]) =>
         '<a role="tab" href="#class/' + esc(c.id) + "/" + k + '" aria-selected="' + (S.tab === k) + '">' + l + "</a>").join("") + "</div>" +
       '<div id="tab"></div>';
-    ({ students: drawStudents, homework: drawHomework, results: drawResults, settings: drawSettings }[S.tab] || drawStudents)($("#tab"));
+    if (S.tab === "writing" && S.wopen) { markWriting($("#tab"), S.wopen); return; }
+    ({ students: drawStudents, homework: drawHomework, results: drawResults, writing: drawWriting, settings: drawSettings }[S.tab] || drawStudents)($("#tab"));
   }
 
   /* ---------- Students ---------- */
@@ -415,7 +432,7 @@
   }
   /* A homework item's address: a page of the site at its set, or a teacher's own set (/custom/<id> → set.html). */
   const itemHref = (it) => it.page.indexOf("/custom/") === 0 ? "../set.html#" + it.page.slice(8) : it.page + (it.set ? "#set-" + it.set : "");
-  const itemLabel = (e, set) => e.mine ? "My set · " + e.t : e.s ? e.l + " · " + e.t + " · Set " + set + (e.s[set - 1] && e.s[set - 1] !== "Set " + set ? ": " + e.s[set - 1] : "") : e.l + " · Timed paper (exam mode)";
+  const itemLabel = (e, set) => e.mine ? "My set · " + e.t : e.y === "writing" ? e.l + " · Writing · " + e.s[set - 1] : e.s ? e.l + " · " + e.t + " · Set " + set + (e.s[set - 1] && e.s[set - 1] !== "Set " + set ? ": " + e.s[set - 1] : "") : e.l + " · Timed paper (exam mode)";
   /* The best result for one homework item by one student, since the homework was set. */
   function bestFor(a, it, sid) {
     let best = null;
@@ -423,14 +440,72 @@
       if (r.student_id !== sid || r.page !== it.page || r.at < a.created_at || (it.set && r.set_no !== it.set)) continue;
       if (!best || r.score / (r.max || 1) > best.score / (best.max || 1)) best = r;
     }
+    if (best) return best;
+    /* a writing task: done once sent ({writing, pending}); scored out of 20 once returned (the best of its versions) */
+    for (const w of S.writings || []) {
+      if (w.student_id !== sid || w.page !== it.page || w.sent_at < a.created_at || (it.set && w.task !== it.set)) continue;
+      const b = w.returned_at ? { writing: w, score: w.score, max: 20 } : { writing: w, pending: true, score: 0, max: 0 };
+      if (!best || (best.pending && !b.pending) || (!b.pending && b.score > best.score)) best = b;
+    }
     return best;
   }
+  /* A homework cell for a writing: "To mark" or its score, both opening the marking. */
+  const wCell = (b, s) => b.pending ? '<td class="wpend"><button type="button" class="linkish" data-wr="' + esc(b.writing.id) + '" title="Mark ' + esc(first(s.name)) + '’s text">To mark</button></td>'
+    : '<td class="' + (pct(b.score, b.max) >= 70 ? "good" : "low") + '"><button type="button" class="linkish" data-wr="' + esc(b.writing.id) + '" title="' + esc(first(s.name)) + '’s text, marked">' + b.score + "/20</button></td>";
+  const openWriting = (wid) => { location.hash = "#class/" + S.cls.class.id + "/writing/" + wid; };
   function forWhom(a) { return a.student_id ? ((S.cls.students.find((s) => s.id === a.student_id) || {}).name || "one student") : "Whole class"; }
   function targets(a) { return a.student_id ? S.cls.students.filter((s) => s.id === a.student_id) : S.cls.students; }
 
+  /* ---------- worksheets to print (worksheet.html, worksheet.js) ---------- */
+  const PRINTS = ["sentences", "kwt", "mc-texts", "mc-reading", "matching", "gapped", "mc-cloze", "open-cloze", "word-form", "writing"];
+  function worksheetHref(items, title) {
+    const p = new URLSearchParams();
+    p.set("w", items.map((it) => it.page + ":" + (it.set || 1)).join(","));
+    if (title) p.set("t", title);
+    return "../worksheet.html#" + p.toString();
+  }
+  function printable(it) {
+    if (it.page.indexOf("/custom/") === 0) return true;
+    const e = (catalogue || []).find((c) => c.f === it.page);
+    return !!e && PRINTS.includes(e.y) && it.set > 0;
+  }
+
+  /* ---------- the class screen (teach/present.html) ---------- */
+  const SHOWABLE = ["sentences", "kwt", "mc-texts", "mc-cloze", "open-cloze", "word-form"];
+  const presentHref = (page, set) => "present.html#p=" + encodeURIComponent(page) + (page.indexOf("/custom/") === 0 ? "" : "&s=" + (set || 1));
+  /* Can this homework item be shown one question at a time? (a teacher's set: yes, unless it is a writing task) */
+  function showable(it) {
+    if (it.page.indexOf("/custom/") === 0) { const x = (S.sets || []).find((y) => "/custom/" + y.id === it.page); return !x || x.kind !== "write"; }
+    const e = (catalogue || []).find((c) => c.f === it.page);
+    return !!e && SHOWABLE.includes(e.y) && it.set > 0;
+  }
+  function presentPicker() {
+    const host = $("#pr-pick");
+    if (!host) return;
+    loadCatalogue().then((site) => {
+      const own = (S.sets || []).filter((x) => x.kind !== "write").map((x) => ({ l: "My sets", f: "/custom/" + x.id, t: x.title, s: ["The whole set"], mine: true }));
+      const cat = own.concat(site.filter((e) => SHOWABLE.includes(e.y)));
+      const levels = Array.from(new Set(cat.map((e) => e.l)));
+      const lv = $("#pr-level"), pg = $("#pr-page"), st = $("#pr-set"), goBtn = $("#pr-go");
+      if (!lv || !host.isConnected) return;               // the teacher has moved on to another view
+      lv.innerHTML = levels.map((l) => "<option>" + esc(l) + "</option>").join("");
+      const pages = () => { pg.innerHTML = cat.map((e, k) => (e.l === lv.value ? '<option value="' + k + '">' + esc((e.k && !e.mine ? e.k.replace(/^Reading and Use of English, /, "") + ": " : "") + e.t) + "</option>" : "")).join(""); sets(); };
+      const sets = () => { const e = cat[+pg.value]; st.innerHTML = e ? e.s.map((t, k) => '<option value="' + (k + 1) + '">' + esc(e.mine ? t : "Set " + (k + 1) + (t !== "Set " + (k + 1) ? ": " + t : "")) + "</option>").join("") : ""; st.hidden = !!(e && e.mine); link(); };
+      const link = () => { const e = cat[+pg.value]; goBtn.href = e ? presentHref(e.f, +st.value) : "present.html"; };
+      lv.addEventListener("change", pages); pg.addEventListener("change", sets); st.addEventListener("change", link);
+      pages();
+    }, () => { host.hidden = true; });
+  }
+
   function drawHomework(host) {
     const d = S.cls, list = d.assignments;
+    const m = d.message;
     host.innerHTML =
+      '<details class="card teach-card hw-msgbox"' + (m ? " open" : "") + '><summary><b>Message to the class</b>' + (m ? ' <span class="ct-meta">· shown since ' + esc(fmt(DATE, m.at)) + "</span>" : ' <span class="ct-meta">· none</span>') + "</summary>" +
+      '<p class="small-note">Students see it at the top of My class, e.g. “Test on Friday: units 3 and 4.”</p>' +
+      '<textarea class="text-in" id="cm-text" rows="2" maxlength="1000" placeholder="A short message for everyone in the class">' + esc(m ? m.text : "") + "</textarea>" +
+      '<div class="move-actions"><button type="button" class="secondary small" data-act="msg">Save the message</button>' +
+      (m ? '<button type="button" class="secondary small" data-act="nomsg">Remove it</button>' : "") + "</div></details>" +
       '<div class="teach-bar"><button type="button" data-act="new">Set homework</button></div>' +
       '<div id="hw-form"></div>' +
       (list.length ? list.map((a) => {
@@ -445,21 +520,38 @@
           '<div class="table-wrap"><table class="hw-table"><thead><tr><th>Student</th>' + a.items.map((it, i) => '<th title="' + esc(it.label) + '">' + (i + 1) + "</th>").join("") + "</tr></thead><tbody>" +
           studs.map((s) => "<tr><th>" + esc(s.name) + "</th>" + a.items.map((it) => {
             const b = bestFor(a, it, s.id);
+            if (b && b.writing) return wCell(b, s);
             return b ? '<td class="' + (pct(b.score, b.max) >= 70 ? "good" : "low") + '">' + (b.has_answers ? '<button type="button" class="linkish" data-rv="' + b.id + '" title="See the set as ' +
               esc(first(s.name)) + ' left it">' + b.score + "/" + b.max + "</button>" : b.score + "/" + b.max) + "</td>" : '<td class="none">–</td>';
           }).join("") + "</tr>").join("") + "</tbody></table></div>" +
-          '<ol class="hw-key">' + a.items.map((it) => '<li><a href="' + esc(itemHref(it)) + '" target="_blank" rel="noopener">' + esc(it.label) + "</a></li>").join("") + "</ol>" +
+          '<ol class="hw-key">' + a.items.map((it) => '<li><a href="' + esc(itemHref(it)) + '" target="_blank" rel="noopener">' + esc(it.label) + "</a>" +
+            (showable(it) ? ' · <a class="hw-present" href="' + esc(presentHref(it.page, it.set)) + '" target="_blank" rel="noopener" title="One question at a time, for the class screen">Present</a>' : "") +
+            (printable(it) ? ' · <a class="hw-ws" href="' + esc(worksheetHref([it], "")) + '" target="_blank" rel="noopener">Worksheet</a>' : "") + "</li>").join("") + "</ol>" +
+          (a.items.filter(printable).length > 1 ? '<p class="small-note"><a class="hw-ws-all" href="' + esc(worksheetHref(a.items.filter(printable), a.title)) + '" target="_blank" rel="noopener">All of it as one worksheet</a></p>' : "") +
           '<div class="move-actions"><button type="button" class="secondary small" data-act="csv">Download CSV</button>' +
-          '<button type="button" class="danger small" data-act="del">Delete</button></div></details>';
+          '<button type="button" class="secondary small" data-act="edit">Change</button><button type="button" class="secondary small" data-act="copyto">Copy to another class</button>' +
+          '<button type="button" class="danger small" data-act="del">Delete</button></div><div class="hw-more"></div></details>';
       }).join("") : '<p class="small-note">No homework yet.</p>');
     host.addEventListener("click", (e) => {
       const rv = e.target.closest("[data-rv]");
       if (rv) { review(S.results.find((x) => String(x.id) === rv.dataset.rv)); return; }
+      const wr = e.target.closest("[data-wr]");
+      if (wr) { openWriting(wr.dataset.wr); return; }
       const b = e.target.closest("[data-act]");
       if (!b) return;
       const card = b.closest(".hw"), a = card && list.find((x) => x.id === card.dataset.id);
+      if (b.dataset.act === "msg" || b.dataset.act === "nomsg") {
+        api("/api/classes/" + d.class.id + "/message", { text: b.dataset.act === "msg" ? $("#cm-text").value : "" }).then((r) => {
+          if (failed(r)) return;
+          flash("ok", r.message ? "✓ Message saved: your students see it in My class." : "✓ Message removed.");
+          openClass(d.class.id);
+        });
+        return;
+      }
       if (b.dataset.act === "new") { S.hwOpen = S.hwOpen || {}; hwForm($("#hw-form")); }
       else if (b.dataset.act === "csv") csvAssignment(a);
+      else if (b.dataset.act === "edit") hwEdit(card.querySelector(".hw-more"), a);
+      else if (b.dataset.act === "copyto") hwCopy(card.querySelector(".hw-more"), a);
       else if (b.dataset.act === "del") twice(b, "Yes, delete it", () => api("/api/assignments/" + a.id + "/delete", {}).then((r) => {
         if (failed(r)) return;
         flash("ok", "✓ Homework deleted.");
@@ -469,12 +561,68 @@
     if (S.hwOpen) hwForm($("#hw-form"));
   }
 
+  const dayInput = (t) => { if (!t) return ""; const d = new Date(t * 1000), p = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); };
+  const endOfDay = (v) => { if (!v) return null; const [y, m, dd] = v.split("-").map(Number); return Math.floor(new Date(y, m - 1, dd, 23, 59, 59).getTime() / 1000); };
+  /* Change homework already set: title, due date, when answers show, note (its exercises stay as they are). */
+  function hwEdit(host, a) {
+    host.innerHTML = '<form class="card teach-card hw-edit"><h3>Change this homework</h3>' +
+      '<label class="field-label">Title<input class="text-in" name="title" maxlength="120" value="' + esc(a.title) + '"></label>' +
+      '<label class="field-label">Due date (optional)<input class="text-in" type="date" name="due" value="' + dayInput(a.due_at) + '"></label>' +
+      '<fieldset class="hw-answers"><legend class="field-label">When can students see the answers?</legend>' +
+      Object.entries(ANSWERS).map(([k, l]) => '<label><input type="radio" name="answers" value="' + k + '"' + (a.answers === k ? " checked" : "") + "> " + esc(l) + "</label>").join("") + "</fieldset>" +
+      '<label class="field-label">Note to students<textarea class="text-in" name="note" rows="2" maxlength="1000">' + esc(a.note) + "</textarea></label>" +
+      '<p class="move-msg bad hw-emsg"></p><div class="move-actions"><button type="submit">Save</button><button type="button" class="secondary" data-x>Cancel</button></div></form>';
+    const f = host.querySelector("form");
+    f.querySelector("[data-x]").addEventListener("click", () => { host.innerHTML = ""; });
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = (n) => f.querySelector("[name=" + n + "]").value;
+      const due = endOfDay(val("due")), answers = (f.querySelector("input[name=answers]:checked") || {}).value;
+      const msg = f.querySelector(".hw-emsg");
+      if (answers === "after_due" && !due) { msg.textContent = "Choose a due date, or another option for the answers."; return; }
+      if (due && due !== a.due_at && due < nowS()) { msg.textContent = "The due date is in the past."; return; }
+      api("/api/assignments/" + a.id, { title: val("title"), due_at: due, answers, note: val("note") }).then((r) => {
+        if (failed(r)) return;
+        if (!r.assignment) { msg.textContent = r.error === "title" ? "The homework needs a title." : "That didn’t work. Please check the form."; return; }
+        flash("ok", "✓ Homework changed. Students see the change under My class.");
+        openClass(S.cls.class.id);
+      });
+    });
+  }
+  /* The same homework for another of the teacher's classes (for the whole class there). */
+  function hwCopy(host, a) {
+    host.innerHTML = '<p class="small-note">Loading your classes…</p>';
+    api("/api/classes").then((r) => {
+      if (failed(r)) return;
+      const others = (r.classes || []).filter((c) => c.id !== S.cls.class.id && !c.archived);
+      if (!others.length) { host.innerHTML = note("warn", "You have no other class to copy it to."); return; }
+      host.innerHTML = '<form class="card teach-card hw-copy"><h3>Copy “' + esc(a.title) + '” to another class</h3>' +
+        '<div class="teach-row"><select name="cls" aria-label="Class">' + others.map((c) => '<option value="' + esc(c.id) + '">' + esc(c.name) + "</option>").join("") + "</select>" +
+        '<label>Due <input class="text-in" type="date" name="due" value="' + (a.due_at && a.due_at > nowS() ? dayInput(a.due_at) : "") + '"></label></div>' +
+        '<p class="small-note">It goes to the whole class. You can change it there afterwards.</p>' +
+        '<p class="move-msg bad hw-cmsg"></p><div class="move-actions"><button type="submit">Copy</button><button type="button" class="secondary" data-x>Cancel</button></div></form>';
+      const f = host.querySelector("form");
+      f.querySelector("[data-x]").addEventListener("click", () => { host.innerHTML = ""; });
+      f.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const due = endOfDay(f.due.value);
+        if (due && due < nowS()) { f.querySelector(".hw-cmsg").textContent = "The due date is in the past."; return; }
+        api("/api/assignments/" + a.id + "/copy", { class_id: f.cls.value, due_at: due }).then((x) => {
+          if (failed(x)) return;
+          if (!x.assignment) { f.querySelector(".hw-cmsg").textContent = "That didn’t work. Please try again."; return; }
+          const name = f.cls.options[f.cls.selectedIndex].text;
+          host.innerHTML = note("ok", "✓ Copied to " + name + ".") + '<p><a href="#class/' + esc(f.cls.value) + '/homework">Open ' + esc(name) + "</a></p>";
+        });
+      });
+    }, offline);
+  }
+
   function hwForm(host) {
     const d = S.cls, pre = S.hwOpen || {};
     const items = [];
     host.innerHTML = '<p class="small-note">Loading the exercises…</p>';
     Promise.all([loadCatalogue(), api("/api/sets")]).then(([site, mine]) => {
-      const own = (mine.sets || []).map((x) => ({ l: "My sets", f: "/custom/" + x.id, k: "My sets", t: x.title, s: ["The whole set (" + x.items + " questions)"], mine: true }));
+      const own = (mine.sets || []).map((x) => ({ l: "My sets", f: "/custom/" + x.id, k: "My sets", t: x.title, s: [x.kind === "write" ? "The writing task (students send you their text)" : "The whole set (" + x.items + (x.kind === "text" ? " gaps)" : " questions)")], mine: true }));
       const cat = own.concat(site);
       const levels = Array.from(new Set(cat.map((e) => e.l)));
       const lv0 = pre.set_id && own.length ? "My sets" : levels.includes(d.class.level) ? d.class.level : levels.filter((l) => l !== "My sets")[0];
@@ -511,6 +659,8 @@
       const fillSets = () => {
         const e = cat[+$("#hw-page").value];
         $("#hw-sets").innerHTML = !e ? "" : e.mine ? '<label><input type="checkbox" value="1" checked> ' + esc(e.s[0]) + "</label>"
+          : e.y === "writing" ? '<p class="small-note">Students write on the site and press “Send to my teacher”. You mark their texts in the Writing tab.</p>' +
+            e.s.map((t, i) => '<label><input type="checkbox" value="' + (i + 1) + '"> ' + esc(t) + "</label>").join("")
           : e.s ? e.s.map((t, i) => '<label><input type="checkbox" value="' + (i + 1) + '"> Set ' + (i + 1) + (t !== "Set " + (i + 1) ? ": " + esc(t) : "") + "</label>").join("")
           : '<label><input type="checkbox" value="0" checked> A timed paper (any)</label>';
       };
@@ -553,6 +703,11 @@
         });
       });
       fillPages();
+      if (pre.items) {               // suggested practice (Results): the sets chosen already
+        pre.items.forEach((it) => { if (!items.some((x) => x.page === it.page && x.set === it.set)) items.push({ page: it.page, set: it.set, label: it.label }); });
+        drawItems();
+        if (pre.title) $("#hw-title").value = pre.title;
+      }
       if (pre.set_id) {
         const k = cat.findIndex((e) => e.f === "/custom/" + pre.set_id);
         if (k >= 0) { $("#hw-page").value = String(k); fillSets(); $("#hw-add").click(); $("#hw-title").value = cat[k].t; }
@@ -580,16 +735,22 @@
       const byPart = {};
       rows.forEach((r) => { const k = r.part || r.page; (byPart[k] = byPart[k] || { s: 0, m: 0, n: 0 }); byPart[k].s += r.score; byPart[k].m += r.max; byPart[k].n++; });
       const weak = Object.entries(byPart).filter(([, v]) => v.n >= 2 && v.m).map(([k, v]) => [k, pct(v.s, v.m), v.n]).sort((a, b) => a[1] - b[1]).slice(0, 3);
+      const sugg = suggestFor(one, weak.filter((w) => w[1] < 80).map((w) => w[0]), rows);
+      S.suggest = sugg.length ? { student_id: one.id, items: sugg, title: "Practice: " + Array.from(new Set(sugg.map((it) => it.topic))).join(", ").slice(0, 100) } : null;
       detail = '<div class="card teach-card"><h3>' + esc(one.name) + "</h3>" +
         (weak.length ? '<p class="small-note">Lowest scores in this period:</p><ul class="weak-list">' + weak.map(([k, p, n]) => "<li><b>" + p + "%</b> " + esc(k) + ' <span class="ct-meta">(' + n + " sets)</span></li>").join("") + "</ul>" : "") +
-        '<div class="move-actions"><button type="button" class="secondary small" data-act="recommend">Set homework for ' + esc(first(one.name)) + "</button></div></div>";
+        (sugg.length ? '<p class="small-note">Suggested practice: the next sets ' + esc(first(one.name)) + " hasn’t done on those pages: " + sugg.map((it) => esc(it.label)).join("; ") + ".</p>" : "") +
+        '<div class="move-actions">' + (sugg.length ? '<button type="button" class="small" data-act="suggest">Set the suggested practice</button>' : "") +
+        '<button type="button" class="secondary small" data-act="recommend">Set homework for ' + esc(first(one.name)) + "</button>" +
+        '<button type="button" class="secondary small" data-act="report">Progress report</button></div></div>';
     }
     host.innerHTML =
       '<div class="teach-bar">' +
       '<select id="res-who" aria-label="Student"><option value="">All students</option>' + d.students.map((s) => '<option value="' + esc(s.id) + '"' + (S.student === s.id ? " selected" : "") + ">" + esc(s.name) + "</option>").join("") + "</select>" +
       '<select id="res-period" aria-label="Period">' + [[7, "Last 7 days"], [30, "Last 30 days"], [90, "Last 90 days"], [0, "Everything"]].map(([v, l]) => '<option value="' + v + '"' + (S.period === v ? " selected" : "") + ">" + l + "</option>").join("") + "</select>" +
       '<button type="button" class="secondary small" data-act="csv"' + (rows.length ? "" : " disabled") + ">Download CSV</button>" +
-      '<button type="button" class="secondary small" data-act="refresh">Refresh</button></div>' +
+      '<button type="button" class="secondary small" data-act="refresh">Refresh</button>' +
+      (d.students.length ? '<button type="button" class="secondary small" data-act="' + (one ? "report" : "reports") + '">' + (one ? "Progress report" : "Progress reports") + "</button>" : "") + "</div>" +
       (!one ? (d.students.length ? '<div class="table-wrap"><table class="res-table"><thead><tr><th>Student</th><th>Sets</th><th>Average</th><th>Last active</th></tr></thead><tbody>' +
         per.map((x) => '<tr><th><button type="button" class="linkish" data-who="' + esc(x.s.id) + '">' + esc(x.s.name) + "</button></th><td>" + x.n + "</td>" +
           '<td class="' + (x.p == null ? "none" : x.p >= 70 ? "good" : "low") + '">' + (x.p == null ? "–" : x.p + "%") + "</td><td>" + esc(x.last ? ago(x.last) : "–") + "</td></tr>").join("") +
@@ -615,10 +776,32 @@
       const b = e.target.closest("[data-act]");
       if (!b) return;
       if (b.dataset.act === "csv") csvResults(rows);
+      else if (b.dataset.act === "wr") openWriting(b.dataset.wid);
       else if (b.dataset.act === "gbcsv") csvGradebook();
+      else if (b.dataset.act === "report") reportDialog(one);
+      else if (b.dataset.act === "reports") reportDialog(null);
       else if (b.dataset.act === "refresh") reload();
+      else if (b.dataset.act === "suggest" && S.suggest) { S.hwOpen = S.suggest; location.hash = "#class/" + d.class.id + "/homework"; }
       else if (b.dataset.act === "recommend") { S.hwOpen = { student_id: S.student }; location.hash = "#class/" + d.class.id + "/homework"; }
     };
+  }
+
+  /* Suggested practice for one student: for each weak part (its label in the results), the next two sets of that page
+     the student hasn't done yet (from the catalogue's sets; whole-text reading parts and timed papers are left out). */
+  function suggestFor(st, parts, rows) {
+    if (!catalogue) return [];
+    const out = [];
+    for (const part of parts) {
+      const pages = {};
+      rows.forEach((r) => { if ((r.part || r.page) === part) pages[r.page] = (pages[r.page] || 0) + 1; });
+      const page = Object.keys(pages).sort((a, b) => pages[b] - pages[a])[0];
+      const e = page && catalogue.find((c) => c.f === page);
+      if (!e || !e.s || ["mc-reading", "gapped", "matching", "listening"].includes(e.y)) continue;
+      const done = new Set(S.results.filter((r) => r.student_id === st.id && r.page === page).map((r) => r.set_no));
+      const next = e.s.map((t, i) => i + 1).filter((n) => !done.has(n)).slice(0, 2);
+      next.forEach((n) => out.push({ page, set: n, label: itemLabel(e, n), topic: e.t }));
+    }
+    return out.slice(0, 6);
   }
 
   /* The class gradebook: every student against every homework, newest homework first: how many of its sets they
@@ -626,8 +809,8 @@
   function gbCell(a, s) {
     if (a.student_id && a.student_id !== s.id) return null;
     const bs = a.items.map((it) => bestFor(a, it, s.id)), got = bs.filter(Boolean);
-    const sc = got.reduce((x, b) => x + b.score, 0), mx = got.reduce((x, b) => x + b.max, 0);
-    return { done: got.length, all: a.items.length, p: mx ? pct(sc, mx) : null };
+    const sc = got.reduce((x, b) => x + b.score, 0), mx = got.reduce((x, b) => x + b.max, 0);       // writing not marked yet: 0/0
+    return { done: got.length, all: a.items.length, p: mx ? pct(sc, mx) : null, pending: got.filter((b) => b.pending).length };
   }
   function gradebook() {
     const d = S.cls, hw = d.assignments.slice(0, 12);
@@ -639,8 +822,8 @@
         const c = gbCell(a, s);
         if (!c) return '<td class="none">·</td>';
         if (!c.done) return '<td class="' + (a.due_at && nowS() > a.due_at ? "low" : "none") + '">' + (a.due_at && nowS() > a.due_at ? "missing" : "–") + "</td>";
-        return '<td class="' + (c.p >= 70 ? "good" : "low") + '"><button type="button" class="linkish" data-gb="' + esc(a.id + "|" + s.id) + '" title="See ' + esc(first(s.name)) + '’s sets">' +
-          c.done + "/" + c.all + (c.p != null ? " · " + c.p + "%" : "") + "</button></td>";
+        return '<td class="' + (c.p == null ? "wpend" : c.p >= 70 ? "good" : "low") + '"><button type="button" class="linkish" data-gb="' + esc(a.id + "|" + s.id) + '" title="See ' + esc(first(s.name)) + '’s sets">' +
+          c.done + "/" + c.all + (c.p != null ? " · " + c.p + "%" : "") + (c.pending ? " · " + c.pending + " to mark" : "") + "</button></td>";
       }).join("") + "</tr>").join("") + "</tbody></table></div>" +
       '<div class="move-actions"><button type="button" class="secondary small" data-act="gbcsv">Download the gradebook (CSV)</button></div>';
   }
@@ -763,10 +946,17 @@
     const body = reviewDialog('<p class="rv-k">' + esc(s.name) + "</p><h3>" + esc(a.title) + "</h3>");
     body.innerHTML = '<ul class="rv-items">' + a.items.map((it) => {
       const b = bestFor(a, it, s.id);
+      if (b && b.writing) return "<li><span>" + esc(it.label || it.page) + "</span>" + (b.pending ? '<span class="none">sent, not marked</span>' : '<span class="' + (pct(b.score, 20) >= 70 ? "good" : "low") + '">' + b.score + "/20</span>") +
+        '<button type="button" class="secondary small" data-wr="' + esc(b.writing.id) + '">' + (b.pending ? "Mark it" : "See it") + "</button></li>";
       return "<li><span>" + esc(it.label || it.page) + "</span>" + (b ? '<span class="' + (pct(b.score, b.max) >= 70 ? "good" : "low") + '">' + b.score + "/" + b.max + "</span>" +
         (b.has_answers ? '<button type="button" class="secondary small" data-rv="' + b.id + '">See it</button>' : "") : '<span class="none">not done</span>') + "</li>";
     }).join("") + "</ul>";
-    body.addEventListener("click", (e) => { const rv = e.target.closest("[data-rv]"); if (rv) review(S.results.find((x) => String(x.id) === rv.dataset.rv)); });
+    body.addEventListener("click", (e) => {
+      const rv = e.target.closest("[data-rv]");
+      if (rv) review(S.results.find((x) => String(x.id) === rv.dataset.rv));
+      const wr = e.target.closest("[data-wr]");
+      if (wr) { body.closest("dialog").close(); openWriting(wr.dataset.wr); }
+    });
   }
   const mistakeLine = (m) => "<li><b>" + esc(m.n) + ".</b> " + (m.q ? '<span class="mq">' + esc(m.q) + "</span> " : "") +
     '<span class="mg">' + (m.given ? 'wrote <i class="mw">' + esc(m.given) + "</i>" : "left it blank") + ' · answer <i class="mr">' + esc(m.correct) + "</i></span></li>";
@@ -781,8 +971,393 @@
     download(fileName(S.cls.class.name + " " + a.title) + ".csv", [head].concat(targets(a).map((s) => {
       const bs = a.items.map((it) => bestFor(a, it, s.id));
       const got = bs.filter(Boolean), sc = got.reduce((x, b) => x + b.score, 0), mx = got.reduce((x, b) => x + b.max, 0);
-      return [s.name].concat(bs.map((b) => (b ? b.score + "/" + b.max : ""))).concat([got.length + "/" + a.items.length, mx ? pct(sc, mx) : ""]);
+      return [s.name].concat(bs.map((b) => (!b ? "" : b.pending ? "sent, not marked" : b.score + "/" + b.max))).concat([got.length + "/" + a.items.length, mx ? pct(sc, mx) : ""]);
     })));
+  }
+
+  /* ---------- Writing: texts students sent, marked with the four criteria of Cambridge's writing assessment ---------- */
+  const CRIT = [
+    ["c", "Content", "Has the student done everything the task asked, with nothing off the point? Is the reader fully informed?"],
+    ["a", "Communicative achievement", "Is it the right kind of text for the task, the reader and the purpose: format, register, tone? Does it hold the reader’s attention?"],
+    ["o", "Organisation", "Is it well put together: paragraphs, linking words, referring back and forward?"],
+    ["l", "Language", "How wide and how accurate are the vocabulary and grammar, for the level?"],
+  ];
+  const BANDS = ["0: not relevant, or too little to mark", "1", "2", "3: what the level asks for", "4", "5: very good for the level"];
+  const QUICK = ["Grammar", "Vocabulary", "Spelling", "Punctuation", "Word order", "Missing word", "Register", "Linking", "Good!"];
+  const WLEVEL = { a2: "A2", b1: "B1", b2: "B2", c2: "C2" };
+  const wWhere = (w) => w.page.indexOf("/custom/") === 0 ? "Your task" : (WLEVEL[w.page.split("/")[1]] || "C1") + " · Writing";
+  const wTaskHref = (w) => w.page.indexOf("/custom/") === 0 ? "../set.html#" + w.page.slice(8) : w.page + "#task-" + w.task;
+  function wStatus(w) {
+    if (!w.returned_at) return w.marks ? '<span class="wst draft">Draft marks</span>' : '<span class="wst todo">To mark</span>';
+    return '<span class="wst ' + (w.score >= 14 ? "good" : w.score >= 10 ? "mid" : "low") + '">' + w.score + "/20</span>" + (w.seen_at ? '<span class="ct-meta"> · read</span>' : '<span class="ct-meta"> · not read yet</span>');
+  }
+  function writingStyles() {
+    if (window.fpeWriting) window.fpeWriting.styles();       // the marked text, as students see it (write.js)
+    if (document.getElementById("wm-css")) return;
+    const st = document.createElement("style");
+    st.id = "wm-css";
+    st.textContent =
+      ".tab-count { display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 4px; border-radius: 999px; background: var(--warn); color: #fff; font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; }" +
+      ".wr-list { list-style: none; padding: 0; margin: var(--s3) 0; display: grid; gap: var(--s2); }" +
+      ".wr-row { display: flex; width: 100%; gap: var(--s3); align-items: center; justify-content: space-between; text-align: left; margin: 0; padding: 12px 14px; font: inherit; font-weight: 400; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); cursor: pointer; }" +
+      ".wr-row:hover { border-color: var(--primary); background: var(--surface); color: var(--text); }" +
+      ".wr-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }" +
+      ".wst { flex: none; font-weight: 700; font-size: 14px; padding: 2px 10px; border-radius: 999px; }" +
+      ".wst.todo { background: var(--warn-soft); color: var(--warn); } .wst.draft { background: var(--surface-2); color: var(--muted); }" +
+      ".wst.good { background: var(--ok-soft); color: var(--ok); } .wst.mid { background: var(--primary-soft); color: var(--primary); } .wst.low { background: var(--bad-soft); color: var(--bad); }" +
+      "td.wpend { background: var(--warn-soft); } td.wpend .linkish { color: var(--warn); font-weight: 600; }" +
+      ".wm-grid { display: grid; gap: var(--s5); } @media (min-width: 960px) { .wm-grid { grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr); align-items: start; } .wm-markcol { position: sticky; top: calc(var(--header-h, 60px) + 12px); } }" +
+      ".wm-text { font-size: 17px; cursor: text; } .wm-text mark { cursor: pointer; } .wm-text mark::after { content: attr(data-n); font-size: 11px; font-weight: 700; color: var(--warn); vertical-align: super; margin-left: 1px; }" +
+      ".wm-selbar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); align-items: center; padding: var(--s2) 0; background: var(--bg); }" +
+      ".wm-selbar button { margin: 0; }" +
+      ".wm-notes { padding-left: 1.4em; } .wm-notes li { margin: 0 0 var(--s4); } .wm-notes q { display: block; color: var(--muted); font-style: italic; margin-bottom: 4px; } .wm-none { list-style: none; margin-left: -1.4em; }" +
+      ".wm-quick { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; } .chip { margin: 0; padding: 2px 10px; min-height: 0; font-size: 13px; font-weight: 500; border-radius: 999px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }" +
+      ".chip:hover { background: var(--primary-soft); color: var(--text); }" +
+      ".wm-crit { border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--s2) var(--s3); margin: 0 0 var(--s3); } .wm-crit legend { font-weight: 700; padding: 0 4px; } .wm-crit .small-note { margin: 4px 0 0; }" +
+      ".wm-scale { display: flex; gap: 4px; } .wm-scale label { flex: 1; } .wm-scale input { position: absolute; opacity: 0; width: 1px; height: 1px; }" +
+      ".wm-scale span { display: block; text-align: center; padding: 8px 0; border: 1px solid var(--border-strong); border-radius: var(--r-sm); font-weight: 700; cursor: pointer; background: var(--surface); }" +
+      ".wm-scale input:checked + span { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .wm-scale input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }" +
+      ".wm-total { font-size: 18px; } .wt-words label { display: flex; gap: var(--s2); align-items: center; } .wt-words input { width: 6.5em !important; }";
+    document.head.appendChild(st);
+  }
+  function drawWriting(host) {
+    writingStyles();
+    const d = S.cls, all = S.writings || [];
+    const mine = S.student ? all.filter((w) => w.student_id === S.student) : all;
+    const rows = S.wfilter === "tomark" ? mine.filter((w) => !w.returned_at).sort((a, b) => a.sent_at - b.sent_at)
+      : S.wfilter === "returned" ? mine.filter((w) => w.returned_at) : mine;
+    const n = (f) => (f === "tomark" ? mine.filter((w) => !w.returned_at) : f === "returned" ? mine.filter((w) => w.returned_at) : mine).length;
+    host.innerHTML =
+      '<p class="small-note">Students in this class see “Send to my teacher” under every writing task on the site (A2 to C2) and under your own writing tasks. ' +
+      "Their texts come here. You mark them with the four criteria of Cambridge’s writing assessment (0–5 each, 20 in all), comment on parts of the text, and return them.</p>" +
+      '<div class="teach-bar"><select id="wr-filter" aria-label="Show">' + [["tomark", "To mark"], ["returned", "Returned"], ["all", "Everything"]].map(([v, l]) =>
+        '<option value="' + v + '"' + (S.wfilter === v ? " selected" : "") + ">" + l + " (" + n(v) + ")</option>").join("") + "</select>" +
+      '<select id="wr-who" aria-label="Student"><option value="">All students</option>' + d.students.map((s) => '<option value="' + esc(s.id) + '"' + (S.student === s.id ? " selected" : "") + ">" + esc(s.name) + "</option>").join("") + "</select>" +
+      '<button type="button" class="secondary small" data-act="wcsv"' + (all.some((w) => w.returned_at) ? "" : " disabled") + ">Download marks (CSV)</button>" +
+      '<button type="button" class="secondary small" data-act="refresh">Refresh</button></div>' +
+      (rows.length ? '<ul class="wr-list">' + rows.map((w) =>
+        '<li><button type="button" class="wr-row" data-w="' + esc(w.id) + '"><span class="wr-main"><b>' + esc(sname(w.student_id)) + "</b> · " + esc(w.title || "Writing") +
+        '<span class="ct-meta">' + esc(wWhere(w)) + " · " + w.words + " words · sent " + esc(ago(w.sent_at)) + "</span></span>" + wStatus(w) + "</button></li>").join("") + "</ul>"
+        : '<p class="small-note">' + (S.wfilter === "tomark" ? "Nothing to mark right now." : "No texts yet.") + "</p>");
+    $("#wr-filter").addEventListener("change", (e) => { S.wfilter = e.target.value; drawWriting(host); });
+    $("#wr-who").addEventListener("change", (e) => { S.student = e.target.value; drawWriting(host); });
+    host.onclick = (e) => {
+      const r = e.target.closest("[data-w]");
+      if (r) { openWriting(r.dataset.w); return; }
+      const b = e.target.closest("[data-act]");
+      if (!b) return;
+      if (b.dataset.act === "refresh") reload();
+      else if (b.dataset.act === "wcsv") csvWriting();
+    };
+  }
+  function csvWriting() {
+    const rows = (S.writings || []).filter((w) => w.returned_at && (!S.student || w.student_id === S.student));
+    download(fileName(S.cls.class.name) + "-writing.csv", [["Student", "Task", "Where", "Sent", "Words", "Content", "Communicative achievement", "Organisation", "Language", "Total (20)", "Returned", "Read"]].concat(
+      rows.map((w) => [sname(w.student_id), w.title, wWhere(w), stamp(w.sent_at), w.words, w.marks.c, w.marks.a, w.marks.o, w.marks.l, w.score, stamp(w.returned_at), w.seen_at ? "yes" : ""])));
+  }
+
+  /* One text: the marking. Comments are made by selecting words in the text; the text's characters are counted as the
+     API counts them (the marked parts carry their number in CSS, not in the text), so a selection gives start and end. */
+  function markWriting(host, wid) {
+    writingStyles();
+    host.innerHTML = '<p class="small-note">Loading the text…</p>';
+    api("/api/writings/" + wid).then((d) => {
+      if (failed(d)) return;
+      if (!d.writing) { host.innerHTML = note("bad", "That text isn’t there any more.") + '<p><a href="#class/' + esc(S.cls.class.id) + '/writing">← Writing</a></p>'; return; }
+      const W = d.writing, key = "fpe-mark:" + W.id;
+      let M = { marks: W.marks ? Object.assign({}, W.marks) : {}, feedback: W.feedback || "", notes: (W.notes || []).map((n) => Object.assign({ q: W.text.slice(n.s, n.e) }, n)) };
+      let restored = false;
+      try {
+        const dr = JSON.parse(localStorage.getItem(key) || "null");
+        if (dr && dr.sent_at === W.sent_at && dr.at > (W.returned_at || 0)) { M = dr.M; restored = true; }
+        else if (dr && dr.sent_at !== W.sent_at) {          // a newer version came in: keep the marks, and the comments whose words are still there
+          M.marks = dr.M.marks; M.feedback = dr.M.feedback;
+          M.notes = dr.M.notes.filter((n) => W.text.slice(n.s, n.e) === n.q);
+          restored = true;
+        }
+      } catch (e) {}
+      const keep = () => { try { localStorage.setItem(key, JSON.stringify({ sent_at: W.sent_at, at: nowS(), M })); } catch (e) {} };
+      const forget = () => { try { localStorage.removeItem(key); } catch (e) {} };
+      const who = W.student || sname(W.student_id);
+      const sum = () => CRIT.reduce((n, [k]) => n + (Number.isInteger(M.marks[k]) ? M.marks[k] : 0), 0);
+      const complete = () => CRIT.every(([k]) => Number.isInteger(M.marks[k]));
+      host.innerHTML =
+        '<p class="teach-back"><a href="#class/' + esc(S.cls.class.id) + '/writing">← Writing</a></p>' +
+        (restored ? note("ok", "Your unsaved marking of this text was kept on this computer: here it is.") : "") +
+        '<div class="card teach-card wm-head"><p class="rv-k">' + esc(who) + " · " + esc(wWhere(W)) + "</p><h3>" + esc(W.title || "Writing") + "</h3>" +
+        '<p class="small-note">' + W.words + " words · sent " + esc(fmt(TIME, W.sent_at)) + (W.returned_at ? " · returned " + esc(fmt(TIME, W.returned_at)) + (W.marked_by ? " by " + esc(W.marked_by) : "") + (W.seen_at ? " · " + esc(first(who)) + " has read it" : "") : "") +
+        ' · <a href="' + esc(wTaskHref(W)) + '" target="_blank" rel="noopener">See the task</a></p>' +
+        (d.others.length ? '<p class="small-note">Other versions: ' + d.others.map((o) => '<button type="button" class="linkish" data-other="' + esc(o.id) + '">' + esc(fmt(DATE, o.sent_at)) + (o.score != null ? " (" + o.score + "/20)" : " (not marked)") + "</button>").join(", ") + "</p>" : "") + "</div>" +
+        '<div class="wm-grid"><div class="wm-textcol"><h3>The text</h3><p class="small-note">Select words in the text, then press <b>Comment</b>. Click a highlighted part to go to its comment.</p>' +
+        '<div class="wtext wm-text" id="wm-text"></div>' +
+        '<div class="wm-selbar"><button type="button" class="small" id="wm-add" disabled>Comment on the selected words</button><span class="small-note" id="wm-selmsg" aria-live="polite"></span></div>' +
+        '<h3>Comments on the text</h3><ol class="wm-notes" id="wm-notes"></ol></div>' +
+        '<div class="wm-markcol"><h3>Marks</h3><div id="wm-crit"></div><p class="wm-total">Total: <b id="wm-sum">0</b> / 20</p>' +
+        '<label class="field-label" for="wm-fb">General comment for ' + esc(first(who)) + "</label>" +
+        '<textarea class="text-in" id="wm-fb" rows="6" maxlength="4000" placeholder="What works well, and the one or two things to work on next."></textarea>' +
+        '<p class="move-msg" id="wm-msg" aria-live="polite"></p>' +
+        '<div class="move-actions"><button type="button" id="wm-return">' + (W.returned_at ? "Save and return again" : "Return to " + esc(first(who))) + "</button>" +
+        '<button type="button" class="secondary" id="wm-draft">Save without returning</button>' +
+        '<button type="button" class="secondary" id="wm-preview">What ' + esc(first(who)) + " will see</button></div>" +
+        '<details class="teach-danger"><summary>Delete this text</summary><p>' + esc(first(who)) + " will no longer see it or its marks. It can’t be undone.</p>" +
+        '<div class="move-actions"><button type="button" class="danger" id="wm-del">Delete this text</button></div></details></div></div>';
+      const textBox = $("#wm-text"), notesBox = $("#wm-notes");
+      const paintText = () => {
+        let out = "", at = 0;
+        M.notes.forEach((n, i) => { out += esc(W.text.slice(at, n.s)) + '<mark data-n="' + (i + 1) + '" tabindex="0">' + esc(W.text.slice(n.s, n.e)) + "</mark>"; at = n.e; });
+        textBox.innerHTML = out + esc(W.text.slice(at));
+      };
+      const paintNotes = () => {
+        notesBox.innerHTML = M.notes.length ? M.notes.map((n, i) => '<li data-i="' + i + '"><q>' + esc(W.text.slice(n.s, n.e).slice(0, 140)) + "</q>" +
+          '<div class="wm-quick">' + QUICK.map((q) => '<button type="button" class="chip" data-q="' + esc(q) + '">' + esc(q) + "</button>").join("") + "</div>" +
+          '<textarea class="text-in" rows="2" maxlength="600" aria-label="Comment ' + (i + 1) + '" placeholder="Your comment">' + esc(n.t) + "</textarea>" +
+          '<button type="button" class="linkish" data-del="' + i + '">Delete this comment</button></li>').join("")
+          : '<li class="small-note wm-none">No comments on the text yet.</li>';
+      };
+      const paintCrit = () => {
+        $("#wm-crit").innerHTML = CRIT.map(([k, name, help]) => '<fieldset class="wm-crit"><legend>' + esc(name) + "</legend>" +
+          '<div class="wm-scale">' + [0, 1, 2, 3, 4, 5].map((v) => '<label title="' + esc(BANDS[v]) + '"><input type="radio" name="wm-' + k + '" value="' + v + '"' + (M.marks[k] === v ? " checked" : "") + "><span>" + v + "</span></label>").join("") + "</div>" +
+          '<p class="small-note">' + esc(help) + "</p></fieldset>").join("") +
+          '<p class="small-note">3 is what the level asks for; 5 is very good for the level; 0 is not relevant, or too little to mark.</p>';
+        $("#wm-sum").textContent = sum();
+      };
+      const all = () => { paintText(); paintNotes(); };
+      paintCrit(); all();
+      $("#wm-fb").value = M.feedback;
+      const msg = (k, t) => { const m = $("#wm-msg"); m.className = "move-msg " + k; m.textContent = t; };
+
+      // selecting words → a comment
+      const offset = (node, off) => { const r = document.createRange(); r.selectNodeContents(textBox); r.setEnd(node, off); return r.toString().length; };
+      let sel = null;
+      /* The last words selected stay chosen until they get a comment or another part is selected: on a phone, tapping the
+         button can clear the selection before the tap arrives. */
+      const clearSel = () => { sel = null; $("#wm-add").disabled = true; $("#wm-selmsg").textContent = ""; };
+      const onSel = () => {
+        const s = window.getSelection();
+        if (!s || s.rangeCount === 0 || s.isCollapsed) return;
+        const r = s.getRangeAt(0);
+        if (!textBox.contains(r.startContainer) || !textBox.contains(r.endContainer)) return;
+        sel = null;
+        let a = offset(r.startContainer, r.startOffset), b = offset(r.endContainer, r.endOffset);
+        while (a < b && /\s/.test(W.text[a])) a++;
+        while (b > a && /\s/.test(W.text[b - 1])) b--;
+        if (b <= a) { clearSel(); return; }
+        const clash = M.notes.some((n) => a < n.e && b > n.s);
+        $("#wm-add").disabled = clash;
+        $("#wm-selmsg").textContent = clash ? "Part of that already has a comment: edit it below." : "“" + W.text.slice(a, b).slice(0, 60) + (b - a > 60 ? "…" : "") + "”";
+        if (!clash) sel = { s: a, e: b };
+      };
+      document.addEventListener("selectionchange", onSel);
+      const stop = () => document.removeEventListener("selectionchange", onSel);
+      window.addEventListener("hashchange", stop, { once: true });
+      $("#wm-add").addEventListener("mousedown", (e) => e.preventDefault());   // keep the selection
+      $("#wm-add").addEventListener("click", () => {
+        if (!sel) return;
+        M.notes.push({ s: sel.s, e: sel.e, t: "", q: W.text.slice(sel.s, sel.e) });
+        M.notes.sort((x, y) => x.s - y.s);
+        const i = M.notes.findIndex((n) => n.s === sel.s);
+        window.getSelection().removeAllRanges();
+        sel = null; $("#wm-add").disabled = true; $("#wm-selmsg").textContent = "";
+        all(); keep();
+        const ta = notesBox.querySelector('li[data-i="' + i + '"] textarea');
+        if (ta) ta.focus();
+      });
+      textBox.addEventListener("click", (e) => {
+        const mk = e.target.closest("mark[data-n]");
+        if (!window.getSelection().isCollapsed) return;
+        if (!mk) { clearSel(); return; }
+        const li = notesBox.querySelector('li[data-i="' + (mk.dataset.n - 1) + '"]');
+        if (li) { li.scrollIntoView({ behavior: "smooth", block: "center" }); li.querySelector("textarea").focus(); }
+      });
+      notesBox.addEventListener("input", (e) => {
+        const li = e.target.closest("li[data-i]");
+        if (!li) return;
+        M.notes[+li.dataset.i].t = e.target.value;
+        keep();
+      });
+      notesBox.addEventListener("click", (e) => {
+        const li = e.target.closest("li[data-i]");
+        if (!li) return;
+        const i = +li.dataset.i, q = e.target.closest("[data-q]");
+        if (q) {
+          const ta = li.querySelector("textarea");
+          ta.value = ta.value ? (ta.value.replace(/\s+$/, "") + (/[.!?:]$/.test(ta.value.trim()) ? " " : ". ") + q.dataset.q) : q.dataset.q + (q.dataset.q === "Good!" ? "" : ": ");
+          M.notes[i].t = ta.value; keep(); ta.focus();
+        } else if (e.target.closest("[data-del]")) { M.notes.splice(i, 1); all(); keep(); }
+      });
+      $("#wm-crit").addEventListener("change", (e) => {
+        const r = e.target.closest("input[type=radio]");
+        if (!r) return;
+        M.marks[r.name.slice(3)] = +r.value;
+        $("#wm-sum").textContent = sum();
+        if (complete()) msg("", "");
+        keep();
+      });
+      $("#wm-fb").addEventListener("input", (e) => { M.feedback = e.target.value; keep(); });
+      host.querySelectorAll("[data-other]").forEach((b) => b.addEventListener("click", () => openWriting(b.dataset.other)));
+
+      const payload = (ret) => ({ marks: complete() ? M.marks : null, feedback: M.feedback, sent_at: W.sent_at, return: ret,
+        notes: M.notes.filter((n) => n.t.trim()).map((n) => ({ s: n.s, e: n.e, t: n.t.trim() })) });
+      const save = (ret, btn) => {
+        if (ret && !complete()) { msg("bad", "Give a mark from 0 to 5 for each of the four criteria first."); return; }
+        const empty = M.notes.filter((n) => !n.t.trim()).length;
+        btn.disabled = true;
+        api("/api/writings/" + W.id, payload(ret)).then((r) => {
+          btn.disabled = false;
+          if (failed(r)) return;
+          if (r.status === 409) { msg("bad", first(who) + " sent a new version while you were marking. Your marking is kept on this computer: open the text again to see the new version."); keep(); return; }
+          if (!r.saved) { msg("bad", "That didn’t work. Please try again."); return; }
+          forget();
+          const w = S.writings.find((x) => x.id === W.id);
+          if (w) { w.marks = complete() ? Object.assign({}, M.marks) : null; w.returned_at = r.returned_at; w.score = r.score; if (ret) w.seen_at = null; }
+          if (ret) {
+            flash("ok", "✓ Returned to " + first(who) + ": " + r.score + "/20." + (empty ? " (" + empty + " empty comment" + (empty > 1 ? "s were" : " was") + " left out.)" : ""));
+            location.hash = "#class/" + S.cls.class.id + "/writing";
+          } else msg("ok", "✓ Saved. " + first(who) + " won’t see it until you return it.");
+        }, () => { btn.disabled = false; keep(); msg("bad", "No connection. Your marking is kept on this computer; try again when you’re online."); });
+      };
+      $("#wm-return").addEventListener("click", (e) => save(true, e.target));
+      $("#wm-draft").addEventListener("click", (e) => save(false, e.target));
+      $("#wm-preview").addEventListener("click", () => {
+        const body = reviewDialog('<p class="rv-k">' + esc(who) + "</p><h3>" + esc(W.title || "Writing") + "</h3>");
+        if (!window.fpeWriting) { body.innerHTML = note("bad", "The preview can’t be shown right now."); return; }
+        window.fpeWriting.styles();
+        body.innerHTML = complete() ? window.fpeWriting.feedback(Object.assign({}, W, { marks: M.marks, feedback: M.feedback, notes: payload(false).notes, returned_at: W.returned_at || nowS() }))
+          : note("warn", "Give all four marks first: this is what " + first(who) + " will see once you return it.");
+      });
+      $("#wm-del").addEventListener("click", (e) => twice(e.target, "Yes, delete it", () => api("/api/writings/" + W.id + "/delete", {}).then((r) => {
+        if (failed(r)) return;
+        forget();
+        S.writings = S.writings.filter((x) => x.id !== W.id);
+        flash("ok", "✓ The text was deleted.");
+        location.hash = "#class/" + S.cls.class.id + "/writing";
+      })));
+    }, offline);
+  }
+
+  /* ---------- Progress reports (Results tab): one page per student for the chosen period, to print or save as PDF.
+     In English or Portuguese (for parents in Brazil). The teacher's comment is kept in this browser only. ---------- */
+  const RL = {
+    en: { title: "Progress report", period: "Period", all: "Everything so far", last: (n) => "Last " + n + " days", made: "Printed", teacher: "Teacher", cls: "Class",
+      short: ["Content", "Comm.", "Organis.", "Lang."], legend: "Comm. = Communicative achievement · Organis. = Organisation · Lang. = Language",
+      sets: "Sets done", avg: "Average score", time: "Time practising", hw: "Homework done", wr: "Writing sent", none: "–", h: "h", min: "min",
+      areas: "By area", area: "Area", n: "Sets", score: "Average", work: "To work on", strong: "Strengths", writing: "Writing (marked out of 20)",
+      task: "Task", date: "Date", total: "Total", crit: ["Content", "Communicative achievement", "Organisation", "Language"], comment: "Teacher’s comment",
+      nothing: "No sets checked in this period.", late: "late", missing: "missing", of: "of", site: "Future Perfect English · futureperfectenglish.com",
+      kinds: { grammar: "Grammar", vocabulary: "Vocabulary", uoe: "Use of English", reading: "Reading", listening: "Listening", exam: "Timed papers", custom: "Teacher’s sets", other: "Other practice" } },
+    pt: { title: "Relatório de progresso", period: "Período", all: "Desde o início", last: (n) => "Últimos " + n + " dias", made: "Emitido em", teacher: "Professor(a)", cls: "Turma",
+      short: ["Conteúdo", "Adequação", "Organização", "Linguagem"], legend: "Adequação = adequação comunicativa (communicative achievement)",
+      sets: "Exercícios feitos", avg: "Média", time: "Tempo de prática", hw: "Lições de casa feitas", wr: "Textos enviados", none: "–", h: "h", min: "min",
+      areas: "Por área", area: "Área", n: "Exercícios", score: "Média", work: "Pontos a melhorar", strong: "Pontos fortes", writing: "Redação (nota de 0 a 20)",
+      task: "Tarefa", date: "Data", total: "Total", crit: ["Conteúdo", "Adequação comunicativa", "Organização", "Linguagem"], comment: "Comentário do(a) professor(a)",
+      nothing: "Nenhum exercício corrigido neste período.", late: "atrasada", missing: "não feita", of: "de", site: "Future Perfect English · futureperfectenglish.com",
+      kinds: { grammar: "Gramática", vocabulary: "Vocabulário", uoe: "Use of English", reading: "Leitura", listening: "Compreensão auditiva", exam: "Simulados", custom: "Exercícios do(a) professor(a)", other: "Outras práticas" } },
+  };
+  const kindOf = (page) => page.indexOf("/custom/") === 0 ? "custom" : /\/grammar-\d+\.html$/.test(page) ? "grammar" : /\/vocabulary-\d+\.html$/.test(page) ? "vocabulary"
+    : /\/use-of-english-\d+\.html$/.test(page) ? "uoe" : /\/reading-\d+\.html$/.test(page) ? "reading" : /\/listening-\d+\.html$/.test(page) ? "listening" : /\/exam\.html$/.test(page) ? "exam" : "other";
+  const topicOf = (r) => { const p = (r.part || r.page).split(" · "); return p.length > 1 ? p.slice(1).join(" · ") : p[0]; };
+  const commentKey = (sid) => "fpe-report:" + S.cls.class.id + ":" + sid;
+  const getComment = (sid) => { try { return localStorage.getItem(commentKey(sid)) || ""; } catch (e) { return ""; } };
+  const setComment = (sid, v) => { try { if (v) localStorage.setItem(commentKey(sid), v); else localStorage.removeItem(commentKey(sid)); } catch (e) {} };
+
+  function reportHTML(s, lang) {
+    const L = RL[lang], d = S.cls, since = S.period ? nowS() - S.period * 86400 : 0;
+    const D = new Intl.DateTimeFormat(lang === "pt" ? "pt-BR" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
+    const df = (t) => D.format(new Date(t * 1000));
+    const rows = S.results.filter((r) => r.student_id === s.id && r.at >= since);
+    const sc = rows.reduce((a, r) => a + r.score, 0), mx = rows.reduce((a, r) => a + r.max, 0);
+    const secs = rows.reduce((a, r) => a + (r.seconds || 0), 0);
+    const time = secs >= 3600 ? Math.floor(secs / 3600) + " " + L.h + " " + Math.round((secs % 3600) / 60) + " " + L.min : Math.round(secs / 60) + " " + L.min;
+    const hw = d.assignments.filter((a) => (!a.student_id || a.student_id === s.id) && a.created_at >= since);
+    let items = 0, done = 0, late = 0;
+    hw.forEach((a) => a.items.forEach((it) => { items++; if (bestFor(a, it, s.id)) done++; else if (a.due_at && nowS() > a.due_at) late++; }));
+    const ws = (S.writings || []).filter((w) => w.student_id === s.id && w.sent_at >= since);
+    const marked = ws.filter((w) => w.returned_at);
+    const by = {};
+    rows.forEach((r) => { const k = kindOf(r.page); (by[k] = by[k] || { s: 0, m: 0, n: 0 }); by[k].s += r.score; by[k].m += r.max; by[k].n++; });
+    const tp = {};
+    rows.forEach((r) => { const k = topicOf(r); (tp[k] = tp[k] || { s: 0, m: 0, n: 0 }); tp[k].s += r.score; tp[k].m += r.max; tp[k].n++; });
+    const ranked = Object.entries(tp).filter(([, v]) => v.m && v.n >= 2).map(([k, v]) => [k, pct(v.s, v.m), v.n]);
+    const weak = ranked.slice().sort((a, b) => a[1] - b[1]).filter((x) => x[1] < 70).slice(0, 4);
+    const strong = ranked.slice().sort((a, b) => b[1] - a[1]).filter((x) => x[1] >= 80).slice(0, 4);
+    const teachers = d.teachers.map((t) => t.name).join(", ");
+    const comment = getComment(s.id);
+    const stat = (k, v) => '<div class="rp-stat"><span class="rp-v">' + v + '</span><span class="rp-k">' + esc(k) + "</span></div>";
+    return '<section class="rp-page" lang="' + (lang === "pt" ? "pt-BR" : "en") + '">' +
+      '<header class="rp-head"><div><p class="rp-kicker">' + esc(L.title) + "</p><h2>" + esc(s.name) + "</h2>" +
+      '<p class="rp-meta">' + esc(L.cls) + ": " + esc(d.class.name) + (d.class.level ? " (" + esc(d.class.level) + ")" : "") + " · " + esc(L.teacher) + ": " + esc(teachers) + "</p>" +
+      '<p class="rp-meta">' + esc(L.period) + ": " + esc(S.period ? L.last(S.period) + " (" + df(since) + " – " + df(nowS()) + ")" : L.all) + " · " + esc(L.made) + " " + esc(df(nowS())) + "</p></div>" +
+      '<img class="rp-logo" src="../fp-icon.svg?v=2" alt="" width="44" height="44"></header>' +
+      '<div class="rp-stats">' + stat(L.sets, rows.length) + stat(L.avg, mx ? pct(sc, mx) + "%" : L.none) + stat(L.time, secs ? time : L.none) +
+        stat(L.hw, items ? done + " " + L.of + " " + items + (late ? ' <small>(' + late + " " + esc(L.missing) + ")</small>" : "") : L.none) +
+        stat(L.wr, ws.length ? ws.length + (marked.length ? ' <small>(' + (Math.round(10 * marked.reduce((a, w) => a + w.score, 0) / marked.length) / 10).toString().replace(".", lang === "pt" ? "," : ".") + "/20)</small>" : "") : L.none) + "</div>" +
+      (rows.length ? "<h3>" + esc(L.areas) + '</h3><table class="rp-table"><thead><tr><th>' + esc(L.area) + "</th><th>" + esc(L.n) + "</th><th>" + esc(L.score) + "</th></tr></thead><tbody>" +
+        Object.keys(L.kinds).filter((k) => by[k]).map((k) => "<tr><td>" + esc(L.kinds[k]) + "</td><td>" + by[k].n + "</td><td>" + (by[k].m ? pct(by[k].s, by[k].m) + "%" : L.none) + "</td></tr>").join("") + "</tbody></table>"
+        : '<p class="rp-none">' + esc(L.nothing) + "</p>") +
+      (weak.length || strong.length ? '<div class="rp-two">' +
+        (strong.length ? "<div><h3>" + esc(L.strong) + '</h3><ul class="rp-list">' + strong.map(([k, p]) => "<li><b>" + p + "%</b> " + esc(k) + "</li>").join("") + "</ul></div>" : "") +
+        (weak.length ? "<div><h3>" + esc(L.work) + '</h3><ul class="rp-list">' + weak.map(([k, p]) => "<li><b>" + p + "%</b> " + esc(k) + "</li>").join("") + "</ul></div>" : "") + "</div>" : "") +
+      (marked.length ? "<h3>" + esc(L.writing) + '</h3><table class="rp-table rp-wr"><thead><tr><th>' + esc(L.task) + "</th><th>" + esc(L.date) + "</th>" +
+        L.crit.map((c, k) => '<th title="' + esc(c) + '">' + esc(L.short[k]) + "</th>").join("") + "<th>" + esc(L.total) + "</th></tr></thead><tbody>" +
+        marked.slice(0, 12).map((w) => "<tr><td>" + esc(w.title || "") + "</td><td>" + esc(df(w.sent_at)) + "</td>" + ["c", "a", "o", "l"].map((k) => "<td>" + w.marks[k] + "</td>").join("") + "<td><b>" + w.score + "</b></td></tr>").join("") +
+        "</tbody></table>" + '<p class="rp-note">' + esc(L.legend) + "</p>" : "") +
+      (comment ? "<h3>" + esc(L.comment) + '</h3><div class="rp-comment">' + esc(comment) + "</div>" : "") +
+      '<footer class="rp-foot">' + esc(L.site) + "</footer></section>";
+  }
+  function reportStyles() {
+    if (document.getElementById("rp-css")) return;
+    const st = document.createElement("style");
+    st.id = "rp-css";
+    st.textContent =
+      ".rp-page { font-size: 15px; line-height: 1.5; color: var(--text); }" +
+      ".rp-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; border-bottom: 2px solid var(--text); padding-bottom: 10px; margin-bottom: 14px; }" +
+      ".rp-head h2 { margin: 0 0 4px; } .rp-kicker { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); } .rp-meta { margin: 0; font-size: 13px; color: var(--muted); }" +
+      ".rp-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 0 0 14px; }" +
+      ".rp-stat { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; } .rp-v { font-size: 22px; font-weight: 700; } .rp-v small { font-size: 13px; font-weight: 500; color: var(--muted); } .rp-k { font-size: 12px; color: var(--muted); }" +
+      ".rp-page h3 { font-size: 15px; margin: 14px 0 6px; } .rp-table { width: 100%; border-collapse: collapse; font-size: 14px; } .rp-table th, .rp-table td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--border); } .rp-table th { font-size: 12px; color: var(--muted); }" +
+      ".rp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .rp-list { margin: 0; padding-left: 1.1em; } .rp-list b { display: inline-block; min-width: 3em; }" +
+      ".rp-note { font-size: 11px; color: var(--muted); margin: 4px 0 0; } .rp-comment { white-space: pre-wrap; border-left: 3px solid var(--primary); padding: 6px 12px; background: var(--primary-soft); border-radius: 4px; }" +
+      ".rp-foot { margin-top: 18px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); } .rp-none { color: var(--muted); }" +
+      ".rp-tools { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 0 0 12px; } .rp-tools button { margin: 0; }" +
+      ".rp-tools select { min-height: 38px; margin-left: 6px; padding: 0 8px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-md); }" +
+      "#rp-comment { width: 100%; min-height: 0; height: auto; margin-bottom: 12px; }" +
+      ".rp-sheet { border: 1px solid var(--border); border-radius: 8px; padding: 18px; background: var(--surface); }" +
+      "#print-report { display: none; }" +
+      "@media print { body.printing-report > *:not(#print-report) { display: none !important; } body.printing-report #print-report { display: block !important; }" +
+      "  #print-report .rp-page { break-after: page; color: #000; } #print-report .rp-page:last-child { break-after: auto; } #print-report .rp-stat, #print-report .rp-table th, #print-report .rp-table td { border-color: #bbb; } }";
+    document.head.appendChild(st);
+  }
+  function printReports(list, lang) {
+    reportStyles();
+    let pr = document.getElementById("print-report");
+    if (!pr) { pr = document.createElement("div"); pr.id = "print-report"; document.body.appendChild(pr); }
+    pr.innerHTML = list.map((s) => reportHTML(s, lang)).join("");
+    document.body.classList.add("printing-report");
+    const done = () => { document.body.classList.remove("printing-report"); window.removeEventListener("afterprint", done); };
+    window.addEventListener("afterprint", done);
+    window.print();
+    setTimeout(done, 1000);
+  }
+  let reportLang = "en";
+  try { reportLang = localStorage.getItem("fpe-report-lang") || "en"; } catch (e) {}
+  function reportDialog(s) {
+    reportStyles();
+    const body = reviewDialog('<p class="rv-k">' + esc(S.cls.class.name) + "</p><h3>" + esc(s ? s.name : "Reports for the whole class") + "</h3>");
+    const draw = () => {
+      body.innerHTML = '<div class="rp-tools"><label>Language <select id="rp-lang"><option value="en"' + (reportLang === "en" ? " selected" : "") + ">English</option>" +
+        '<option value="pt"' + (reportLang === "pt" ? " selected" : "") + ">Português</option></select></label>" +
+        '<button type="button" id="rp-print">' + (s ? "Print or save as PDF" : "Print all " + S.cls.students.length + " (one page each)") + "</button>" +
+        '<span class="small-note">Period: ' + esc(S.period ? "last " + S.period + " days" : "everything") + " (change it above the results).</span></div>" +
+        (s ? '<label class="field-label" for="rp-comment">Your comment (optional; kept on this computer only, printed on the report)</label>' +
+          '<textarea class="text-in" id="rp-comment" rows="3" maxlength="1500">' + esc(getComment(s.id)) + "</textarea>" +
+          '<div class="rp-sheet" id="rp-preview">' + reportHTML(s, reportLang) + "</div>"
+          : '<p class="small-note">Each student’s report uses the comment you wrote for them in their own report, if any.</p>');
+      body.querySelector("#rp-lang").addEventListener("change", (e) => { reportLang = e.target.value; try { localStorage.setItem("fpe-report-lang", reportLang); } catch (x) {} draw(); });
+      body.querySelector("#rp-print").addEventListener("click", () => printReports(s ? [s] : S.cls.students, reportLang));
+      const c = body.querySelector("#rp-comment");
+      if (c) c.addEventListener("input", () => { setComment(s.id, c.value.trim()); body.querySelector("#rp-preview").innerHTML = reportHTML(s, reportLang); });
+    };
+    draw();
   }
 
   /* ---------- Settings ---------- */
@@ -875,12 +1450,15 @@
   }
   function drawSet() {
     const link = location.origin + "/set.html#" + E.id;
-    const textMode = E.mode === "text" || (E.items[0] && E.items[0].kind === "text");
+    const mode = E.mode || (E.items[0] && E.items[0].kind === "text" ? "text" : E.items[0] && E.items[0].kind === "write" ? "write" : "questions");
+    const textMode = mode === "text", writeMode = mode === "write";
     box.innerHTML = takeFlash() +
       '<p class="teach-back"><a href="#">← Classes and sets</a></p>' +
       '<div class="class-head"><h2>' + esc(E.title) + '</h2><span class="set-status" id="set-status" aria-live="polite"></span></div>' +
       '<div class="teach-bar"><a class="btn secondary small" href="../set.html#' + esc(E.id) + '" target="_blank" rel="noopener">Preview</a>' +
       '<button type="button" class="secondary small" data-act="copylink">Copy link</button>' +
+      (writeMode ? "" : '<a class="btn secondary small" href="' + esc(presentHref("/custom/" + E.id)) + '" target="_blank" rel="noopener">Present</a>') +
+      '<a class="btn secondary small" href="' + esc(worksheetHref([{ page: "/custom/" + E.id, set: 1 }], "")) + '" target="_blank" rel="noopener">Worksheet</a>' +
       '<button type="button" class="secondary small" data-act="assign">Set as homework</button>' +
       '<button type="button" class="secondary small" data-act="dup">Duplicate</button></div>' +
       '<div id="assign-out"></div>' +
@@ -894,9 +1472,10 @@
       '<label class="field-label" for="set-yt">YouTube video (paste its link)</label><input class="text-in" id="set-yt" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" value="' + esc(E.youtube ? "https://youtu.be/" + E.youtube : "") + '">' +
       '<p class="small-note">The video plays from youtube-nocookie.com, above the questions.</p></div>' +
       '<fieldset class="set-mode"><legend class="field-label">What kind of set?</legend>' +
-      '<label><input type="radio" name="set-mode" value="questions"' + (textMode ? "" : " checked") + "> Separate questions</label>" +
-      '<label><input type="radio" name="set-mode" value="text"' + (textMode ? " checked" : "") + "> One text with gaps (like Use of English Parts 1–3)</label></fieldset>" +
-      (textMode ? '<div id="text-editor"></div>' :
+      '<label><input type="radio" name="set-mode" value="questions"' + (mode === "questions" ? " checked" : "") + "> Separate questions</label>" +
+      '<label><input type="radio" name="set-mode" value="text"' + (textMode ? " checked" : "") + "> One text with gaps (like Use of English Parts 1–3)</label>" +
+      '<label><input type="radio" name="set-mode" value="write"' + (writeMode ? " checked" : "") + "> A writing task: students write on the site and send you their text</label></fieldset>" +
+      (textMode ? '<div id="text-editor"></div>' : writeMode ? '<div id="write-editor"></div>' :
       "<h3>Questions (<span class=\"q-count\">" + E.items.length + "</span>)</h3>" +
       (E.items.length ? '<ol class="q-list">' + E.items.map((it, i) => '<li data-i="' + i + '"><div class="ql-text"><span class="q-kind">' + KIND[it.kind] + (it.src ? " · from " + esc(it.src.label) : "") + "</span>" + preview(it) + "</div>" +
         '<div class="ql-acts"><button type="button" class="secondary small" data-act="up"' + (i ? "" : " disabled") + ' aria-label="Move up">↑</button>' +
@@ -917,10 +1496,12 @@
     const file = $("#set-file");
     if (file) file.addEventListener("change", () => { if (file.files[0]) uploadImage(file.files[0]); });
     if (textMode) textEditor($("#text-editor"));
+    if (writeMode) writeEditor($("#write-editor"));
     $$("input[name=set-mode]").forEach((r) => r.addEventListener("change", () => {
       const want = r.value;
       if (E.items.length) {     // switching throws away what is there: ask first
-        const ok = window.confirm(want === "text" ? "Switch to one text with gaps? The questions in this set will be removed." : "Switch to separate questions? The text in this set will be removed.");
+        const what = { questions: "separate questions", text: "one text with gaps", write: "a writing task" }[want];
+        const ok = window.confirm("Switch to " + what + "? What is in this set now will be removed.");
         if (!ok) { drawSet(); return; }
         E.items = [];
         saveSet(true);
@@ -1045,6 +1626,32 @@
     $("#tx-title").addEventListener("input", () => run(true));
     $("#tx-text").addEventListener("input", () => run(true));
     $("#tx-gaps").addEventListener("input", (e) => { const x = e.target.closest("[data-gap]"); if (!x) return; expl[+x.dataset.gap] = x.value.trim(); run(true, true); });
+  }
+
+  /* A writing task: what the students read, the number of words, and a checklist; students send their text to the
+     teacher (write.js on set.html), who marks it in the class's Writing tab. */
+  function writeEditor(host) {
+    const W0 = E.items[0] && E.items[0].kind === "write" ? E.items[0] : { task: "", min: 0, max: 0, checks: [] };
+    host.innerHTML = '<div class="card teach-card"><h3>The writing task</h3>' +
+      '<label class="field-label" for="wt-task">The task, as students will read it</label>' +
+      '<textarea class="text-in" id="wt-task" rows="8" maxlength="4000" placeholder="e.g. You have seen this announcement in an English-language magazine… Write your article.">' + esc(W0.task) + "</textarea>" +
+      '<div class="teach-row wt-words"><label>Words from <input class="text-in" type="number" id="wt-min" min="0" max="2000" inputmode="numeric" value="' + (W0.min || "") + '"></label>' +
+      '<label>to <input class="text-in" type="number" id="wt-max" min="0" max="3000" inputmode="numeric" value="' + (W0.max || "") + '"></label></div>' +
+      '<p class="small-note">For example 140 to 190 (B2 First), 220 to 260 (C1 Advanced). Leave “to” empty for “or more”.</p>' +
+      '<label class="field-label" for="wt-checks">Checklist for students (optional, one point per line)</label>' +
+      '<textarea class="text-in" id="wt-checks" rows="4" maxlength="2400" placeholder="Answers all three questions&#10;Uses paragraphs&#10;Informal register">' + esc((W0.checks || []).join("\n")) + "</textarea>" +
+      '<p class="move-msg" id="wt-msg" aria-live="polite"></p>' +
+      '<p class="small-note">Students in your classes see “Send to my teacher” under the text box. Their texts come to the class’s Writing tab, where you mark them.</p></div>';
+    const run = () => {
+      const task = $("#wt-task").value.trim(), min = parseInt($("#wt-min").value, 10) || 0, max = parseInt($("#wt-max").value, 10) || 0;
+      const m = $("#wt-msg");
+      if (!task) { m.className = "move-msg bad"; m.textContent = "Write the task first."; setStatus("Not saved yet: the task is empty.", "bad"); return; }
+      if (max && max < min) { m.className = "move-msg bad"; m.textContent = "The second number must be bigger than the first."; setStatus("Not saved yet: check the number of words.", "bad"); return; }
+      m.textContent = "";
+      E.items = [{ kind: "write", task, min: Math.min(min, 2000), max: Math.min(max, 3000), checks: lines($("#wt-checks").value).slice(0, 12) }];
+      saveSet();
+    };
+    ["#wt-task", "#wt-min", "#wt-max", "#wt-checks"].forEach((id) => $(id).addEventListener("input", run));
   }
 
   function questionForm(host, it, index) {

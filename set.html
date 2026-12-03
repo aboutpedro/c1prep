@@ -36,7 +36,8 @@
   </footer>
 </div>
 <script src="log.js?v=13"></script>
-<script src="quiz.js?v=18"></script>
+<script src="quiz.js?v=19"></script>
+<script src="write.js?v=2"></script>
 <script>
 /* A teacher's own set (teacher area): set.html#<id>. Asks the API for the set and draws it with quiz.js as a
    "mixed" set. Results of students in a class go to their teacher as page /custom/<id> (log.js reads c1Page). */
@@ -66,6 +67,31 @@
     if (!S.items.length) { view.innerHTML = '<p class="small-note">This set has no questions yet.</p>'; return; }
     window.c1Page = "/custom/" + S.id;
     const opt = { logPart: "Teacher’s set", logTitle: S.title, noReport: true };
+    if (S.items[0].kind === "write") {    // a writing task: the task, a text box kept in this browser, and Send to my teacher (write.js)
+      const W = S.items[0], key = "fpe-w:" + S.id;
+      const store = { get() { try { return localStorage.getItem(key) || ""; } catch (e) { return ""; } }, set(v) { try { localStorage.setItem(key, v); } catch (e) {} } };
+      const range = W.max ? W.min + "–" + W.max : W.min ? W.min + " or more" : "";
+      view.innerHTML = '<div class="card wtask">' + W.task.split(/\n\s*\n/).map((p) => "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>").join("") +
+        (range ? '<p class="small-note">Write ' + range + " words.</p>" : "") + "</div>" +
+        '<div class="task"><textarea aria-label="Your answer" placeholder="Write your answer here…"></textarea><div class="counter"></div></div>' +
+        (W.checks && W.checks.length ? '<div class="card checklist"><h3 style="margin-top:0">Before you finish, check:</h3>' +
+          W.checks.map((c) => "<label><input type=\"checkbox\"><span>" + esc(c) + "</span></label>").join("") + "</div>" : "") +
+        '<p class="small-note">Your text stays in this browser as you type.</p>';
+      const ta = view.querySelector("textarea"), ctr = view.querySelector(".counter");
+      ta.value = store.get();
+      const count = () => (ta.value.trim().match(/\S+/g) || []).length;
+      const upd = () => {
+        const n = count();
+        ctr.textContent = n + " words" + (range ? " (target " + range + ")" : "");
+        ctr.className = "counter" + (!n || !range ? "" : n >= W.min && (!W.max || n <= W.max) ? " in" : " out");
+      };
+      let t;
+      ta.addEventListener("input", () => { upd(); clearTimeout(t); t = setTimeout(() => store.set(ta.value), 300); });
+      upd();
+      if (window.fpeWriting) window.fpeWriting.attach(ctr.parentNode, { page: "/custom/" + S.id, task: 1, title: S.title, text: () => ta.value, min: W.min, max: W.max, openFeedback: true });
+      view.insertAdjacentHTML("beforeend", '<p class="report-line"><a class="print-btn" target="_blank" rel="noopener" href="worksheet.html#w=' + encodeURIComponent("/custom/" + S.id + ":1") + '">Print this task as a worksheet</a></p>');
+      return;
+    }
     if (S.items[0].kind === "text") {     // a whole text with gaps (open cloze, multiple-choice cloze, word formation)
       const T = S.items[0];
       const ex = { type: T.type, textTitle: T.title || "", text: T.text, gaps: T.gaps };

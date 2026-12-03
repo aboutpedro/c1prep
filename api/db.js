@@ -160,6 +160,37 @@ export const SCHEMA = [
      result_id INTEGER PRIMARY KEY,
      answers TEXT NOT NULL
    )`,
+  // Writing that a student sent to their teacher (api/writing.js): a writing page's task (page + task number from 1) or a
+  // teacher's writing task (/custom/<id>, task 1). marks = {c, a, o, l}: Content, Communicative achievement,
+  // Organisation and Language, 0–5 each, as in Cambridge's writing assessment. notes = comments on parts of the text,
+  // [{s, e, t}] (start and end as character positions in text). Sending again before the teacher returns it replaces
+  // the text; after that it is a new row (a rewrite), so the marked one stays as it was.
+  `CREATE TABLE IF NOT EXISTS writings (
+     id TEXT PRIMARY KEY,
+     student_id TEXT NOT NULL,
+     class_id TEXT NOT NULL,
+     page TEXT NOT NULL,
+     task INTEGER NOT NULL,
+     title TEXT NOT NULL DEFAULT '',
+     text TEXT NOT NULL,
+     words INTEGER NOT NULL,
+     sent_at INTEGER NOT NULL,
+     marks TEXT,
+     feedback TEXT NOT NULL DEFAULT '',
+     notes TEXT NOT NULL DEFAULT '[]',
+     marked_by INTEGER,
+     returned_at INTEGER,
+     seen_at INTEGER
+   )`,
+  `CREATE INDEX IF NOT EXISTS writings_class ON writings(class_id, sent_at)`,
+  `CREATE INDEX IF NOT EXISTS writings_student ON writings(student_id, page, task)`,
+  // A message from the teacher to the whole class, shown at the top of My class (one per class; empty = none).
+  `CREATE TABLE IF NOT EXISTS class_notes (
+     class_id TEXT PRIMARY KEY,
+     text TEXT NOT NULL,
+     by_name TEXT NOT NULL DEFAULT '',
+     updated_at INTEGER NOT NULL
+   )`,
 ];
 
 let ready = null;   // once per running copy of the Worker (the tests start a new database: resetSchema)

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-site>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worksheet · Future Perfect English</title>
+<meta name="description" content="Print any set from Future Perfect English as a worksheet, with an answer key, two versions and space to write.">
+<meta name="robots" content="noindex">
+<style>
+  .wrap:has(#ws-doc) { max-width: min(1100px, 100%); }
+  .ws-topbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 0 0 var(--s4); } .ws-topbar button { margin: 0; }
+  .ws-li-n { font-weight: 700; margin-right: 2px; }
+  .ws-panel { display: grid; gap: var(--s4); margin: 0 0 var(--s5); }
+  @media (min-width: 880px) { .ws-panel { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .ws-col { padding: var(--s4); border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); }
+  .ws-col h2 { margin: 0 0 var(--s3); font-size: 18px; }
+  .ws-col fieldset { border: 0; padding: 0; margin: var(--s3) 0 0; }
+  .ws-col fieldset label { display: flex; gap: 8px; align-items: baseline; margin: 4px 0; font-size: 15px; }
+  .ws-col .text-in { width: 100%; }
+  .ws-list { margin: 0 0 var(--s3); padding: 0; list-style: none; }
+  .ws-list li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .ws-list li.small-note { display: list-item; border: 0; }
+  .ws-li { flex: 1 1 14rem; min-width: 0; font-size: 15px; }
+  .ws-li .ct-meta { display: block; font-size: 13px; color: var(--muted); }
+  .ws-li-acts { display: flex; gap: 4px; } .ws-li-acts button { margin: 0; min-width: 36px; }
+  .ws-add summary { cursor: pointer; font-weight: 600; margin: var(--s2) 0; }
+  .ws-row { display: flex; flex-wrap: wrap; gap: 8px; } .ws-row select { flex: 1 1 12rem; min-width: 0; max-width: 100%; min-height: 42px; padding: 0 10px; font: inherit; font-size: 15px; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-md); }
+  .ws-sets { display: grid; gap: 2px; margin: var(--s2) 0; font-size: 15px; } .ws-sets label { display: flex; gap: 8px; align-items: baseline; }
+  .ws-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s4); } .ws-actions button { margin: 0; }
+  .ws-empty { text-align: center; color: var(--muted); padding: var(--s6) 0; }
+
+  /* the paper: the same on screen (a preview) and in print */
+  #ws-doc { --ink: #111; --soft: #555; --line: #333; --ans: #0b4f9c; }
+  .ws-page { box-sizing: border-box; width: 210mm; max-width: 100%; margin: 0 auto 28px; padding: 14mm 15mm; background: #fff; color: var(--ink);
+    box-shadow: 0 1px 3px rgba(0,0,0,.18), 0 8px 24px rgba(0,0,0,.08); border-radius: 2px; font-family: Inter, system-ui, sans-serif; font-size: var(--ws-size, 11pt); line-height: 1.45;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow-wrap: anywhere; }
+  @media (max-width: 600px) { .ws-page { padding: 16px; } }
+  .ws-page h1 { font-size: 1.6em; line-height: 1.2; margin: 2mm 0 3mm; color: var(--ink); }
+  .ws-page h2 { font-size: 1.15em; margin: 0; color: var(--ink); }
+  .ws-page h3 { font-size: 1.05em; margin: 2mm 0; color: var(--ink); }
+  .ws-page p { margin: 0 0 1.6mm; }
+  .ws-top { display: flex; justify-content: space-between; align-items: center; gap: 4mm; font-size: .8em; color: var(--soft); }
+  .ws-brand { display: flex; align-items: center; gap: 2mm; font-weight: 600; } .ws-brand img { width: 5.5mm; height: 5.5mm; }
+  .ws-ver { font-weight: 700; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 3px; padding: .3mm 2mm; }
+  .key .ws-ver, .teacher .ws-ver { background: var(--ink); color: #fff; }
+  .ws-head { display: flex; flex-wrap: wrap; gap: 2mm 6mm; margin: 0 0 4mm; padding: 2.5mm 0; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+  .ws-head i { display: inline-block; border-bottom: 1px solid var(--line); height: 1.1em; margin-left: 1.5mm; max-width: 60vw; }
+  .ws-set { margin: 5mm 0 0; }
+  @media print { .ws-set.ws-writing { break-before: page; margin-top: 0; } }
+  .ws-set-h { display: flex; justify-content: space-between; gap: 4mm; align-items: flex-start; margin: 0 0 2mm; padding-bottom: 1.5mm; border-bottom: 1px solid #bbb; break-after: avoid; }
+  .ws-src { font-size: .78em; color: var(--soft); margin: .5mm 0 0 !important; }
+  .ws-qr { flex: none; display: flex; flex-direction: column; align-items: center; font-size: 6.5pt; color: var(--soft); }
+  .ws-qr svg { width: 17mm; height: 17mm; display: block; }
+  .ws-inst { font-weight: 600; font-size: .95em; }
+  .ws-sub { font-style: italic; color: var(--soft); }
+  .ws-bank { display: flex; flex-wrap: wrap; gap: 1.5mm 3mm; padding: 2mm 3mm; border: 1.5px solid var(--ink); border-radius: 3px; }
+  .ws-qs { list-style: none; margin: 2mm 0 0; padding: 0; }
+  .ws-qs > li { display: flex; gap: 3mm; margin: 0 0 3.2mm; break-inside: avoid; }
+  .ws-n { flex: none; min-width: 6mm; font-weight: 700; }
+  .ws-body { flex: 1; min-width: 0; }
+  .ws-body.inl { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5mm 7mm; } .ws-body.inl > p { margin: 0; } .ws-body.inl .ws-why { flex-basis: 100%; }
+  .ws-ex { font-style: italic; color: var(--ink); }
+  .ws-blank { display: inline-block; height: 1.2em; border-bottom: 1px solid var(--line); margin: 0 1mm; vertical-align: -.25em; text-align: center; white-space: nowrap; max-width: 100%; }
+  .ws-fill { color: var(--ans); font-weight: 700; }
+  .ws-also { font-size: .82em; color: var(--ans); }
+  .ws-why { display: block; font-size: .84em; font-style: italic; color: #333; margin-top: .8mm; }
+  .ws-opts { display: flex; flex-wrap: wrap; gap: 1mm 6mm; margin: .5mm 0 0; } .ws-opts.stack { flex-direction: column; gap: 1mm; }
+  .ws-o i, .ws-grid i { display: inline-block; width: 1.35em; height: 1.35em; line-height: 1.3em; text-align: center; font-style: normal; font-weight: 700; font-size: .82em; border: 1px solid var(--ink); border-radius: 50%; margin-right: 1mm; }
+  .ws-o.right, .ws-grid td.right { color: var(--ans); font-weight: 700; }
+  .ws-o.right i, .ws-grid td.right i { background: var(--ans); border-color: var(--ans); color: #fff; }
+  .ws-keyw { display: inline-block; border: 1.5px solid var(--ink); padding: 0 2.5mm; font-weight: 700; letter-spacing: .06em; }
+  .ws-notice { border: 1.5px solid var(--ink); border-radius: 3px; padding: 2mm 3mm; margin: 0 0 2mm; }
+  .ws-notice .nt { display: block; font-weight: 800; letter-spacing: .03em; } .ws-notice .nh { display: block; font-size: .85em; color: var(--soft); }
+  .ws-text { line-height: 1.75; } .ws-text p { margin: 0 0 2.4mm; }
+  .ws-gl { white-space: nowrap; } .ws-gl b { font-size: .75em; border: 1px solid var(--ink); border-radius: 3px; padding: 0 1mm; margin-left: .5mm; }
+  .ws-stem { font-weight: 700; font-size: .85em; letter-spacing: .04em; }
+  .ws-grid { border-collapse: collapse; margin: 2mm 0; width: 100%; font-size: .95em; }
+  .ws-grid th, .ws-grid td { border: 1px solid #bbb; padding: 1mm 2mm; text-align: left; } .ws-grid th { width: 7mm; }
+  .ws-section { margin: 0 0 3mm; padding-left: 3mm; border-left: 2px solid #999; } .ws-sec-h { font-size: 1.02em; }
+  .ws-box { display: inline-block; width: 1.7em; height: 1.4em; border: 1px solid var(--ink); vertical-align: -.35em; text-align: center; font-weight: 700; color: var(--ans); margin-left: 1mm; }
+  .ws-removed { border: 1px dashed #777; border-radius: 3px; padding: 2mm 3mm; margin: 2mm 0; } .ws-removed p { margin: 1mm 0; }
+  .ws-whys { font-size: .88em; padding-left: 4mm; } .ws-whys li { margin: 1mm 0; }
+  .ws-task { border: 1px solid #bbb; border-radius: 3px; padding: 2mm 3mm; margin: 0 0 2mm; }
+  .ws-task .notes-box { border: 1px solid #999; padding: 1.5mm 2.5mm; margin: 1.5mm 0; } .ws-task ul { margin: 1mm 0; padding-left: 5mm; }
+  .ws-lines { margin: 3mm 0 2mm; background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(9mm - 1px), #9a9a9a calc(9mm - 1px), #9a9a9a 9mm); }
+  .ws-lines.short { height: 27mm; }
+  .ws-checks { font-size: .9em; margin: 2mm 0; } .ws-checks span { display: block; }
+  .ws-mark { border-collapse: collapse; width: 100%; margin: 3mm 0 2mm; font-size: .85em; text-align: center; }
+  .ws-mark th, .ws-mark td { border: 1px solid var(--ink); padding: 1mm; } .ws-mark td { height: 8mm; vertical-align: bottom; color: var(--soft); text-align: right; }
+  .ws-comment { margin: 2mm 0 0 !important; font-size: .9em; font-weight: 600; }
+  .ws-key { list-style: none; padding: 0; margin: 1mm 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(42mm, 1fr)); gap: .8mm 4mm; }
+  .ws-key.wide { grid-template-columns: 1fr; } .ws-key li { break-inside: avoid; } .ws-key b { display: inline-block; min-width: 6mm; }
+  .ws-model { border-left: 3px solid #999; padding-left: 3mm; }
+  .ws-foot { margin: 6mm 0 0 !important; text-align: center; font-size: .75em; color: var(--soft); }
+  @page { size: A4; margin: 12mm 13mm 13mm; }
+  @media print {
+    body > *:not(.wrap), .wrap > *:not(#ws-doc) { display: none !important; }
+    body, .wrap { background: #fff !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+    .ws-page { width: auto; max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; break-after: page; }
+    .ws-page:last-child { break-after: auto; }
+  }
+</style>
+<link rel="icon" href="fp-icon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="fp-icon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="fp-apple-touch-icon.png?v=2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/inter-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=23">
+<script src="theme.js?v=15"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><a class="brand" href="./">Future Perfect English</a></header>
+  <p class="kicker">Print</p>
+  <h1>Worksheet</h1>
+  <p class="lead">Any set from the site as a worksheet to print: space to write, options to circle, an answer key, and a second version for class tests.</p>
+  <div id="ws-app"><noscript><p>Please turn on JavaScript to make a worksheet.</p></noscript></div>
+  <div id="ws-doc" aria-label="Worksheet preview"></div>
+
+  <footer class="site-foot">
+    <p class="foot-links"><a href="./">All levels</a><a href="search.html">Search</a><a href="placement.html">Level test</a><a href="about.html">About</a><a href="teach/">Teachers</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></p>
+    <p class="legal">Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. A2 Key, B1 Preliminary, B2 First, C1 Advanced and C2 Proficiency (formerly KET, PET, FCE, CAE and CPE) are trademarks of Cambridge University Press &amp; Assessment.</p>
+  </footer>
+</div>
+<script>window.FP_CATALOGUE_V = "6f395f94";</script>
+<script src="teach/qr.js?v=1"></script>
+<script src="worksheet.js?v=1"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e8b9cb7a7af74dd491214899812fb2fe"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
