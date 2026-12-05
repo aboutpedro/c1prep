@@ -266,7 +266,7 @@
     if (!box) return;
     const c = apiClass(), hw = homework(), now = Date.now() / 1000;
     const open = c && hw && Array.isArray(hw.list) ? hw.list.filter((a) => (a.items || []).some((it) => !it.best)) : [];
-    if (!open.length) { box.hidden = true; box.innerHTML = ""; return; }
+    if (!open.length) { box.hidden = true; box.innerHTML = ""; box.removeAttribute("aria-labelledby"); return; }
     open.sort((a, b) => (a.due_at || Infinity) - (b.due_at || Infinity));
     const day = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" });
     const rows = open.slice(0, 3).map((a) => {
@@ -280,6 +280,7 @@
       '<h2 id="hw-alert-h">' + (open.length > 1 ? open.length + " homework tasks to do" : "Homework to do") + "</h2>" +
       '<ul class="hw-list">' + rows + "</ul>" +
       '<a class="hw-all" href="' + CLASS_PAGE + '">' + (open.length > 3 ? "See all " + open.length + " in My class" : "My class") + "</a>";
+    box.setAttribute("aria-labelledby", "hw-alert-h");
     box.hidden = false;
   }
 
@@ -302,7 +303,7 @@
         chip.href = CLASS_PAGE;
         nav.insertBefore(chip, nav.firstChild);
       }
-      const lead = document.querySelector(".wrap > .lead");
+      const lead = document.querySelector("main > .lead, .wrap > .lead");
       if (!isExercise && document.querySelector(".grid") && lead) {
         const hello = document.createElement("p");
         hello.className = "hello";
@@ -323,7 +324,7 @@
       chip.addEventListener("click", () => askName());
       nav.insertBefore(chip, nav.firstChild);
     }
-    const lead = document.querySelector(".wrap > .lead");
+    const lead = document.querySelector("main > .lead, .wrap > .lead");
     if (!isExercise && document.querySelector(".grid") && lead) {
       const hello = document.createElement("p");
       hello.className = "hello";

@@ -1,6 +1,7 @@
 /* Future Perfect English: Portuguese explanations (front page, A1 and A2). Loaded in <head> on those pages only
    (generator/ptpages.py puts it there, with data-dict = the version of the level's dictionary).
-   - A switch under the header turns Portuguese on or off for the whole site (c1p:pt).
+   - A switch in the header's settings menu (theme.js gives it a slot) turns Portuguese on or off for the whole site
+     (c1p:pt); the settings button shows a small "PT" while this page has Portuguese.
    - After a set is checked, a switch next to the score turns it on or off for that page only (c1p:pt:<page>).
    - When it is on, the level's dictionary (pt/<level>.js: English text → Portuguese) is loaded, and the Portuguese
      goes under each English text it knows: set instructions, guide paragraphs, home-page notes and the answer
@@ -25,8 +26,10 @@
 .pt-tr { display: none; }
 html.pt-on .pt-tr { display: block; margin-top: .3em; color: var(--muted); font-style: italic; font-weight: 400; }
 html.pt-on .notes-list .pt-tr, html.pt-on .explain .pt-tr { margin-top: .15em; }
-.pt-bar { display: flex; justify-content: flex-end; margin: calc(var(--s3) - var(--s6)) 0 var(--s4); }
-@media (max-width: 599px) { .pt-bar { margin-top: calc(var(--s2) - var(--s5)); } }
+.pt-item { border-top: 1px solid var(--border) !important; border-radius: 0 0 var(--r-md) var(--r-md) !important; margin-top: 4px; padding-top: 10px !important; white-space: normal !important; }
+.pt-item .pt-track { margin: 0 2px; }
+.pt-item[aria-checked="true"] .pt-track { background: var(--primary); border-color: var(--primary); }
+.pt-item[aria-checked="true"] .pt-track::after { transform: translateX(12px); background: var(--on-primary); }
 .pt-switch { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 10px 4px 6px;
   font: inherit; font-size: 14px; font-weight: 500; color: var(--muted); background: transparent;
   border: 1px solid transparent; border-radius: 999px; cursor: pointer; box-shadow: none; }
@@ -40,7 +43,7 @@ html.pt-on .notes-list .pt-tr, html.pt-on .explain .pt-tr { margin-top: .15em; }
 .pt-switch[aria-checked="true"] .pt-track { background: var(--primary); border-color: var(--primary); }
 .pt-switch[aria-checked="true"] .pt-track::after { transform: translateX(12px); background: var(--on-primary); }
 .bar .status .pt-switch { padding: 2px 8px 2px 4px; min-height: 28px; font-size: 13px; white-space: nowrap; }
-@media print { .pt-bar, .bar .pt-switch { display: none !important; } }`;
+@media print { .bar .pt-switch { display: none !important; } }`;
   const st = document.createElement("style");
   st.textContent = css;
   document.head.appendChild(st);
@@ -64,7 +67,7 @@ html.pt-on .notes-list .pt-tr, html.pt-on .explain .pt-tr { margin-top: .15em; }
     return t;
   };
   /* Blocks whose whole text is translated: the Portuguese goes inside, at the end. */
-  const BLOCKS = [".lead", ".sec-note", ".card.instructions p", ".cta-text p", ".lc-desc", ".tile .desc", ".q-intro",
+  const BLOCKS = [".lead", ".sec-note", ".card.instructions p", ".cta-text p", ".tb-text p", ".lc-desc", ".tile .desc", ".q-intro",
     ".guide p:not(.ex-label)"].join(",");
   /* Text of a block for the dictionary: a tile's description leaves out its set count and anything scripts add. */
   function blockText(el) {
@@ -122,18 +125,21 @@ html.pt-on .notes-list .pt-tr, html.pt-on .explain .pt-tr { margin-top: .15em; }
     if (on) load();
   }
   function topSwitch() {
-    const header = document.querySelector("header.site");
-    if (!header || document.querySelector(".pt-bar")) return;
-    const bar = document.createElement("div");
-    bar.className = "pt-bar";
-    const b = makeSwitch("Explicações em português", "Mostrar as explicações também em português");
+    if (document.querySelector(".pt-item")) return;
+    root.classList.add("has-pt");
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "skin-item pt-item"; b.setAttribute("role", "menuitemcheckbox"); b.setAttribute("tabindex", "-1");
+    b.lang = "pt-BR";
+    b.innerHTML = '<span class="pt-track" aria-hidden="true"></span><span class="skin-name">Explicações em português</span>';
+    b.title = "Mostrar as explicações também em português";
     b.addEventListener("click", () => {
       set(KEY, isOn() ? "0" : "1");
       set(PKEY, null);           // the site-wide switch also decides for this page
       refresh();
     });
-    bar.appendChild(b);
-    header.after(bar);
+    const put = (slot) => { if (slot && !b.parentNode) { slot.appendChild(b); b.setAttribute("aria-checked", isOn() ? "true" : "false"); } };
+    if (window.fpSettingsSlot) put(window.fpSettingsSlot);
+    else document.addEventListener("fp-settings", (e) => put(e.detail), { once: true });
     switches.push(b);
   }
   /* Next to the score, once a set is checked: on or off for this page only. */

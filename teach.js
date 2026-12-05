@@ -1,7 +1,8 @@
 /* Future Perfect English: the teacher area (teach/index.html). One page, drawn from the site's API (/api/…):
    - signed out: Google sign-in
-   - #            your classes, a new class, your account
-   - #class/<id>  one class, in tabs: Students (personal links, QR codes, email), Homework, Results, Settings
+   - #            the home, in tabs: Classes (#), My sets (#sets), Worksheets (#worksheets), Class screen (#screen),
+                  Account (#account)
+   - #class/<id>  one class, in tabs: Students (personal links, QR codes, email), Homework, Results, Writing, Settings
    - #invite=…    a co-teacher invitation (kept through the sign-in if needed)
    Nothing is kept in the browser except the session cookie (which scripts can't read) and, during a sign-in, an
    invitation waiting to be accepted. QR codes are made here (qr.js); CSV files are made here too. */
@@ -10,7 +11,7 @@
   const box = document.getElementById("teach");
   if (!box) return;
   const ROOT = new URL("./", document.currentScript ? document.currentScript.src : location.href).href;   // teach.js is at the site root
-  const QUIZ_SRC = ROOT + "quiz.js?v=19";
+  const QUIZ_SRC = ROOT + "quiz.js?v=20";
   const KWT = "Complete the second sentence so that it means the same as the first, using the word given. Don’t change the word given.";   // as set.html
 
   /* ---------- helpers ---------- */
@@ -60,6 +61,16 @@
     setTimeout(() => t.classList.add("out"), 2400);
     setTimeout(() => t.remove(), 2900);
   }
+  /* Tab rows on a phone: fade the edge only when they run past it, and keep the chosen tab in view. */
+  function fitTabs() {
+    $$(".teach-tabs").forEach((t) => {
+      t.classList.remove("overflows");
+      t.classList.toggle("overflows", t.scrollWidth > t.clientWidth + 1);
+      const on = t.querySelector('[aria-selected="true"]');
+      if (on && t.scrollWidth > t.clientWidth) t.scrollLeft = Math.max(0, on.offsetLeft - t.offsetLeft - 24);
+    });
+  }
+  window.addEventListener("resize", () => fitTabs());
   function copy(text) {
     const done = () => toast("✓ Copied");
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, () => fallback());
@@ -92,10 +103,18 @@
 
   /* The page around the view: the paid-plan notice only on the first screen (signed out, or your classes), and a wider
      page for one class, where the tables need the room. */
+  const NOTICE_KEY = "fpe-notice-seen";
   function chrome(view) {
-    const n = document.querySelector(".teach-notice"), w = document.querySelector(".wrap");
-    if (n) n.hidden = view !== "home";
-    if (w) w.classList.toggle("wide", view === "class");
+    const n = document.querySelector(".teach-notice"), head = document.querySelector(".teach-head");
+    let seen = false;
+    try { seen = localStorage.getItem(NOTICE_KEY) === "1"; } catch (e) {}
+    // The intro and the free-until notice belong to the home; inside a class or a set the class's own name is the title.
+    if (head) head.hidden = view !== "home" && view !== "out";
+    if (n) {
+      n.hidden = !(view === "out" || (view === "home" && !seen));
+      const x = n.querySelector(".tn-hide");
+      if (x) { x.hidden = view === "out"; x.onclick = () => { try { localStorage.setItem(NOTICE_KEY, "1"); } catch (e) {} n.hidden = true; }; }
+    }
   }
 
   /* ---------- signed out ---------- */
@@ -113,7 +132,7 @@
   ];
   function signedOut(why) {
     S.teacher = null;
-    chrome("home");
+    chrome("out");
     const inv = sessionStorage.getItem("fpe-invite");
     const signIn = '<div class="card teach-card teach-signin">' +
       "<h2>Sign in</h2>" +
@@ -154,6 +173,8 @@
     }
     const ms = h.match(/^#set\/([0-9A-Za-z]{12})$/);
     if (ms) { openSet(ms[1]); return; }
+    const mt = h.match(/^#(classes|sets|worksheets|screen|account)$/);
+    S.htab = mt ? mt[1] : "classes";
     home();
   }
   window.addEventListener("hashchange", route);
@@ -177,46 +198,72 @@
       '<span class="ct-name">' + esc(c.name) + "</span>" +
       '<span class="ct-meta">' + (c.level ? esc(c.level) + " · " : "") + c.students + " student" + (c.students === 1 ? "" : "s") +
       (c.students ? " · " + c.joined + " joined" : "") + (c.role === "co" ? " · co-teacher" : "") + "</span></a>";
-    box.innerHTML = takeFlash() +
-      "<h2>Your classes</h2>" +
-      (active.length ? '<div class="class-tiles">' + active.map(card).join("") + "</div>" : '<p class="small-note">No classes yet. Make your first one below.</p>') +
-      '<form class="card teach-card" id="new-class"><h3>New class</h3>' +
+    const HT = [["classes", "Classes", active.length], ["sets", "My sets", (S.sets || []).length], ["worksheets", "Worksheets"], ["screen", "Class screen"], ["account", "Account"]];
+    const tab = HT.some((x) => x[0] === S.htab) ? S.htab : "classes";
+    const panel = (k, html) => '<section class="home-panel" id="hp-' + k + '" role="tabpanel" aria-labelledby="ht-' + k + '"' + (k === tab ? "" : " hidden") + ">" + html + "</section>";
+    const newClass = '<form class="card teach-card" id="new-class"><h2 class="ch">' + (active.length ? "New class" : "Make your first class") + "</h2>" +
       '<div class="teach-row"><input class="text-in" name="name" maxlength="80" required placeholder="Class name, e.g. B2 Monday 7pm" aria-label="Class name">' +
       '<select name="level" aria-label="Level">' + LEVELS.map((l) => '<option value="' + l + '">' + (l || "Level (optional)") + "</option>").join("") + "</select>" +
       '<button type="submit">Create</button></div>' +
-      '<label class="teach-consent"><input type="checkbox" name="consent" required> My students (or, for students under 18, their parents or guardians) know that the results of their practice will reach me through Future Perfect English.</label></form>' +
-      (old.length ? '<details class="teach-old"><summary>Archived classes (' + old.length + ")</summary>" + '<div class="class-tiles">' + old.map(card).join("") + "</div></details>" : "") +
-      "<h2>Your sets</h2>" +
-      '<p class="small-note">Make your own sets: write questions, copy questions from any level of the site, and add a picture or a YouTube video. Then set them as homework, or send the link.</p>' +
-      ((S.sets || []).length ? '<div class="class-tiles">' + S.sets.map((x) => '<a class="class-tile" href="#set/' + esc(x.id) + '"><span class="ct-name">' + esc(x.title) + "</span>" +
-        '<span class="ct-meta">' + (x.level ? esc(x.level) + " · " : "") + (x.kind === "write" ? "Writing task" : x.kind === "text" ? "Text with " + x.items + " gap" + (x.items === 1 ? "" : "s") : x.items + " question" + (x.items === 1 ? "" : "s")) + (x.image ? " · picture" : "") + (x.youtube ? " · video" : "") + "</span></a>").join("") + "</div>" : "") +
-      '<details class="card teach-card" id="copy-site"><summary><b>Copy a set from the site and change it</b> <span class="ct-meta">· names, sentences, answers, more questions</span></summary>' +
-      '<div class="teach-row"><select id="cs-level" aria-label="Level"></select><select id="cs-page" aria-label="Exercise"></select><select id="cs-set" aria-label="Set"></select>' +
-      '<button type="button" class="secondary" id="cs-go">Copy and edit</button></div><p class="move-msg" id="cs-msg" aria-live="polite"></p></details>' +
-      '<form class="card teach-card" id="new-set"><h3>New set</h3><div class="teach-row">' +
-      '<input class="text-in" name="title" maxlength="120" required placeholder="Title, e.g. Food vocabulary" aria-label="Set title">' +
-      '<select name="level" aria-label="Level">' + LEVELS.map((l) => '<option value="' + l + '">' + (l || "Level (optional)") + "</option>").join("") + "</select>" +
-      '<button type="submit">Create</button></div></form>' +
-      "<h2>On the class screen</h2>" +
-      '<div class="card teach-card" id="pr-pick"><p class="small-note">Show a set on the projector or the class TV, one question at a time in big type. Press Space to show the answer and the explanation, and Space again for the next question. Nothing is saved.</p>' +
-      '<div class="teach-row"><select id="pr-level" aria-label="Level"></select><select id="pr-page" aria-label="Exercise"></select><select id="pr-set" aria-label="Set"></select>' +
-      '<a class="btn" id="pr-go" href="present.html" target="_blank" rel="noopener">Present</a></div></div>' +
-      "<h2>Worksheets to print</h2>" +
-      '<div class="card teach-card"><p class="small-note">Any sets from any level, and your own sets, as one worksheet: lines to write on, options to circle, an answer key or a teacher’s copy, and Version A and B for tests. Save it as a PDF or print it.</p>' +
-      '<a class="btn secondary" href="../worksheet.html" target="_blank" rel="noopener">Make a worksheet</a></div>' +
-      '<div class="card teach-card"><h2>Your account</h2>' +
-      "<p>Signed in as <b>" + esc(t.name) + "</b> (" + esc(t.email) + ").</p>" +
-      '<form id="teach-name" class="teach-form">' +
-      '<label class="field-label" for="teach-name-in">Name your students see</label>' +
-      '<div class="teach-row"><input class="text-in" id="teach-name-in" name="name" maxlength="60" autocomplete="name" required value="' + esc(t.name) + '">' +
-      '<button type="submit" class="secondary">Save</button></div></form>' +
-      '<div class="move-actions"><button type="button" class="secondary" id="teach-out">Sign out</button></div>' +
-      "</div>" +
-      '<details class="teach-danger"><summary>Delete my account</summary>' +
-      "<p>This deletes your account and everything kept for it on Future Perfect English, including the classes you own, their students and their results. You leave the classes you co-teach. It can’t be undone.</p>" +
-      '<div class="move-actions"><button type="button" class="danger" id="teach-del">Delete my account</button></div>' +
-      "</details>";
-
+      '<label class="teach-consent"><input type="checkbox" name="consent" required> My students (or, for students under 18, their parents or guardians) know that the results of their practice will reach me through Future Perfect English.</label></form>';
+    box.innerHTML = takeFlash() +
+      '<div class="teach-tabs home-tabs" role="tablist" aria-label="Teacher area">' + HT.map(([k, l, n]) =>
+        '<a role="tab" id="ht-' + k + '" href="#' + k + '" aria-controls="hp-' + k + '" aria-selected="' + (k === tab) + '"' + (k === tab ? "" : ' tabindex="-1"') + ">" + l +
+        (n ? ' <span class="tab-n">' + n + "</span>" : "") + "</a>").join("") + "</div>" +
+      panel("classes",
+        (active.length ? '<div class="class-tiles">' + active.map(card).join("") + "</div>" : '<p class="teach-empty">No classes yet. Make one: type a name, then add your students’ names and send each one their link.</p>') +
+        newClass +
+        (old.length ? '<details class="teach-old"><summary>Archived classes (' + old.length + ")</summary>" + '<div class="class-tiles">' + old.map(card).join("") + "</div></details>" : "")) +
+      panel("sets",
+        '<p class="small-note panel-intro">Write your own questions, or copy any set from the site and change it, and add a picture or a YouTube video. Then set it as homework, or send the link.</p>' +
+        ((S.sets || []).length ? '<div class="class-tiles">' + S.sets.map((x) => '<a class="class-tile" href="#set/' + esc(x.id) + '"><span class="ct-name">' + esc(x.title) + "</span>" +
+          '<span class="ct-meta">' + (x.level ? esc(x.level) + " · " : "") + (x.kind === "write" ? "Writing task" : x.kind === "text" ? "Text with " + x.items + " gap" + (x.items === 1 ? "" : "s") : x.items + " question" + (x.items === 1 ? "" : "s")) + (x.image ? " · picture" : "") + (x.youtube ? " · video" : "") + "</span></a>").join("") + "</div>" : "") +
+        '<form class="card teach-card" id="new-set"><h2 class="ch">New set</h2><div class="teach-row">' +
+        '<input class="text-in" name="title" maxlength="120" required placeholder="Title, e.g. Food vocabulary" aria-label="Set title">' +
+        '<select name="level" aria-label="Level">' + LEVELS.map((l) => '<option value="' + l + '">' + (l || "Level (optional)") + "</option>").join("") + "</select>" +
+        '<button type="submit">Create</button></div></form>' +
+        '<details class="card teach-card" id="copy-site"><summary><b>Copy a set from the site and change it</b> <span class="ct-meta">· names, sentences, answers, more questions</span></summary>' +
+        '<div class="teach-row"><select id="cs-level" aria-label="Level"></select><select id="cs-page" aria-label="Exercise"></select><select id="cs-set" aria-label="Set"></select>' +
+        '<button type="button" class="secondary" id="cs-go">Copy and edit</button></div><p class="move-msg" id="cs-msg" aria-live="polite"></p></details>') +
+      panel("worksheets",
+        '<div class="card teach-card"><h2 class="ch">Worksheets to print</h2><p class="small-note">Any sets from any level, and your own sets, as one worksheet: lines to write on, options to circle, an answer key or a teacher’s copy, and Version A and B for tests. Save it as a PDF or print it.</p>' +
+        '<div class="move-actions"><a class="btn" href="../worksheet.html" target="_blank" rel="noopener">Make a worksheet</a></div></div>') +
+      panel("screen",
+        '<div class="card teach-card" id="pr-pick"><h2 class="ch">On the class screen</h2><p class="small-note">Show a set on the projector or the class TV, one question at a time in big type. Press Space to show the answer and the explanation, and Space again for the next question. Nothing is saved.</p>' +
+        '<div class="teach-row"><select id="pr-level" aria-label="Level"></select><select id="pr-page" aria-label="Exercise"></select><select id="pr-set" aria-label="Set"></select>' +
+        '<a class="btn" id="pr-go" href="present.html" target="_blank" rel="noopener">Present</a></div></div>') +
+      panel("account",
+        '<div class="card teach-card"><h2 class="ch">Your account</h2>' +
+        "<p>Signed in as <b>" + esc(t.name) + "</b> (" + esc(t.email) + ").</p>" +
+        '<form id="teach-name" class="teach-form">' +
+        '<label class="field-label" for="teach-name-in">Name your students see</label>' +
+        '<div class="teach-row"><input class="text-in" id="teach-name-in" name="name" maxlength="60" autocomplete="name" required value="' + esc(t.name) + '">' +
+        '<button type="submit" class="secondary">Save</button></div></form>' +
+        '<div class="move-actions"><button type="button" class="secondary" id="teach-out">Sign out</button></div>' +
+        "</div>" +
+        '<div class="card teach-card"><h2 class="ch">Your plan</h2><p class="small-note">Teacher tools are free until 31 January 2027. From February 2027 they’re part of the paid teacher plan; its price is announced in January.</p>' +
+        '<div class="move-actions"><a class="btn secondary" href="../teacher-plan.html">What’s in the teacher plan</a></div></div>' +
+        '<details class="teach-danger"><summary>Delete my account</summary>' +
+        "<p>This deletes your account and everything kept for it on Future Perfect English, including the classes you own, their students and their results. You leave the classes you co-teach. It can’t be undone.</p>" +
+        '<div class="move-actions"><button type="button" class="danger" id="teach-del">Delete my account</button></div>' +
+        "</details>");
+    // Tabs: switch here without asking the API again; the address keeps the tab (reload, back).
+    const tabs = $$(".home-tabs [role=tab]");
+    const show = (k, focus) => {
+      tabs.forEach((x) => { const on = x.id === "ht-" + k; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; if (on && focus) x.focus(); });
+      $$(".home-panel").forEach((pnl) => { pnl.hidden = pnl.id !== "hp-" + k; });
+      S.htab = k;
+      fitTabs();
+      history.replaceState(null, "", location.pathname + (k === "classes" ? "" : "#" + k));
+    };
+    fitTabs();
+    tabs.forEach((x, i) => {
+      x.addEventListener("click", (e) => { e.preventDefault(); show(x.id.slice(3)); });
+      x.addEventListener("keydown", (e) => {
+        const go = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (go) { e.preventDefault(); show(tabs[(i + go + tabs.length) % tabs.length].id.slice(3), true); }
+      });
+    });
     presentPicker();
     copyPicker();
     $("#new-class").addEventListener("submit", (e) => {
@@ -281,13 +328,14 @@
     const tabs = [["students", "Students"], ["homework", "Homework"], ["results", "Results"], ["writing", "Writing" + (toMark ? ' <span class="tab-count" aria-label="' + toMark + ' to mark">' + toMark + "</span>" : "")], ["settings", "Settings"]];
     box.innerHTML = takeFlash() +
       '<p class="teach-back"><a href="#">← All classes</a></p>' +
-      '<div class="class-head"><h2>' + esc(c.name) + "</h2>" +
+      '<div class="class-head"><h1>' + esc(c.name) + "</h1>" +
       '<span class="ct-meta">' + (c.level ? esc(c.level) + " · " : "") + d.students.length + " student" + (d.students.length === 1 ? "" : "s") +
       (d.role === "co" ? " · you co-teach this class" : "") + "</span></div>" +
       (c.archived ? note("warn", "This class is archived: students can’t send results or join. Open it again in Settings.") : "") +
       '<div class="teach-tabs" role="tablist">' + tabs.map(([k, l]) =>
         '<a role="tab" href="#class/' + esc(c.id) + "/" + k + '" aria-selected="' + (S.tab === k) + '">' + l + "</a>").join("") + "</div>" +
       '<div id="tab"></div>';
+    fitTabs();
     if (S.tab === "writing" && S.wopen) { markWriting($("#tab"), S.wopen); return; }
     ({ students: drawStudents, homework: drawHomework, results: drawResults, writing: drawWriting, settings: drawSettings }[S.tab] || drawStudents)($("#tab"));
   }
@@ -301,8 +349,14 @@
   };
   function drawStudents(host) {
     const d = S.cls, c = d.class, list = d.students;
+    // A new class starts with "Add students"; once there are students, their list comes first and the form after it.
+    const addForm = '<form class="card teach-card" id="add-stu"><h2 class="ch">Add students</h2>' +
+      '<label class="field-label" for="add-names">One name per line (a first name and an initial is enough)</label>' +
+      '<textarea id="add-names" class="text-in" rows="4" maxlength="6000" placeholder="Ana S.&#10;Bruno T.&#10;Carla M."></textarea>' +
+      '<div class="move-actions"><button type="submit">Add</button></div></form>';
     host.innerHTML =
       (!d.linksReady ? note("bad", "Student links aren’t switched on yet: the site needs one more setting (LINK_KEY). Your students can’t join until then.") : "") +
+      (list.length ? "" : '<p class="teach-empty">No students yet. Add their names: each student gets a personal link, a QR code, or can join with the class code.</p>' + addForm) +
       '<div class="teach-bar">' +
       '<button type="button" class="secondary small" data-act="lock">' + (c.join_locked ? "Joining is closed · Open it" : "Joining is open · Close it") + "</button>" +
       (list.length && d.linksReady ? '<button type="button" class="secondary small" data-act="print">Print QR sheet</button>' +
@@ -327,11 +381,7 @@
             '<button type="button" class="danger small" data-act="remove">Remove</button></div></details>' +
             "</div>" : "") +
           '<div class="stu-qr" hidden></div></li>';
-      }).join("") + "</ul>" : '<p class="small-note">No students yet. Add their names below: each student gets a personal link to join.</p>') +
-      '<form class="card teach-card" id="add-stu"><h3>Add students</h3>' +
-      '<label class="field-label" for="add-names">One name per line (a first name and an initial is enough)</label>' +
-      '<textarea id="add-names" class="text-in" rows="4" maxlength="6000" placeholder="Ana S.&#10;Bruno T.&#10;Carla M."></textarea>' +
-      '<div class="move-actions"><button type="submit">Add</button></div></form>' +
+      }).join("") + "</ul>" + addForm : "") +
       '<p class="small-note">Each link is personal: a student who opens it joins as that name. If a link reaches the wrong person, use More → New link: the old link and the devices that joined with it stop working.</p>';
 
     $("#add-stu").addEventListener("submit", (e) => {
@@ -397,10 +447,10 @@
   const spaced = (code) => code.slice(0, 3) + " " + code.slice(3);
   const codeAddress = () => location.origin + "/class.html";
   function codeCard(d) {
-    if (!d.code) return '<div class="card teach-card code-card"><h3>Class code</h3>' +
+    if (!d.code) return '<div class="card teach-card code-card"><h2 class="ch">Class code</h2>' +
       '<p class="small-note">Instead of personal links, students can join with a class code: they open the class page, type the code, pick their name and choose a 4-digit PIN.</p>' +
       '<div class="move-actions"><button type="button" class="secondary small" data-act="code-on">Use a class code</button></div></div>';
-    return '<div class="card teach-card code-card"><h3>Class code</h3>' +
+    return '<div class="card teach-card code-card"><h2 class="ch">Class code</h2>' +
       '<p class="code-big" aria-label="Class code ' + esc(d.code.split("").join(" ")) + '">' + esc(spaced(d.code)) + "</p>" +
       '<p class="small-note">Students go to <b>' + esc(codeAddress().replace(/^https?:\/\//, "")) + "</b>, type this code, pick their name and choose a 4-digit PIN. " +
       "Next time, on another device, they type the same PIN. Personal links keep working too.</p>" +
@@ -607,7 +657,7 @@
   const endOfDay = (v) => { if (!v) return null; const [y, m, dd] = v.split("-").map(Number); return Math.floor(new Date(y, m - 1, dd, 23, 59, 59).getTime() / 1000); };
   /* Change homework already set: title, due date, when answers show, note (its exercises stay as they are). */
   function hwEdit(host, a) {
-    host.innerHTML = '<form class="card teach-card hw-edit"><h3>Change this homework</h3>' +
+    host.innerHTML = '<form class="card teach-card hw-edit"><h2 class="ch">Change this homework</h2>' +
       '<label class="field-label">Title<input class="text-in" name="title" maxlength="120" value="' + esc(a.title) + '"></label>' +
       '<label class="field-label">Due date (optional)<input class="text-in" type="date" name="due" value="' + dayInput(a.due_at) + '"></label>' +
       '<fieldset class="hw-answers"><legend class="field-label">When can students see the answers?</legend>' +
@@ -638,7 +688,7 @@
       if (failed(r)) return;
       const others = (r.classes || []).filter((c) => c.id !== S.cls.class.id && !c.archived);
       if (!others.length) { host.innerHTML = note("warn", "You have no other class to copy it to."); return; }
-      host.innerHTML = '<form class="card teach-card hw-copy"><h3>Copy “' + esc(a.title) + '” to another class</h3>' +
+      host.innerHTML = '<form class="card teach-card hw-copy"><h2 class="ch">Copy “' + esc(a.title) + '” to another class</h2>' +
         '<div class="teach-row"><select name="cls" aria-label="Class">' + others.map((c) => '<option value="' + esc(c.id) + '">' + esc(c.name) + "</option>").join("") + "</select>" +
         '<label>Due <input class="text-in" type="date" name="due" value="' + (a.due_at && a.due_at > nowS() ? dayInput(a.due_at) : "") + '"></label></div>' +
         '<p class="small-note">It goes to the whole class. You can change it there afterwards.</p>' +
@@ -668,7 +718,7 @@
       const cat = own.concat(site);
       const levels = Array.from(new Set(cat.map((e) => e.l)));
       const lv0 = pre.set_id && own.length ? "My sets" : levels.includes(d.class.level) ? d.class.level : levels.filter((l) => l !== "My sets")[0];
-      host.innerHTML = '<form class="card teach-card" id="hw-new"><h3>Set homework</h3>' +
+      host.innerHTML = '<form class="card teach-card" id="hw-new"><h2 class="ch">Set homework</h2>' +
         '<label class="field-label" for="hw-for">For</label><select id="hw-for" name="for"><option value="">The whole class</option>' +
         d.students.map((s) => '<option value="' + esc(s.id) + '"' + (pre.student_id === s.id ? " selected" : "") + ">" + esc(s.name) + "</option>").join("") + "</select>" +
         '<fieldset class="hw-pick"><legend class="field-label">Exercises</legend>' +
@@ -779,7 +829,7 @@
       const weak = Object.entries(byPart).filter(([, v]) => v.n >= 2 && v.m).map(([k, v]) => [k, pct(v.s, v.m), v.n]).sort((a, b) => a[1] - b[1]).slice(0, 3);
       const sugg = suggestFor(one, weak.filter((w) => w[1] < 80).map((w) => w[0]), rows);
       S.suggest = sugg.length ? { student_id: one.id, items: sugg, title: "Practice: " + Array.from(new Set(sugg.map((it) => it.topic))).join(", ").slice(0, 100) } : null;
-      detail = '<div class="card teach-card"><h3>' + esc(one.name) + "</h3>" +
+      detail = '<div class="card teach-card"><h2 class="ch">' + esc(one.name) + "</h2>" +
         (weak.length ? '<p class="small-note">Lowest scores in this period:</p><ul class="weak-list">' + weak.map(([k, p, n]) => "<li><b>" + p + "%</b> " + esc(k) + ' <span class="ct-meta">(' + n + " sets)</span></li>").join("") + "</ul>" : "") +
         (sugg.length ? '<p class="small-note">Suggested practice: the next sets ' + esc(first(one.name)) + " hasn’t done on those pages: " + sugg.map((it) => esc(it.label)).join("; ") + ".</p>" : "") +
         '<div class="move-actions">' + (sugg.length ? '<button type="button" class="small" data-act="suggest">Set the suggested practice</button>' : "") +
@@ -797,7 +847,7 @@
         per.map((x) => '<tr><th><button type="button" class="linkish" data-who="' + esc(x.s.id) + '">' + esc(x.s.name) + "</button></th><td>" + x.n + "</td>" +
           '<td class="' + (x.p == null ? "none" : x.p >= 70 ? "good" : "low") + '">' + (x.p == null ? "–" : x.p + "%") + "</td><td>" + esc(x.last ? ago(x.last) : "–") + "</td></tr>").join("") +
         "</tbody></table></div>" : '<p class="small-note">Add students first: their results appear here.</p>') + gradebook() : detail) +
-      "<h3>" + (one ? "Sets checked" : "Latest results") + "</h3>" +
+      "<h2 class='ch'>" + (one ? "Sets checked" : "Latest results") + "</h2>" +
       (rows.length ? '<ul class="res-list">' + rows.slice(0, one ? 300 : 60).map((r) =>
         '<li><details><summary><span class="rl-main">' + (one ? "" : "<b>" + esc(sname(r.student_id)) + "</b> · ") + esc(r.part || r.page) + " · Set " + r.set_no +
         (r.title ? " · " + esc(r.title) : "") + '</span><span class="rl-score ' + (pct(r.score, r.max) >= 70 ? "good" : "low") + '">' + r.score + "/" + r.max + "</span></summary>" +
@@ -857,7 +907,7 @@
   function gradebook() {
     const d = S.cls, hw = d.assignments.slice(0, 12);
     if (!hw.length || !d.students.length) return "";
-    return '<h3>Homework</h3><div class="table-wrap"><table class="res-table gb-table"><thead><tr><th>Student</th>' +
+    return '<h2 class="ch">Homework</h2><div class="table-wrap"><table class="res-table gb-table"><thead><tr><th>Student</th>' +
       hw.map((a) => '<th title="' + esc(a.title) + '">' + esc(a.title.length > 18 ? a.title.slice(0, 17) + "…" : a.title) +
         (a.due_at ? '<span class="gb-due">' + esc(fmt(DAY, a.due_at)) + "</span>" : "") + "</th>").join("") + "</tr></thead><tbody>" +
       d.students.map((s) => "<tr><th>" + esc(s.name) + "</th>" + hw.map((a) => {
@@ -961,8 +1011,8 @@
   function review(r) {
     if (!r) return;
     const who = sname(r.student_id);
-    const body = reviewDialog('<p class="rv-k">' + esc(who) + " · " + esc(fmt(TIME, r.at)) + "</p><h3>" + esc(r.part || r.page) + " · Set " + r.set_no +
-      (r.title ? " · " + esc(r.title) : "") + '</h3><p class="rv-score"><b>' + r.score + "/" + r.max + "</b>" + (r.attempt > 1 ? " · attempt " + r.attempt : "") +
+    const body = reviewDialog('<p class="rv-k">' + esc(who) + " · " + esc(fmt(TIME, r.at)) + "</p><h2 class='ch'>" + esc(r.part || r.page) + " · Set " + r.set_no +
+      (r.title ? " · " + esc(r.title) : "") + '</h2><p class="rv-score"><b>' + r.score + "/" + r.max + "</b>" + (r.attempt > 1 ? " · attempt " + r.attempt : "") +
       (r.revealed ? " · looked at the answers" : "") + "</p>");
     body.innerHTML = '<p class="small-note">Loading the set…</p>';
     const custom = r.page.indexOf("/custom/") === 0, idx = custom ? 0 : r.set_no - 1;
@@ -986,7 +1036,7 @@
   }
   /* The gradebook: one student's sets for one homework. */
   function reviewHomework(a, s) {
-    const body = reviewDialog('<p class="rv-k">' + esc(s.name) + "</p><h3>" + esc(a.title) + "</h3>");
+    const body = reviewDialog('<p class="rv-k">' + esc(s.name) + "</p><h2 class='ch'>" + esc(a.title) + "</h2>");
     body.innerHTML = '<ul class="rv-items">' + a.items.map((it) => {
       const b = bestFor(a, it, s.id);
       if (b && b.writing) return "<li><span>" + esc(it.label || it.page) + "</span>" + (b.pending ? '<span class="none">sent, not marked</span>' : '<span class="' + (pct(b.score, 20) >= 70 ? "good" : "low") + '">' + b.score + "/20</span>") +
@@ -1127,15 +1177,15 @@
       host.innerHTML =
         '<p class="teach-back"><a href="#class/' + esc(S.cls.class.id) + '/writing">← Writing</a></p>' +
         (restored ? note("ok", "Your unsaved marking of this text was kept on this computer: here it is.") : "") +
-        '<div class="card teach-card wm-head"><p class="rv-k">' + esc(who) + " · " + esc(wWhere(W)) + "</p><h3>" + esc(W.title || "Writing") + "</h3>" +
+        '<div class="card teach-card wm-head"><p class="rv-k">' + esc(who) + " · " + esc(wWhere(W)) + "</p><h2 class='ch'>" + esc(W.title || "Writing") + "</h2>" +
         '<p class="small-note">' + W.words + " words · sent " + esc(fmt(TIME, W.sent_at)) + (W.returned_at ? " · returned " + esc(fmt(TIME, W.returned_at)) + (W.marked_by ? " by " + esc(W.marked_by) : "") + (W.seen_at ? " · " + esc(first(who)) + " has read it" : "") : "") +
         ' · <a href="' + esc(wTaskHref(W)) + '" target="_blank" rel="noopener">See the task</a></p>' +
         (d.others.length ? '<p class="small-note">Other versions: ' + d.others.map((o) => '<button type="button" class="linkish" data-other="' + esc(o.id) + '">' + esc(fmt(DATE, o.sent_at)) + (o.score != null ? " (" + o.score + "/20)" : " (not marked)") + "</button>").join(", ") + "</p>" : "") + "</div>" +
-        '<div class="wm-grid"><div class="wm-textcol"><h3>The text</h3><p class="small-note">Select words in the text, then press <b>Comment</b>. Click a highlighted part to go to its comment.</p>' +
+        '<div class="wm-grid"><div class="wm-textcol"><h2 class="ch">The text</h2><p class="small-note">Select words in the text, then press <b>Comment</b>. Click a highlighted part to go to its comment.</p>' +
         '<div class="wtext wm-text" id="wm-text"></div>' +
         '<div class="wm-selbar"><button type="button" class="small" id="wm-add" disabled>Comment on the selected words</button><span class="small-note" id="wm-selmsg" aria-live="polite"></span></div>' +
-        '<h3>Comments on the text</h3><ol class="wm-notes" id="wm-notes"></ol></div>' +
-        '<div class="wm-markcol"><h3>Marks</h3><div id="wm-crit"></div><p class="wm-total">Total: <b id="wm-sum">0</b> / 20</p>' +
+        '<h2 class="ch">Comments on the text</h2><ol class="wm-notes" id="wm-notes"></ol></div>' +
+        '<div class="wm-markcol"><h2 class="ch">Marks</h2><div id="wm-crit"></div><p class="wm-total">Total: <b id="wm-sum">0</b> / 20</p>' +
         '<label class="field-label" for="wm-fb">General comment for ' + esc(first(who)) + "</label>" +
         '<textarea class="text-in" id="wm-fb" rows="6" maxlength="4000" placeholder="What works well, and the one or two things to work on next."></textarea>' +
         '<p class="move-msg" id="wm-msg" aria-live="polite"></p>' +
@@ -1262,7 +1312,7 @@
       $("#wm-return").addEventListener("click", (e) => save(true, e.target));
       $("#wm-draft").addEventListener("click", (e) => save(false, e.target));
       $("#wm-preview").addEventListener("click", () => {
-        const body = reviewDialog('<p class="rv-k">' + esc(who) + "</p><h3>" + esc(W.title || "Writing") + "</h3>");
+        const body = reviewDialog('<p class="rv-k">' + esc(who) + "</p><h2 class='ch'>" + esc(W.title || "Writing") + "</h2>");
         if (!window.fpeWriting) { body.innerHTML = note("bad", "The preview can’t be shown right now."); return; }
         window.fpeWriting.styles();
         body.innerHTML = complete() ? window.fpeWriting.feedback(Object.assign({}, W, { marks: M.marks, feedback: M.feedback, notes: payload(false).notes, returned_at: W.returned_at || nowS() }))
@@ -1385,7 +1435,7 @@
   try { reportLang = localStorage.getItem("fpe-report-lang") || "en"; } catch (e) {}
   function reportDialog(s) {
     reportStyles();
-    const body = reviewDialog('<p class="rv-k">' + esc(S.cls.class.name) + "</p><h3>" + esc(s ? s.name : "Reports for the whole class") + "</h3>");
+    const body = reviewDialog('<p class="rv-k">' + esc(S.cls.class.name) + "</p><h2 class='ch'>" + esc(s ? s.name : "Reports for the whole class") + "</h2>");
     const draw = () => {
       body.innerHTML = '<div class="rp-tools"><label>Language <select id="rp-lang"><option value="en"' + (reportLang === "en" ? " selected" : "") + ">English</option>" +
         '<option value="pt"' + (reportLang === "pt" ? " selected" : "") + ">Português</option></select></label>" +
@@ -1407,17 +1457,17 @@
   function drawSettings(host) {
     const d = S.cls, c = d.class, owner = d.role === "owner";
     host.innerHTML =
-      '<form class="card teach-card" id="cls-edit"><h3>Class</h3>' +
+      '<form class="card teach-card" id="cls-edit"><h2 class="ch">Class</h2>' +
       '<label class="field-label" for="cls-name">Name</label><input class="text-in" id="cls-name" maxlength="80" required value="' + esc(c.name) + '">' +
       '<label class="field-label" for="cls-level">Level</label><select id="cls-level">' + LEVELS.map((l) => '<option value="' + l + '"' + (l === c.level ? " selected" : "") + ">" + (l || "Not set") + "</option>").join("") + "</select>" +
       '<div class="move-actions"><button type="submit" class="secondary">Save</button></div></form>' +
-      '<div class="card teach-card"><h3>Teachers</h3><ul class="teach-list">' + d.teachers.map((t) =>
+      '<div class="card teach-card"><h2 class="ch">Teachers</h2><ul class="teach-list">' + d.teachers.map((t) =>
         "<li><span><b>" + esc(t.name) + "</b> " + (t.me ? "(you) " : "") + '<span class="ct-meta">' + esc(t.email) + " · " + (t.role === "owner" ? "owner" : "co-teacher") + "</span></span>" +
         (t.role !== "owner" && (owner || t.me) ? '<button type="button" class="secondary small" data-act="untie" data-tid="' + t.id + '">' + (t.me ? "Leave this class" : "Remove") + "</button>" : "") + "</li>").join("") + "</ul>" +
       (owner ? '<div class="move-actions"><button type="button" class="secondary small" data-act="invite">Invite a co-teacher</button></div><div id="inv-out"></div>' +
         '<p class="small-note">A co-teacher sees the students and results, adds students and sets homework. Only you can invite teachers or delete the class.</p>' : "") +
       "</div>" +
-      '<div class="card teach-card"><h3>' + (c.archived ? "Archived" : "End of term") + "</h3>" +
+      '<div class="card teach-card"><h2 class="ch">' + (c.archived ? "Archived" : "End of term") + "</h2>" +
       "<p>" + (c.archived ? "Students can’t join or send results. Everything is kept." : "Archive the class when the course ends: students stop sending results, and everything is kept.") + "</p>" +
       '<div class="move-actions"><button type="button" class="secondary small" data-act="archive">' + (c.archived ? "Open the class again" : "Archive the class") + "</button></div></div>" +
       (owner ? '<details class="teach-danger"><summary>Delete this class</summary><p>This deletes the class with its students, their results and the homework. It can’t be undone.</p>' +
@@ -1498,8 +1548,8 @@
     const mode = E.mode || modeOf(E.items[0]);
     const textMode = mode === "text", writeMode = mode === "write", listMode = mode === "questions" || mode === "notices";
     box.innerHTML = takeFlash() +
-      '<p class="teach-back"><a href="#">← Classes and sets</a></p>' +
-      '<div class="class-head"><h2>' + esc(E.title) + '</h2><span class="set-status" id="set-status" aria-live="polite"></span></div>' +
+      '<p class="teach-back"><a href="#sets">← My sets</a></p>' +
+      '<div class="class-head"><h1>' + esc(E.title) + '</h1><span class="set-status" id="set-status" aria-live="polite"></span></div>' +
       '<div class="teach-bar"><a class="btn secondary small" href="../set.html#' + esc(E.id) + '" target="_blank" rel="noopener">Preview</a>' +
       '<button type="button" class="secondary small" data-act="copylink">Copy link</button>' +
       (["write", "reading", "matching", "gapped"].includes(mode) ? "" : '<a class="btn secondary small" href="' + esc(presentHref("/custom/" + E.id)) + '" target="_blank" rel="noopener">Present</a>') +
@@ -1507,11 +1557,11 @@
       '<button type="button" class="secondary small" data-act="assign">Set as homework</button>' +
       '<button type="button" class="secondary small" data-act="dup">Duplicate</button></div>' +
       '<div id="assign-out"></div>' +
-      '<div class="card teach-card"><h3>About the set</h3>' +
+      '<div class="card teach-card"><h2 class="ch">About the set</h2>' +
       '<label class="field-label" for="set-title">Title</label><input class="text-in" id="set-title" maxlength="120" value="' + esc(E.title) + '">' +
       '<label class="field-label" for="set-level">Level</label><select id="set-level">' + LEVELS.map((l) => '<option value="' + l + '"' + (l === E.level ? " selected" : "") + ">" + (l || "Not set") + "</option>").join("") + "</select>" +
       '<label class="field-label" for="set-intro">Instructions for students (optional)</label><textarea class="text-in" id="set-intro" rows="3" maxlength="1500">' + esc(E.intro) + "</textarea></div>" +
-      '<div class="card teach-card"><h3>Picture and video (optional)</h3>' +
+      '<div class="card teach-card"><h2 class="ch">Picture and video (optional)</h2>' +
       '<div id="set-image">' + (E.image ? '<img class="set-thumb" src="/api/media/' + esc(E.image) + '" alt=""><div class="move-actions"><button type="button" class="secondary small" data-act="noimg">Remove the picture</button></div>'
         : '<label class="field-label" for="set-file">A picture (JPEG, PNG or WebP; it’s made smaller before upload)</label><input type="file" id="set-file" accept="image/jpeg,image/png,image/webp">') + "</div>" +
       '<label class="field-label" for="set-yt">YouTube video (paste its link)</label><input class="text-in" id="set-yt" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" value="' + esc(E.youtube ? "https://youtu.be/" + E.youtube : "") + '">' +
@@ -1520,7 +1570,7 @@
       MODES.map(([k, l]) => '<label><input type="radio" name="set-mode" value="' + k + '"' + (mode === k ? " checked" : "") + "> " + esc(l) + "</label>").join("") + "</fieldset>" +
       findCard() +
       (!listMode ? '<div id="part-editor"></div>' :
-      "<h3>" + (mode === "notices" ? "Short texts" : "Questions") + " (<span class=\"q-count\">" + E.items.length + "</span>)</h3>" +
+      "<h2 class='ch'>" + (mode === "notices" ? "Short texts" : "Questions") + " (<span class=\"q-count\">" + E.items.length + "</span>)</h2>" +
       (E.items.length ? '<ol class="q-list">' + E.items.map((it, i) => '<li data-i="' + i + '"><div class="ql-text"><span class="q-kind">' + KIND[it.kind] + (it.src ? " · from " + esc(it.src.label) : "") + "</span>" + preview(it) + "</div>" +
         '<div class="ql-acts"><button type="button" class="secondary small" data-act="up"' + (i ? "" : " disabled") + ' aria-label="Move up">↑</button>' +
         '<button type="button" class="secondary small" data-act="down"' + (i < E.items.length - 1 ? "" : " disabled") + ' aria-label="Move down">↓</button>' +
@@ -1534,7 +1584,7 @@
       '<details class="teach-danger"><summary>Delete this set</summary><p>Homework that uses it will show “set not found”. It can’t be undone.</p>' +
       '<div class="move-actions"><button type="button" class="danger" data-act="delset">Delete this set</button></div></details>';
 
-    $("#set-title").addEventListener("input", (e) => { E.title = e.target.value; $(".class-head h2").textContent = E.title || "Untitled"; saveSet(); });
+    $("#set-title").addEventListener("input", (e) => { E.title = e.target.value; $(".class-head h1").textContent = E.title || "Untitled"; saveSet(); });
     $("#set-level").addEventListener("change", (e) => { E.level = e.target.value; saveSet(); });
     $("#set-intro").addEventListener("input", (e) => { E.intro = e.target.value; saveSet(); });
     $("#set-yt").addEventListener("change", (e) => { E.youtube = e.target.value.trim(); saveSet(true); });
@@ -1582,7 +1632,7 @@
       });
       else if (act === "delset") twice(b, "Yes, delete the set", () => api("/api/sets/" + E.id + "/delete", {}).then((r) => {
         if (failed(r)) return;
-        flash("ok", "✓ The set was deleted."); location.hash = "";
+        flash("ok", "✓ The set was deleted."); location.hash = "#sets";
       }));
     };
     $("#assign-out").addEventListener("click", (e) => {
@@ -1614,7 +1664,7 @@
     $$(".q-form").forEach((f) => f.remove());
     const f = document.createElement("form");
     f.className = "card teach-card q-form";
-    f.innerHTML = "<h3>" + (index < 0 ? "New short text" : "Edit the short text") + "</h3>" +
+    f.innerHTML = "<h2 class='ch'>" + (index < 0 ? "New short text" : "Edit the short text") + "</h2>" +
       '<label class="field-label">Kind of text (optional), e.g. CITY LIBRARY</label><input class="text-in" name="title" maxlength="80" value="' + esc(it.title || "") + '">' +
       '<label class="field-label">From / To line (optional, for messages), e.g. From: Dan · To: Ellie</label><input class="text-in" name="head" maxlength="120" value="' + esc(it.head || "") + '">' +
       '<label class="field-label">The text (optional with a picture)</label><textarea class="text-in" name="text" rows="4" maxlength="800">' + esc(it.text || "") + "</textarea>" +
@@ -1693,7 +1743,7 @@
           '<select data-f="answer" aria-label="Answer">' + R.sections.map((x, k) => '<option' + (ABC[k] === q.answer ? " selected" : "") + ">" + ABC[k] + "</option>").join("") + "</select></div>" +
           '<input class="text-in" data-f="explain" maxlength="600" value="' + esc(q.explain || "") + '" placeholder="Why (optional)">' +
           '<button type="button" class="linkish" data-del-q="' + i + '">Delete this question</button></li>').join("");
-      host.innerHTML = '<div class="card teach-card"><h3>' + (kind === "reading" ? "The text" : "The texts") + "</h3>" +
+      host.innerHTML = '<div class="card teach-card"><h2 class="ch">' + (kind === "reading" ? "The text" : "The texts") + "</h2>" +
         '<label class="field-label">Title (optional)</label><input class="text-in" data-r="title" maxlength="120" value="' + esc(R.title || "") + '">' +
         (kind === "reading" ? '<label class="field-label">Subtitle (optional)</label><input class="text-in" data-r="sub" maxlength="300" value="' + esc(R.sub || "") + '">' +
           '<label class="field-label">Text (a blank line between paragraphs)</label><textarea class="text-in pe-text" data-r="text" rows="12" maxlength="12000">' + esc(R.text || "") + "</textarea>"
@@ -1704,7 +1754,7 @@
             (R.sections.length < 10 ? '<button type="button" class="secondary small" data-add-s>Add a text</button>' : "") +
             '<label class="field-label">Above the questions, e.g. Which person</label><input class="text-in" data-r="questionsIntro" maxlength="200" value="' + esc(R.questionsIntro || "") + '">') +
         '<label class="field-label">Number of the first question</label><input class="text-in pe-start" type="number" min="1" max="99" data-r="start" value="' + (R.start || 1) + '"></div>' +
-        '<div class="card teach-card"><h3>Questions (' + R.questions.length + ')</h3><ol class="pe-qs">' + qs + "</ol>" +
+        '<div class="card teach-card"><h2 class="ch">Questions (' + R.questions.length + ')</h2><ol class="pe-qs">' + qs + "</ol>" +
         (R.questions.length < (kind === "reading" ? 15 : 20) ? '<button type="button" class="secondary small" data-add-q>Add a question</button>' : "") + "</div>";
     };
     draw();
@@ -1765,7 +1815,7 @@
     const used = G0 ? Object.values(G0.answers) : [];
     let first = nums.length ? nums[0] : 1;
     const expl = G0 ? nums.map((d) => (G0.explain || {})[d] || "") : [];
-    host.innerHTML = '<div class="card teach-card"><h3>The text</h3>' +
+    host.innerHTML = '<div class="card teach-card"><h2 class="ch">The text</h2>' +
       '<label class="field-label">Title (optional)</label><input class="text-in" id="gp-title" maxlength="120" value="' + esc(G0 ? G0.title : "") + '">' +
       '<label class="field-label">Subtitle (optional)</label><input class="text-in" id="gp-sub" maxlength="300" value="' + esc(G0 ? G0.sub : "") + '">' +
       '<label class="field-label" for="gp-text">Text</label><p class="small-note">Put each sentence you take out in double square brackets, where it goes: … at the weekend. [[We always go to the beach.]] The water is… Students see a numbered gap there.</p>' +
@@ -1883,7 +1933,7 @@
     const expl = T0 ? Object.keys(T0.gaps).sort((a, b) => a - b).map((k) => T0.gaps[k].explain || "") : [];
     const keys = T0 ? Object.keys(T0.gaps).map(Number).sort((a, b) => a - b) : [];
     let example = keys[0] === 0, first = keys.filter((k) => k > 0)[0] || 1;
-    host.innerHTML = '<div class="card teach-card"><h3>The text</h3>' +
+    host.innerHTML = '<div class="card teach-card"><h2 class="ch">The text</h2>' +
       '<label class="field-label" for="tx-type">Type</label><select id="tx-type">' + Object.entries(TEXT_TYPES).map(([k, v]) => '<option value="' + k + '"' + (k === type ? " selected" : "") + ">" + esc(v.name) + "</option>").join("") + "</select>" +
       '<label class="field-label" for="tx-title">Title of the text (optional)</label><input class="text-in" id="tx-title" maxlength="120" value="' + esc(T0 ? T0.title : "") + '">' +
       '<label class="field-label" for="tx-text">Text</label><p class="small-note" id="tx-help"></p>' +
@@ -1923,7 +1973,7 @@
      teacher (write.js on set.html), who marks it in the class's Writing tab. */
   function writeEditor(host) {
     const W0 = E.items[0] && E.items[0].kind === "write" ? E.items[0] : { task: "", min: 0, max: 0, checks: [] };
-    host.innerHTML = '<div class="card teach-card"><h3>The writing task</h3>' +
+    host.innerHTML = '<div class="card teach-card"><h2 class="ch">The writing task</h2>' +
       '<label class="field-label" for="wt-task">The task, as students will read it</label>' +
       '<textarea class="text-in" id="wt-task" rows="8" maxlength="4000" placeholder="e.g. You have seen this announcement in an English-language magazine… Write your article.">' + esc(W0.task) + "</textarea>" +
       '<div class="teach-row wt-words"><label>Words from <input class="text-in" type="number" id="wt-min" min="0" max="2000" inputmode="numeric" value="' + (W0.min || "") + '"></label>' +
@@ -1951,7 +2001,7 @@
     const opts = (it.options || []).concat(["", "", "", ""]).slice(0, Math.max(4, (it.options || []).length));
     const f = document.createElement("form");
     f.className = "card teach-card q-form";
-    f.innerHTML = "<h3>" + (index < 0 ? "New question: " : "Edit: ") + KIND[k].toLowerCase() + "</h3>" +
+    f.innerHTML = "<h2 class='ch'>" + (index < 0 ? "New question: " : "Edit: ") + KIND[k].toLowerCase() + "</h2>" +
       (k === "kwt" ?
         '<label class="field-label">First sentence</label><input class="text-in" name="first" maxlength="300" value="' + esc(it.first || "") + '" placeholder="I started learning English two years ago.">' +
         '<label class="field-label">Key word</label><input class="text-in" name="key" maxlength="30" value="' + esc(it.key || "") + '" placeholder="BEEN">' +
@@ -2074,7 +2124,7 @@
       const byPage = {};
       cat.forEach((e) => { byPage[e.f] = e; });
       const levels = ["", "A1", "A2", "B1", "B2", "C1", "C2"];
-      host.innerHTML = '<div class="card teach-card site-pick"><h3>Copy questions from the site</h3>' +
+      host.innerHTML = '<div class="card teach-card site-pick"><h2 class="ch">Copy questions from the site</h2>' +
         '<div class="teach-row"><input class="text-in" type="search" id="sp-q" placeholder="Search every level: a topic, a word or a phrase" aria-label="Search the exercises">' +
         '<select id="sp-level" aria-label="Level">' + levels.map((l) => '<option value="' + l + '">' + (l || "All levels") + "</option>").join("") + "</select></div>" +
         '<p class="small-note">Or browse: <select id="sp-page" aria-label="Page"><option value="">Choose a grammar, vocabulary or key word page…</option></select></p>' +

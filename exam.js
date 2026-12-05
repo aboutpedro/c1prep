@@ -179,7 +179,7 @@
       "A full " + PAPER + " paper: one set from each of the " + PARTS.length + " parts, " + QUESTIONS + " questions, " + cfg.minutes +
       " minutes. Sets you haven't done yet are chosen first." + (cfg.note ? " " + cfg.note : "")));
     const card = el("div", { class: "card" });
-    card.appendChild(el("h3", null, "Before you start"));
+    card.appendChild(el("h2", { class: "ch" }, "Before you start"));
     card.appendChild(el("ul", { class: "plain-list" },
       "<li>You can move between the parts in any order and change your answers until you finish.</li>" +
       "<li>Your answers are saved as you go. If you close the page, the clock keeps running, as it would in the exam room.</li>" +

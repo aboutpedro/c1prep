@@ -1,6 +1,5 @@
 /* Portuguese explanations (a2), written by generator/ptpages.py from content/pt/a2. */
 window.FPPT_LOAD({
-"Each set has 15 sentences. Follow the instructions above the sentences, then press Check answers.": "Cada série tem 15 frases. Siga as instruções acima das frases e depois aperte Check answers.",
 "Choose the correct option or complete the sentences with the present simple form of the verbs in brackets.": "Escolha a opção correta ou complete as frases com o present simple dos verbos entre parênteses.",
 "With he, she and it, add -s to the verb: live → lives.": "Com he, she e it, acrescente -s ao verbo: live → lives.",
 "Negative with I, you, we and they: don't + verb.": "Negativa com I, you, we e they: don't + verbo.",
@@ -2247,7 +2246,6 @@ window.FPPT_LOAD({
 "finally = after a long time.": "finally = finalmente, depois de muito tempo.",
 "Anyway = let's go back to the conversation.": "Anyway = enfim, vamos voltar à conversa.",
 "For example, + a sentence.": "For example, + uma frase.",
-"Each set has 10 sentences. Follow the instructions above the sentences, then press Check answers.": "Cada série tem 10 frases. Siga as instruções acima das frases e depois aperte Check answers.",
 "Choose the correct verb.": "Escolha o verbo correto.",
 "do homework. We often use do for work, jobs and tasks.": "do homework (fazer lição de casa). Muitas vezes usamos do para trabalho, serviços e tarefas.",
 "make a noise.": "make a noise (fazer barulho).",

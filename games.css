@@ -172,6 +172,12 @@
 
 /* ---------- Crosswords ---------- */
 .g-chips { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s4); }
+/* Phones: the puzzles in one row that scrolls sideways (ten crosswords took five rows above the grid). */
+@media (max-width: 599px) {
+  .g-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--s4)) var(--s4); padding: 2px var(--s4); }
+  .g-chips::-webkit-scrollbar { display: none; }
+  .g-chips .g-chip-btn { flex: none; }
+}
 .g-chip-btn {
   min-height: 40px; padding: 0 14px; font-size: 14px; font-weight: 600; border-radius: 999px;
   background: var(--surface); color: var(--text); border: 1px solid var(--border-strong);

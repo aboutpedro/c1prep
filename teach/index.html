@@ -7,8 +7,29 @@
 <meta name="description" content="Sign in to set up your classes on Future Perfect English.">
 <meta name="robots" content="noindex">
 <style>
-  .teach-notice { margin: var(--s4) 0 var(--s5); padding: 12px 16px; border-radius: var(--r-md);
+  .teach-notice { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--s4); margin: var(--s4) 0 var(--s5); padding: 10px 16px; border-radius: var(--r-md);
     background: var(--primary-soft); color: var(--text); font-size: 15px; }
+  .teach-notice > span { flex: 1 1 320px; }
+  .teach-notice .tn-hide { min-height: 36px; font-size: 14px; }
+  .teach-head + .teach-notice[hidden] + #teach > .teach-tabs:first-child { margin-top: var(--s2); }
+  /* The home's tabs (Classes, My sets, Worksheets, Class screen, Account) and a class's tabs */
+  .tab-n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-left: 4px; padding: 0 6px; border-radius: 999px;
+    background: var(--surface-2); color: var(--muted); font-size: 12px; font-weight: 700; }
+  .teach-tabs a[aria-selected="true"] .tab-n { background: var(--primary-soft); color: var(--primary); }
+  .home-panel > .panel-intro { margin: 0 0 var(--s4); max-width: 70ch; }
+  .teach-empty { margin: 0 0 var(--s4); padding: var(--s4) var(--s5); border: 1px dashed var(--border-strong); border-radius: var(--r-lg); color: var(--muted); }
+  #teach .teach-card { max-width: 860px; }
+  #teach .class-tiles + .teach-card, #teach .teach-empty + .teach-card { margin-top: var(--s2); }
+  .class-head h1 { margin: 0; font-size: 28px; overflow-wrap: anywhere; }
+  @media (max-width: 599px) {
+    .class-head h1 { font-size: 24px; }
+    #teach button.small, #teach a.btn.small { min-height: 40px; }
+    .teach-tabs { gap: 0 !important; scrollbar-width: none; }
+    .teach-tabs::-webkit-scrollbar { display: none; }
+    .teach-tabs.overflows { mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+    .teach-tabs.overflows a:last-child { margin-right: 24px; }
+    .teach-tabs a { padding: 10px 7px !important; font-size: 13.5px !important; }
+  }
   .teach-card { margin-bottom: var(--s4); }
   .teach-card h2, .teach-card h3 { margin-top: 0; }
   .teach-row { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
@@ -36,7 +57,7 @@
   .teach-back { margin: 0 0 var(--s2); font-size: 15px; }
   .teach-back a { font-weight: 600; text-decoration: none; }
   .class-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--s3); margin-bottom: var(--s3); }
-  .class-head h2 { margin: 0; overflow-wrap: anywhere; }
+  .class-head h1, .class-head h2 { margin: 0; overflow-wrap: anywhere; }
   .teach-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: var(--s4); overflow-x: auto; max-width: 100%; }
   .teach-tabs a { flex: none; }
   @media (max-width: 399px) { .teach-tabs a { padding: 10px 9px; font-size: 14px; } }
@@ -108,6 +129,7 @@
   #sp-page { max-width: 100%; }
   .feat-grid { display: grid; grid-template-columns: 1fr; gap: var(--s3); margin-bottom: var(--s4); }
   @media (min-width: 640px) { .feat-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .feat-grid { grid-template-columns: repeat(3, 1fr); } .teach-signin { max-width: 760px; } }
   .feat { padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); }
   .feat h3 { margin: 0 0 4px; font-size: 16px; }
   .feat p { margin: 0; font-size: 14px; color: var(--muted); }
@@ -181,28 +203,33 @@
 <link rel="apple-touch-icon" href="../fp-apple-touch-icon.png?v=2">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../fonts/inter-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=23">
-<script src="../theme.js?v=15"></script>
+<link rel="stylesheet" href="../style.css?v=24">
+<script src="../theme.js?v=16"></script>
 </head>
 <body>
-<div class="wrap">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="wrap browse">
   <header class="site"><a class="brand" href="../">Future Perfect English</a></header>
+<main id="main">
+  <div class="teach-head">
   <p class="kicker">For teachers</p>
   <h1>Teacher area</h1>
   <p class="lead">Set up your classes, send students their links and follow their results.</p>
-  <p class="teach-notice">Teacher tools are free until 31 January 2027. From February 2027 they’re part of the paid teacher plan.</p>
+  </div>
+  <p class="teach-notice"><span>Teacher tools are free until 31 January 2027. From February 2027 they’re part of the paid teacher plan; its price is announced in January. <a href="../teacher-plan.html">What’s in the plan</a></span><button type="button" class="linkish tn-hide" hidden>Hide</button></p>
   <div id="teach"><noscript><p>Please turn on JavaScript to use the teacher area.</p></noscript></div>
 
+</main>
   <footer class="site-foot">
     <p class="foot-links"><a href="../">All levels</a><a href="../search.html">Search</a><a href="../placement.html">Level test</a><a href="../about.html">About</a><a href="../teach/">Teachers</a><a href="../terms.html">Terms</a><a href="../privacy.html">Privacy</a></p>
     <p class="legal">Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. A2 Key, B1 Preliminary, B2 First, C1 Advanced and C2 Proficiency (formerly KET, PET, FCE, CAE and CPE) are trademarks of Cambridge University Press &amp; Assessment.</p>
   </footer>
 </div>
-<script>window.FP_CATALOGUE_V = "d08961eb"; window.FP_SEARCH_V = "edd81b79";</script>
+<script>window.FP_CATALOGUE_V = "d08961eb"; window.FP_SEARCH_V = "be5b8b68";</script>
 <script src="qr.js?v=1"></script>
 <script src="setcopy.js?v=3"></script>
 <script src="../write.js?v=2"></script>
-<script src="../teach.js?v=10"></script>
+<script src="../teach.js?v=11"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e8b9cb7a7af74dd491214899812fb2fe"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

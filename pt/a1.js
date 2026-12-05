@@ -1,6 +1,5 @@
 /* Portuguese explanations (a1), written by generator/ptpages.py from content/pt/a1. */
 window.FPPT_LOAD({
-"Each set has 15 sentences. Follow the instructions above the sentences, then press Check answers.": "Cada série tem 15 frases. Siga as instruções acima das frases e depois aperte Check answers.",
 "Choose or write the correct form of be. I → am; he, she, it → is; you, we, they → are.": "Escolha ou escreva a forma correta de be. I → am; he, she, it → is; you, we, they → are.",
 "With I we always use am.": "Com I, usamos sempre am.",
 "With she we use is.": "Com she, usamos is.",
@@ -988,7 +987,6 @@ window.FPPT_LOAD({
 "Five locked doors and a timer. Solve each puzzle to open the next one.": "Cinco portas trancadas e um cronômetro. Resolva cada enigma para abrir a próxima porta.",
 "See which skills you miss most, and practise the questions you got wrong.": "Veja quais habilidades você mais erra e pratique as perguntas que errou.",
 "Carry on from another phone or computer: send your answers and scores there.": "Continue de outro celular ou computador: envie para lá suas respostas e notas.",
-"Each set has 10 sentences. Follow the instructions above the sentences, then press Check answers.": "Cada série tem 10 frases. Siga as instruções acima das frases e depois aperte Check answers.",
 "Complete the sentences with words from the box. There are two words you don't need.": "Complete as frases com palavras do quadro. Há duas palavras que você não vai usar.",
 "Your mother and father are your parents.": "Sua mãe e seu pai são seus parents (pais).",
 "Your father's (or mother's) father is your grandfather.": "O pai do seu pai (ou da sua mãe) é seu grandfather (avô).",

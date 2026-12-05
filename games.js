@@ -636,6 +636,8 @@
         b.addEventListener("click", () => { if (k !== pi) { pi = k; open(); } });
         chips.append(b);
       });
+      const cur = chips.querySelector('[aria-pressed="true"]');           // phones: the row scrolls; keep the open puzzle in view
+      if (cur && chips.scrollWidth > chips.clientWidth) requestAnimationFrame(() => { chips.scrollLeft = cur.offsetLeft - chips.offsetLeft - 16; });
     }
 
     function open() {

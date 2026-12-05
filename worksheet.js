@@ -285,7 +285,7 @@
     const ver = O.versions > 1 ? "Version " + "AB"[v] : "";
     const label = mode === "teacher" ? "Teacher’s copy" + (ver ? " · " + ver : "") : ver;
     const top = '<div class="ws-top"><div class="ws-brand"><img src="' + ROOT + 'fp-icon.svg?v=2" alt="" width="22" height="22"> Future Perfect English</div>' + (label ? '<div class="ws-ver">' + esc(label) + "</div>" : "") + "</div>" +
-      "<h1>" + esc(W.title || defaultTitle()) + "</h1>" +
+      '<h2 class="ws-title">' + esc(W.title || defaultTitle()) + "</h2>" +
       (O.head && mode === "student" ? '<div class="ws-head"><span>Name <i style="width:16em"></i></span><span>Class <i style="width:6em"></i></span><span>Date <i style="width:6em"></i></span>' +
         (total ? '<span>Score <i style="width:3em"></i> / ' + total + "</span>" : "") + "</div>" : "");
     return '<article class="ws-page ' + mode + '">' + top + blocks.map((b) => b.html).join("") + '<p class="ws-foot">futureperfectenglish.com' + (ver ? " · " + ver : "") + "</p></article>";
@@ -293,7 +293,7 @@
   function keyPage(v) {
     const ver = O.versions > 1 ? " · Version " + "AB"[v] : "";
     return '<article class="ws-page key"><div class="ws-top"><div class="ws-brand"><img src="' + ROOT + 'fp-icon.svg?v=2" alt="" width="22" height="22"> Future Perfect English</div><div class="ws-ver">Answer key' + esc(ver) + "</div></div>" +
-      "<h1>" + esc(W.title || defaultTitle()) + "</h1>" +
+      '<h2 class="ws-title">' + esc(W.title || defaultTitle()) + "</h2>" +
       loaded.map((L, i) => L.error ? "" : '<section class="ws-set"><header class="ws-set-h"><div><h2>' + (loaded.length > 1 ? (i + 1) + ". " : "") + esc(L.S.title || L.meta.title || "") + "</h2></div></header>" +
         build(L.S, L.meta, i, v).key() + "</section>").join("") +
       '<p class="ws-foot">futureperfectenglish.com' + esc(ver) + "</p></article>";

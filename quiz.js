@@ -35,7 +35,7 @@
   function topicLink() {
     const slug = topics.p[gKey][0], t = topics.t[slug], h1 = document.querySelector("h1");
     if (!h1 || t[1] < 2) return;
-    const p = el("p", { class: "topic-link" }, '<a href="' + topicHref(slug) + '">' + esc(t[0]) + " at every level</a>");
+    const p = el("p", { class: "topic-link" }, '<a href="' + topicHref(slug) + '" title="' + esc(t[0]) + ' at every level">This topic at every level</a>');
     h1.after(p);
   }
   /* After a set is checked: the page with the same topic one level up and one level down, if the topic is there.
@@ -268,10 +268,42 @@
       const main = el("div", { class: "pane-main" });
       const side = el("div", { class: "pane-side" });
       s.append(main, side);
+      if (!opt.embedded) paneSwitch(main, side);
       root.appendChild(s);
       const w = mount.closest(".wrap");
       if (w && !opt.embedded) w.classList.add("wide");
       return { main, side };
+    }
+    /* Under 1100px the text and the questions are one above the other: a bar that sticks under the header jumps
+       between them, each time back to where you were in it (Reading Parts 5–8, Use of English with a text bank). */
+    function paneSwitch(main, side) {
+      const bar = el("div", { class: "pane-switch", role: "group", "aria-label": "Jump between the text and the questions" },
+        '<button type="button" data-p="0" aria-pressed="true">Text</button><button type="button" data-p="1" aria-pressed="false">Questions</button>');
+      root.appendChild(bar);
+      const panes = [main, side], pos = [null, null], btns = bar.querySelectorAll("button");
+      const off = () => bar.getBoundingClientRect().height + (window.innerWidth >= 600 ? 60 : 0) + 8;
+      const current = () => side.getBoundingClientRect().top - off() <= 1 ? 1 : 0;
+      const paint = () => { const c = current(); btns.forEach((b, i) => b.setAttribute("aria-pressed", i === c ? "true" : "false")); return c; };
+      let busy = false;
+      const onScroll = () => { if (!bar.isConnected) { window.removeEventListener("scroll", onScroll); return; } if (!busy) pos[paint()] = window.scrollY; };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      bar.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        const to = +b.dataset.p, now = current();
+        if (to === now && pos[to] === null) return;
+        pos[now] = window.scrollY;
+        const top = panes[to].getBoundingClientRect().top + window.scrollY - off();
+        const y = to !== now && pos[to] !== null ? pos[to] : top;
+        busy = true;
+        window.scrollTo({ top: y, behavior: "instant" in document.documentElement.style ? "instant" : "auto" });
+        setTimeout(() => { busy = false; paint(); }, 60);
+      });
+      setTimeout(() => {      // name the second button after what the side holds: Questions, Paragraphs, Sentences…
+        const h = side.querySelector(".ch");
+        const w = h && h.textContent.trim().split(/[\s·]/)[0];
+        if (w && w.length < 14) btns[1].textContent = w;
+      }, 0);
     }
     const qRange = (first, n) => "Questions " + first + "–" + (first + n - 1);
 
@@ -293,7 +325,7 @@
     }
     function makeNotesBox() {
       notesBox = el("div", { class: "card notes", hidden: "" });
-      notesBox.appendChild(el("h3", { style: "margin-top:0" }, "Answers and explanations"));
+      notesBox.appendChild(el("h2", { class: "ch", style: "margin-top:0" }, "Answers and explanations"));
       notesBox.appendChild(el("ol", { class: "notes-list" }));
       return notesBox;
     }
@@ -301,7 +333,7 @@
     /* Parts 1–3 */
     function buildCloze() {
       const card = el("div", { class: "card" });
-      if (EX.textTitle) card.appendChild(el("p", { class: "text-title" }, esc(EX.textTitle)));
+      if (EX.textTitle) card.appendChild(el("h2", { class: "text-title" }, esc(EX.textTitle)));
       if (EX.textSub) card.appendChild(el("p", { class: "text-sub" }, esc(EX.textSub)));
       const body = el("div", { class: "text" });
       paras(EX.text).forEach((p) => {
@@ -401,8 +433,8 @@
 
     function textCard(title, sub, text, label) {
       const card = el("div", { class: "card" });
-      if (label) card.appendChild(el("p", { class: "text-title" }, '<span class="sec-badge">' + esc(label) + "</span>" + (title ? esc(title) : "")));
-      else if (title) card.appendChild(el("p", { class: "text-title" }, esc(title)));
+      if (label) card.appendChild(el("h2", { class: "text-title" }, '<span class="sec-badge">' + esc(label) + "</span>" + (title ? esc(title) : "")));
+      else if (title) card.appendChild(el("h2", { class: "text-title" }, esc(title)));
       if (sub) card.appendChild(el("p", { class: "text-sub" }, esc(sub)));
       const body = el("div", { class: "text" });
       paras(text).forEach((p) => body.appendChild(el("p", null, esc(p))));
@@ -415,7 +447,7 @@
       const sp = makeSplit();
       sp.main.appendChild(textCard(EX.textTitle, EX.textSub, EX.text));
       const card = el("div", { class: "card" });
-      card.appendChild(el("h3", null, qRange(EX.startAt || 31, EX.questions.length)));
+      card.appendChild(el("h2", { class: "ch" }, qRange(EX.startAt || 31, EX.questions.length)));
       EX.questions.forEach((qq, idx) => {
         const n = (EX.startAt || 31) + idx;
         const q = el("div", { class: "q" });
@@ -460,7 +492,7 @@
       const sp = makeSplit();
       EX.sections.forEach((s) => sp.main.appendChild(textCard(s.title, s.sub, s.text, s.label)));
       const card = el("div", { class: "card" });
-      card.appendChild(el("h3", null, qRange(EX.startAt || 1, EX.questions.length)));
+      card.appendChild(el("h2", { class: "ch" }, qRange(EX.startAt || 1, EX.questions.length)));
       if (EX.questionsIntro) card.appendChild(el("p", { class: "q-intro" }, esc(EX.questionsIntro)));
       EX.questions.forEach((qq, idx) => {
         const n = (EX.startAt || 1) + idx;
@@ -517,7 +549,7 @@
         return sel;
       };
       const card = el("div", { class: "card" });
-      if (EX.textTitle) card.appendChild(el("p", { class: "text-title" }, esc(EX.textTitle)));
+      if (EX.textTitle) card.appendChild(el("h2", { class: "text-title" }, esc(EX.textTitle)));
       if (EX.textSub) card.appendChild(el("p", { class: "text-sub" }, esc(EX.textSub)));
       const body = el("div", { class: "text" });
       paras(EX.text).forEach((p) => {
@@ -548,7 +580,7 @@
       sp.main.appendChild(card);
 
       const bank = el("div", { class: "card para-bank" });
-      bank.appendChild(el("h3", { style: "margin-top:0" }, Unit + "s"));
+      bank.appendChild(el("h2", { class: "ch", style: "margin-top:0" }, Unit + "s"));
       keys.forEach((L) => bank.appendChild(el("div", { class: "para" }, "<b>" + L + "</b>" + esc(EX.paragraphs[L]))));
       sp.side.appendChild(bank);
       const nb = makeNotesBox();
@@ -850,7 +882,7 @@
     function matchTask(t, n) {
       const card = el("div", { class: "card match-task" });
       const first = n, last = n + t.answers.length - 1;
-      card.appendChild(el("h3", null, (t.title ? esc(t.title) + " · " : "") + "Questions " + first + "–" + last));
+      card.appendChild(el("h2", { class: "ch" }, (t.title ? esc(t.title) + " · " : "") + "Questions " + first + "–" + last));
       if (t.intro) card.appendChild(el("p", { class: "q-intro" }, esc(t.intro)));
       card.appendChild(el("p", { class: "dnd-hint" }, "Drag each answer to a speaker, or tap an answer and then a speaker. You can use each answer once."));
       if (!dndSay) {
@@ -1129,7 +1161,7 @@
       c.querySelectorAll(".opts, .chips").forEach((x) => x.remove());
       c.querySelectorAll("[data-qt], .blank").forEach((x) => x.replaceWith(" ___ "));
       c.querySelectorAll("input, select").forEach((x) => x.replaceWith(block ? " ___ " : " … "));
-      c.querySelectorAll("p, div, li, h3, h4, br").forEach((x) => x.after(" "));
+      c.querySelectorAll("p, div, li, h2, h3, h4, br").forEach((x) => x.after(" "));
       let t = c.textContent.replace(/\s+/g, " ").trim();
       const i = t.indexOf("___");
       if (!block && i >= 0) {

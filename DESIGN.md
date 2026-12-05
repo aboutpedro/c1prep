@@ -1,9 +1,13 @@
-# C1 Prep design system
+# Future Perfect English design system
 
 Calm and focused: a quiet study tool where the exam text and the task are the
 only things competing for attention. One navy accent, plain surfaces, no
 decoration. Shared by every level and the site-wide pages through `style.css`.
-Pages use the variable names below, never raw values.
+Pages use the variable names below, never raw values. (The site was called C1 Prep
+until November 2026; some internal names, such as localStorage keys, keep that name.)
+
+The final design pass before launch (5 Dec 2026) is described in **Page shell**,
+**Accessibility** and the components marked *(Dec 2026)* below.
 
 ## Color
 
@@ -28,7 +32,7 @@ Navy `#1f4e79` and cream come from the favicon, so the brand stays the same.
 Right and wrong are never shown by color alone: a ✓ or ✗ goes with them.
 Text contrast is at least 4.5:1 in both themes.
 
-### Themes (Themes menu)
+### Themes (the settings menu, "Theme")
 Besides the default (light or dark), visitors can pick a theme: Christmas, New Year,
 Thanksgiving, Halloween, Valentine's Day, Whimsical and Kids. Each has one palette
 (no light/dark pair): New Year and Halloween are dark, the others light. A theme
@@ -38,7 +42,7 @@ the top (`--skin-band`) and its own confetti colours (`--confetti`). Kids also h
 rounder corners and Poppins Bold headings; Whimsical sets h1/h2 in Lora Italic
 (both fonts self-hosted, downloaded only when that theme is on). Every palette passes
 the same contrast checks as the default (4.5:1 text, 3:1 input borders). While a theme
-is on, theme.js sets `data-theme` to the theme's brightness; pressing light/dark mode
+is on, theme.js sets `data-theme` to the theme's brightness; choosing Light, Dark or Device
 goes back to the default theme.
 
 ## Typography
@@ -63,9 +67,17 @@ goes back to the default theme.
 ## Spacing
 
 4px base: `--s1` 4, `--s2` 8, `--s3` 12, `--s4` 16, `--s5` 24, `--s6` 32,
-`--s7` 48, `--s8` 64. Content width 760px for single-column pages; 1240px for
-reading parts, which split into text (left) and questions (right) from 1100px.
-Side gutter 16px on phones, 24px from 600px.
+`--s7` 48, `--s8` 64. Three page widths (`.wrap`):
+
+| Width | Pages | How |
+|---|---|---|
+| 760px | Exercises, writing, speaking, guides, legal pages, search | default |
+| 1240px from 1100px | Reading parts: text (left) and questions (right) | `.wrap.wide`, added by quiz.js |
+| 1240px from 1000px | Pages to browse: the front page (and pt/), the six level homes, the teacher area, the teacher plan | `.wrap.browse`, added by brand.shell |
+
+Text on wide pages keeps a reading measure (`.lead` 62ch). Side gutter 16px on
+phones, 24px from 600px. The header is one bar across the whole window on every
+page, its contents in the same 1240px, so it never changes width between pages.
 
 ## Shape and depth
 
@@ -74,21 +86,64 @@ options, inputs), `--r-lg` 14px (cards, dialogs), pills 999px (chips only).
 Shadows: `--shadow-sm` for cards that can be clicked; `--shadow-lg` for the
 sticky action bar, dialog and toast. Everything else is flat with a 1px border.
 
+## Page shell *(Dec 2026)*
+
+Every page (brand.shell, run by every page writer through `brand.with_analytics` and
+`brand.run`, so a rebuild keeps it):
+
+1. `<a class="skip-link" href="#main">Skip to content</a>` first in `<body>` ("Pular para o
+   conteúdo" on Portuguese pages): hidden above the window, shown at the top left on focus.
+2. `<header class="site">` inside `.wrap`, drawn edge to edge (`margin-inline: calc(50% - 50vw)`,
+   `body { overflow-x: clip }` so a desktop scrollbar never adds a sideways scroll).
+3. `<main id="main">` around everything between the header and the footer.
+4. `<footer class="site-foot">`.
+5. `.wrap.browse` on the pages to browse (see Spacing): pages with level cards, the jump bar,
+   the teacher area or the teacher plan.
+
+Selectors that used `.wrap > …` use `:is(.wrap, main) > …` (style.css) or
+`"main > …, .wrap > …"` (JS).
+
+## Accessibility *(Dec 2026)*
+
+Checked on every kind of page at 390 and 1280px, in light, dark and all seven themes
+(a contrast, target, name, heading and landmark check in Playwright):
+
+- **Contrast**: every text at least 4.5:1 (3:1 for large text), in every theme.
+- **Landmarks and skip link**: one `<main>`, the skip link first.
+- **Headings**: one h1; the headings inside exercises are h2 (`h2.ch`, with the look of a
+  card heading; passage titles `h2.text-title`), so the page goes h1 → h2.
+- **Targets**: header buttons 44 × 44px; the back link, Report a problem, Print a
+  worksheet and Grammar A–Z rows have 44px tall targets without moving anything
+  (negative margins); everything else at least 24px with space around it.
+- **Focus**: a 2px navy ring on every control (`:focus-visible`); menus work with the
+  arrow keys, Home, End and Escape.
+- **Colour is never the only signal**: ✓ and ✗ go with green and red.
+
 ## Components
 
-- **Header**: sticky, 60px, full-width surface with bottom border. Brand (level
-  icon + name, a link to the site's front page from every page) on the left; name chip, back link, Themes button and theme toggle on the right.
-- **Themes menu** (theme.js): a palette button left of light/dark mode opens a menu of
-  every theme (Default first), each with three colour dots and a tick on the current
-  one. Arrow keys, Home/End, Enter and Escape work; clicking outside closes it. When a
-  theme is on, a dot in its colour sits on the button. The choice is kept in this
-  browser ("c1prep-skin").
-- **Header level buttons** (theme.js, every page): the six level logos (A1, A2,
+- **Header** *(Dec 2026)*: sticky from 600px, 60px, one bar across the window with a
+  bottom border, contents within 1240px. Left: the logo (the level's own logo from
+  700px, the site's on phones) and the name (hidden where space is short), then the
+  six level buttons (from 700px) or the level menu ("B2 ▾", under 700px). Right: three
+  44px icon buttons, Search, Class and Settings; a class student's name chip replaces
+  the Class button on exercise pages.
+- **Settings menu** *(Dec 2026, theme.js; replaces the Themes menu and the light/dark
+  button)*: a sliders button opens one menu. *Appearance*: Light, Dark and Device (as on
+  this device), three square buttons side by side, the chosen one navy-bordered on
+  `--primary-soft`; the menu stays open so the change shows at once. *Theme*: every
+  theme (Default first) with three colour dots and a tick on the current one; choosing
+  one closes the menu. *Português* (only on pages with Portuguese explanations: the
+  front page, A1 and A2): "Explicações em português", a switch (pt.js puts it in the
+  slot, `window.fpSettingsSlot`). On those pages the button carries a small "PT" tag,
+  outlined, filled navy while Portuguese is on. A theme's colour shows as a dot on the
+  button. Arrow keys (left/right inside Appearance), Home/End, Enter and Escape work;
+  clicking outside closes it. Kept in this browser: "c1prep-theme" (light/dark, none =
+  device), "c1prep-skin", "c1p:pt".
+- **Header level buttons** (theme.js, from 700px): the six level logos (A1, A2,
   B1, B2, C1, C2) right after the brand; the current level has a border. With a
-  mouse, hovering or keyboard focus slides the level's name out (A1 Beginner, A2
-  Elementary, B1 Intermediate, B2 First, C1 Advanced, C2 Proficiency) and tilts the
-  logo. Under 700px they move to their own row as 44px targets 12px apart, with no
-  animation; under 380px the six buttons spread across the row (at least 4px apart).
+  mouse, hovering or keyboard focus shows the level's name in a small label under the
+  button (A1 Beginner, A2 Elementary, B1 Intermediate, B2 First, C1 Advanced, C2
+  Proficiency) and tilts the logo. Under 700px they are one "B2 ▾" menu.
 - **Buttons**: primary (navy fill), secondary (surface, strong border, navy
   text), quiet (text only). 44px tall, 10px radius. Hover darkens; focus shows a
   2px navy outline with 2px offset; disabled is 45% opacity.
@@ -111,18 +166,27 @@ sticky action bar, dialog and toast. Everything else is flat with a 1px border.
 - **Grammar groups** (A2 only, "groups" in generator/a2.json): 16px headings, each
   over its own row card; numbers keep their order inside a group. A topic that is not
   in a group yet shows under "More".
-- **Jump bar** (home pages): pill links, one per section (not Other levels), under the
-  search box. On phones it sticks to the top of the screen and scrolls sideways; from
-  700px it sticks under the header and wraps if needed; between 600 and 699px (two-row
-  header) it does not stick. Section headings have a scroll margin so a jump lands just
-  under the bars.
-- **Level buttons** ("Other levels" on each home page): one secondary-style
-  button per other level, with that level's logo, the exam name and a chevron.
-  Full width on phones.
+- **Jump bar** (home pages): pill links, one per section, under the search box. On
+  phones it sticks to the top of the screen and scrolls sideways; from 600px it sticks
+  under the header and wraps if needed. Section headings have a scroll margin so a jump
+  lands just under the bars.
+- **Level homes** *(Dec 2026)*: on phones the exam-part, writing, speaking and personal
+  practice cards are one list like the topic rows (hairlines between rows, the
+  description in two lines at most). From 1000px the page is 1240px wide: cards and
+  topic rows in three columns; the search box, Continue rows and name banner keep 760px.
 - **Tabs** (writing; Exercises / Grammar guide on grammar pages at every level; Exercises / How to tackle it on every
   Use of English and Reading page at B2, C1 and C2, written by generator/tips.py):
   underline tabs that scroll sideways on phones. Arrow keys move between tabs.
-- **Callout**: instructions in `--surface-2` with a navy left rule.
+- **Callout**: instructions in `--surface-2` with a navy left rule. *(Dec 2026)* On phones,
+  instructions longer than about six lines (key word transformations) show their first
+  three, with "Show all the instructions" (theme.js). The generic note above sentence sets
+  ("Each set has 15 sentences. Follow the instructions…") is hidden: brand.shell marks it
+  `.generic`, and the action bar already counts the sentences.
+- **Text and questions switch** *(Dec 2026, quiz.js `paneSwitch`)*: under 1100px, where a
+  reading part's text and questions are one above the other, a bar sticks under the
+  header with two pill buttons, Text and Questions (or Paragraphs, Sentences…: the first
+  word of the side's heading). The current one is navy. Each jumps to the other part and
+  back to where you were in it. Not in exam mode.
 - **Model answers** (writing pages at every level, generator/writing_models.py from
   content/writing/<level>.txt): under each task, a closed `<details>` card, "Show a
   model answer" in navy with a small chevron. Open, it shows the length, the model in
@@ -193,15 +257,38 @@ sticky action bar, dialog and toast. Everything else is flat with a 1px border.
   per set, the larger counts per question, and the same link twice changes
   nothing. Nothing leaves the browser.
 
+- **My weak spots** *(Dec 2026)*: in each group of All skills, the skills tried show in
+  full; the ones not tried yet fold into one line ("Not tried yet: 12 skills · Word
+  patterns, Prepositions…", a `<details>`). With no answers yet the page is under two
+  phone screens (it was ten).
+- **Search filters** *(Dec 2026)*: on phones each row (Level, Type) scrolls sideways
+  instead of wrapping. **Crossword picker**: the same on phones.
+- **Teacher area** *(Dec 2026, teach.js; styles in teachpages.STYLE)*: 1240px wide. The
+  home has the intro, a free-until notice (with "What's in the plan" and Hide, kept in
+  the browser as "fpe-notice-seen"), then tabs: Classes (count), My sets (count),
+  Worksheets, Class screen, Account; the address keeps the tab (`#sets`, `#account`…).
+  Inside a class or a set, the intro and the notice go and the class's name is the h1,
+  with "← All classes" above it and the class's tabs under it. A new class opens on
+  "Add students" first. Tab rows that don't fit a phone scroll sideways, fade at the
+  edge and keep the chosen tab in view. Card headings in the teacher area are `h2.ch`.
+- **Teacher plan** (`teacher-plan.html`, sitepages.teacher_plan) *(Dec 2026)*: kicker, h1,
+  lead; a card "Free for every teacher until 31 January 2027" with the price line and
+  Open the teacher area; two cards side by side from 800px, "Free for everyone" and
+  "Teacher plan" (navy border), each a ✓ list; Questions as `<details>` rows. The price
+  goes here in January 2027.
 - **Site footer** (every page, written by generator/sitewide.py): after a 1px rule,
   the page's own note if it has one, then four links (All levels → the front
   page, Search, Level test, Privacy) and the Cambridge trademark disclaimer in 13px muted text.
 - **Button links** (`a.btn`, `a.btn.secondary`): links that look like the primary
   and secondary buttons, for actions that go to another page.
-- **Front page** (`index.html`, written by generator/sitepages.py): kicker, title
-  and lead, then a card for the level test (text left, button right; stacked on
-  phones), then "Choose your level": six level cards (logo 48px, level name, one
-  line on what the level has, chevron), two per row from 640px. From this
+- **Front page** (`index.html`, written by generator/sitepages.py) *(Dec 2026)*: a hero
+  (kicker, title, a three-sentence lead, the homework card for class students, the
+  search box) with the level test card beside it from 1000px (under it on phones);
+  "Choose your level": six level cards (logo 48px, 40px on phones; level name; one line
+  on what the level has; chevron), two per row from 640px, three from 1000px; a
+  **teacher band** (the teachers icon, "For teachers", what the teacher area does, the
+  free-until line, "Open the teacher area" and "The teacher plan"); "More on the site":
+  Grammar A–Z (its own icon, `icons/grammar.svg`), the exam guides and Kids. From this
   browser's data it adds a "Continue" row (`a.continue`) to the level used last,
   and after a level test the card says the result and that level's card gets a
   navy border and a "Your result" pill. It loads neither log.js nor progress.js.

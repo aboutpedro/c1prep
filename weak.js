@@ -423,18 +423,33 @@
     view.appendChild(card);
 
     view.appendChild(el("h2", null, "All skills"));
+    if (!data.total) view.appendChild(el("p", { class: "sec-note" }, "Each skill fills in once you have answered a few of its questions."));
     GROUPS.forEach((g) => {
       const mine = ids.filter((id) => SKILLS[id].g === g);
       if (!mine.length) return;
       const c = el("div", { class: "card" });
       c.appendChild(el("h3", null, esc(g)));
-      const ul = el("ul", { class: "skill-list" });
       mine.sort((a, b) => {      // rated skills first, weakest at the top
         const ra = stats[a] && stats[a].tried >= RATED, rb = stats[b] && stats[b].tried >= RATED;
         if (ra !== rb) return ra ? -1 : 1;
         return ra ? stats[a].right / stats[a].tried - stats[b].right / stats[b].tried : 0;
-      }).forEach((id) => ul.appendChild(row(id, stats[id], false)));
-      c.appendChild(ul);
+      });
+      // Skills with answers show in full; the ones not tried yet fold into one line (the page was ten phone screens long).
+      const tried = mine.filter((id) => stats[id]), untried = mine.filter((id) => !stats[id]);
+      if (tried.length) {
+        const ul = el("ul", { class: "skill-list" });
+        tried.forEach((id) => ul.appendChild(row(id, stats[id], false)));
+        c.appendChild(ul);
+      }
+      if (untried.length) {
+        const d = el("details", { class: "sk-more" });
+        d.appendChild(el("summary", null, '<span class="sk-n">' + (tried.length ? "Not tried yet: " : "") + untried.length + " skill" + (untried.length === 1 ? "" : "s") + "</span>" +
+          '<span class="sk-names">' + esc(untried.map((id) => SKILLS[id].name).join(", ")) + "</span>"));
+        const ul = el("ul", { class: "skill-list" });
+        untried.forEach((id) => ul.appendChild(row(id, null, false)));
+        d.appendChild(ul);
+        c.appendChild(d);
+      }
       view.appendChild(c);
     });
   }

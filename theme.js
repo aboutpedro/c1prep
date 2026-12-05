@@ -1,11 +1,13 @@
-/* C1 Prep: light/dark toggle, themes menu, class mode button, header (logo, level buttons, back link) and confetti. Loaded in <head>. */
+/* Future Perfect English: the header (logo, level buttons, back link, search, class and settings buttons), the settings
+   menu (light/dark/device, themes, and a slot for the Portuguese switch, pt.js), long instructions folded on phones,
+   and confetti. Loaded in <head>. */
 (function () {
   "use strict";
   const KEY = "c1prep-theme";
   const root = document.documentElement;
   const store = {
     get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } },
-    set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+    set(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
   };
   const systemDark = () => window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   const current = () => root.getAttribute("data-theme") || (systemDark() ? "dark" : "light");
@@ -70,34 +72,6 @@
 
   const BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>';
 
-  function makeToggle() {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "theme-toggle";
-    const paint = () => {
-      const dark = current() === "dark";
-      // Show what you will switch to.
-      b.innerHTML = dark ? SUN : MOON;
-      b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-      b.title = dark ? "Light mode" : "Dark mode";
-    };
-    paint();
-    b.addEventListener("click", () => {
-      // With a theme on, light/dark mode goes back to the default theme in the other brightness.
-      const next = current() === "dark" ? "light" : "dark";
-      root.classList.add("theme-anim");
-      skinStore.set("");
-      root.removeAttribute("data-skin");
-      root.setAttribute("data-theme", next);
-      store.set(next);
-      paint();
-      document.dispatchEvent(new Event("c1skin"));
-      setTimeout(() => root.classList.remove("theme-anim"), 250);
-    });
-    document.addEventListener("c1skin", paint);
-    return b;
-  }
-
   // Class mode button, next to the themes: opens class.html (join, change the name, or leave). Lit up while this
   // browser is in a class (the name log.js reads); class.html sends "c1class" when that changes.
   const CLASS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><path d="M15.5 4.9a3.2 3.2 0 0 1 0 6.2M17.6 14.6c1.8.7 3 2.4 3.4 4.9"/></svg>';
@@ -122,36 +96,49 @@
     return a;
   }
 
-  // Themes button: a menu of every theme, next to light/dark mode.
-  function makeSkinPicker() {
+  // Settings button: one menu for how the site looks (light, dark or as on this device; the themes) and, on pages that
+  // have it, the Portuguese explanations switch (pt.js puts it in the slot: window.fpSettingsSlot / the "fp-settings" event).
+  const GEAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>';
+  const DEVICE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>';
+  function makeSettings() {
     const box = document.createElement("div");
-    box.className = "skin-picker";
+    box.className = "skin-picker settings";
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "icon-btn skin-btn";
     btn.setAttribute("aria-haspopup", "true");
     btn.setAttribute("aria-expanded", "false");
-    btn.setAttribute("aria-label", "Themes");
-    btn.title = "Themes";
-    btn.innerHTML = PALETTE + '<span class="skin-dot" aria-hidden="true"></span>';
+    btn.setAttribute("aria-label", "Settings: light or dark, themes");
+    btn.title = "Settings";
+    btn.innerHTML = GEAR + '<span class="skin-dot" aria-hidden="true"></span><span class="pt-badge" aria-hidden="true">PT</span>';
     const menu = document.createElement("div");
     menu.className = "skin-menu";
     menu.setAttribute("role", "menu");
-    menu.setAttribute("aria-label", "Themes");
+    menu.setAttribute("aria-label", "Settings");
     menu.hidden = true;
-    // Phones: light/dark mode is the first item of this menu (the separate button is hidden there to keep one row).
-    const mode = document.createElement("button");
-    mode.type = "button";
-    mode.className = "skin-item mode-item";
-    mode.setAttribute("role", "menuitem");
-    mode.setAttribute("tabindex", "-1");
-    mode.innerHTML = '<span class="mode-ic" aria-hidden="true"></span><span class="skin-name"></span>';
-    menu.appendChild(mode);
-    const paintMode = () => {
-      const dark = current() === "dark";
-      mode.querySelector(".mode-ic").innerHTML = dark ? SUN : MOON;
-      mode.querySelector(".skin-name").textContent = dark ? "Light mode" : "Dark mode";
-    };
+    const label = (id, text) => { const d = document.createElement("div"); d.className = "menu-label"; d.id = id; d.textContent = text; return d; };
+    // Light, dark or as on this device: three buttons side by side.
+    const modeGroup = document.createElement("div");
+    modeGroup.className = "mode-seg";
+    modeGroup.setAttribute("role", "group");
+    modeGroup.setAttribute("aria-labelledby", "set-mode-h");
+    const MODES = [["light", "Light", SUN], ["dark", "Dark", MOON], ["", "Device", DEVICE]];
+    const modes = MODES.map(([id, name, ic]) => {
+      const it = document.createElement("button");
+      it.type = "button";
+      it.className = "mode-opt";
+      it.setAttribute("role", "menuitemradio");
+      it.setAttribute("tabindex", "-1");
+      it.dataset.mode = id;
+      it.innerHTML = '<span class="mode-ic" aria-hidden="true">' + ic + '</span><span class="mode-name"></span>';
+      it.querySelector(".mode-name").textContent = name;
+      if (!id) it.setAttribute("aria-label", "As on this device");
+      modeGroup.appendChild(it);
+      return it;
+    });
+    const skinGroup = document.createElement("div");
+    skinGroup.setAttribute("role", "group");
+    skinGroup.setAttribute("aria-labelledby", "set-skin-h");
     const items = SKINS.map(([id, name, , sw]) => {
       const it = document.createElement("button");
       it.type = "button";
@@ -162,25 +149,37 @@
       it.innerHTML = '<span class="skin-sw" aria-hidden="true">' + sw.map((c) => '<i style="background:' + c + '"></i>').join("") +
         '</span><span class="skin-name"></span><span class="skin-check">' + CHECK + "</span>";
       it.querySelector(".skin-name").textContent = name;
-      menu.appendChild(it);
+      skinGroup.appendChild(it);
       return it;
     });
+    const slot = document.createElement("div");
+    slot.className = "menu-slot";
+    slot.setAttribute("role", "group");
+    slot.setAttribute("aria-label", "Português");
+    slot.hidden = true;
+    menu.append(label("set-mode-h", "Appearance"), modeGroup, label("set-skin-h", "Theme"), skinGroup, slot);
     box.append(btn, menu);
+    // pt.js (front page, A1, A2) adds its switch here; the slot shows once it has something in it.
+    new MutationObserver(() => { slot.hidden = !slot.children.length; }).observe(slot, { childList: true });
+    window.fpSettingsSlot = slot;
+    document.dispatchEvent(new CustomEvent("fp-settings", { detail: slot }));
 
+    const all = () => modes.concat(items, Array.from(slot.querySelectorAll('[role^="menuitem"]'))).filter((b) => b.offsetParent !== null);
     const paint = () => {
-      paintMode();
-      const cur = skin();
+      const cur = skin(), saved = store.get();
+      const mode = saved === "light" || saved === "dark" ? saved : "";
+      modes.forEach((m) => m.setAttribute("aria-checked", !cur && m.dataset.mode === mode ? "true" : "false"));
       items.forEach((it) => it.setAttribute("aria-checked", it.dataset.skin === cur ? "true" : "false"));
       const s = SKINS.find((x) => x[0] === cur && cur);
       btn.classList.toggle("on", !!s);
       if (s) btn.style.setProperty("--dot", s[3][0]); else btn.style.removeProperty("--dot");
-      btn.title = s ? "Themes (" + s[1] + ")" : "Themes";
+      btn.title = s ? "Settings (theme: " + s[1] + ")" : "Settings";
     };
     const open = (focusItem) => {
       menu.hidden = false;
       btn.setAttribute("aria-expanded", "true");
-      const at = items.find((it) => it.getAttribute("aria-checked") === "true") || items[0];
-      if (focusItem) at.focus();
+      const at = all().find((it) => it.getAttribute("aria-checked") === "true") || all()[0];
+      if (focusItem && at) at.focus();
     };
     const close = (focusBtn) => {
       if (menu.hidden) return;
@@ -188,48 +187,47 @@
       btn.setAttribute("aria-expanded", "false");
       if (focusBtn) btn.focus();
     };
-    const choose = (id) => {
-      root.classList.add("theme-anim");
-      skinStore.set(id);
-      applySkin(id);
-      paint();
-      document.dispatchEvent(new Event("c1skin"));
-      setTimeout(() => root.classList.remove("theme-anim"), 250);
-      close(true);
-    };
+    const animate = () => { root.classList.add("theme-anim"); setTimeout(() => root.classList.remove("theme-anim"), 250); };
     btn.addEventListener("click", () => (menu.hidden ? open(true) : close(false)));
     btn.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(true); }
     });
     menu.addEventListener("click", (e) => {
-      if (e.target.closest(".mode-item")) {
-        const next = current() === "dark" ? "light" : "dark";
-        root.classList.add("theme-anim");
+      const m = e.target.closest(".mode-opt");
+      if (m) {
+        animate();
         skinStore.set("");
         root.removeAttribute("data-skin");
-        root.setAttribute("data-theme", next);
-        store.set(next);
+        store.set(m.dataset.mode);
+        if (m.dataset.mode) root.setAttribute("data-theme", m.dataset.mode); else root.removeAttribute("data-theme");
+        paint();
         document.dispatchEvent(new Event("c1skin"));
-        setTimeout(() => root.classList.remove("theme-anim"), 250);
-        close(true);
-        return;
+        return;            // the menu stays open: the choice shows at once
       }
-      const it = e.target.closest(".skin-item");
-      if (it) choose(it.dataset.skin);
+      const it = e.target.closest(".skin-item[data-skin]");
+      if (it) {
+        animate();
+        skinStore.set(it.dataset.skin);
+        applySkin(it.dataset.skin);
+        paint();
+        document.dispatchEvent(new Event("c1skin"));
+        close(true);
+      }
     });
     menu.addEventListener("keydown", (e) => {
-      const all = [mode].concat(items).filter((b) => b.offsetParent !== null);
-      const i = all.indexOf(document.activeElement);
-      const go = (n) => { e.preventDefault(); all[(n + all.length) % all.length].focus(); };
-      if (e.key === "ArrowDown") go(i + 1);
-      else if (e.key === "ArrowUp") go(i - 1);
+      const list = all();
+      const i = list.indexOf(document.activeElement);
+      const go = (n) => { e.preventDefault(); list[(n + list.length) % list.length].focus(); };
+      if (e.key === "ArrowDown" || (e.key === "ArrowRight" && e.target.closest(".mode-seg"))) go(i + 1);
+      else if (e.key === "ArrowUp" || (e.key === "ArrowLeft" && e.target.closest(".mode-seg"))) go(i - 1);
       else if (e.key === "Home") go(0);
-      else if (e.key === "End") go(all.length - 1);
+      else if (e.key === "End") go(list.length - 1);
       else if (e.key === "Escape") { e.preventDefault(); close(true); }
       else if (e.key === "Tab") close(false);
     });
     document.addEventListener("pointerdown", (e) => { if (!box.contains(e.target)) close(false); });
     document.addEventListener("c1skin", paint);
+    if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paint);
     paint();
     return box;
   }
@@ -329,7 +327,7 @@
 
     // "All exercises" moves from the header to a back link above the page title.
     const home = nav.querySelector("a");
-    const kicker = document.querySelector(".wrap > .kicker");
+    const kicker = document.querySelector("main > .kicker, .wrap > .kicker");
     if (home && kicker) {
       const back = document.createElement("a");
       back.className = "backlink";
@@ -338,9 +336,31 @@
       kicker.before(back);
     }
 
-    // The generic note above sentence sets ("Each set has 15 sentences…") becomes a quiet line instead of a box.
-    const note = document.querySelector("#panel-ex > .card.instructions");
-    if (note && /^Each (set|topic)/.test(note.textContent.trim())) note.classList.add("generic");
+    // The generic note above sentence sets ("Each set has 15 sentences. Follow the instructions…") is hidden (style.css):
+    // the action bar counts the sentences. brand.shell marks it in the page; this catches a page written before that.
+    document.querySelectorAll(".card.instructions:not(.generic)").forEach((note) => {
+      if (/^Each set has \d+ sentences\. Follow the instructions/.test(note.textContent.trim())) note.classList.add("generic");
+    });
+
+    // Phones: long exam instructions (key word transformations: nine lines) fold to their first lines, with a button.
+    if (window.matchMedia && window.matchMedia("(max-width: 599px)").matches) {
+      document.querySelectorAll(".card.instructions:not(.generic)").forEach((box) => {
+        const lh = parseFloat(getComputedStyle(box).lineHeight) || 24;
+        if (box.scrollHeight < lh * 6 + 40) return;
+        box.classList.add("folded");
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "linkish fold-btn";
+        b.setAttribute("aria-expanded", "false");
+        b.textContent = "Show all the instructions";
+        b.addEventListener("click", () => {
+          const open = box.classList.toggle("folded") === false;
+          b.setAttribute("aria-expanded", open ? "true" : "false");
+          b.textContent = open ? "Show less" : "Show all the instructions";
+        });
+        box.appendChild(b);
+      });
+    }
 
     // Phones: long topic lists on the level homes fold to their first rows, with a "Show all" button (homelayout.py).
     const more = document.querySelectorAll(".show-more");
@@ -353,7 +373,7 @@
     }
 
     const search = makeSearchBtn();
-    nav.append(...[search, makeClassBtn(), makeSkinPicker(), makeToggle()].filter(Boolean));
+    nav.append(...[search, makeClassBtn(), makeSettings()].filter(Boolean));
   });
 
   // Search, always in reach: an icon in the header of every page (not in the kids' section), before the class button.

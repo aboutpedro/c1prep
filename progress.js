@@ -146,7 +146,7 @@
   }
 
   function paintContinue() {
-    const anchor = document.querySelector(".wrap > .hello") || document.querySelector(".wrap > .lead");
+    const anchor = document.querySelector("main > .hello, .wrap > .hello") || document.querySelector("main > .lead, .wrap > .lead");
     if (!anchor) return;
     let href = "", kind = "", title = "", sub = "";
 
@@ -194,7 +194,7 @@
       else if (plan.k && plan.k[wi + "-" + ti]) done++;
     });
     if (!tasks.length) return;
-    const anchor = [...document.querySelectorAll(".wrap > a.continue")].pop() || document.querySelector(".wrap > .hello") || document.querySelector(".wrap > .lead");
+    const anchor = [...document.querySelectorAll("main > a.continue, .wrap > a.continue")].pop() || document.querySelector("main > .hello, .wrap > .hello") || document.querySelector("main > .lead, .wrap > .lead");
     if (!anchor) return;
     const exam = /^\d{4}-\d{2}-\d{2}$/.test(plan.d || "") ? new Date(plan.d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" }) : "";
     const a = document.createElement("a");
@@ -211,7 +211,7 @@
     if (!document.querySelector('a[href="weak-spots.html"]')) return;
     const n = store.due().length;
     if (!n) return;
-    const anchor = document.querySelector(".wrap > a.continue") || document.querySelector(".wrap > .hello") || document.querySelector(".wrap > .lead");
+    const anchor = document.querySelector("main > a.continue, .wrap > a.continue") || document.querySelector("main > .hello, .wrap > .hello") || document.querySelector("main > .lead, .wrap > .lead");
     if (!anchor) return;
     const a = document.createElement("a");
     a.className = "continue review";
