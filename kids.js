@@ -47,6 +47,14 @@
 
   /* ---------- sound ---------- */
   const synth = "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function" ? window.speechSynthesis : null;
+  // Recordings (kids/data/audio.js, made by kids_audio.py): the same voice on every device. Any text without one uses the browser's voice.
+  const REC = (!window.__kidsNoRecordings && window.KIDS_AUDIO && typeof Audio === "function") ? window.KIDS_AUDIO : null;
+  const recorded = () => !!REC && !!window.KIDS && [].concat(K_TEXTS()).every((t) => REC[t]);
+  function K_TEXTS() {
+    const K0 = window.KIDS || {};
+    return (K0.words || []).concat((K0.yesno || []).map((x) => x.s), (K0.find || []).map((x) => x.q));
+  }
+  let playing = null;
   let voice = null, voicesKnown = false;
   function pickVoice() {
     if (!synth) return;
@@ -64,17 +72,32 @@
     voice = best.map(named).find(Boolean)
       || ok.find((v) => /^en[-_]GB/i.test(v.lang)) || ok.find((v) => /^en[-_]US/i.test(v.lang)) || ok[0]
       || en.find((v) => /^en[-_]GB/i.test(v.lang)) || en.find((v) => /^en[-_]US/i.test(v.lang)) || en[0] || null;
-    document.documentElement.classList.toggle("k-nosound", !voice);
+    document.documentElement.classList.toggle("k-nosound", !voice && !recorded());
   }
   if (synth) {
     pickVoice();
     if (synth.addEventListener) synth.addEventListener("voiceschanged", pickVoice);
     else synth.onvoiceschanged = pickVoice;
-  } else {
+  } else if (!recorded()) {
     document.documentElement.classList.add("k-nosound");
   }
   const sound = () => !!synth && (!voicesKnown || !!voice);
   function say(text) {
+    if (REC && REC[text]) {
+      try {
+        if (synth) synth.cancel();
+        if (playing) { playing.pause(); playing = null; }
+        const a = new Audio(REC[text]);
+        playing = a;
+        window.__kidsPlayed = (window.__kidsPlayed || []).concat(REC[text]);     // for the tests
+        const p = a.play();
+        if (p && p.catch) p.catch(() => { if (playing === a) speak(text); });   // blocked or missing: the browser's voice
+        return;
+      } catch (e) {}
+    }
+    speak(text);
+  }
+  function speak(text) {
     if (!sound()) return;
     if (!voice) pickVoice();   // voices can arrive late; look again before speaking
     try {

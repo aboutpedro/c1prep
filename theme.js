@@ -377,18 +377,66 @@
   });
 
   // Search, always in reach: an icon in the header of every page (not in the kids' section), before the class button.
-  // On the search page itself it is marked as the current page.
+  // It opens the search panel: results while you type (quicksearch.js, loaded the first time it's needed), with
+  // "All results" at the end, which goes to search.html. Also / or Ctrl+K (⌘K). On the search page it goes to the box.
   function makeSearchBtn() {
     if (/\/kids\//.test(location.pathname)) return null;
     const a = document.createElement("a");
     a.className = "icon-btn search-btn";
     a.href = new URL("search.html", SITE).href;
-    if (new URL(a.href).pathname === location.pathname) a.setAttribute("aria-current", "page");
-    a.title = "Search all levels";
-    a.setAttribute("aria-label", "Search all levels");
+    const here = new URL(a.href).pathname === location.pathname;
+    if (here) a.setAttribute("aria-current", "page");
+    a.title = "Search (/)";
+    a.setAttribute("aria-label", "Search the site");
+    a.setAttribute("aria-haspopup", "dialog");
     a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>';
+    a.addEventListener("click", (e) => {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;     // a new tab: the search page
+      e.preventDefault();
+      openSearch(a);
+    });
+    a.addEventListener("pointerenter", () => quickSearch(), { once: true });       // start loading before the click
     return a;
   }
+  let qsLoad = null;
+  function quickSearch() {
+    if (window.FPSearch) return Promise.resolve(window.FPSearch);
+    if (!qsLoad) qsLoad = new Promise((ok, fail) => {
+      const s = document.createElement("script");
+      s.src = new URL("quicksearch.js", SITE).href;
+      s.onload = () => { window.FPSearch ? ok(window.FPSearch) : fail(); window.FPSearch && window.FPSearch.load().catch(() => {}); };
+      s.onerror = () => { qsLoad = null; fail(); };
+      document.head.appendChild(s);
+    });
+    return qsLoad;
+  }
+  function openSearch(from) {
+    const box = document.querySelector("#search-form #q");
+    if (box) { box.focus(); box.select(); return; }                              // the search page: its own box
+    quickSearch().then((S) => S.open({ from, near: pageLevel() || "" }))
+      .catch(() => { location.href = new URL("search.html", SITE).href; });
+  }
+  // / or Ctrl+K (⌘K) opens the search, unless you're typing somewhere.
+  document.addEventListener("keydown", (e) => {
+    const t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+    if ((e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) || ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K"))) {
+      if (/\/kids\//.test(location.pathname) || document.querySelector(".qs-panel:not([hidden])")) return;
+      e.preventDefault();
+      openSearch(document.activeElement);
+    }
+  });
+  // The search boxes of the front page and the level homes: results while you type, under the box.
+  document.addEventListener("focusin", (e) => {
+    const input = e.target;
+    if (!input || input.type !== "search" || input.name !== "q" || input.dataset.qs || input.closest("#search-form, .qs-panel")) return;
+    const form = input.closest("form.search-box");
+    if (!form) return;
+    quickSearch().then((S) => S.cssReady.then(() => {
+      const near = form.querySelector('input[name="near"]');
+      const c = S.attach(input, { near: near ? near.value : "" });
+      if (c && document.activeElement === input) c.run();
+    })).catch(() => {});
+  });
 
   // Phones: one button with the page's level ("B2", or "Levels" on pages of no level) that opens a menu of the levels.
   const CHEVRON = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';

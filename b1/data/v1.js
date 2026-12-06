@@ -172,5 +172,63 @@ window.SETS = [
     { s: "On the third day we went on an ___ to a volcano.", answers: ["excursion"],
       explain: "excursion = a short trip, often organised for tourists." }
   ]
+},
+/* ---------------- Set 7 ---------------- */
+{
+  type: "sentences",
+  textTitle: "Jobs and careers",
+  intro: "Complete the sentences with words from the box. There are two words you don't need.",
+  bank: ["boss", "career", "CV", "experience", "full-time", "overtime", "qualifications", "resign", "shift", "skills", "training", "volunteer"],
+  items: [
+    { s: "Send us your ___ and a short letter explaining why you want the job.", answers: ["CV"],
+      explain: "A CV = a document listing your education and work experience, sent when you apply for a job." },
+    { s: "She wants a ___ in medicine, so she's studying very hard.", answers: ["career"],
+      explain: "A career = the jobs you do over many years, usually in one area of work." },
+    { s: "You need at least two years' ___ to apply for this job.", answers: ["experience"],
+      explain: "Experience = knowledge and skill you get from doing a job." },
+    { s: "Nurses at this hospital work a twelve-hour ___.", answers: ["shift"],
+      explain: "A shift = a period of work, e.g. a night shift." },
+    { s: "He decided to ___ because he was unhappy with his manager.", answers: ["resign"],
+      explain: "Resign = leave your job because you choose to." },
+    { s: "I worked ___ last week, so I'll get some extra money.", answers: ["overtime"],
+      explain: "Overtime = extra hours of work after your normal hours." },
+    { s: "New staff get two weeks of ___ before they start.", answers: ["training"],
+      explain: "Training = learning the skills you need for a job." },
+    { s: "Good communication ___ are important in any job.", answers: ["skills"],
+      explain: "Skills = abilities you get through practice." },
+    { s: "My ___ is very friendly, but she expects us to work hard.", answers: ["boss"],
+      explain: "Your boss = the person you work for." },
+    { s: "At weekends, she works as a ___ at an animal shelter, without pay.", answers: ["volunteer"],
+      explain: "A volunteer = someone who works without being paid." }
+  ]
+},
+/* ---------------- Set 8 ---------------- */
+{
+  type: "sentences",
+  textTitle: "Online life",
+  intro: "Complete the sentences with words from the box. There are two words you don't need.",
+  bank: ["account", "attachment", "browser", "delete", "download", "followers", "password", "post", "screen", "search", "update", "wi-fi"],
+  items: [
+    { s: "Don't tell anyone your ___, or they'll be able to read your emails.", answers: ["password"],
+      explain: "A password = a secret word you need to get into an account." },
+    { s: "I opened an ___ with an online bank last week.", answers: ["account"],
+      explain: "An account = your personal space on a website or with a bank." },
+    { s: "She has over 50,000 ___ on social media.", answers: ["followers"],
+      explain: "Followers = people who choose to see your posts on social media." },
+    { s: "Can you send me the photos as an ___ to an email?", answers: ["attachment"],
+      explain: "An attachment = a file sent with an email." },
+    { s: "My phone needs an ___. It keeps asking me to install the new version.", answers: ["update"],
+      explain: "An update = a new version of software with improvements." },
+    { s: "You can ___ the app for free and use it straight away.", answers: ["download"],
+      explain: "Download = copy a file or app from the internet onto your device." },
+    { s: "Is there free ___ in the hotel? I need to check my email.", answers: ["wi-fi"],
+      explain: "Wi-fi = a way of connecting to the internet without wires." },
+    { s: "I'm going to ___ that photo. I look terrible in it!", answers: ["delete"],
+      explain: "Delete = remove something from a computer or phone." },
+    { s: "She didn't ___ anything on Instagram during her holiday.", answers: ["post"],
+      explain: "Post = put a message or photo on a website." },
+    { s: "The ___ on my phone cracked when I dropped it.", answers: ["screen"],
+      explain: "The screen = the flat part of a phone, computer or TV where you see pictures." }
+  ]
 }
 ];

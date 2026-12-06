@@ -1,17 +1,20 @@
 /* C1 Prep games, at every level: Sentence scramble, Memory pairs (phrasal verbs), Odd one out, Word of the day,
-   Error hunt, Hangman, Crosswords and Escape room.
+   Error hunt, Hangman, Crosswords and Escape room; at A1 and A2 also the picture games (Picture quiz, Picture pairs,
+   What's missing?, Label the pictures, Picture spelling), which load data/pictures.js (window.PICS) instead.
    A game page has <div id="game" data-game="…" data-level="…"> and loads its level's content first (window.GAMES,
    from data/games.js); Word of the day also loads games-words.js (window.GAME_DICT, the valid guesses).
    Best scores and today's word are kept in this browser (localStorage "c1p:games"):
    { "a1:scramble": 8, "a1:odd": 10, "a1:pairs": 9 (fewest tries), "a1:word": { day, guesses, played, won },
      "a1:errors": 17 (points of 20), "a1:hangman": 4 (words of 5),
      "a1:cw": { last: puzzle, p: { 0: { g: letters ("." = empty), s: 1 if solved } } },
-     "a1:escape": { room, done: [rooms], hints: [rooms], t: seconds, started, finished, best } }. */
+     "a1:escape": { room, done: [rooms], hints: [rooms], t: seconds, started, finished, best },
+     "a1:pictopic": topic index or null, "a1:picmatch:<topic or all>": 9, "a1:picpairs:…": 7 (fewest tries),
+     "a1:missing:…", "a1:label:…" (labels right the first time), "a1:picspell:…" }. */
 (function () {
   "use strict";
   const root = document.getElementById("game");
-  const G = window.GAMES;
-  if (!root || !G) return;
+  const G = window.GAMES || {};
+  if (!root || !(window.GAMES || window.PICS)) return;
   const LEVEL = root.getAttribute("data-level");
   const KIND = root.getAttribute("data-game");
 
@@ -1250,5 +1253,367 @@
     else startScreen();
   }
 
-  ({ scramble, pairs, odd, word, errors, hangman, crossword, escape: escapeRoom }[KIND] || (() => {}))();
+
+  /* ================= Picture games (A1, A2) =================
+     Content: window.PICS (data/pictures.js, written by generator/picturegames.py):
+     { dir: folder of the pictures, topics: [{ t: topic name, w: [[word, picture file], …] }] }.
+     A topic row on top of every picture game ("All topics" or one topic), kept in "<level>:pictopic". */
+  const P = window.PICS;
+  let picTopic = null;           // the topic chosen (index), or null for all topics
+  function picPool(t) {
+    const seen = new Set(), out = [];
+    P.topics.forEach((tp, k) => {
+      if (t != null && k !== t) return;
+      tp.w.forEach(([w, f]) => { if (!seen.has(w.toLowerCase())) { seen.add(w.toLowerCase()); out.push({ w, f, t: k }); } });
+    });
+    return out;
+  }
+  function picImg(it, cls) {
+    const box = el("span", "g-pic" + (cls ? " " + cls : ""));
+    const img = el("img");
+    img.src = P.dir + it.f; img.alt = ""; img.width = 120; img.height = 120; img.draggable = false;
+    img.setAttribute("decoding", "async");
+    box.append(img);
+    return box;
+  }
+  /* The topic row: tapping a topic starts a new round with it. */
+  function topicRow(restart) {
+    const nav = el("div", "g-topics");
+    nav.setAttribute("role", "group"); nav.setAttribute("aria-label", "Topic");
+    [[null, "All topics"]].concat(P.topics.map((tp, k) => [k, tp.t])).forEach(([k, name]) => {
+      const b = button(name, "g-topic");
+      b.setAttribute("aria-pressed", String(k === picTopic));
+      b.addEventListener("click", () => { picTopic = k; put("pictopic", k); restart(); });
+      nav.append(b);
+    });
+    return nav;
+  }
+  function picFrame(restart) {      // clears the game and puts the topic row on top
+    root.replaceChildren(topicRow(restart));
+  }
+  /* Best scores per topic: "<level>:<game>:<topic or all>". */
+  const picKey = (g) => g + ":" + (picTopic == null ? "all" : P.topics[picTopic].t);
+  function picEnd(game, right, total, title, restart, extra, lowerIsBetter) {
+    const k = picKey(game), prev = get(k);
+    const better = lowerIsBetter ? !(prev <= right) : !(prev >= right);
+    if (better) put(k, right);
+    const best = lowerIsBetter ? Math.min(prev == null ? Infinity : prev, right) : Math.max(prev || 0, right);
+    picFrame(restart);
+    const perfect = lowerIsBetter ? right === total : right === total;
+    if (perfect) confetti();
+    const line = lowerIsBetter ? title[1] : "You got " + right + " of " + total + " right.";
+    const bestLine = lowerIsBetter ? "Your best: " + best + " tries" : "Your best: " + best + " of " + total;
+    root.append(endCard(perfect ? "Perfect!" : title[0], line, bestLine, extra, restart), live);
+    say(line);
+    root.querySelector(".g-end button").focus();
+  }
+  function wordList(items) {      // the words of a round with their pictures, for the end card
+    const ul = el("ul", "g-piclist");
+    items.forEach((it) => { const li = el("li"); li.append(picImg(it, "small"), el("span", null, it.w)); ul.append(li); });
+    return ul;
+  }
+
+  /* ---------- Picture quiz: a picture and four words, or a word and four pictures ---------- */
+  function picmatch() {
+    const ROUND = 10;
+    let items, i, right;
+    function start() {
+      const pool = picPool(picTopic);
+      items = pick(pool, Math.min(ROUND, pool.length)).map((it, k) => ({ it, rev: k % 3 === 2,
+        opts: shuffle([it].concat(pick(pool.filter((x) => x !== it && x.t === it.t), 3))) }));   // wrong answers from the same topic
+      i = 0; right = 0; show();
+    }
+    function show() {
+      picFrame(start);
+      const { it, rev, opts } = items[i];
+      const st = statusBar();
+      st.set("Picture " + (i + 1) + " of " + items.length, right + " right");
+      const q = el("div", "g-picq");
+      if (rev) { q.append(el("p", "g-question", "Which picture is ")); q.firstChild.append(el("b", null, it.w), "?"); }
+      else { q.append(picImg(it, "big"), el("p", "g-question", "What is it?")); }
+      const optsBox = el("div", rev ? "g-options g-picopts" : "g-options");
+      const feedback = el("div", "g-feedback"), actions = el("div", "g-actions");
+      const btns = opts.map((o) => {
+        const b = button(rev ? "" : o.w, "g-option");
+        if (rev) { b.append(picImg(o)); b.setAttribute("aria-label", "Picture of " + o.w); }
+        b.addEventListener("click", () => answer(o, b));
+        optsBox.append(b);
+        return [o, b];
+      });
+      function answer(o, b) {
+        const ok = o === it;
+        if (ok) right++;
+        btns.forEach(([x, xb]) => {
+          xb.disabled = true;
+          if (x === it) { xb.classList.add("ok"); xb.prepend(el("span", "g-mark", "✓ ")); }
+          else if (xb === b) { xb.classList.add("bad"); xb.prepend(el("span", "g-mark", "✗ ")); }
+          if (rev) xb.append(el("span", "g-picword", x.w));
+        });
+        feedback.replaceChildren(el("p", ok ? "g-good" : "g-wrong", ok ? "✓ Right! It’s " + it.w + "." : "✗ It’s " + it.w + "."));
+        say(ok ? "Right!" : "It’s " + it.w + ".");
+        st.set("Picture " + (i + 1) + " of " + items.length, right + " right");
+        const next = button(i + 1 < items.length ? "Next picture" : "See your score");
+        next.addEventListener("click", () => { i++; i < items.length ? show() : picEnd("picmatch", right, items.length, ["Round finished"], start); });
+        actions.replaceChildren(next);
+        next.focus();
+      }
+      root.append(st.bar, q, optsBox, feedback, actions, live);
+    }
+    start();
+  }
+
+  /* ---------- Picture pairs: memory cards, picture ↔ word ---------- */
+  function picpairs() {
+    const N = 6;
+    let set, cards, open, tries, found, busy;
+    function start() {
+      set = pick(picPool(picTopic), N);
+      cards = shuffle(set.flatMap((p, k) => [{ k, it: p, pic: true }, { k, it: p, pic: false }]));
+      open = []; tries = 0; found = 0; busy = false;
+      picFrame(start);
+      const st = statusBar();
+      const grid = el("div", "g-cards");
+      cards.forEach((c, n) => {
+        const b = button("", "g-card");
+        b.innerHTML = '<span class="g-back" aria-hidden="true"></span><span class="g-face"></span>';
+        const face = b.querySelector(".g-face");
+        if (c.pic) { face.append(picImg(c.it)); b.classList.add("pic"); } else face.textContent = c.it.w;
+        c.b = b;
+        label(c, n);
+        b.addEventListener("click", () => flip(c, n, st));
+        grid.append(b);
+      });
+      st.set("Pairs found: 0 of " + N, "Tries: 0");
+      root.append(st.bar, grid, live);
+    }
+    function label(c, n) {
+      const what = c.pic ? "picture of " + c.it.w : c.it.w;
+      const state = c.matched ? what + ", matched" : c.up ? what : "face down";
+      c.b.setAttribute("aria-label", "Card " + (n + 1) + ": " + state);
+    }
+    function flip(c, n, st) {
+      if (busy || c.up || c.matched) return;
+      c.up = true; c.b.classList.add("up"); label(c, n);
+      open.push([c, n]);
+      if (open.length < 2) { say(c.pic ? "A picture" : c.it.w); return; }
+      tries++;
+      const [[a, an], [b, bn]] = open;
+      open = [];
+      if (a.k === b.k) {
+        a.matched = b.matched = true;
+        [a, b].forEach((x) => { x.b.classList.add("matched"); x.b.setAttribute("aria-disabled", "true"); });
+        label(a, an); label(b, bn);
+        found++;
+        say("A pair: " + a.it.w + ".");
+        st.set("Pairs found: " + found + " of " + N, "Tries: " + tries);
+        if (found === N) setTimeout(() => picEnd("picpairs", tries, N,
+          ["All pairs found", "You found all " + N + " pairs in " + tries + " tries."], start, wordList(set), true), 700);
+      } else {
+        busy = true;
+        say("Not a pair.");
+        st.set("Pairs found: " + found + " of " + N, "Tries: " + tries);
+        [a, b].forEach((x) => x.b.classList.add("miss"));
+        setTimeout(() => {
+          [[a, an], [b, bn]].forEach(([x, xn]) => { x.up = false; x.b.classList.remove("up", "miss"); label(x, xn); });
+          busy = false;
+        }, 1100);
+      }
+    }
+    start();
+  }
+
+  /* ---------- What's missing? Look at six pictures, then find the one that has gone ---------- */
+  function missing() {
+    const ROUND = 6, SHOW = 6;
+    let rounds, i, right;
+    function start() {
+      const pool = picPool(picTopic);
+      rounds = Array.from({ length: ROUND }, () => {
+        const six = pick(pool, SHOW), gone = six[Math.floor(Math.random() * SHOW)];
+        const others = pick(pool.filter((x) => !six.includes(x)), 1);
+        return { six, gone, opts: shuffle([gone].concat(pick(six.filter((x) => x !== gone), 2), others)) };
+      });
+      i = 0; right = 0; look();
+    }
+    function look() {
+      picFrame(start);
+      const r = rounds[i];
+      const st = statusBar();
+      st.set("Round " + (i + 1) + " of " + ROUND, right + " right");
+      const grid = el("div", "g-picgrid");
+      r.six.forEach((it) => { const c = el("div", "g-piccell"); c.append(picImg(it), el("span", "g-picword", it.w)); grid.append(c); });
+      const go = button("I’m ready");
+      go.addEventListener("click", hide);
+      const actions = el("div", "g-actions"); actions.append(go);
+      root.append(st.bar, el("p", "g-question", "Look at the pictures and remember them."), grid, actions, live);
+      say("Look at the six pictures: " + r.six.map((x) => x.w).join(", ") + ".");
+      go.focus();
+    }
+    function hide() {
+      picFrame(start);
+      const r = rounds[i];
+      const st = statusBar();
+      st.set("Round " + (i + 1) + " of " + ROUND, right + " right");
+      const grid = el("div", "g-picgrid");
+      shuffle(r.six.filter((x) => x !== r.gone)).forEach((it) => { const c = el("div", "g-piccell"); c.append(picImg(it)); grid.append(c); });
+      const q = el("div", "g-piccell g-gone"); q.append(el("span", "g-pic", "?")); grid.append(q);
+      const opts = el("div", "g-options"), feedback = el("div", "g-feedback"), actions = el("div", "g-actions");
+      const btns = r.opts.map((o) => {
+        const b = button(o.w, "g-option");
+        b.addEventListener("click", () => answer(o, b));
+        opts.append(b);
+        return [o, b];
+      });
+      function answer(o, b) {
+        const ok = o === r.gone;
+        if (ok) right++;
+        btns.forEach(([x, xb]) => {
+          xb.disabled = true;
+          if (x === r.gone) { xb.classList.add("ok"); xb.prepend(el("span", "g-mark", "✓ ")); }
+          else if (xb === b) { xb.classList.add("bad"); xb.prepend(el("span", "g-mark", "✗ ")); }
+        });
+        q.replaceChildren(picImg(r.gone)); q.classList.add(ok ? "ok" : "bad");
+        feedback.replaceChildren(el("p", ok ? "g-good" : "g-wrong", ok ? "✓ Right! The " + r.gone.w + " was missing." : "✗ The missing picture was " + r.gone.w + "."));
+        say(ok ? "Right!" : "The missing picture was " + r.gone.w + ".");
+        st.set("Round " + (i + 1) + " of " + ROUND, right + " right");
+        const next = button(i + 1 < ROUND ? "Next round" : "See your score");
+        next.addEventListener("click", () => { i++; i < ROUND ? look() : picEnd("missing", right, ROUND, ["Round finished"], start); });
+        actions.replaceChildren(next);
+        next.focus();
+      }
+      root.append(st.bar, el("p", "g-question", "Which picture is missing?"), grid, opts, feedback, actions, live);
+    }
+    start();
+  }
+
+  /* ---------- Label the pictures: put each word under its picture ---------- */
+  function label() {
+    const N = 8;
+    let board, chosen, firstTry, placed, missed;
+    function start() {
+      const t = picTopic != null ? picTopic : Math.floor(Math.random() * P.topics.length);
+      board = { t, items: pick(picPool(t), N) };
+      chosen = null; firstTry = 0; placed = 0; missed = new Set();
+      picFrame(start);
+      const st = statusBar();
+      const upd = () => st.set(P.topics[t].t, placed + " of " + board.items.length + " labelled");
+      upd();
+      const grid = el("div", "g-picgrid g-labelgrid");
+      const bank = el("div", "g-bank g-labelbank");
+      const msg = el("p", "g-msg"); msg.setAttribute("aria-live", "polite");
+      const chips = shuffle(board.items.slice()).map((it) => {
+        const c = button(it.w, "g-chip");
+        c.addEventListener("click", () => {
+          if (chosen) chosen.b.setAttribute("aria-pressed", "false");
+          chosen = chosen && chosen.it === it ? null : { it, b: c };
+          if (chosen) { c.setAttribute("aria-pressed", "true"); msg.textContent = "Now tap the picture of “" + it.w + "”."; }
+          else msg.textContent = "";
+        });
+        c.setAttribute("aria-pressed", "false");
+        bank.append(c);
+        return c;
+      });
+      board.items.forEach((it, n) => {
+        const cell = button("", "g-piccell g-slotcell");
+        const lab = el("span", "g-picword g-blank", "?");
+        cell.append(picImg(it), lab);
+        cell.setAttribute("aria-label", "Picture " + (n + 1) + ", no label yet");
+        cell.addEventListener("click", () => {
+          if (cell.disabled) return;
+          if (!chosen) { msg.textContent = "First choose a word below."; shake(bank); return; }
+          if (chosen.it === it) {
+            if (!missed.has(it)) firstTry++;
+            placed++;
+            lab.textContent = it.w; lab.classList.remove("g-blank");
+            cell.classList.add("ok"); cell.disabled = true;
+            cell.setAttribute("aria-label", "Picture " + (n + 1) + ": " + it.w);
+            chosen.b.classList.add("used"); chosen.b.disabled = true;
+            chosen = null;
+            msg.textContent = "✓ Right!";
+            upd();
+            if (placed === board.items.length) setTimeout(() => picEnd("label", firstTry, board.items.length, ["Board finished"], start, null), 600);
+          } else {
+            missed.add(chosen.it);
+            shake(cell);
+            msg.textContent = "✗ That isn’t “" + chosen.it.w + "”. Try another picture.";
+          }
+        });
+        grid.append(cell);
+      });
+      root.append(st.bar, el("p", "g-question", "Tap a word, then tap its picture."), bank, msg, grid, live);
+      chips[0] && chips[0].focus();
+    }
+    start();
+  }
+
+  /* ---------- Picture spelling: spell the word in the picture, letter by letter ---------- */
+  function picspell() {
+    const ROUND = 5, MAX = 6;
+    let items, i, solved, cur;
+    function start() {
+      const pool = picPool(picTopic).filter((x) => /^[a-z][a-z \-]*$/i.test(x.w) && x.w.replace(/[^a-z]/gi, "").length >= 3);
+      items = pick(pool, Math.min(ROUND, pool.length)); i = 0; solved = 0; show();
+    }
+    function show() {
+      picFrame(start);
+      const it = items[i], word = it.w.toLowerCase();
+      cur = { got: new Set(), wrong: 0, over: false, guess: (k) => guess(k) };
+      const st = statusBar();
+      st.set("Word " + (i + 1) + " of " + items.length, solved + " solved");
+      const pic = el("div", "g-picq"); pic.append(picImg(it, "big"));
+      const left = el("p", "g-left");
+      const hearts = () => { left.textContent = "Wrong letters: " + cur.wrong + " of " + MAX; };
+      hearts();
+      const slots = el("div", "g-slots");
+      const letters = word.replace(/[^a-z]/g, "").length;
+      slots.setAttribute("aria-label", letters + " letters");
+      const cells = word.split("").map((ch) => {
+        const x = el("span", /[a-z]/.test(ch) ? "g-slot" : "g-slot g-gap");
+        if (ch === "-") x.textContent = "-";
+        slots.append(x); return x;
+      });
+      const msg = el("p", "g-msg"); msg.setAttribute("aria-live", "polite");
+      const kb = keyboard((k) => guess(k), false);
+      const actions = el("div", "g-actions");
+      const need = () => word.split("").every((w) => !/[a-z]/.test(w) || cur.got.has(w));
+      function guess(ch) {
+        if (cur.over || !/^[a-z]$/.test(ch) || cur.got.has(ch)) return;
+        cur.got.add(ch);
+        const key = kb.byLetter[ch];
+        if (word.includes(ch)) {
+          key.setAttribute("data-state", "right");
+          word.split("").forEach((w, k) => { if (w === ch) { cells[k].textContent = it.w[k]; cells[k].classList.add("on"); } });
+          msg.textContent = ch.toUpperCase() + ": yes!";
+          if (need()) done(true);
+        } else {
+          key.setAttribute("data-state", "none");
+          cur.wrong++; hearts();
+          msg.textContent = ch.toUpperCase() + ": not in the word.";
+          if (cur.wrong >= MAX) done(false);
+        }
+      }
+      function done(won) {
+        cur.over = true;
+        if (won) solved++;
+        else word.split("").forEach((w, k) => { if (/[a-z]/.test(w) && !cells[k].textContent) { cells[k].textContent = it.w[k]; cells[k].classList.add("missed"); } });
+        slots.classList.add(won ? "won" : "lost");
+        msg.textContent = won ? "✓ Well done! It’s " + it.w + "." : "✗ The word was " + it.w + ".";
+        st.set("Word " + (i + 1) + " of " + items.length, solved + " solved");
+        const next = button(i + 1 < items.length ? "Next word" : "See your score");
+        next.addEventListener("click", () => { i++; if (i < items.length) show(); else { cur = null; picEnd("picspell", solved, items.length, ["Round finished"], start, wordList(items)); } });
+        actions.replaceChildren(next);
+        next.focus();
+      }
+      root.append(st.bar, pic, left, slots, msg, kb.keys, actions, live);
+    }
+    typing((k) => { if (cur && cur.guess) cur.guess(k); });
+    start();
+  }
+
+  if (P && P.topics && P.topics.length) {
+    const saved = get("pictopic");
+    picTopic = typeof saved === "number" && saved < P.topics.length ? saved : null;
+  }
+
+  ({ scramble, pairs, odd, word, errors, hangman, crossword, escape: escapeRoom, picmatch, picpairs, missing, label, picspell }[KIND] || (() => {}))();
 })();

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Search · Future Perfect English</title>
-<meta name="description" content="Search the grammar, vocabulary, Use of English and Reading exercises at every level, from A1 to C2: topics, words and phrases.">
+<meta name="description" content="Search the whole site, from A1 to C2: grammar topics, vocabulary, exam practice, games, speaking and writing, and every word and phrase in the exercises.">
 <link rel="canonical" href="https://futureperfectenglish.com/search.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Future Perfect English">
 <meta property="og:title" content="Search">
-<meta property="og:description" content="Search the grammar, vocabulary, Use of English and Reading exercises at every level, from A1 to C2: topics, words and phrases.">
+<meta property="og:description" content="Search the whole site, from A1 to C2: grammar topics, vocabulary, exam practice, games, speaking and writing, and every word and phrase in the exercises.">
 <meta property="og:url" content="https://futureperfectenglish.com/search.html">
 <meta property="og:image" content="https://futureperfectenglish.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -22,21 +22,23 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/inter-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=24">
-<script src="theme.js?v=16"></script>
+<script src="theme.js?v=17"></script>
+<link rel="stylesheet" href="qs.css?v=762acc58">
+<meta name="fp-search-index" content="search-index.js?v=42cfc520">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="wrap">
   <header class="site"><a class="brand" href="./">Future Perfect English</a></header>
 <main id="main">
-  <p class="kicker">All the exercises</p>
+  <p class="kicker">The whole site</p>
   <h1>Search</h1>
-  <p class="lead">Find a topic, a word or a phrase in the grammar, vocabulary, Use of English and Reading exercises at every level.</p>
+  <p class="lead">Find a topic, a word or a phrase: grammar, vocabulary, exam practice, games, speaking and writing, at every level.</p>
   <form id="search-form" action="search.html" role="search">
-    <div class="search-box"><label class="sr-only" for="q">Search the exercises</label><svg class="sb-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg><input id="q" type="search" name="q" placeholder="A topic, a word or a phrase" autocomplete="off" enterkeyhint="search" spellcheck="false"></div>
+    <div class="search-box"><label class="sr-only" for="q">Search the site</label><svg class="sb-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg><input id="q" type="search" name="q" placeholder="A topic, a word or a phrase" autocomplete="off" enterkeyhint="search" spellcheck="false"></div>
     <div class="filters">
       <div class="seg" role="radiogroup" aria-label="Level"><span class="seg-label" aria-hidden="true">Level</span><label><input type="radio" name="level" value="" checked><span>All</span></label><label><input type="radio" name="level" value="a1"><span>A1</span></label><label><input type="radio" name="level" value="a2"><span>A2</span></label><label><input type="radio" name="level" value="b1"><span>B1</span></label><label><input type="radio" name="level" value="b2"><span>B2</span></label><label><input type="radio" name="level" value="c1"><span>C1</span></label><label><input type="radio" name="level" value="c2"><span>C2</span></label></div>
-      <div class="seg" role="radiogroup" aria-label="Type"><span class="seg-label" aria-hidden="true">Type</span><label><input type="radio" name="kind" value="" checked><span>All</span></label><label><input type="radio" name="kind" value="g"><span>Grammar</span></label><label><input type="radio" name="kind" value="v"><span>Vocabulary</span></label><label><input type="radio" name="kind" value="u"><span>Use of English</span></label><label><input type="radio" name="kind" value="r"><span>Reading</span></label></div>
+      <div class="seg" role="radiogroup" aria-label="Type"><span class="seg-label" aria-hidden="true">Type</span><label><input type="radio" name="kind" value="" checked><span>All</span></label><label><input type="radio" name="kind" value="g"><span>Grammar</span></label><label><input type="radio" name="kind" value="v"><span>Vocabulary</span></label><label><input type="radio" name="kind" value="u"><span>Use of English</span></label><label><input type="radio" name="kind" value="r"><span>Reading</span></label><label><input type="radio" name="kind" value="o"><span>More</span></label></div>
     </div>
   </form>
   <p class="search-status" id="search-status" aria-live="polite"></p>
@@ -48,8 +50,9 @@
     <p class="legal">Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. A2 Key, B1 Preliminary, B2 First, C1 Advanced and C2 Proficiency (formerly KET, PET, FCE, CAE and CPE) are trademarks of Cambridge University Press &amp; Assessment.</p>
   </footer>
 </div>
-<script src="search-index.js?v=be5b8b68"></script>
-<script src="search.js?v=3"></script>
+<script src="quick-index.js?v=7d26f442"></script>
+<script src="quicksearch.js?v=873443ca"></script>
+<script src="search.js?v=4"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e8b9cb7a7af74dd491214899812fb2fe"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -172,5 +172,34 @@ window.SETS = [
     { s: "I ___ with my best friend over something stupid, and we didn't speak for a week.", answers: ["fell out"],
       explain: "fall out with someone = stop being friends after an argument." }
   ]
+},
+/* ---------------- Set 7 ---------------- */
+{
+  type: "sentences",
+  textTitle: "Going out and free time",
+  intro: "Complete the sentences with words from the box. There are two words you don't need.",
+  bank: ["book", "cancelled", "club", "concert", "festival", "gig", "live", "queue", "sold out", "ticket", "trip", "venue"],
+  items: [
+    { s: "We had to wait in a long ___ to get into the museum.", answers: ["queue"],
+      explain: "A queue = a line of people waiting for something." },
+    { s: "The ___ for the wedding is a beautiful old castle by the sea.", answers: ["venue"],
+      explain: "A venue = a place where an event like a wedding, concert or match happens." },
+    { s: "I couldn't get a ticket: the concert was ___ in ten minutes.", answers: ["sold out"],
+      explain: "Sold out = there are no more tickets left." },
+    { s: "The match was ___ because of the heavy rain.", answers: ["cancelled"],
+      explain: "Cancelled = not happening any more." },
+    { s: "You should ___ a table at the restaurant. It's always busy on Saturdays.", answers: ["book"],
+      explain: "Book = arrange to have a table, seat or room for a future time." },
+    { s: "It's a music ___ with fifty bands over three days.", answers: ["festival"],
+      explain: "A festival = an event with lots of performances, often outdoors." },
+    { s: "I love ___ music much more than recordings.", answers: ["live"],
+      explain: "Live music = music played in front of an audience." },
+    { s: "She joined a book ___ that meets once a month.", answers: ["club"],
+      explain: "A club = a group of people who meet to do an activity together." },
+    { s: "How much is a ___ for the cinema?", answers: ["ticket"],
+      explain: "A ticket = a piece of paper or digital code that lets you go into an event." },
+    { s: "We're going on a day ___ to the beach on Sunday.", answers: ["trip"],
+      explain: "A trip = a short journey somewhere and back." }
+  ]
 }
 ];

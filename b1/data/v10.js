@@ -1,0 +1,147 @@
+window.SETS = [
+/* ---------------- Set 1 ---------------- */
+{
+  type: "sentences",
+  textTitle: "Art and museums",
+  intro: "Complete the sentences with words from the box. There are two words you don't need.",
+  bank: ["artist", "ceramics", "display", "exhibition", "gallery", "guided", "landscape", "masterpiece", "portrait", "sculpture", "sketch", "statue"],
+  items: [
+    { s: "There's a new ___ of photographs at the museum. It opens on Friday.", answers: ["exhibition"],
+      explain: "An exhibition = a public show of art or other objects." },
+    { s: "Many people think the Mona Lisa is a ___: one of the best paintings ever made.", answers: ["masterpiece"],
+      explain: "A masterpiece = an excellent work of art, one of the best of its kind." },
+    { s: "The ___ of the queen shows her sitting on a golden chair.", answers: ["portrait"],
+      explain: "A portrait = a painting, drawing or photo of a person." },
+    { s: "We took a ___ tour of the museum with an expert.", answers: ["guided"],
+      explain: "A guided tour = a visit with a guide who explains things." },
+    { s: "He painted a ___ of the mountains and the lake at sunset.", answers: ["landscape"],
+      explain: "A landscape = a picture of the countryside." },
+    { s: "The art ___ in the city centre has works by local painters.", answers: ["gallery"],
+      explain: "A gallery = a building or room where art is shown." },
+    { s: "There's a huge bronze ___ of a horse in the main square.", answers: ["statue"],
+      explain: "A statue = a figure of a person or animal made of stone or metal." },
+    { s: "Only part of the collection is on ___; the rest is kept in storage.", answers: ["display"],
+      explain: "On display = put somewhere so that people can see it." },
+    { s: "She did a quick pencil ___ of the café before she started painting.", answers: ["sketch"],
+      explain: "A sketch = a quick, simple drawing." },
+    { s: "The ___ painted this picture when she was only nineteen.", answers: ["artist"],
+      explain: "An artist = someone who paints, draws or makes other works of art." }
+  ]
+},
+/* ---------------- Set 2 ---------------- */
+{
+  type: "sentences",
+  textTitle: "Books, music and theatre",
+  intro: "Complete the sentences with words from the box. There are two words you don't need.",
+  bank: ["audience", "author", "band", "best-seller", "chapter", "character", "choir", "encore", "lyrics", "novel", "play", "rehearsal"],
+  items: [
+    { s: "The ___ clapped for five minutes at the end of the show.", answers: ["audience"],
+      explain: "The audience = the people watching a show or listening to a concert." },
+    { s: "Her first ___ sold over a million copies.", answers: ["novel"],
+      explain: "A novel = a long story in a book." },
+    { s: "The book became a ___ and was later made into a film.", answers: ["best-seller"],
+      explain: "A best-seller = a book that sells a very large number of copies." },
+    { s: "I couldn't stop reading: I finished the last ___ at two in the morning.", answers: ["chapter"],
+      explain: "A chapter = one of the parts that a book is divided into." },
+    { s: "The main ___ is a girl who can talk to animals.", answers: ["character"],
+      explain: "A character = a person in a story, film or play." },
+    { s: "The actors have one more ___ before the first night.", answers: ["rehearsal"],
+      explain: "A rehearsal = a practice before the real performance." },
+    { s: "The ___ of the song are about a summer holiday romance.", answers: ["lyrics"],
+      explain: "Lyrics = the words of a song." },
+    { s: "The crowd shouted for an ___, so the singer came back and sang one more song.", answers: ["encore"],
+      explain: "An encore = an extra song or piece at the end of a concert, because the audience asks for it." },
+    { s: "The ___ of the book is coming to sign copies at the bookshop.", answers: ["author"],
+      explain: "The author = the person who wrote the book." },
+    { s: "We went to see a ___ by Shakespeare at the open-air theatre.", answers: ["play"],
+      explain: "A play = a story written to be performed by actors in a theatre." }
+  ]
+},
+/* ---------------- Set 3 ---------------- */
+{
+  type: "sentences",
+  textTitle: "Festivals and celebrations",
+  intro: "Complete the sentences with words from the box. There are two words you don't need.",
+  bank: ["anniversary", "bride", "costumes", "decorations", "fireworks", "guests", "invitation", "parade", "public holiday", "reception", "toast", "tradition"],
+  items: [
+    { s: "At midnight, the sky was full of colourful ___.", answers: ["fireworks"],
+      explain: "Fireworks = small explosives that make bright lights and loud noises in the sky." },
+    { s: "My parents are celebrating their 25th wedding ___ next month.", answers: ["anniversary"],
+      explain: "An anniversary = the same date as an important event in an earlier year." },
+    { s: "Thousands of people lined the streets to watch the carnival ___.", answers: ["parade"],
+      explain: "A parade = a public celebration where people walk or drive through the streets." },
+    { s: "Everyone dressed up in ___ for the party: I went as a pirate.", answers: ["costumes"],
+      explain: "A costume = special clothes worn to look like someone or something else." },
+    { s: "The ___ wore a long white dress and carried red roses.", answers: ["bride"],
+      explain: "The bride = the woman who is getting married." },
+    { s: "Banks and schools are closed on Monday because it's a ___.", answers: ["public holiday"],
+      explain: "A public holiday = a day when most people don't have to work." },
+    { s: "We put up the ___ the week before Christmas.", answers: ["decorations"],
+      explain: "Decorations = things you put up to make a place look pretty for a celebration." },
+    { s: "It's a family ___ to eat fish on Christmas Eve.", answers: ["tradition"],
+      explain: "A tradition = something people have done in the same way for a long time." },
+    { s: "After the ceremony, there was a ___ at a hotel with food and music.", answers: ["reception"],
+      explain: "A (wedding) reception = a formal party after a wedding." },
+    { s: "I got an ___ to Ana's birthday party, but I can't go.", answers: ["invitation"],
+      explain: "An invitation = a request to come to a party or event." }
+  ]
+},
+/* ---------------- Set 4 ---------------- */
+{
+  type: "sentences",
+  textTitle: "Science and discoveries",
+  intro: "Complete the sentences with words from the box. There are two words you don't need.",
+  bank: ["chemicals", "discovery", "evidence", "experiment", "inventor", "laboratory", "microscope", "planet", "research", "scientist", "space", "theory"],
+  items: [
+    { s: "We did an ___ in class to see how fast ice melts in salt water.", answers: ["experiment"],
+      explain: "An experiment = a scientific test to find out what happens." },
+    { s: "The ___ of penicillin in 1928 saved millions of lives.", answers: ["discovery"],
+      explain: "A discovery = finding something that nobody knew about before." },
+    { s: "She works in a ___, testing new medicines.", answers: ["laboratory"],
+      explain: "A laboratory (lab) = a room where scientists do tests and research." },
+    { s: "You need a ___ to see such tiny living things.", answers: ["microscope"],
+      explain: "A microscope = an instrument that makes very small things look much bigger." },
+    { s: "Mars is the fourth ___ from the sun.", answers: ["planet"],
+      explain: "A planet = a large round object that moves around a star, like the Earth." },
+    { s: "There's no scientific ___ that the drink makes you more intelligent.", answers: ["evidence"],
+      explain: "Evidence = facts or information that show something is true." },
+    { s: "Scientists are doing ___ into new ways of producing clean energy.", answers: ["research"],
+      explain: "Do research into = study something carefully to find out new facts." },
+    { s: "Thomas Edison was a famous ___ who gave us the light bulb.", answers: ["inventor"],
+      explain: "An inventor = someone who makes something new that didn't exist before." },
+    { s: "Einstein's ___ of relativity changed the way we see the universe.", answers: ["theory"],
+      explain: "A theory = an idea that tries to explain why something happens." },
+    { s: "Be careful: some of these ___ are dangerous if you touch them.", answers: ["chemicals"],
+      explain: "Chemicals = substances used in science or industry." }
+  ]
+},
+/* ---------------- Set 5 ---------------- */
+{
+  type: "sentences",
+  textTitle: "Crime and the law",
+  intro: "Complete the sentences with words from the box. There are two words you don't need.",
+  bank: ["arrested", "burglar", "court", "evidence", "fine", "guilty", "judge", "lawyer", "prison", "robbery", "suspect", "witness"],
+  items: [
+    { s: "The police ___ two men after the fight.", answers: ["arrested"],
+      explain: "Arrest = take someone to a police station because they may have committed a crime." },
+    { s: "A ___ broke into our house and stole the TV.", answers: ["burglar"],
+      explain: "A burglar = someone who goes into a building to steal things." },
+    { s: "I had to pay a €100 ___ for parking in the wrong place.", answers: ["fine"],
+      explain: "A fine = money you pay as a punishment." },
+    { s: "The ___ sent him to prison for three years.", answers: ["judge"],
+      explain: "A judge = the person who decides what punishment someone gets in court." },
+    { s: "There was a ___ at the bank yesterday: two men took €50,000.", answers: ["robbery"],
+      explain: "A robbery = a crime of stealing from a person or a place, often using force." },
+    { s: "She saw the accident, so she was a ___ in the trial.", answers: ["witness"],
+      explain: "A witness = someone who sees a crime or accident and can say what happened." },
+    { s: "He spent ten years in ___ for stealing cars.", answers: ["prison"],
+      explain: "Prison = the building where criminals are kept as a punishment." },
+    { s: "The police are questioning a ___, but they haven't charged anyone yet.", answers: ["suspect"],
+      explain: "A suspect = someone the police think may have committed a crime." },
+    { s: "The jury decided she was ___ and she was sent to prison.", answers: ["guilty"],
+      explain: "Guilty = having done the crime." },
+    { s: "The case will go to ___ next month.", answers: ["court"],
+      explain: "Court = the place where a judge decides if someone is guilty." }
+  ]
+}
+];

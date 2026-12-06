@@ -1,0 +1,76 @@
+/* Future Perfect English: the quick search (quicksearch.js). Results while you type: the header's search panel and the
+   list under the search boxes of the front page and the level homes. Loaded with quicksearch.js; uses style.css's colours. */
+
+/* ---- the list of results ---- */
+.qs-pop {
+  position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 40;
+  max-height: min(70vh, 560px); overflow: auto; overscroll-behavior: contain;
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-lg); box-shadow: var(--shadow-lg);
+}
+.qs-pop[hidden] { display: none; }
+.qs-list { margin: 0; padding: 6px; list-style: none; }
+.qs-head { padding: 8px 10px 4px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.qs-head b { text-transform: none; letter-spacing: 0; color: var(--text); }
+.qs-none, .qs-fixed { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 500; }
+.qs-opt > a, .qs-opt > button {
+  display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: 48px; margin: 0; padding: 8px 10px;
+  font: inherit; text-align: left; color: var(--text); text-decoration: none;
+  background: transparent; border: 0; border-radius: var(--r-md); box-shadow: none; cursor: pointer;
+}
+.qs-opt[aria-selected="true"] > a, .qs-opt[aria-selected="true"] > button { background: var(--primary-soft); outline: 2px solid var(--primary); outline-offset: -2px; }
+@media (hover: hover) { .qs-opt > a:hover, .qs-opt > button:hover { background: var(--surface-2); } .qs-opt[aria-selected="true"] > a:hover { background: var(--primary-soft); } }
+.qs-opt img { flex: none; width: 32px; height: 32px; border-radius: 8px; }
+.qs-txt { display: block; min-width: 0; flex: 1 1 auto; }
+.qs-k { display: block; font-size: 11.5px; line-height: 1.3; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--primary); }
+.qs-t { display: block; font-size: 15.5px; line-height: 1.35; font-weight: 650; }
+.qs-d, .qs-why { display: block; margin-top: 1px; font-size: 13.5px; line-height: 1.4; color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.qs-why { font-style: italic; }
+.qs-opt mark { background: var(--primary-soft); color: inherit; }
+.qs-opt[aria-selected="true"] mark { background: transparent; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+.qs-sugg { display: inline-block; }
+.qs-sugg > button { display: inline-flex; width: auto; min-height: 40px; margin: 4px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 14px; font-weight: 600; }
+.qs-all { margin-top: 4px; border-top: 1px solid var(--border); padding-top: 4px; }
+.qs-all > a { justify-content: space-between; font-weight: 650; color: var(--primary); }
+.qs-all svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.qs-hint { margin: 0; padding: 8px 16px 10px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--border); }
+@media (hover: none), (max-width: 599px) { .qs-hint { display: none; } }
+
+/* ---- the search panel (the header's search button) ---- */
+.qs-panel { position: fixed; inset: 0; z-index: 100; }
+.qs-panel[hidden] { display: none; }
+.qs-backdrop { position: absolute; inset: 0; background: rgba(15, 18, 22, .45); }
+.qs-dialog {
+  position: relative; display: flex; flex-direction: column; width: min(720px, calc(100% - 32px)); max-height: calc(100% - 96px);
+  margin: 64px auto 0; padding: var(--s4); background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-lg);
+}
+.qs-dialog .qs-form { margin: 0; flex: none; }
+.qs-dialog .qs-close { flex: none; width: 46px; height: 46px; color: var(--muted); }
+.qs-dialog .qs-close:hover { background: var(--surface-2); color: var(--text); }
+.qs-dialog .qs-pop.qs-inline {
+  position: static; max-height: none; flex: 1 1 auto; min-height: 0; margin-top: var(--s3);
+  border-color: var(--border); box-shadow: none;
+}
+html.qs-on, html.qs-on body { overflow: hidden; }
+@media (max-width: 599px) {
+  .qs-dialog { width: 100%; height: 100%; max-height: none; margin: 0; padding: var(--s3); border: 0; border-radius: 0; }
+  .qs-dialog .qs-pop.qs-inline { border: 0; border-radius: 0; margin-inline: calc(-1 * var(--s3)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .qs-panel:not([hidden]) .qs-dialog { animation: qs-in .14s var(--ease); }
+  @keyframes qs-in { from { opacity: 0; transform: translateY(-6px); } }
+}
+
+/* ---- search.html: the matches inside the exercises, one click further ---- */
+.ex-offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); margin: var(--s5) 0 0; }
+.ex-offer p { margin: 0; color: var(--muted); }
+.ex-offer button { min-height: 44px; max-width: 100%; white-space: normal; text-align: left; }
+.results-more { margin-top: var(--s3); }
+.qs-results { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s2); }
+.qs-results > li > a {
+  display: flex; align-items: center; gap: var(--s3); padding: 12px var(--s4); min-height: 64px;
+  color: var(--text); text-decoration: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+}
+.qs-results > li > a:hover { border-color: var(--primary); }
+.qs-results img { flex: none; width: 36px; height: 36px; border-radius: 8px; }
+.qs-results .qs-d, .qs-results .qs-why { white-space: normal; }
+.search-fixed { margin: calc(-1 * var(--s2)) 0 var(--s4); font-size: 15px; }

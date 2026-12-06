@@ -386,6 +386,20 @@ Checked on every kind of page at 390 and 1280px, in light, dark and all seven th
   navy back link with its title returns to the list, keeping the progress.
   Eight tiles in all.
   Scores and today's game are kept in this browser (`c1p:games`).
+- **Picture games** (A1 and A2; `games.js`, `games.css`; pages and `<level>/data/pictures.js` written by
+  generator/picturegames.py from generator/pictures/words.json): a "Picture games" row section just after Games
+  (no numbers, in the jump bar). Five pages: `game-picmatch` (Picture quiz: a 168px picture and four words, every
+  third question a word and four pictures; wrong answers come from the same topic), `game-picpairs` (Picture pairs:
+  memory cards, picture ↔ word, 6 pairs), `game-missing` (What's missing?: six pictures with their words, "I'm
+  ready", then five and a "?" tile, four words to choose from; 6 rounds), `game-label` (Label the pictures: 8
+  pictures from one topic with "?" labels, the word chips above them; tap a word, then its picture; a wrong picture
+  shakes and the word stays chosen; score = labels right the first time) and `game-picspell` (Picture spelling:
+  hangman with the picture instead of the gallows, 6 wrong letters, 5 words). A row of topic pills on top ("All
+  topics" + the level's topics, the chosen one in navy; one scrolling row on phones), kept in `<level>:pictopic`;
+  best scores per game and topic (`<level>:<game>:<topic>`). Pictures: one style only, OpenMoji (flat, black
+  outlines), in `pics/` at the root, one file per word (`ice-cream.svg`); a `.webp`/`.png` of the same name wins, so
+  generated or illustrated pictures replace them by name. They sit on the same cream tile as the kids' section
+  (`#fff8ee`) in every theme. The OpenMoji credit (CC BY-SA 4.0) is a small grey line under every picture game.
 
 ## Offline
 

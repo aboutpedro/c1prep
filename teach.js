@@ -229,7 +229,7 @@
         '<div class="card teach-card"><h2 class="ch">Worksheets to print</h2><p class="small-note">Any sets from any level, and your own sets, as one worksheet: lines to write on, options to circle, an answer key or a teacher’s copy, and Version A and B for tests. Save it as a PDF or print it.</p>' +
         '<div class="move-actions"><a class="btn" href="../worksheet.html" target="_blank" rel="noopener">Make a worksheet</a></div></div>') +
       panel("screen",
-        '<div class="card teach-card" id="pr-pick"><h2 class="ch">On the class screen</h2><p class="small-note">Show a set on the projector or the class TV, one question at a time in big type. Press Space to show the answer and the explanation, and Space again for the next question. Nothing is saved.</p>' +
+        '<div class="card teach-card" id="pr-pick"><h2 class="ch">On the class screen</h2><p class="small-note">Show a set on the projector or the class TV, one question at a time in big type. Press Space to show the answer and the explanation, and Space again for the next question. Nothing is saved. Speaking tests (Speaking, at each level) show each task with its pictures full screen, with a timer.</p>' +
         '<div class="teach-row"><select id="pr-level" aria-label="Level"></select><select id="pr-page" aria-label="Exercise"></select><select id="pr-set" aria-label="Set"></select>' +
         '<a class="btn" id="pr-go" href="present.html" target="_blank" rel="noopener">Present</a></div></div>') +
       panel("account",
@@ -486,7 +486,7 @@
   }
   /* A homework item's address: a page of the site at its set, or a teacher's own set (/custom/<id> → set.html). */
   const itemHref = (it) => it.page.indexOf("/custom/") === 0 ? "../set.html#" + it.page.slice(8) : it.page + (it.set ? "#set-" + it.set : "");
-  const itemLabel = (e, set) => e.mine ? "My set · " + e.t : e.y === "writing" ? e.l + " · Writing · " + e.s[set - 1] : e.s ? e.l + " · " + e.t + " · Set " + set + (e.s[set - 1] && e.s[set - 1] !== "Set " + set ? ": " + e.s[set - 1] : "") : e.l + " · Timed paper (exam mode)";
+  const itemLabel = (e, set) => e.mine ? "My set · " + e.t : e.y === "speaking" ? e.l + " · " + e.t : e.y === "writing" ? e.l + " · Writing · " + e.s[set - 1] : e.s ? e.l + " · " + e.t + " · Set " + set + (e.s[set - 1] && e.s[set - 1] !== "Set " + set ? ": " + e.s[set - 1] : "") : e.l + " · Timed paper (exam mode)";
   /* The best result for one homework item by one student, since the homework was set. */
   function bestFor(a, it, sid) {
     let best = null;
@@ -526,12 +526,14 @@
 
   /* ---------- the class screen (teach/present.html) ---------- */
   const SHOWABLE = ["sentences", "kwt", "mc-texts", "mc-cloze", "open-cloze", "word-form"];
-  const presentHref = (page, set) => "present.html#p=" + encodeURIComponent(page) + (page.indexOf("/custom/") === 0 ? "" : "&s=" + (set || 1));
+  const isSpeaking = (page) => /\/speaking-\d+\.html$/.test(page);
+  const presentHref = (page, set) => isSpeaking(page) ? page + "#present"      // a speaking test: its own class-screen view (speaking.js)
+    : "present.html#p=" + encodeURIComponent(page) + (page.indexOf("/custom/") === 0 ? "" : "&s=" + (set || 1));
   /* Can this homework item be shown one question at a time? (a teacher's set: yes, unless it is a writing task) */
   function showable(it) {
     if (it.page.indexOf("/custom/") === 0) { const x = (S.sets || []).find((y) => "/custom/" + y.id === it.page); return !x || !["write", "reading", "matching", "gapped"].includes(x.kind); }
     const e = (catalogue || []).find((c) => c.f === it.page);
-    return !!e && SHOWABLE.includes(e.y) && it.set > 0;
+    return !!e && ((SHOWABLE.includes(e.y) && it.set > 0) || e.y === "speaking");
   }
   /* Copy a whole set of the site's exercises (any kind, writing tasks too) as a set of the teacher's own, and open it. */
   const COPYABLE = ["sentences", "kwt", "mc-texts", "mc-reading", "matching", "gapped", "mc-cloze", "open-cloze", "word-form", "writing"];
@@ -576,13 +578,13 @@
     if (!host) return;
     loadCatalogue().then((site) => {
       const own = (S.sets || []).filter((x) => !["write", "reading", "matching", "gapped"].includes(x.kind)).map((x) => ({ l: "My sets", f: "/custom/" + x.id, t: x.title, s: ["The whole set"], mine: true }));
-      const cat = own.concat(site.filter((e) => SHOWABLE.includes(e.y)));
+      const cat = own.concat(site.filter((e) => SHOWABLE.includes(e.y) || e.y === "speaking"));
       const levels = Array.from(new Set(cat.map((e) => e.l)));
       const lv = $("#pr-level"), pg = $("#pr-page"), st = $("#pr-set"), goBtn = $("#pr-go");
       if (!lv || !host.isConnected) return;               // the teacher has moved on to another view
       lv.innerHTML = levels.map((l) => "<option>" + esc(l) + "</option>").join("");
       const pages = () => { pg.innerHTML = cat.map((e, k) => (e.l === lv.value ? '<option value="' + k + '">' + esc((e.k && !e.mine ? e.k.replace(/^Reading and Use of English, /, "") + ": " : "") + e.t) + "</option>" : "")).join(""); sets(); };
-      const sets = () => { const e = cat[+pg.value]; st.innerHTML = e ? e.s.map((t, k) => '<option value="' + (k + 1) + '">' + esc(e.mine ? t : "Set " + (k + 1) + (t !== "Set " + (k + 1) ? ": " + t : "")) + "</option>").join("") : ""; st.hidden = !!(e && e.mine); link(); };
+      const sets = () => { const e = cat[+pg.value]; if (e && !e.s) { st.innerHTML = ""; st.hidden = true; link(); return; } st.innerHTML = e ? e.s.map((t, k) => '<option value="' + (k + 1) + '">' + esc(e.mine ? t : "Set " + (k + 1) + (t !== "Set " + (k + 1) ? ": " + t : "")) + "</option>").join("") : ""; st.hidden = !!(e && e.mine); link(); };
       const link = () => { const e = cat[+pg.value]; goBtn.href = e ? presentHref(e.f, +st.value) : "present.html"; };
       lv.addEventListener("change", pages); pg.addEventListener("change", sets); st.addEventListener("change", link);
       pages();
@@ -754,6 +756,8 @@
           : e.y === "writing" ? '<p class="small-note">Students write on the site and press “Send to my teacher”. You mark their texts in the Writing tab.</p>' +
             e.s.map((t, i) => '<label><input type="checkbox" value="' + (i + 1) + '"> ' + esc(t) + "</label>").join("")
           : e.s ? e.s.map((t, i) => '<label><input type="checkbox" value="' + (i + 1) + '"> Set ' + (i + 1) + (t !== "Set " + (i + 1) ? ": " + esc(t) : "") + "</label>").join("")
+          : e.y === "speaking" ? '<p class="small-note">Students do the test with a partner (or record themselves), tick the examiners’ criteria at the end and press “I’ve done this test”. You see it as done, with how many criteria they ticked. Their recordings stay on their device.</p>' +
+            '<label><input type="checkbox" value="0" checked> The whole test</label>'
           : '<label><input type="checkbox" value="0" checked> A timed paper (any)</label>';
       };
       const drawItems = () => {

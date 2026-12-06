@@ -172,5 +172,34 @@ window.SETS = [
     { s: "Don't ___ your money on things you don't need.", answers: ["waste"],
       explain: "waste money = spend it badly." }
   ]
+},
+/* ---------------- Set 7 ---------------- */
+{
+  type: "sentences",
+  textTitle: "Cooking and recipes",
+  intro: "Complete the sentences with words from the box. There are two words you don't need.",
+  bank: ["bake", "boil", "chop", "frozen", "fry", "ingredients", "oven", "raw", "recipe", "slice", "spicy", "vegetarian"],
+  items: [
+    { s: "Can you ___ the onions into small pieces?", answers: ["chop"],
+      explain: "Chop = cut into small pieces with a knife." },
+    { s: "My grandmother gave me her ___ for chocolate cake.", answers: ["recipe"],
+      explain: "A recipe = instructions for cooking a dish." },
+    { s: "___ the eggs for ten minutes if you want them hard.", answers: ["Boil", "boil"],
+      explain: "Boil = cook in very hot water." },
+    { s: "What ___ do I need for a pizza?", answers: ["ingredients"],
+      explain: "Ingredients = the foods you use to make a dish." },
+    { s: "We ___ bread every Sunday morning. The kitchen smells wonderful.", answers: ["bake"],
+      explain: "Bake = cook bread, cakes, etc. in an oven." },
+    { s: "Put the chicken in a hot ___ for 45 minutes.", answers: ["oven"],
+      explain: "An oven = the part of a cooker where you bake or roast food." },
+    { s: "I don't eat meat or fish. I'm ___.", answers: ["vegetarian"],
+      explain: "A vegetarian = someone who doesn't eat meat or fish." },
+    { s: "This curry is too ___ for me. My mouth is on fire!", answers: ["spicy"],
+      explain: "Spicy = with a strong, hot taste." },
+    { s: "Sushi is often made with ___ fish.", answers: ["raw"],
+      explain: "Raw = not cooked." },
+    { s: "Could you ___ the bread? There's a knife in the drawer.", answers: ["slice"],
+      explain: "Slice = cut into thin, flat pieces." }
+  ]
 }
 ];
