@@ -169,7 +169,7 @@ window.SETS = [
       explain: "Only when + clause + inversion." },
     { s: "Although I respect her, I disagree with her. → Much ___ I disagree with her. (AS)", answers: ["as I respect her,"],
       explain: "Much as = although." },
-    { s: "Her generosity impressed me most. → What ___ her generosity. (WAS)", answers: ["impressed me most was"],
+    { s: "Her generosity impressed me most. → What ___ her generosity. (WAS)", answers: ["impressed me most was", "most impressed me was", "impressed me the most was"],
       explain: "What + clause + was." },
     { s: "We didn't realise we were lost until it got dark. → It ___ that we realised we were lost. (UNTIL)", answers: ["was not until it got dark", "wasn't until it got dark"],
       explain: "It wasn't until… that…" },

@@ -114,6 +114,19 @@
   .lv-end .move-actions { justify-content: center; }
   .pr-bar #lv-end[hidden], .pr-bar #lv-main[hidden] { display: none; }
 </style>
+<style>
+  .ht-btn { margin: 0; width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 999px; font-weight: 800; font-size: 18px; line-height: 1; }
+  .ht-dlg { box-sizing: border-box; width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--border); border-radius: var(--r-lg);
+            background: var(--surface); color: var(--text); box-shadow: var(--shadow-lg); }
+  .ht-dlg:focus { outline: none; }
+  .ht-dlg::backdrop { background: rgba(0, 0, 0, .45); }
+  .ht-in { padding: var(--s5) var(--s5) var(--s4); overflow-y: auto; max-height: calc(100vh - 50px); box-sizing: border-box; }
+  .ht-in h2 { margin: 0 2.4em var(--s2) 0; font-size: 24px; } .ht-in .ht-sub { margin: 0 0 var(--s4); color: var(--muted); font-size: 17px; }
+  .ht-in h3 { margin: var(--s4) 0 var(--s1); font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .ht-in ul, .ht-in ol { margin: 0; padding-left: 1.3em; } .ht-in li { margin: 0 0 6px; font-size: 16px; line-height: 1.45; }
+  .ht-in p { font-size: 16px; line-height: 1.45; margin: 0 0 6px; }
+  .ht-x { position: absolute; top: 12px; right: 12px; margin: 0; width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 999px; font-size: 22px; line-height: 1; }
+</style>
 </head>
 <body class="present live">
 <div class="pr-bar" role="toolbar" aria-label="Live quiz">
@@ -122,10 +135,12 @@
   <button type="button" id="lv-main" hidden></button>
   <button type="button" class="secondary" id="lv-end" hidden>End game</button>
   <button type="button" class="secondary" id="lv-full">Full screen</button>
+  <button type="button" class="secondary ht-btn" id="ht-open" aria-label="How to play" title="How to play" aria-haspopup="dialog">?</button>
 </div>
 <h1 class="sr-only">Live quiz</h1>
 <main class="pr-stage" id="lv-stage" aria-live="polite"><noscript><p>Please turn on JavaScript.</p></noscript></main>
 <p class="pr-help"><kbd>Space</kbd> the next step (start, show the answer, scores, next question) · <kbd>F</kbd> full screen</p>
+<dialog class="ht-dlg" id="ht-dlg" aria-labelledby="ht-h"><div class="ht-in"><h2 id="ht-h">How to play</h2><p class="ht-sub"><b>Live quiz.</b> Everyone answers on their phone, against the clock.</p><h3>Before you start</h3><ul><li>Students join your class first (with their personal link or the class code), on the phone they’ll play on.</li><li>Choose the class and the time for each question, then open the game. Students go to <b>/live</b> on that phone and appear on the screen as they join.</li></ul><h3>Each question</h3><ul><li>The question shows for a few seconds, then the clock starts.</li><li>Students answer on their phones. The question ends when the time is up or everyone has answered.</li><li>The screen shows the answer, how many chose each option, and the top five.</li></ul><h3>Points</h3><ul><li>A right answer gets 500 to 1,000 points: the faster, the more.</li><li>Right answers in a row add a streak bonus: 100 points for each one before, up to 500.</li><li>A wrong answer, or no answer, gets nothing.</li></ul><h3>At the end</h3><ul><li>The podium shows the top three. You can save everyone’s scores as a CSV file.</li></ul></div><button type="button" class="secondary ht-x" id="ht-close" aria-label="Close">×</button></dialog><script>(function(){var d=document.getElementById('ht-dlg');document.getElementById('ht-open').addEventListener('click',function(){if(d.showModal)d.showModal();else d.setAttribute('open','');});document.getElementById('ht-close').addEventListener('click',function(){d.close?d.close():d.removeAttribute('open');});d.addEventListener('click',function(e){if(e.target===d)d.close();});d.addEventListener('keydown',function(e){e.stopPropagation();});document.addEventListener('keydown',function(e){if((e.key==='?'||(e.key==='/'&&e.shiftKey))&&!d.open&&!(e.target.closest&&e.target.closest('input,textarea,select'))){e.preventDefault();d.showModal();}});})();</script>
 <footer class="site-foot"><p class="legal">Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. A2 Key, B1 Preliminary, B2 First, C1 Advanced and C2 Proficiency (formerly KET, PET, FCE, CAE and CPE) are trademarks of Cambridge University Press &amp; Assessment.</p></footer>
 <script src="qr.js?v=1"></script>
 <script src="setcopy.js?v=3"></script>

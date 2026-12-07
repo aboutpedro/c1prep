@@ -230,9 +230,9 @@
         '<div class="move-actions"><a class="btn" href="../worksheet.html" target="_blank" rel="noopener">Make a worksheet</a></div></div>') +
       panel("screen",
         '<div class="card teach-card" id="pr-pick"><h2 class="ch">On the class screen</h2><p class="small-note">Show a set on the projector or the class TV, one question at a time in big type. Press Space to show the answer and the explanation, and Space again for the next question. Nothing is saved. Speaking tests (Speaking, at each level) show each task with its pictures full screen, with a timer.</p>' +
-        '<p class="small-note"><b>Live quiz:</b> the same set as a game. Your students answer each question on their phones (in the class they joined, at <b>' + esc(location.host) + '/live</b>), against the clock, with points, scores after each question and a podium at the end. <b>Team battle:</b> no phones: teams answer in turns on this screen, you click their answer, and a wrong answer can be stolen by the next team. <b>Grammar auction:</b> teams bid for sentences, right or with a mistake, from the set’s multiple-choice sentences or the level’s Spot the error game. <b>Taboo:</b> a player in the hot seat guesses the words their team describes, from the vocabulary topics at the level chosen, or your own words.</p>' +
+        '<p class="small-note"><b>Live quiz:</b> the same set as a game. Your students answer each question on their phones (in the class they joined, at <b>' + esc(location.host) + '/live</b>), against the clock, with points, scores after each question and a podium at the end. <b>Team battle:</b> no phones: teams answer in turns on this screen, you click their answer, and a wrong answer can be stolen by the next team. <b>Grammar auction:</b> teams bid for sentences, right or with a mistake, from the set’s multiple-choice sentences or the level’s Spot the error game. <b>Taboo:</b> a player in the hot seat guesses the words their team describes, from the vocabulary topics at the level chosen, or your own words. <b>Spin the wheel:</b> the wheel picks a question from the set (or a picture word at A1 and A2, a kids’ word, or a line of your own list, such as names), and a runner from each team races to the board to write the answer. <b>Bingo:</b> cards to print, each one different (or words to copy, with no printer), and the clues one at a time on the screen: the set’s sentences with a gap, pictures, or your own clues.</p>' +
         '<div class="teach-row"><select id="pr-level" aria-label="Level"></select><select id="pr-page" aria-label="Exercise"></select><select id="pr-set" aria-label="Set"></select>' +
-        '<a class="btn" id="pr-go" href="present.html" target="_blank" rel="noopener">Present</a><a class="btn secondary" id="pr-live" href="live.html" target="_blank" rel="noopener">Live quiz</a><a class="btn secondary" id="pr-battle" href="battle.html" target="_blank" rel="noopener">Team battle</a><a class="btn secondary" id="pr-auction" href="auction.html" target="_blank" rel="noopener">Grammar auction</a><a class="btn secondary" id="pr-taboo" href="taboo.html" target="_blank" rel="noopener">Taboo</a></div></div>') +
+        '<a class="btn" id="pr-go" href="present.html" target="_blank" rel="noopener">Present</a><a class="btn secondary" id="pr-live" href="live.html" target="_blank" rel="noopener">Live quiz</a><a class="btn secondary" id="pr-battle" href="battle.html" target="_blank" rel="noopener">Team battle</a><a class="btn secondary" id="pr-auction" href="auction.html" target="_blank" rel="noopener">Grammar auction</a><a class="btn secondary" id="pr-taboo" href="taboo.html" target="_blank" rel="noopener">Taboo</a><a class="btn secondary" id="pr-wheel" href="wheel.html" target="_blank" rel="noopener">Spin the wheel</a><a class="btn secondary" id="pr-bingo" href="bingo.html" target="_blank" rel="noopener">Bingo</a></div></div>') +
       panel("account",
         '<div class="card teach-card"><h2 class="ch">Your account</h2>' +
         "<p>Signed in as <b>" + esc(t.name) + "</b> (" + esc(t.email) + ").</p>" +
@@ -597,6 +597,10 @@
         const ga = $("#pr-auction"), lc = (lv.value.match(/^([ABC][12])\b/) || [, ""])[1].toLowerCase();
         const tt = $("#pr-taboo");
         if (tt) tt.href = "taboo.html" + (lc ? "#l=" + lc : "");
+        const sw = $("#pr-wheel");
+        if (sw) sw.href = "wheel.html#" + [e && !isSpeaking(e.f) ? liveHref(e.f, +st.value).replace(/^live\.html#/, "") : "", lc === "a1" || lc === "a2" ? "pic=" + lc : ""].filter(Boolean).join("&");
+        const bg = $("#pr-bingo");
+        if (bg) bg.setAttribute("href", sw.getAttribute("href").replace(/^wheel\.html/, "bingo.html"));
         if (ga) ga.href = "auction.html#" + (lc ? "l=" + lc + "&" : "") + (e && !isSpeaking(e.f) ? liveHref(e.f, +st.value).replace(/^live\.html#/, "") : "");
       };
       lv.addEventListener("change", pages); pg.addEventListener("change", sets); st.addEventListener("change", link);
@@ -1572,7 +1576,9 @@
       (["write", "reading", "matching", "gapped"].includes(mode) ? "" : '<a class="btn secondary small" href="' + esc(presentHref("/custom/" + E.id)) + '" target="_blank" rel="noopener">Present</a>' +
         '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id)) + '" target="_blank" rel="noopener">Live quiz</a>' +
         '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "battle.html")) + '" target="_blank" rel="noopener">Team battle</a>' +
-        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "auction.html")) + '" target="_blank" rel="noopener">Grammar auction</a>') +
+        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "auction.html")) + '" target="_blank" rel="noopener">Grammar auction</a>' +
+        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "wheel.html")) + '" target="_blank" rel="noopener">Spin the wheel</a>' +
+        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "bingo.html")) + '" target="_blank" rel="noopener">Bingo</a>') +
       '<a class="btn secondary small" href="' + esc(worksheetHref([{ page: "/custom/" + E.id, set: 1 }], "")) + '" target="_blank" rel="noopener">Worksheet</a>' +
       '<button type="button" class="secondary small" data-act="assign">Set as homework</button>' +
       '<button type="button" class="secondary small" data-act="dup">Duplicate</button></div>' +
