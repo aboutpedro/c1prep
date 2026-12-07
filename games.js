@@ -9,7 +9,10 @@
      "a1:cw": { last: puzzle, p: { 0: { g: letters ("." = empty), s: 1 if solved } } },
      "a1:escape": { room, done: [rooms], hints: [rooms], t: seconds, started, finished, best },
      "a1:pictopic": topic index or null, "a1:picmatch:<topic or all>": 9, "a1:picpairs:…": 7 (fewest tries),
-     "a1:missing:…", "a1:label:…" (labels right the first time), "a1:picspell:…" }. */
+     "a1:missing:…", "a1:label:…" (labels right the first time), "a1:picspell:…" }.
+   The picture games also say the words: recordings in pics/audio/ (PICS.rec, made by generator/picture_audio.py),
+   or the browser's English voice for a word without one. "c1p:picsound" = "off" turns the automatic sound off
+   (the speaker buttons still play). */
 (function () {
   "use strict";
   const root = document.getElementById("game");
@@ -1276,6 +1279,67 @@
     box.append(img);
     return box;
   }
+  /* ---------- sound: the word said aloud ---------- */
+  const SOUND = "c1p:picsound";
+  const REC = new Set((P && P.rec) || []);
+  const recUrl = (w) => P.sound + w.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".mp3";
+  const synth = "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function" ? window.speechSynthesis : null;
+  let soundOn = (() => { try { return localStorage.getItem(SOUND) !== "off"; } catch (e) { return true; } })();
+  let playing = null;
+  function speak(w) {            // the browser's voice: British English if there is one
+    if (!synth) return;
+    try {
+      const vs = synth.getVoices() || [];
+      const v = vs.find((x) => /^en[-_]GB/i.test(x.lang)) || vs.find((x) => /^en([-_]|$)/i.test(x.lang));
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(w);
+      u.lang = v ? v.lang : "en-GB"; if (v) u.voice = v; u.rate = 0.9;
+      synth.speak(u);
+    } catch (e) {}
+  }
+  /* Say a word. auto: the game saying it by itself (not when the sound is off); otherwise a speaker button. */
+  function hear(w, auto) {
+    if (auto && !soundOn) return;
+    window.__picPlayed = (window.__picPlayed || []).concat(w);     // for the tests
+    if (playing) { playing.pause(); playing = null; }
+    if (REC.has(w) && typeof Audio === "function") {
+      try {
+        if (synth) synth.cancel();
+        const a = new Audio(recUrl(w));
+        playing = a;
+        const p = a.play();
+        if (p && p.catch) p.catch((e) => { if (playing === a && !(e && e.name === "NotAllowedError")) speak(w); });
+        return;
+      } catch (e) {}
+    }
+    speak(w);
+  }
+  const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+  function hearBtn(w) {
+    const b = button("", "g-hear");
+    b.innerHTML = SPEAKER;
+    b.setAttribute("aria-label", "Listen: " + w);
+    b.title = "Listen";
+    b.addEventListener("click", (e) => { e.stopPropagation(); hear(w); });
+    return b;
+  }
+  function soundToggle() {
+    const b = button("", "g-sound");
+    const set = () => {
+      b.setAttribute("aria-pressed", String(soundOn));
+      b.innerHTML = SPEAKER + '<span>' + (soundOn ? "Sound on" : "Sound off") + '</span>';
+      b.classList.toggle("off", !soundOn);
+    };
+    set();
+    b.title = "Say the words aloud during the game";
+    b.addEventListener("click", () => {
+      soundOn = !soundOn;
+      try { localStorage.setItem(SOUND, soundOn ? "on" : "off"); } catch (e) {}
+      if (!soundOn) { if (playing) playing.pause(); if (synth) synth.cancel(); }
+      set();
+    });
+    return b;
+  }
   /* The topic row: tapping a topic starts a new round with it. */
   function topicRow(restart) {
     const nav = el("div", "g-topics");
@@ -1289,7 +1353,9 @@
     return nav;
   }
   function picFrame(restart) {      // clears the game and puts the topic row on top
-    root.replaceChildren(topicRow(restart));
+    const top = el("div", "g-pictop");
+    top.append(topicRow(restart), soundToggle());
+    root.replaceChildren(top);
   }
   /* Best scores per topic: "<level>:<game>:<topic or all>". */
   const picKey = (g) => g + ":" + (picTopic == null ? "all" : P.topics[picTopic].t);
@@ -1305,11 +1371,11 @@
     const bestLine = lowerIsBetter ? "Your best: " + best + " tries" : "Your best: " + best + " of " + total;
     root.append(endCard(perfect ? "Perfect!" : title[0], line, bestLine, extra, restart), live);
     say(line);
-    root.querySelector(".g-end button").focus();
+    root.querySelector(".g-end > button").focus();
   }
   function wordList(items) {      // the words of a round with their pictures, for the end card
     const ul = el("ul", "g-piclist");
-    items.forEach((it) => { const li = el("li"); li.append(picImg(it, "small"), el("span", null, it.w)); ul.append(li); });
+    items.forEach((it) => { const li = el("li"); li.append(picImg(it, "small"), el("span", null, it.w), hearBtn(it.w)); ul.append(li); });
     return ul;
   }
 
@@ -1329,7 +1395,7 @@
       const st = statusBar();
       st.set("Picture " + (i + 1) + " of " + items.length, right + " right");
       const q = el("div", "g-picq");
-      if (rev) { q.append(el("p", "g-question", "Which picture is ")); q.firstChild.append(el("b", null, it.w), "?"); }
+      if (rev) { q.append(el("p", "g-question", "Which picture is ")); q.firstChild.append(el("b", null, it.w), "? ", hearBtn(it.w)); }
       else { q.append(picImg(it, "big"), el("p", "g-question", "What is it?")); }
       const optsBox = el("div", rev ? "g-options g-picopts" : "g-options");
       const feedback = el("div", "g-feedback"), actions = el("div", "g-actions");
@@ -1349,8 +1415,11 @@
           else if (xb === b) { xb.classList.add("bad"); xb.prepend(el("span", "g-mark", "✗ ")); }
           if (rev) xb.append(el("span", "g-picword", x.w));
         });
-        feedback.replaceChildren(el("p", ok ? "g-good" : "g-wrong", ok ? "✓ Right! It’s " + it.w + "." : "✗ It’s " + it.w + "."));
+        const fb = el("p", ok ? "g-good" : "g-wrong", ok ? "✓ Right! It’s " + it.w + ". " : "✗ It’s " + it.w + ". ");
+        fb.append(hearBtn(it.w));
+        feedback.replaceChildren(fb);
         say(ok ? "Right!" : "It’s " + it.w + ".");
+        hear(it.w, true);
         st.set("Picture " + (i + 1) + " of " + items.length, right + " right");
         const next = button(i + 1 < items.length ? "Next picture" : "See your score");
         next.addEventListener("click", () => { i++; i < items.length ? show() : picEnd("picmatch", right, items.length, ["Round finished"], start); });
@@ -1358,6 +1427,7 @@
         next.focus();
       }
       root.append(st.bar, q, optsBox, feedback, actions, live);
+      if (rev) hear(it.w, true);
     }
     start();
   }
@@ -1395,6 +1465,7 @@
       if (busy || c.up || c.matched) return;
       c.up = true; c.b.classList.add("up"); label(c, n);
       open.push([c, n]);
+      if (!c.pic) hear(c.it.w, true);
       if (open.length < 2) { say(c.pic ? "A picture" : c.it.w); return; }
       tries++;
       const [[a, an], [b, bn]] = open;
@@ -1405,6 +1476,7 @@
         label(a, an); label(b, bn);
         found++;
         say("A pair: " + a.it.w + ".");
+        if (c.pic) hear(c.it.w, true);
         st.set("Pairs found: " + found + " of " + N, "Tries: " + tries);
         if (found === N) setTimeout(() => picEnd("picpairs", tries, N,
           ["All pairs found", "You found all " + N + " pairs in " + tries + " tries."], start, wordList(set), true), 700);
@@ -1441,7 +1513,7 @@
       const st = statusBar();
       st.set("Round " + (i + 1) + " of " + ROUND, right + " right");
       const grid = el("div", "g-picgrid");
-      r.six.forEach((it) => { const c = el("div", "g-piccell"); c.append(picImg(it), el("span", "g-picword", it.w)); grid.append(c); });
+      r.six.forEach((it) => { const c = el("div", "g-piccell"); c.append(picImg(it), el("span", "g-picword", it.w), hearBtn(it.w)); grid.append(c); });
       const go = button("I’m ready");
       go.addEventListener("click", hide);
       const actions = el("div", "g-actions"); actions.append(go);
@@ -1473,8 +1545,11 @@
           else if (xb === b) { xb.classList.add("bad"); xb.prepend(el("span", "g-mark", "✗ ")); }
         });
         q.replaceChildren(picImg(r.gone)); q.classList.add(ok ? "ok" : "bad");
-        feedback.replaceChildren(el("p", ok ? "g-good" : "g-wrong", ok ? "✓ Right! The " + r.gone.w + " was missing." : "✗ The missing picture was " + r.gone.w + "."));
+        const fb = el("p", ok ? "g-good" : "g-wrong", ok ? "✓ Right! The " + r.gone.w + " was missing. " : "✗ The missing picture was " + r.gone.w + ". ");
+        fb.append(hearBtn(r.gone.w));
+        feedback.replaceChildren(fb);
         say(ok ? "Right!" : "The missing picture was " + r.gone.w + ".");
+        hear(r.gone.w, true);
         st.set("Round " + (i + 1) + " of " + ROUND, right + " right");
         const next = button(i + 1 < ROUND ? "Next round" : "See your score");
         next.addEventListener("click", () => { i++; i < ROUND ? look() : picEnd("missing", right, ROUND, ["Round finished"], start); });
@@ -1506,7 +1581,7 @@
         c.addEventListener("click", () => {
           if (chosen) chosen.b.setAttribute("aria-pressed", "false");
           chosen = chosen && chosen.it === it ? null : { it, b: c };
-          if (chosen) { c.setAttribute("aria-pressed", "true"); msg.textContent = "Now tap the picture of “" + it.w + "”."; }
+          if (chosen) { c.setAttribute("aria-pressed", "true"); msg.textContent = "Now tap the picture of “" + it.w + "”."; hear(it.w, true); }
           else msg.textContent = "";
         });
         c.setAttribute("aria-pressed", "false");
@@ -1597,7 +1672,9 @@
         if (won) solved++;
         else word.split("").forEach((w, k) => { if (/[a-z]/.test(w) && !cells[k].textContent) { cells[k].textContent = it.w[k]; cells[k].classList.add("missed"); } });
         slots.classList.add(won ? "won" : "lost");
-        msg.textContent = won ? "✓ Well done! It’s " + it.w + "." : "✗ The word was " + it.w + ".";
+        msg.textContent = won ? "✓ Well done! It’s " + it.w + ". " : "✗ The word was " + it.w + ". ";
+        msg.append(hearBtn(it.w));
+        hear(it.w, true);
         st.set("Word " + (i + 1) + " of " + items.length, solved + " solved");
         const next = button(i + 1 < items.length ? "Next word" : "See your score");
         next.addEventListener("click", () => { i++; if (i < items.length) show(); else { cur = null; picEnd("picspell", solved, items.length, ["Round finished"], start, wordList(items)); } });

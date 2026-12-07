@@ -140,5 +140,33 @@ window.SETS = [
     { s: "The data was ___ by computer.", options: ["analysed", "analysis", "analyst", "anaesthetised"], answer: 0,
       explain: "Analyse = examine in detail." }
   ]
+},
+/* ---------------- Set 6 ---------------- */
+{
+  type: "sentences", shuffle: true,
+  textTitle: "Celebrations and special days",
+  intro: "Choose the word that best fits the gap.",
+  items: [
+    { s: "We're having a party to ___ my grandparents' golden wedding anniversary.", options: ["celebrate", "congratulate", "compliment", "complete"], answer: 0,
+      explain: "Celebrate = do something enjoyable because of a special occasion." },
+    { s: "The couple exchanged ___ in front of eighty guests and then danced all night.", options: ["vows", "vowels", "views", "votes"], answer: 0,
+      explain: "Wedding vows = the promises a couple make to each other when they marry." },
+    { s: "We always ___ the New Year with fireworks on the beach.", options: ["see in", "look in", "get in", "take in"], answer: 0,
+      explain: "See in the New Year = celebrate the moment the new year starts." },
+    { s: "The town holds a ___ every summer, with floats, costumes and music through the streets.", options: ["parade", "parody", "paradise", "parachute"], answer: 0,
+      explain: "A parade = a public celebration in which people walk or ride through the streets." },
+    { s: "In many countries it's the ___ to bring a small present for the host.", options: ["custom", "costume", "customer", "consumer"], answer: 0,
+      explain: "A custom = something that people in a place usually do. (A costume = special clothes.)" },
+    { s: "Guests ___ the bride and groom with confetti as they left the church.", options: ["showered", "showed", "shaded", "shed"], answer: 0,
+      explain: "Shower someone with something = throw a lot of small things over them." },
+    { s: "We're throwing a ___ party for Mark, who's moving to Australia next month.", options: ["farewell", "welcome", "homecoming", "warm-up"], answer: 0,
+      explain: "A farewell party = a party for someone who is leaving." },
+    { s: "Now that they've moved into their new flat, they're having a ___ party on Saturday.", options: ["housewarming", "homemaking", "house-hunting", "homesick"], answer: 0,
+      explain: "A housewarming (party) = a party to celebrate moving into a new home." },
+    { s: "Let's raise our glasses and drink a ___ to the bride and groom.", options: ["toast", "roast", "boast", "ghost"], answer: 0,
+      explain: "Drink a toast to someone = drink to wish them happiness or success." },
+    { s: "The whole country ___ a minute's silence to remember the victims.", options: ["observed", "obeyed", "served", "preserved"], answer: 0,
+      explain: "Observe a silence (or a holiday) = keep it, as people are expected to." }
+  ]
 }
 ];
