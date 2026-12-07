@@ -4,6 +4,7 @@
 import { json, newId, isId, hmac, cleanName, cleanText, randomToken, hashToken, fromThisSite, readJson, now, classCode } from "./lib.js";
 import { currentTeacher } from "./auth.js";
 import { deleteTeacherSetStatements } from "./sets.js";
+import { deleteClassLive, deleteStudentLive } from "./live.js";
 
 const LEVELS = ["", "A1", "A2", "B1", "B2", "C1", "C2", "Kids"];
 const MAX_CLASSES = 60, MAX_STUDENTS = 100, MAX_ITEMS = 40;
@@ -61,6 +62,7 @@ function deleteClassStatements(env, classId) {
     env.DB.prepare("DELETE FROM pins WHERE student_id IN (SELECT id FROM students WHERE class_id = ?)").bind(classId),
     env.DB.prepare("DELETE FROM class_codes WHERE class_id = ?").bind(classId),
     env.DB.prepare("DELETE FROM class_notes WHERE class_id = ?").bind(classId),
+    ...deleteClassLive(env, classId),
     env.DB.prepare("DELETE FROM devices WHERE student_id IN (SELECT id FROM students WHERE class_id = ?)").bind(classId),
     env.DB.prepare("DELETE FROM result_answers WHERE result_id IN (SELECT id FROM results WHERE class_id = ?)").bind(classId),
     env.DB.prepare("DELETE FROM results WHERE class_id = ?").bind(classId),
@@ -251,6 +253,7 @@ export async function removeStudent(request, env, p) {
   await env.DB.batch([
     env.DB.prepare("DELETE FROM devices WHERE student_id = ?").bind(a.s.id),
     env.DB.prepare("DELETE FROM pins WHERE student_id = ?").bind(a.s.id),
+    ...deleteStudentLive(env, a.s.id),
     env.DB.prepare("DELETE FROM result_answers WHERE result_id IN (SELECT id FROM results WHERE student_id = ?)").bind(a.s.id),
     env.DB.prepare("DELETE FROM results WHERE student_id = ?").bind(a.s.id),
     env.DB.prepare("DELETE FROM writings WHERE student_id = ?").bind(a.s.id),

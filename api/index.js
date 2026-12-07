@@ -7,6 +7,7 @@ import * as classes from "./classes.js";
 import * as student from "./student.js";
 import * as sets from "./sets.js";
 import * as writing from "./writing.js";
+import * as live from "./live.js";
 
 const ROUTES = [
   ["GET", "/api/auth/google/start", auth.start],
@@ -60,6 +61,12 @@ const ROUTES = [
   ["POST", "/api/s/writing", writing.send],
   ["GET", "/api/s/writing", writing.mine],
   ["GET", "/api/s/writing/:wid", writing.mineOne],
+
+  ["POST", "/api/live", live.create],
+  ["GET", "/api/live/:id", live.get],
+  ["POST", "/api/live/:id", live.update],
+  ["GET", "/api/s/live", live.mine],
+  ["POST", "/api/s/live", live.answer],
 ].map(([method, pattern, fn]) => {
   const names = [];
   const rx = new RegExp("^" + pattern.replace(/:([a-z]+)/g, (_, n) => { names.push(n); return "([^/]+)"; }) + "$");

@@ -5,7 +5,7 @@
    class.html#pedro (Pedro's own class, where his students type their name).
    Everything under /api/ is the teacher area's API (api/index.js), with its database in D1 (binding DB). */
 import { handleApi } from "./api/index.js";
-const SHORT = {"/class": "/class.html", "/class/": "/class.html", "/pedro": "/class.html#pedro", "/pedro/": "/class.html#pedro"};
+const SHORT = {"/class": "/class.html", "/class/": "/class.html", "/pedro": "/class.html#pedro", "/pedro/": "/class.html#pedro", "/live": "/live.html", "/live/": "/live.html"};
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);

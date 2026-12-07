@@ -191,6 +191,45 @@ export const SCHEMA = [
      by_name TEXT NOT NULL DEFAULT '',
      updated_at INTEGER NOT NULL
    )`,
+  // Live quiz games (api/live.js): the questions as the class screen sent them (with the answers), the question now
+  // open (q, -1 in the lobby), the phase (lobby, question, reveal, end) and when the question opened (started_ms, in ms).
+  // Deleted two days after they were made, with their players and answers.
+  `CREATE TABLE IF NOT EXISTS live_games (
+     id TEXT PRIMARY KEY,
+     class_id TEXT NOT NULL,
+     teacher_id INTEGER NOT NULL,
+     title TEXT NOT NULL,
+     page TEXT NOT NULL DEFAULT '',
+     set_no INTEGER NOT NULL DEFAULT 0,
+     questions TEXT NOT NULL,
+     q INTEGER NOT NULL DEFAULT -1,
+     phase TEXT NOT NULL DEFAULT 'lobby',
+     started_ms INTEGER NOT NULL DEFAULT 0,
+     seconds INTEGER NOT NULL DEFAULT 20,
+     created_at INTEGER NOT NULL,
+     updated_at INTEGER NOT NULL
+   )`,
+  `CREATE INDEX IF NOT EXISTS live_games_class ON live_games(class_id, created_at)`,
+  `CREATE TABLE IF NOT EXISTS live_players (
+     game_id TEXT NOT NULL,
+     student_id TEXT NOT NULL,
+     name TEXT NOT NULL,
+     score INTEGER NOT NULL DEFAULT 0,
+     streak INTEGER NOT NULL DEFAULT 0,
+     joined_at INTEGER NOT NULL,
+     PRIMARY KEY (game_id, student_id)
+   )`,
+  `CREATE TABLE IF NOT EXISTS live_answers (
+     game_id TEXT NOT NULL,
+     q INTEGER NOT NULL,
+     student_id TEXT NOT NULL,
+     answer TEXT NOT NULL,
+     correct INTEGER NOT NULL,
+     points INTEGER NOT NULL,
+     ms INTEGER NOT NULL,
+     at INTEGER NOT NULL,
+     PRIMARY KEY (game_id, q, student_id)
+   )`,
 ];
 
 let ready = null;   // once per running copy of the Worker (the tests start a new database: resetSchema)

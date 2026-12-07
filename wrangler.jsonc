@@ -34,6 +34,8 @@
       "/class/",
       "/pedro",
       "/pedro/",
+      "/live",
+      "/live/",
       "/api/*"
     ]
   },

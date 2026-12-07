@@ -230,8 +230,9 @@
         '<div class="move-actions"><a class="btn" href="../worksheet.html" target="_blank" rel="noopener">Make a worksheet</a></div></div>') +
       panel("screen",
         '<div class="card teach-card" id="pr-pick"><h2 class="ch">On the class screen</h2><p class="small-note">Show a set on the projector or the class TV, one question at a time in big type. Press Space to show the answer and the explanation, and Space again for the next question. Nothing is saved. Speaking tests (Speaking, at each level) show each task with its pictures full screen, with a timer.</p>' +
+        '<p class="small-note"><b>Live quiz:</b> the same set as a game. Your students answer each question on their phones (in the class they joined, at <b>' + esc(location.host) + '/live</b>), against the clock, with points, scores after each question and a podium at the end. <b>Team battle:</b> no phones: teams answer in turns on this screen, you click their answer, and a wrong answer can be stolen by the next team. <b>Grammar auction:</b> teams bid for sentences, right or with a mistake, from the set’s multiple-choice sentences or the level’s Spot the error game. <b>Taboo:</b> a player in the hot seat guesses the words their team describes, from the vocabulary topics at the level chosen, or your own words.</p>' +
         '<div class="teach-row"><select id="pr-level" aria-label="Level"></select><select id="pr-page" aria-label="Exercise"></select><select id="pr-set" aria-label="Set"></select>' +
-        '<a class="btn" id="pr-go" href="present.html" target="_blank" rel="noopener">Present</a></div></div>') +
+        '<a class="btn" id="pr-go" href="present.html" target="_blank" rel="noopener">Present</a><a class="btn secondary" id="pr-live" href="live.html" target="_blank" rel="noopener">Live quiz</a><a class="btn secondary" id="pr-battle" href="battle.html" target="_blank" rel="noopener">Team battle</a><a class="btn secondary" id="pr-auction" href="auction.html" target="_blank" rel="noopener">Grammar auction</a><a class="btn secondary" id="pr-taboo" href="taboo.html" target="_blank" rel="noopener">Taboo</a></div></div>') +
       panel("account",
         '<div class="card teach-card"><h2 class="ch">Your account</h2>' +
         "<p>Signed in as <b>" + esc(t.name) + "</b> (" + esc(t.email) + ").</p>" +
@@ -529,6 +530,8 @@
   const isSpeaking = (page) => /\/speaking-\d+\.html$/.test(page);
   const presentHref = (page, set) => isSpeaking(page) ? page + "#present"      // a speaking test: its own class-screen view (speaking.js)
     : "present.html#p=" + encodeURIComponent(page) + (page.indexOf("/custom/") === 0 ? "" : "&s=" + (set || 1));
+  /* the live quiz (teach/live.html): the same sets as the class screen, speaking tests aside */
+  const liveHref = (page, set) => "live.html#p=" + encodeURIComponent(page) + (page.indexOf("/custom/") === 0 ? "" : "&s=" + (set || 1));
   /* Can this homework item be shown one question at a time? (a teacher's set: yes, unless it is a writing task) */
   function showable(it) {
     if (it.page.indexOf("/custom/") === 0) { const x = (S.sets || []).find((y) => "/custom/" + y.id === it.page); return !x || !["write", "reading", "matching", "gapped"].includes(x.kind); }
@@ -585,7 +588,17 @@
       lv.innerHTML = levels.map((l) => "<option>" + esc(l) + "</option>").join("");
       const pages = () => { pg.innerHTML = cat.map((e, k) => (e.l === lv.value ? '<option value="' + k + '">' + esc((e.k && !e.mine ? e.k.replace(/^Reading and Use of English, /, "") + ": " : "") + e.t) + "</option>" : "")).join(""); sets(); };
       const sets = () => { const e = cat[+pg.value]; if (e && !e.s) { st.innerHTML = ""; st.hidden = true; link(); return; } st.innerHTML = e ? e.s.map((t, k) => '<option value="' + (k + 1) + '">' + esc(e.mine ? t : "Set " + (k + 1) + (t !== "Set " + (k + 1) ? ": " + t : "")) + "</option>").join("") : ""; st.hidden = !!(e && e.mine); link(); };
-      const link = () => { const e = cat[+pg.value]; goBtn.href = e ? presentHref(e.f, +st.value) : "present.html"; };
+      const link = () => {
+        const e = cat[+pg.value], lv2 = $("#pr-live");
+        goBtn.href = e ? presentHref(e.f, +st.value) : "present.html";
+        if (lv2) { lv2.hidden = !e || isSpeaking(e.f); lv2.href = e ? liveHref(e.f, +st.value) : "live.html"; }
+        const tb = $("#pr-battle");
+        if (tb) { tb.hidden = !e || isSpeaking(e.f); tb.href = e ? liveHref(e.f, +st.value).replace(/^live\.html/, "battle.html") : "battle.html"; }
+        const ga = $("#pr-auction"), lc = (lv.value.match(/^([ABC][12])\b/) || [, ""])[1].toLowerCase();
+        const tt = $("#pr-taboo");
+        if (tt) tt.href = "taboo.html" + (lc ? "#l=" + lc : "");
+        if (ga) ga.href = "auction.html#" + (lc ? "l=" + lc + "&" : "") + (e && !isSpeaking(e.f) ? liveHref(e.f, +st.value).replace(/^live\.html#/, "") : "");
+      };
       lv.addEventListener("change", pages); pg.addEventListener("change", sets); st.addEventListener("change", link);
       pages();
     }, () => { host.hidden = true; });
@@ -1556,7 +1569,10 @@
       '<div class="class-head"><h1>' + esc(E.title) + '</h1><span class="set-status" id="set-status" aria-live="polite"></span></div>' +
       '<div class="teach-bar"><a class="btn secondary small" href="../set.html#' + esc(E.id) + '" target="_blank" rel="noopener">Preview</a>' +
       '<button type="button" class="secondary small" data-act="copylink">Copy link</button>' +
-      (["write", "reading", "matching", "gapped"].includes(mode) ? "" : '<a class="btn secondary small" href="' + esc(presentHref("/custom/" + E.id)) + '" target="_blank" rel="noopener">Present</a>') +
+      (["write", "reading", "matching", "gapped"].includes(mode) ? "" : '<a class="btn secondary small" href="' + esc(presentHref("/custom/" + E.id)) + '" target="_blank" rel="noopener">Present</a>' +
+        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id)) + '" target="_blank" rel="noopener">Live quiz</a>' +
+        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "battle.html")) + '" target="_blank" rel="noopener">Team battle</a>' +
+        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "auction.html")) + '" target="_blank" rel="noopener">Grammar auction</a>') +
       '<a class="btn secondary small" href="' + esc(worksheetHref([{ page: "/custom/" + E.id, set: 1 }], "")) + '" target="_blank" rel="noopener">Worksheet</a>' +
       '<button type="button" class="secondary small" data-act="assign">Set as homework</button>' +
       '<button type="button" class="secondary small" data-act="dup">Duplicate</button></div>' +
