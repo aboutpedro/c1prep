@@ -1251,6 +1251,12 @@
       const pr = el("a", { class: "print-btn", target: "_blank", rel: "noopener",
         href: new URL("worksheet.html", SITE).href + "#w=" + encodeURIComponent(wsPage + ":" + (wsPage.indexOf("/custom/") === 0 ? 1 : setIndex + 1)) }, "Print a worksheet");
       line.appendChild(pr);
+      /* Use in class (Dec 2026): this set on the class screen as a game (teach/games.html, no account needed). */
+      if (wsPage.indexOf("/custom/") !== 0 && ["sentences", "kwt", "mc-texts", "mc-cloze", "open-cloze", "word-form"].includes(EX.type)) {
+        line.appendChild(document.createTextNode(" · "));
+        line.appendChild(el("a", { class: "use-class", target: "_blank", rel: "noopener", title: "For teachers: play this set on the class screen",
+          href: new URL("teach/games.html", SITE).href + "#p=" + encodeURIComponent(wsPage) + "&s=" + (setIndex + 1) }, "Use in class"));
+      }
     }
 
     const pageKey = opt.pageKey || "";

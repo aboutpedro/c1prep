@@ -124,7 +124,7 @@
     ["Results as they come in", "Every set a student checks: score, time, mistakes, and which parts are weakest. A grid for each homework, and CSV files for Excel or Google Sheets."],
     ["Writing, marked by you", "Students write on the site and press Send. You mark each text with the four Cambridge criteria, comment on words in the text, and send it back."],
     ["Your own sets", "Write questions, texts with gaps, reading texts, matching or writing tasks, or copy any set from the site and change it: your students’ names, sentences, answers, more questions. Add a picture or a YouTube video."],
-    ["Games for the class screen", "Any set on the board one question at a time, or as a game: Team battle, Spin the wheel, Bingo, Taboo, a Grammar auction, or a Live quiz on phones."],
+    ["Games for the class screen", "Any set on the board one question at a time, or as a game: Team battle, Spin the wheel and Bingo (free, no account), plus Taboo, a Grammar auction and a Live quiz on phones with the teacher plan."],
     ["Worksheets to print", "Any sets as a real worksheet: lines to write on, options to circle, an answer key or a teacher’s copy, and Version A and B for tests."],
     ["Progress reports", "A one-page report for each student, in English or Portuguese, to print or save as PDF for parents and schools."],
     ["Co-teachers", "Invite a colleague to share a class. Archive a class at the end of the term, with everything kept."],
@@ -144,6 +144,8 @@
       (why && MESSAGES[why] ? note("bad", MESSAGES[why]) : "") +
       (inv ? note("ok", "You’ve been invited to co-teach a class. Sign in to accept.") : "") +
       signIn +
+      '<div class="card teach-card teach-try"><h2 class="ch">Try the class games now</h2><p>Present, Team battle, Spin the wheel and Bingo work with any exercise on the site, with no account. Put one on the board in a minute.</p>' +
+      '<div class="move-actions"><a class="btn" href="games.html">Games for your class</a></div></div>' +
       "<h2>What you can do here</h2>" +
       '<div class="feat-grid">' + FEATURES.map(([t, d]) => '<div class="feat"><h3>' + esc(t) + "</h3><p>" + esc(d) + "</p></div>").join("") + "</div>" +
       "<h2>How it works</h2>" +
@@ -228,14 +230,7 @@
       panel("worksheets",
         '<div class="card teach-card"><h2 class="ch">Worksheets to print</h2><p class="small-note">Any sets from any level, and your own sets, as one worksheet: lines to write on, options to circle, an answer key or a teacher’s copy, and Version A and B for tests. Save it as a PDF or print it.</p>' +
         '<div class="move-actions"><a class="btn" href="../worksheet.html" target="_blank" rel="noopener">Make a worksheet</a></div></div>') +
-      panel("screen",
-        '<div id="pr-pick"><div class="card teach-card"><h2 class="ch">1. Choose what to practise</h2>' +
-        '<p class="small-note">Any exercise from the site, or one of your own sets. Taboo uses the level’s vocabulary topics; the wheel and Bingo can also use pictures (A1, A2) or your own list.</p>' +
-        '<div class="teach-row"><select id="pr-level" aria-label="Level"></select><select id="pr-page" aria-label="Exercise"></select><select id="pr-set" aria-label="Set"></select></div></div>' +
-        '<h2 class="ch games-h">2. Choose how to play it</h2>' +
-        '<div class="game-cards">' + GAMES.map(([id, href, img, name, line, tags]) =>
-          '<a class="game-card" id="' + id + '" href="' + href + '" target="_blank" rel="noopener"><img src="img/game-' + img + '.webp?v=1" alt="" width="280" height="140" loading="lazy">' +
-          '<span class="gc-body"><span class="gc-name">' + name + '</span><span class="gc-line">' + line.replace("{host}", esc(location.host)) + '</span><span class="gc-tags">' + tags + "</span></span></a>").join("") + "</div></div>") +
+      panel("screen", '<div id="pr-pick"></div>') +
       panel("account",
         '<div class="card teach-card"><h2 class="ch">Your account</h2>' +
         "<p>Signed in as <b>" + esc(t.name) + "</b> (" + esc(t.email) + ").</p>" +
@@ -529,16 +524,6 @@
   }
 
   /* ---------- the class screen (teach/present.html) ---------- */
-  // The Games tab's cards (Dec 2026): [the link's id (presentPicker sets each href), page, picture in teach/img, name, one line, tags].
-  const GAMES = [
-    ["pr-go", "present.html", "present", "Present", "The set on the board, one question at a time in big type. Space shows the answer and why.", "No phones · any class"],
-    ["pr-battle", "battle.html", "battle", "Team battle", "Teams answer in turns; you click their answer. A wrong answer can be stolen by the next team.", "No phones · 2 to 6 teams"],
-    ["pr-wheel", "wheel.html", "wheel", "Spin the wheel", "The wheel picks a question, a picture word or a name; runners race to write the answer on the board.", "No phones · teams · kids too"],
-    ["pr-bingo", "bingo.html", "bingo", "Bingo", "Cards to print, each one different, or words to copy; the clues one at a time on the screen.", "No phones · whole class"],
-    ["pr-taboo", "taboo.html", "taboo", "Taboo", "A player in the hot seat guesses the word their team describes without the forbidden words.", "No phones · teams · vocabulary"],
-    ["pr-auction", "auction.html", "auction", "Grammar auction", "Teams bid for sentences, right or with a mistake, and find out at the end what they bought.", "No phones · teams · grammar"],
-    ["pr-live", "live.html", "live", "Live quiz", "Students answer on their phones at <b>{host}/live</b>, against the clock, with a podium at the end.", "Phones · students in your class"]
-  ];
   const SHOWABLE = ["sentences", "kwt", "mc-texts", "mc-cloze", "open-cloze", "word-form"];
   const isSpeaking = (page) => /\/speaking-\d+\.html$/.test(page);
   const presentHref = (page, set) => isSpeaking(page) ? page + "#present"      // a speaking test: its own class-screen view (speaking.js)
@@ -589,35 +574,14 @@
       });
     });
   }
+  /* The Games tab: the shared launcher (teach/launcher.js), with the teacher's own sets first. */
   function presentPicker() {
     const host = $("#pr-pick");
-    if (!host) return;
-    loadCatalogue().then((site) => {
+    if (!host || !window.fpLauncher) return;
+    loadCatalogue().then(() => {
+      if (!host.isConnected) return;               // the teacher has moved on to another view
       const own = (S.sets || []).filter((x) => !["write", "reading", "matching", "gapped"].includes(x.kind)).map((x) => ({ l: "My sets", f: "/custom/" + x.id, t: x.title, s: ["The whole set"], mine: true }));
-      const cat = own.concat(site.filter((e) => SHOWABLE.includes(e.y) || e.y === "speaking"));
-      const levels = Array.from(new Set(cat.map((e) => e.l)));
-      const lv = $("#pr-level"), pg = $("#pr-page"), st = $("#pr-set"), goBtn = $("#pr-go");
-      if (!lv || !host.isConnected) return;               // the teacher has moved on to another view
-      lv.innerHTML = levels.map((l) => "<option>" + esc(l) + "</option>").join("");
-      const pages = () => { pg.innerHTML = cat.map((e, k) => (e.l === lv.value ? '<option value="' + k + '">' + esc((e.k && !e.mine ? e.k.replace(/^Reading and Use of English, /, "") + ": " : "") + e.t) + "</option>" : "")).join(""); sets(); };
-      const sets = () => { const e = cat[+pg.value]; if (e && !e.s) { st.innerHTML = ""; st.hidden = true; link(); return; } st.innerHTML = e ? e.s.map((t, k) => '<option value="' + (k + 1) + '">' + esc(e.mine ? t : "Set " + (k + 1) + (t !== "Set " + (k + 1) ? ": " + t : "")) + "</option>").join("") : ""; st.hidden = !!(e && e.mine); link(); };
-      const link = () => {
-        const e = cat[+pg.value], lv2 = $("#pr-live");
-        goBtn.href = e ? presentHref(e.f, +st.value) : "present.html";
-        if (lv2) { lv2.hidden = !e || isSpeaking(e.f); lv2.href = e ? liveHref(e.f, +st.value) : "live.html"; }
-        const tb = $("#pr-battle");
-        if (tb) { tb.hidden = !e || isSpeaking(e.f); tb.href = e ? liveHref(e.f, +st.value).replace(/^live\.html/, "battle.html") : "battle.html"; }
-        const ga = $("#pr-auction"), lc = (lv.value.match(/^([ABC][12])\b/) || [, ""])[1].toLowerCase();
-        const tt = $("#pr-taboo");
-        if (tt) tt.href = "taboo.html" + (lc ? "#l=" + lc : "");
-        const sw = $("#pr-wheel");
-        if (sw) sw.href = "wheel.html#" + [e && !isSpeaking(e.f) ? liveHref(e.f, +st.value).replace(/^live\.html#/, "") : "", lc === "a1" || lc === "a2" ? "pic=" + lc : ""].filter(Boolean).join("&");
-        const bg = $("#pr-bingo");
-        if (bg) bg.setAttribute("href", sw.getAttribute("href").replace(/^wheel\.html/, "bingo.html"));
-        if (ga) ga.href = "auction.html#" + (lc ? "l=" + lc + "&" : "") + (e && !isSpeaking(e.f) ? liveHref(e.f, +st.value).replace(/^live\.html#/, "") : "");
-      };
-      lv.addEventListener("change", pages); pg.addEventListener("change", sets); st.addEventListener("change", link);
-      pages();
+      window.fpLauncher.mount(host, { own, signedIn: true });
     }, () => { host.hidden = true; });
   }
 
@@ -2253,6 +2217,9 @@
   api("/api/me").then((d) => {
     if (!d.signedIn) { if (d.status === 200) signedOut(why); else offline(); return; }
     S.teacher = d.teacher;
+    // Signed in from a teacher-plan game (teach/gate.js): back to that game.
+    const back = sessionStorage.getItem("fpe-return");
+    if (back) { sessionStorage.removeItem("fpe-return"); if (/^\/teach\/[a-z]+\.html(?:#[^<>"\s]*)?$/.test(back)) { location.replace(back); return; } }
     if (sessionStorage.getItem("fpe-invite")) acceptInvite();
     else route();
   }, offline);
