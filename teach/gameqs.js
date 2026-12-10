@@ -75,7 +75,8 @@
         return;
       }
       if (!it.s) return;
-      const bank = S.bank ? '<p class="pr-intro">' + esc([].concat(S.bank).join(" · ")) + "</p>" : "";
+      const bank = (S.bank ? '<p class="pr-intro">' + esc([].concat(S.bank).join(" · ")) + "</p>" : "") +
+        (/^[0-9A-Za-z]{12}$/.test(it.image || "") ? '<img class="pr-pic" src="/api/media/' + it.image + '" alt="">' : "");      // a picture with the question
       const intro = S.intro && n === 0 ? '<p class="pr-intro">' + esc(S.intro) + "</p>" : "";
       if (it.options) {
         const q = withOpts(it, { explain: it.explain, phone: { prompt: it.s } });
@@ -101,7 +102,7 @@
         if (it0 && ["write", "reading", "matching", "gapped"].includes(it0.kind)) throw new Error("kind");
         const S = it0 && it0.kind === "notice" ? { type: "mc-texts", items: T.items }
           : it0 && it0.kind === "text" ? { type: it0.type, textTitle: it0.title, text: it0.text, gaps: it0.gaps }
-          : { type: "mixed", intro: T.intro, items: T.items.map((it) => it.kind === "kwt" ? it : { s: it.s, options: it.options, answer: it.answer, answers: it.answers, explain: it.explain }) };
+          : { type: "mixed", intro: T.intro, items: T.items.map((it) => it.kind === "kwt" ? it : { s: it.s, options: it.options, answer: it.answer, answers: it.answers, explain: it.explain, image: it.image }) };
         return [S, T.title];
       });
     }

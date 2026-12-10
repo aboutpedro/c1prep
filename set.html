@@ -14,6 +14,7 @@
   .mine-bar { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; padding: 10px 14px; margin-bottom: var(--s4);
     border-radius: var(--r-md); background: var(--primary-soft); font-size: 15px; }
   .item-pic { display: block; max-width: 100%; max-height: 360px; height: auto; margin: 8px 0; border-radius: var(--r-sm, 6px); border: 1px solid var(--border); }
+  .item-pic.q-pic { max-height: 240px; }
 </style>
 <link rel="icon" href="fp-icon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" href="fp-icon.svg?v=2" type="image/svg+xml">
@@ -40,7 +41,7 @@
   </footer>
 </div>
 <script src="log.js?v=14"></script>
-<script src="quiz.js?v=21"></script>
+<script src="quiz.js?v=22"></script>
 <script src="write.js?v=2"></script>
 <script>
 /* A teacher's own set (teacher area): set.html#<id>. Asks the API for the set and draws it with quiz.js as a
@@ -133,6 +134,7 @@
       const src = it.src ? '<span class="src">From <a href="' + esc(it.src.page) + "#set-" + it.src.set + '">' + esc(it.src.label) + "</a></span>" : "";
       if (it.kind === "kwt") return { kind: "kwt", first: it.first, key: it.key, before: it.before || "", after: it.after || "", answers: it.answers, explain: it.explain, task: KWT, source: src };
       const o = { s: it.s, explain: it.explain, source: src };
+      if (it.image) o.image = it.image;      // a picture with the question (quiz.js shows it above)
       if (it.kind === "mc") { o.options = it.options; o.answer = it.answer; } else o.answers = it.answers;
       return o;
     });

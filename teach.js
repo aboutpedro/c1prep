@@ -1506,7 +1506,8 @@
 
   /* ---------- a teacher's own set: the editor ---------- */
   const KIND = { mc: "Multiple choice", gap: "Write the answer", kwt: "Key word transformation", text: "Text with gaps", notice: "Short text" };
-  const MAX_UP = 450 * 1024;     // the API's limit (api/sets.js MAX_IMAGE)
+  const MAX_UP = 150 * 1024;     // the API's limit (api/sets.js MAX_IMAGE)
+  const PER_SET = 20;            // pictures in one set (api/sets.js MAX_SET_PICS)
   let E = null, saveTimer = 0, saving = null;
   function openSet(id) {
     chrome("set");
@@ -1515,6 +1516,7 @@
       if (failed(d)) return;
       if (d.status === 404 || !d.mine) { flash("bad", "That set isn’t in your list."); location.hash = ""; return; }
       E = Object.assign({}, d.set, { youtube: d.set.youtube || "" });
+      E.pictures = d.pictures || { used: 0, max: 100, perSet: PER_SET };
       drawSet();
     }, offline);
   }
@@ -1524,7 +1526,7 @@
       ' <span class="ct-meta">· ' + it.options.map((o, i) => (i === it.answer ? "<b>" + esc(o) + "</b>" : esc(o))).join(" / ") + "</span>";
     if (it.kind === "kwt") return esc(it.first) + ' <span class="ct-meta">→ ' + esc(it.before) + " <b>[" + esc(it.key) + "]</b> " + esc(it.after) + " · " + esc(it.answers.join(" / ")) + "</span>";
     const ans = it.kind === "mc" ? it.options.map((o, i) => (i === it.answer ? "<b>" + esc(o) + "</b>" : esc(o))).join(" / ") : esc(it.answers.join(" / "));
-    return esc(it.s).replace(/_{3,}/, '<span class="gapmark">___</span>') + ' <span class="ct-meta">· ' + ans + "</span>";
+    return (it.image ? '<img class="set-thumb tiny" src="/api/media/' + esc(it.image) + '" alt=""> ' : "") + esc(it.s).replace(/_{3,}/, '<span class="gapmark">___</span>') + ' <span class="ct-meta">· ' + ans + "</span>";
   }
   function setStatus(t, kind) { const st = $("#set-status"); if (st) { st.textContent = t; st.className = "set-status " + (kind || ""); } }
   function saveSet(now) {
@@ -1534,9 +1536,9 @@
       const body = { title: E.title, level: E.level, intro: E.intro, youtube: E.youtube, image: E.image, items: E.items };
       saving = api("/api/sets/" + E.id, body).then((r) => {
         saving = null;
-        if (r.saved) setStatus("✓ Saved", "ok");
+        if (r.saved) { setStatus("✓ Saved", "ok"); if (E.pictures && typeof r.pictures === "number") E.pictures.used = r.pictures; drawPicCount(); }
         else if (r.status === 401) signedOut();
-        else setStatus(r.error === "youtube" ? "That isn’t a YouTube link: the set wasn’t saved." : r.error === "title" ? "The set needs a title." : r.error === "image" ? "A picture couldn’t be found: upload it again. The set wasn’t saved." : r.error === "images" ? "A set can have at most 40 pictures in its questions. The set wasn’t saved." : "Couldn’t save. Check your connection.", "bad");
+        else setStatus(r.error === "youtube" ? "That isn’t a YouTube link: the set wasn’t saved." : r.error === "title" ? "The set needs a title." : r.error === "image" ? "A picture couldn’t be found: upload it again. The set wasn’t saved." : r.error === "images" ? "A set can have at most " + (r.max || PER_SET) + " pictures. The set wasn’t saved." : "Couldn’t save. Check your connection.", "bad");
       }, () => { saving = null; setStatus("Couldn’t save. Check your connection.", "bad"); });
     };
     if (now) go(); else { setStatus("Unsaved changes…"); saveTimer = setTimeout(go, 700); }
@@ -1545,6 +1547,8 @@
     const link = location.origin + "/set.html#" + E.id;
     const mode = E.mode || modeOf(E.items[0]);
     const textMode = mode === "text", writeMode = mode === "write", listMode = mode === "questions" || mode === "notices";
+    // a new, empty set starts with four ways in (Dec 2026); the usual editor once one is chosen
+    const starting = mode === "questions" && !E.items.length && !E.mode && !E.started;
     box.innerHTML = takeFlash() +
       '<p class="teach-back"><a href="#sets">← My sets</a></p>' +
       '<div class="class-head"><h1>' + esc(E.title) + '</h1><span class="set-status" id="set-status" aria-live="polite"></span></div>' +
@@ -1563,6 +1567,7 @@
         '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "auction.html")) + '" target="_blank" rel="noopener">Grammar auction</a>' +
         '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id)) + '" target="_blank" rel="noopener">Live quiz</a></div>') +
       '<div id="assign-out"></div>' +
+      (starting ? startScreen() :
       '<fieldset class="set-mode"><legend class="field-label">What kind of set?</legend>' +
       MODES.map(([k, l]) => '<label><input type="radio" name="set-mode" value="' + k + '"' + (mode === k ? " checked" : "") + "> " + esc(l) + "</label>").join("") + "</fieldset>" +
       findCard() +
@@ -1571,13 +1576,13 @@
       (E.items.length ? '<ol class="q-list">' + E.items.map((it, i) => '<li data-i="' + i + '"><div class="ql-text"><span class="q-kind">' + KIND[it.kind] + (it.src ? " · from " + esc(it.src.label) : "") + "</span>" + preview(it) + "</div>" +
         '<div class="ql-acts"><button type="button" class="secondary small" data-act="up"' + (i ? "" : " disabled") + ' aria-label="Move up">↑</button>' +
         '<button type="button" class="secondary small" data-act="down"' + (i < E.items.length - 1 ? "" : " disabled") + ' aria-label="Move down">↓</button>' +
-        '<button type="button" class="secondary small" data-act="edit">Edit</button><button type="button" class="danger small" data-act="del">Delete</button></div>' +
+        '<button type="button" class="secondary small" data-act="edit">Edit</button><button type="button" class="secondary small" data-act="qdup">Duplicate</button><button type="button" class="danger small" data-act="del">Delete</button></div>' +
         '<div class="q-edit"></div></li>').join("") + "</ol>" : '<p class="small-note">No questions yet.</p>') +
       (mode === "notices" ? '<div class="teach-bar add-q"><button type="button" class="secondary small" data-new="notice">Add a short text</button></div>' :
       '<div class="teach-bar add-q"><span class="field-label">Add:</span>' +
       '<button type="button" class="secondary small" data-new="mc">Multiple choice</button><button type="button" class="secondary small" data-new="gap">Write the answer</button>' +
       '<button type="button" class="secondary small" data-new="kwt">Key word transformation</button><button type="button" data-act="site" class="small">From the site’s exercises</button></div>') +
-      '<div id="q-new"></div><div id="site-pick"></div>') +
+      '<div id="q-new"></div><div id="site-pick"></div>')) +
       '<div class="card teach-card"><h2 class="ch">About the set</h2>' +
       '<label class="field-label" for="set-title">Title</label><input class="text-in" id="set-title" maxlength="120" value="' + esc(E.title) + '">' +
       '<label class="field-label" for="set-level">Level</label><select id="set-level">' + LEVELS.map((l) => '<option value="' + l + '"' + (l === E.level ? " selected" : "") + ">" + (l || "Not set") + "</option>").join("") + "</select>" +
@@ -1600,7 +1605,18 @@
     if (writeMode) writeEditor($("#part-editor"));
     if (mode === "reading" || mode === "matching") partEditor($("#part-editor"), mode);
     if (mode === "gapped") gappedEditor($("#part-editor"));
-    findWire();
+    if (!starting) findWire();
+    else $("#set-start").addEventListener("click", (e) => {
+      const c = e.target.closest("[data-start]");
+      if (!c) return;
+      const how = c.dataset.start;
+      if (how === "paste") { wordListForm($("#start-paste")); return; }
+      E.started = true;
+      drawSet();
+      if (how === "site") { sitePicker($("#site-pick")); $("#site-pick").scrollIntoView({ block: "start" }); }
+      else if (how === "blank") questionForm($("#q-new"), { kind: "mc" }, -1);
+      else if (how === "template") { const fs = $(".set-mode"); if (fs) { fs.classList.add("flash-in"); fs.scrollIntoView({ block: "center" }); const r = fs.querySelector("input"); if (r) r.focus(); } }
+    });
     $$("input[name=set-mode]").forEach((r) => r.addEventListener("change", () => {
       const want = r.value;
       if (E.items.length) {     // switching throws away what is there: ask first
@@ -1625,6 +1641,7 @@
         saveSet(true); drawSet();
       } else if (act === "edit") (E.items[i].kind === "notice" ? noticeForm : questionForm)($(".q-edit", li), E.items[i], i);
       else if (act === "del") twice(b, "Yes, delete", () => { E.items.splice(i, 1); saveSet(true); drawSet(); });
+      else if (act === "qdup") { E.items.splice(i + 1, 0, JSON.parse(JSON.stringify(E.items[i]))); saveSet(true); drawSet(); toast("✓ Question copied: edit the copy below the first one"); }
       else if (act === "site") sitePicker($("#site-pick"));
       else if (act === "noimg") { E.image = null; saveSet(true); drawSet(); }
       else if (act === "copylink") copy(link);
@@ -1646,6 +1663,50 @@
       if (!c) return;
       S.hwOpen = { set_id: E.id }; S.tab = "homework";
       location.hash = "#class/" + c.dataset.cls + "/homework";
+    });
+  }
+
+  /* ---------- a new set: four ways in, and a word list made into questions ---------- */
+  const STARTS = [
+    ["site", "Copy from the site", "Pick ready questions from any grammar or vocabulary set, A1 to C2, then change names, sentences and answers."],
+    ["paste", "Paste a word list", "Word – meaning, one per line. Each becomes a “Which word means…?” question, ready for the class games."],
+    ["template", "Use a template", "A text with gaps, short texts, a reading text, matching, a gapped text or a writing task."],
+    ["blank", "Start blank", "Write your own questions one by one: choose the answer, type the word, or key word transformations."]
+  ];
+  function startScreen() {
+    return '<div class="card teach-card set-start-card"><h2 class="ch">Make your exercise</h2><p class="small-note">Pick a starting point. You can change everything afterwards.</p>' +
+      '<div class="set-start" id="set-start">' + STARTS.map(([k, t, l], i) => '<button type="button" class="start-card" data-start="' + k + '"><span class="sc-n">' + (i + 1) + '</span><b>' + esc(t) + "</b><span>" + esc(l) + "</span></button>").join("") + "</div>" +
+      '<div id="start-paste"></div></div><div id="q-new"></div><div id="site-pick"></div>';
+  }
+  /* "apple – a round red or green fruit" (or with -, :, = or a tab): [word, meaning] */
+  const wordLine = (l) => { const m = l.match(/^(.+?)\s*(?:\t|\s[–—-]\s|:\s|=\s?)\s*(.+)$/); return m && m[1].trim() && m[2].trim() ? [m[1].trim(), m[2].trim()] : null; };
+  /* Each word → "Which word means “…”? ___" with the word and two (or three) others from the list as options. */
+  function wordQuestions(pairs) {
+    return pairs.map(([w, m], i) => {
+      const others = pairs.map((x) => x[0]).filter((x, j) => j !== i && x.toLowerCase() !== w.toLowerCase());
+      for (let j = others.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [others[j], others[r]] = [others[r], others[j]]; }
+      const opts = [w].concat(others.slice(0, pairs.length >= 8 ? 3 : 2));
+      for (let j = opts.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [opts[j], opts[r]] = [opts[r], opts[j]]; }
+      return { kind: "mc", s: "Which word means “" + m.replace(/[.\s]+$/, "") + "”? ___", options: opts, answer: opts.indexOf(w) };
+    });
+  }
+  function wordListForm(host) {
+    host.innerHTML = '<form class="word-paste"><label class="field-label" for="wl-in">Paste your words, one per line: word – meaning</label>' +
+      '<textarea class="text-in" id="wl-in" rows="7" placeholder="apple – a round red or green fruit\nbread – food made from flour, baked\ncheese – food made from milk\ncarrot – a long orange vegetable"></textarea>' +
+      '<p class="move-msg bad" id="wl-msg" aria-live="polite"></p><div class="move-actions"><button type="submit" id="wl-go">Make the questions</button></div>' +
+      '<p class="small-note">You can add a picture to any question afterwards. Words work in Bingo and the wheel too.</p></form>';
+    const ta = $("#wl-in", host), go = $("#wl-go", host), msg = $("#wl-msg", host);
+    const count = () => { const n = lines(ta.value).map(wordLine).filter(Boolean).length; go.textContent = n ? "Make " + n + " question" + (n > 1 ? "s" : "") : "Make the questions"; };
+    ta.addEventListener("input", count);
+    ta.focus();
+    host.querySelector("form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const all = lines(ta.value), pairs = all.map(wordLine).filter(Boolean).slice(0, 60);
+      if (pairs.length < 3) { msg.textContent = "Write at least three words, each with its meaning: apple – a round red or green fruit"; return; }
+      E.items = wordQuestions(pairs);
+      E.started = true;
+      saveSet(true); drawSet();
+      toast("✓ " + pairs.length + " questions made" + (all.length > pairs.length ? " (" + (all.length - pairs.length) + " lines without a meaning were left out)" : ""));
     });
   }
 
@@ -2019,8 +2080,29 @@
           '<input class="text-in" name="opt" maxlength="150" value="' + esc(o) + '" placeholder="Option ' + (i + 1) + '"></label>').join("") + "</fieldset>"
         : '<label class="field-label">Right answers, one per line (all are accepted)</label><textarea class="text-in" name="answers" rows="2" maxlength="1500">' + esc((it.answers || []).join("\n")) + "</textarea>") +
       '<label class="field-label">Explanation (shown after checking; optional)</label><textarea class="text-in" name="explain" rows="2" maxlength="600">' + esc(it.explain || "") + "</textarea>" +
+      (k === "kwt" ? "" : '<div class="nf-pic q-pic-box"></div><p class="small-note pic-count"></p>') +
+      (k === "kwt" ? "" : '<div class="q-preview" aria-live="polite"><p class="q-preview-h">What students see</p><div class="q-preview-in"></div></div>') +
       '<p class="move-msg bad q-msg"></p><div class="move-actions"><button type="submit">' + (index < 0 ? "Add the question" : "Save") + '</button><button type="button" class="secondary" data-cancel>Cancel</button></div>';
     host.appendChild(f);
+    // a picture with the question (Dec 2026): shown above it on the site, on the class screen and in the games
+    let pic = it.image || null;
+    const picBox = f.querySelector(".q-pic-box");
+    const drawPreview = () => {
+      const pv = f.querySelector(".q-preview-in");
+      if (!pv) return;
+      const sv = (f.elements.s ? f.elements.s.value : "") || "Your sentence with a ___ gap.";
+      const op = $$("input[name=opt]", f).map((x) => x.value.trim()).filter(Boolean);
+      pv.innerHTML = (pic ? '<img class="set-thumb small" src="/api/media/' + esc(pic) + '" alt="">' : "") +
+        '<p class="q-preview-s">' + esc(sv).replace(/_{3,}/, '<span class="gapmark">' + (k === "mc" ? "&emsp;&emsp;&emsp;" : "______") + "</span>") + "</p>" +
+        (k === "mc" && op.length ? '<p class="q-preview-o">' + op.map((o, i) => "<span>" + "ABCDEF"[i] + " " + esc(o) + "</span>").join("") + "</p>" : "");
+    };
+    const drawPic = () => { if (picBox) { picBox.innerHTML = picField(pic, "A picture (optional): shown with the question and in the class games."); drawPicCount(); } drawPreview(); };
+    if (picBox) {
+      picBox.addEventListener("change", (e) => { const fi = e.target.closest("[data-pic]"); if (fi && fi.files[0]) resizeUpload(fi.files[0]).then((id) => { pic = id; drawPic(); }, () => { fi.value = ""; }); });
+      picBox.addEventListener("click", (e) => { if (e.target.closest("[data-pic-rm]")) { pic = null; drawPic(); } });
+      f.addEventListener("input", drawPreview);
+      drawPic();
+    }
     f.querySelector("input, textarea").focus();
     f.querySelector("[data-cancel]").addEventListener("click", () => f.remove());
     f.addEventListener("submit", (e) => {
@@ -2046,18 +2128,30 @@
       if (k !== "mc" && !out.answers.length) { msg.textContent = "Write at least one right answer."; return; }
       const ex = v("explain");
       if (ex) out.explain = ex;
+      if (pic && k !== "kwt") out.image = pic;
       if (index < 0) E.items.push(out); else E.items[index] = out;
       saveSet(true); drawSet();
       if (index < 0) toast("✓ Question added");
     });
   }
 
+  /* The pictures this set uses (its own picture and those in its questions), each once. */
+  function setPics() {
+    const ids = new Set();
+    if (E.image) ids.add(E.image);
+    (E.items || []).forEach((it) => { if (it.image) ids.add(it.image); (it.sections || []).forEach((x) => { if (x.image) ids.add(x.image); }); });
+    return ids.size;
+  }
+  const picCount = () => setPics() + " of " + ((E.pictures && E.pictures.perSet) || PER_SET) + " pictures in this set · " +
+    ((E.pictures && E.pictures.used) || 0) + " of " + ((E.pictures && E.pictures.max) || 100) + " in your account";
+  function drawPicCount() { $$(".pic-count").forEach((x) => { x.textContent = picCount(); }); }
   function uploadImage(fileObj) {
     resizeUpload(fileObj).then((id) => { E.image = id; saveSet(true); drawSet(); }, () => {});
   }
   /* A picture made smaller in the browser (and re-drawn, so no camera data goes with it), uploaded: → its id. */
   function resizeUpload(fileObj) {
    return new Promise((done, no) => {
+    if (setPics() >= ((E.pictures && E.pictures.perSet) || PER_SET)) { setStatus("This set already has " + PER_SET + " pictures, the most a set can have. Remove one first.", "bad"); no(new Error("full")); return; }
     setStatus("Making the picture smaller…");
     const fail = (t) => { setStatus(t, "bad"); no(new Error(t)); };
     const img = new Image();
@@ -2075,12 +2169,14 @@
       });
       (async () => {
         let b = null;
-        for (const [m, q] of [[1600, 0.82], [1280, 0.75], [1024, 0.7], [800, 0.65]]) { b = await encode(m, q); if (b && b.size <= MAX_UP) break; }
+        // about 800 px on the longer side, WebP: sharp on a class screen, small enough to keep (Dec 2026)
+        for (const [m, q] of [[800, 0.8], [800, 0.7], [800, 0.6], [640, 0.6], [480, 0.55]]) { b = await encode(m, q); if (b && b.size <= MAX_UP) break; }
         if (!b || b.size > MAX_UP) { fail("That picture is too big, even made smaller. Try another one."); return; }
         setStatus("Uploading the picture…");
         const r = await fetch("/api/media", { method: "POST", credentials: "same-origin", headers: { "content-type": b.type }, body: b });
         const d = await r.json().catch(() => ({}));
-        if (!d.id) { fail(d.error === "too_many" ? "You have too many pictures: delete some sets first." : "The picture couldn’t be uploaded."); return; }
+        if (!d.id) { fail(d.error === "too_many" ? "You’ve used all " + (d.max || 100) + " pictures in your account. Remove pictures from sets you don’t need, or delete those sets." : "The picture couldn’t be uploaded."); return; }
+        if (E && E.pictures && d.used) E.pictures.used = d.used;
         setStatus("✓ Picture uploaded", "ok");
         done(d.id);
       })().catch(() => fail("The picture couldn’t be uploaded. Check your connection."));

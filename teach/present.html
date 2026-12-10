@@ -114,6 +114,7 @@
       const right = it.options ? it.options[it.answer] : (it.answers || [""])[0];
       let h = (S.intro && n === 0 ? '<p class="pr-intro">' + esc(S.intro) + "</p>" : "") +
         (S.bank ? '<p class="pr-intro">' + esc([].concat(S.bank).join(" · ")) + "</p>" : "") +
+        (/^[0-9A-Za-z]{12}$/.test(it.image || "") ? '<img class="pr-pic" src="/api/media/' + it.image + '" alt="">' : "") +
         '<p class="pr-q">' + withGap(it.s, gapHTML(right, show)) + "</p>";
       if (it.options) h += opts(it, show);
       if (show) h += '<p class="pr-ans"><b>' + esc(right) + "</b>" + (it.options ? "" : alsoLine(it.answers || [])) + explain(it.explain) + "</p>";
@@ -221,7 +222,7 @@
       if (it0 && ["reading", "matching", "gapped"].includes(it0.kind)) { say("This kind of exercise can’t be shown one question at a time. Open the set itself on the class screen instead."); return; }
       const S = it0 && it0.kind === "notice" ? { type: "mc-texts", items: T.items }
         : it0 && it0.kind === "text" ? { type: it0.type, textTitle: it0.title, text: it0.text, gaps: it0.gaps }
-        : { type: "mixed", intro: T.intro, items: T.items.map((it) => it.kind === "kwt" ? it : { s: it.s, options: it.options, answer: it.answer, answers: it.answers, explain: it.explain }) };
+        : { type: "mixed", intro: T.intro, items: T.items.map((it) => it.kind === "kwt" ? it : { s: it.s, options: it.options, answer: it.answer, answers: it.answers, explain: it.explain, image: it.image }) };
       start(S, esc(T.title) + "<small>" + esc((T.level ? T.level + " · " : "") + "a set by " + T.teacher) + "</small>");
     }, () => say("No connection: the set can’t be loaded."));
   } else if (/^\/(?:[a-z0-9]+\/)?[a-z0-9-]+\.html$/.test(page)) {

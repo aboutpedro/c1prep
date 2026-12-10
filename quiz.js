@@ -616,6 +616,8 @@
         line.appendChild(document.createTextNode(parts[1]));
         prompt.appendChild(line);
         q.appendChild(prompt);
+        // a picture with the question (a teacher's own set, Dec 2026)
+        if (/^[0-9A-Za-z]{12}$/.test(it.image || "")) q.insertBefore(el("img", { class: "item-pic q-pic", src: "/api/media/" + it.image, alt: "", loading: "lazy" }), prompt);
         let labels = [];
         if (choice) {
           const chips = el("div", { class: "chips", role: "radiogroup", "aria-label": "Options for " + n });

@@ -3,7 +3,7 @@
    before reading or changing anything. */
 import { json, newId, isId, hmac, cleanName, cleanText, randomToken, hashToken, fromThisSite, readJson, now, classCode } from "./lib.js";
 import { currentTeacher } from "./auth.js";
-import { deleteTeacherSetStatements } from "./sets.js";
+import { deleteTeacherSetStatements, teacherFiles, deleteTeacherFiles } from "./sets.js";
 import { deleteClassLive, deleteStudentLive } from "./live.js";
 
 const LEVELS = ["", "A1", "A2", "B1", "B2", "C1", "C2", "Kids"];
@@ -83,7 +83,9 @@ export async function deleteTeacherClasses(env, teacherId) {
   st.push(env.DB.prepare("DELETE FROM class_teachers WHERE teacher_id = ?").bind(teacherId));
   st.push(env.DB.prepare("DELETE FROM invites WHERE created_by = ?").bind(teacherId));
   st.push(...deleteTeacherSetStatements(env, teacherId));
+  const files = await teacherFiles(env, teacherId);
   await env.DB.batch(st);
+  await deleteTeacherFiles(env, files);
   return owned.length;
 }
 
