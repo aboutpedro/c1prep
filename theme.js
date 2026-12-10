@@ -96,6 +96,20 @@
     return a;
   }
 
+  // "For teachers" button (Dec 2026), before the class button: the teacher area (teach/) from every page. Its words
+  // shorten with the width ("For teachers", "Teach", then the icon alone, style.css); hidden for a student in a class.
+  const TEACH = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>';
+  function makeTeachBtn() {
+    if (/\/kids\//.test(location.pathname)) return null;
+    const a = document.createElement("a");
+    a.className = "teach-btn";
+    a.href = new URL("teach/", SITE).href;
+    if (location.pathname.indexOf(new URL(a.href).pathname) === 0) a.setAttribute("aria-current", "page");
+    a.setAttribute("aria-label", "For teachers: the teacher area");
+    a.innerHTML = TEACH + '<span class="tb-long" aria-hidden="true">For teachers</span><span class="tb-short" aria-hidden="true">Teach</span>';
+    return a;
+  }
+
   // Settings button: one menu for how the site looks (light, dark or as on this device; the themes) and, on pages that
   // have it, the Portuguese explanations switch (pt.js puts it in the slot: window.fpSettingsSlot / the "fp-settings" event).
   const GEAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>';
@@ -373,7 +387,7 @@
     }
 
     const search = makeSearchBtn();
-    nav.append(...[search, makeClassBtn(), makeSettings()].filter(Boolean));
+    nav.append(...[search, makeTeachBtn(), makeClassBtn(), makeSettings()].filter(Boolean));
   });
 
   // Search, always in reach: an icon in the header of every page (not in the kids' section), before the class button.

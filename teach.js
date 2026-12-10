@@ -1,6 +1,6 @@
 /* Future Perfect English: the teacher area (teach/index.html). One page, drawn from the site's API (/api/…):
    - signed out: Google sign-in
-   - #            the home, in tabs: Classes (#), My sets (#sets), Worksheets (#worksheets), Class screen (#screen),
+   - #            the home, in tabs: Classes (#), My sets (#sets), Worksheets (#worksheets), Games (#screen, or #games),
                   Account (#account)
    - #class/<id>  one class, in tabs: Students (personal links, QR codes, email), Homework, Results, Writing, Settings
    - #invite=…    a co-teacher invitation (kept through the sign-in if needed)
@@ -124,7 +124,7 @@
     ["Results as they come in", "Every set a student checks: score, time, mistakes, and which parts are weakest. A grid for each homework, and CSV files for Excel or Google Sheets."],
     ["Writing, marked by you", "Students write on the site and press Send. You mark each text with the four Cambridge criteria, comment on words in the text, and send it back."],
     ["Your own sets", "Write questions, texts with gaps, reading texts, matching or writing tasks, or copy any set from the site and change it: your students’ names, sentences, answers, more questions. Add a picture or a YouTube video."],
-    ["On the class screen", "Show any set on the projector, one question at a time in big type. One key shows the answer and why, the next one moves on."],
+    ["Games for the class screen", "Any set on the board one question at a time, or as a game: Team battle, Spin the wheel, Bingo, Taboo, a Grammar auction, or a Live quiz on phones."],
     ["Worksheets to print", "Any sets as a real worksheet: lines to write on, options to circle, an answer key or a teacher’s copy, and Version A and B for tests."],
     ["Progress reports", "A one-page report for each student, in English or Portuguese, to print or save as PDF for parents and schools."],
     ["Co-teachers", "Invite a colleague to share a class. Archive a class at the end of the term, with everything kept."],
@@ -173,8 +173,8 @@
     }
     const ms = h.match(/^#set\/([0-9A-Za-z]{12})$/);
     if (ms) { openSet(ms[1]); return; }
-    const mt = h.match(/^#(classes|sets|worksheets|screen|account)$/);
-    S.htab = mt ? mt[1] : "classes";
+    const mt = h.match(/^#(classes|sets|worksheets|screen|games|account)$/);
+    S.htab = mt ? (mt[1] === "games" ? "screen" : mt[1]) : "classes";     // #games: the Games tab (its key is still "screen")
     home();
   }
   window.addEventListener("hashchange", route);
@@ -198,7 +198,7 @@
       '<span class="ct-name">' + esc(c.name) + "</span>" +
       '<span class="ct-meta">' + (c.level ? esc(c.level) + " · " : "") + c.students + " student" + (c.students === 1 ? "" : "s") +
       (c.students ? " · " + c.joined + " joined" : "") + (c.role === "co" ? " · co-teacher" : "") + "</span></a>";
-    const HT = [["classes", "Classes", active.length], ["sets", "My sets", (S.sets || []).length], ["worksheets", "Worksheets"], ["screen", "Class screen"], ["account", "Account"]];
+    const HT = [["classes", "Classes", active.length], ["sets", "My sets", (S.sets || []).length], ["worksheets", "Worksheets"], ["screen", "Games"], ["account", "Account"]];
     const tab = HT.some((x) => x[0] === S.htab) ? S.htab : "classes";
     const panel = (k, html) => '<section class="home-panel" id="hp-' + k + '" role="tabpanel" aria-labelledby="ht-' + k + '"' + (k === tab ? "" : " hidden") + ">" + html + "</section>";
     const newClass = '<form class="card teach-card" id="new-class"><h2 class="ch">' + (active.length ? "New class" : "Make your first class") + "</h2>" +
@@ -229,10 +229,13 @@
         '<div class="card teach-card"><h2 class="ch">Worksheets to print</h2><p class="small-note">Any sets from any level, and your own sets, as one worksheet: lines to write on, options to circle, an answer key or a teacher’s copy, and Version A and B for tests. Save it as a PDF or print it.</p>' +
         '<div class="move-actions"><a class="btn" href="../worksheet.html" target="_blank" rel="noopener">Make a worksheet</a></div></div>') +
       panel("screen",
-        '<div class="card teach-card" id="pr-pick"><h2 class="ch">On the class screen</h2><p class="small-note">Show a set on the projector or the class TV, one question at a time in big type. Press Space to show the answer and the explanation, and Space again for the next question. Nothing is saved. Speaking tests (Speaking, at each level) show each task with its pictures full screen, with a timer.</p>' +
-        '<p class="small-note"><b>Live quiz:</b> the same set as a game. Your students answer each question on their phones (in the class they joined, at <b>' + esc(location.host) + '/live</b>), against the clock, with points, scores after each question and a podium at the end. <b>Team battle:</b> no phones: teams answer in turns on this screen, you click their answer, and a wrong answer can be stolen by the next team. <b>Grammar auction:</b> teams bid for sentences, right or with a mistake, from the set’s multiple-choice sentences or the level’s Spot the error game. <b>Taboo:</b> a player in the hot seat guesses the words their team describes, from the vocabulary topics at the level chosen, or your own words. <b>Spin the wheel:</b> the wheel picks a question from the set (or a picture word at A1 and A2, a kids’ word, or a line of your own list, such as names), and a runner from each team races to the board to write the answer. <b>Bingo:</b> cards to print, each one different (or words to copy, with no printer), and the clues one at a time on the screen: the set’s sentences with a gap, pictures, or your own clues.</p>' +
-        '<div class="teach-row"><select id="pr-level" aria-label="Level"></select><select id="pr-page" aria-label="Exercise"></select><select id="pr-set" aria-label="Set"></select>' +
-        '<a class="btn" id="pr-go" href="present.html" target="_blank" rel="noopener">Present</a><a class="btn secondary" id="pr-live" href="live.html" target="_blank" rel="noopener">Live quiz</a><a class="btn secondary" id="pr-battle" href="battle.html" target="_blank" rel="noopener">Team battle</a><a class="btn secondary" id="pr-auction" href="auction.html" target="_blank" rel="noopener">Grammar auction</a><a class="btn secondary" id="pr-taboo" href="taboo.html" target="_blank" rel="noopener">Taboo</a><a class="btn secondary" id="pr-wheel" href="wheel.html" target="_blank" rel="noopener">Spin the wheel</a><a class="btn secondary" id="pr-bingo" href="bingo.html" target="_blank" rel="noopener">Bingo</a></div></div>') +
+        '<div id="pr-pick"><div class="card teach-card"><h2 class="ch">1. Choose what to practise</h2>' +
+        '<p class="small-note">Any exercise from the site, or one of your own sets. Taboo uses the level’s vocabulary topics; the wheel and Bingo can also use pictures (A1, A2) or your own list.</p>' +
+        '<div class="teach-row"><select id="pr-level" aria-label="Level"></select><select id="pr-page" aria-label="Exercise"></select><select id="pr-set" aria-label="Set"></select></div></div>' +
+        '<h2 class="ch games-h">2. Choose how to play it</h2>' +
+        '<div class="game-cards">' + GAMES.map(([id, href, img, name, line, tags]) =>
+          '<a class="game-card" id="' + id + '" href="' + href + '" target="_blank" rel="noopener"><img src="img/game-' + img + '.webp?v=1" alt="" width="280" height="140" loading="lazy">' +
+          '<span class="gc-body"><span class="gc-name">' + name + '</span><span class="gc-line">' + line.replace("{host}", esc(location.host)) + '</span><span class="gc-tags">' + tags + "</span></span></a>").join("") + "</div></div>") +
       panel("account",
         '<div class="card teach-card"><h2 class="ch">Your account</h2>' +
         "<p>Signed in as <b>" + esc(t.name) + "</b> (" + esc(t.email) + ").</p>" +
@@ -526,6 +529,16 @@
   }
 
   /* ---------- the class screen (teach/present.html) ---------- */
+  // The Games tab's cards (Dec 2026): [the link's id (presentPicker sets each href), page, picture in teach/img, name, one line, tags].
+  const GAMES = [
+    ["pr-go", "present.html", "present", "Present", "The set on the board, one question at a time in big type. Space shows the answer and why.", "No phones · any class"],
+    ["pr-battle", "battle.html", "battle", "Team battle", "Teams answer in turns; you click their answer. A wrong answer can be stolen by the next team.", "No phones · 2 to 6 teams"],
+    ["pr-wheel", "wheel.html", "wheel", "Spin the wheel", "The wheel picks a question, a picture word or a name; runners race to write the answer on the board.", "No phones · teams · kids too"],
+    ["pr-bingo", "bingo.html", "bingo", "Bingo", "Cards to print, each one different, or words to copy; the clues one at a time on the screen.", "No phones · whole class"],
+    ["pr-taboo", "taboo.html", "taboo", "Taboo", "A player in the hot seat guesses the word their team describes without the forbidden words.", "No phones · teams · vocabulary"],
+    ["pr-auction", "auction.html", "auction", "Grammar auction", "Teams bid for sentences, right or with a mistake, and find out at the end what they bought.", "No phones · teams · grammar"],
+    ["pr-live", "live.html", "live", "Live quiz", "Students answer on their phones at <b>{host}/live</b>, against the clock, with a podium at the end.", "Phones · students in your class"]
+  ];
   const SHOWABLE = ["sentences", "kwt", "mc-texts", "mc-cloze", "open-cloze", "word-form"];
   const isSpeaking = (page) => /\/speaking-\d+\.html$/.test(page);
   const presentHref = (page, set) => isSpeaking(page) ? page + "#present"      // a speaking test: its own class-screen view (speaking.js)
@@ -1571,27 +1584,21 @@
     box.innerHTML = takeFlash() +
       '<p class="teach-back"><a href="#sets">← My sets</a></p>' +
       '<div class="class-head"><h1>' + esc(E.title) + '</h1><span class="set-status" id="set-status" aria-live="polite"></span></div>' +
-      '<div class="teach-bar"><a class="btn secondary small" href="../set.html#' + esc(E.id) + '" target="_blank" rel="noopener">Preview</a>' +
+      '<div class="teach-bar set-use"><a class="btn secondary small" href="../set.html#' + esc(E.id) + '" target="_blank" rel="noopener">Preview</a>' +
       '<button type="button" class="secondary small" data-act="copylink">Copy link</button>' +
-      (["write", "reading", "matching", "gapped"].includes(mode) ? "" : '<a class="btn secondary small" href="' + esc(presentHref("/custom/" + E.id)) + '" target="_blank" rel="noopener">Present</a>' +
-        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id)) + '" target="_blank" rel="noopener">Live quiz</a>' +
-        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "battle.html")) + '" target="_blank" rel="noopener">Team battle</a>' +
-        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "auction.html")) + '" target="_blank" rel="noopener">Grammar auction</a>' +
-        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "wheel.html")) + '" target="_blank" rel="noopener">Spin the wheel</a>' +
-        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "bingo.html")) + '" target="_blank" rel="noopener">Bingo</a>') +
       '<a class="btn secondary small" href="' + esc(worksheetHref([{ page: "/custom/" + E.id, set: 1 }], "")) + '" target="_blank" rel="noopener">Worksheet</a>' +
       '<button type="button" class="secondary small" data-act="assign">Set as homework</button>' +
       '<button type="button" class="secondary small" data-act="dup">Duplicate</button></div>' +
+      // Play it in class: only for kinds the class screen and games can show, and only once the set has something to play.
+      (["write", "reading", "matching", "gapped"].includes(mode) ? "" : !E.items.length
+        ? '<p class="small-note set-play wait">Add questions below, then play them in class: Present, Team battle, Spin the wheel, Bingo, Grammar auction or a Live quiz.</p>'
+        : '<div class="teach-bar set-play"><span class="field-label">Play it in class:</span><a class="btn secondary small" href="' + esc(presentHref("/custom/" + E.id)) + '" target="_blank" rel="noopener">Present</a>' +
+        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "battle.html")) + '" target="_blank" rel="noopener">Team battle</a>' +
+        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "wheel.html")) + '" target="_blank" rel="noopener">Spin the wheel</a>' +
+        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "bingo.html")) + '" target="_blank" rel="noopener">Bingo</a>' +
+        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "auction.html")) + '" target="_blank" rel="noopener">Grammar auction</a>' +
+        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id)) + '" target="_blank" rel="noopener">Live quiz</a></div>') +
       '<div id="assign-out"></div>' +
-      '<div class="card teach-card"><h2 class="ch">About the set</h2>' +
-      '<label class="field-label" for="set-title">Title</label><input class="text-in" id="set-title" maxlength="120" value="' + esc(E.title) + '">' +
-      '<label class="field-label" for="set-level">Level</label><select id="set-level">' + LEVELS.map((l) => '<option value="' + l + '"' + (l === E.level ? " selected" : "") + ">" + (l || "Not set") + "</option>").join("") + "</select>" +
-      '<label class="field-label" for="set-intro">Instructions for students (optional)</label><textarea class="text-in" id="set-intro" rows="3" maxlength="1500">' + esc(E.intro) + "</textarea></div>" +
-      '<div class="card teach-card"><h2 class="ch">Picture and video (optional)</h2>' +
-      '<div id="set-image">' + (E.image ? '<img class="set-thumb" src="/api/media/' + esc(E.image) + '" alt=""><div class="move-actions"><button type="button" class="secondary small" data-act="noimg">Remove the picture</button></div>'
-        : '<label class="field-label" for="set-file">A picture (JPEG, PNG or WebP; it’s made smaller before upload)</label><input type="file" id="set-file" accept="image/jpeg,image/png,image/webp">') + "</div>" +
-      '<label class="field-label" for="set-yt">YouTube video (paste its link)</label><input class="text-in" id="set-yt" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" value="' + esc(E.youtube ? "https://youtu.be/" + E.youtube : "") + '">' +
-      '<p class="small-note">The video plays from youtube-nocookie.com, above the questions.</p></div>' +
       '<fieldset class="set-mode"><legend class="field-label">What kind of set?</legend>' +
       MODES.map(([k, l]) => '<label><input type="radio" name="set-mode" value="' + k + '"' + (mode === k ? " checked" : "") + "> " + esc(l) + "</label>").join("") + "</fieldset>" +
       findCard() +
@@ -1607,6 +1614,15 @@
       '<button type="button" class="secondary small" data-new="mc">Multiple choice</button><button type="button" class="secondary small" data-new="gap">Write the answer</button>' +
       '<button type="button" class="secondary small" data-new="kwt">Key word transformation</button><button type="button" data-act="site" class="small">From the site’s exercises</button></div>') +
       '<div id="q-new"></div><div id="site-pick"></div>') +
+      '<div class="card teach-card"><h2 class="ch">About the set</h2>' +
+      '<label class="field-label" for="set-title">Title</label><input class="text-in" id="set-title" maxlength="120" value="' + esc(E.title) + '">' +
+      '<label class="field-label" for="set-level">Level</label><select id="set-level">' + LEVELS.map((l) => '<option value="' + l + '"' + (l === E.level ? " selected" : "") + ">" + (l || "Not set") + "</option>").join("") + "</select>" +
+      '<label class="field-label" for="set-intro">Instructions for students (optional)</label><textarea class="text-in" id="set-intro" rows="3" maxlength="1500">' + esc(E.intro) + "</textarea></div>" +
+      '<div class="card teach-card"><h2 class="ch">Picture and video (optional)</h2>' +
+      '<div id="set-image">' + (E.image ? '<img class="set-thumb" src="/api/media/' + esc(E.image) + '" alt=""><div class="move-actions"><button type="button" class="secondary small" data-act="noimg">Remove the picture</button></div>'
+        : '<label class="field-label" for="set-file">A picture (JPEG, PNG or WebP; it’s made smaller before upload)</label><input type="file" id="set-file" accept="image/jpeg,image/png,image/webp">') + "</div>" +
+      '<label class="field-label" for="set-yt">YouTube video (paste its link)</label><input class="text-in" id="set-yt" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" value="' + esc(E.youtube ? "https://youtu.be/" + E.youtube : "") + '">' +
+      '<p class="small-note">The video plays from youtube-nocookie.com, above the questions.</p></div>' +
       '<details class="teach-danger"><summary>Delete this set</summary><p>Homework that uses it will show “set not found”. It can’t be undone.</p>' +
       '<div class="move-actions"><button type="button" class="danger" data-act="delset">Delete this set</button></div></details>';
 

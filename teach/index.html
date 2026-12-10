@@ -12,7 +12,7 @@
   .teach-notice > span { flex: 1 1 320px; }
   .teach-notice .tn-hide { min-height: 36px; font-size: 14px; }
   .teach-head + .teach-notice[hidden] + #teach > .teach-tabs:first-child { margin-top: var(--s2); }
-  /* The home's tabs (Classes, My sets, Worksheets, Class screen, Account) and a class's tabs */
+  /* The home's tabs (Classes, My sets, Worksheets, Games, Account) and a class's tabs */
   .tab-n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-left: 4px; padding: 0 6px; border-radius: 999px;
     background: var(--surface-2); color: var(--muted); font-size: 12px; font-weight: 700; }
   .teach-tabs a[aria-selected="true"] .tab-n { background: var(--primary-soft); color: var(--primary); }
@@ -48,6 +48,27 @@
   button.danger:hover { background: var(--bad); border-color: var(--bad); filter: brightness(.92); }
   :root[data-theme="dark"] button.danger { color: #17191c; }
   a.btn.small { min-height: 36px; padding: 0 14px; font-size: 14px; }
+  /* The Games tab (Dec 2026): a card per game, with a picture of it on the class screen (teach/img/game-*.webp) */
+  .set-play.wait { margin: 0 0 var(--s5); }
+  .games-h { margin: var(--s5) 0 var(--s3); }
+  .game-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: var(--s3); margin-bottom: var(--s5); }
+  .game-card { display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-lg, 12px); color: var(--text); text-decoration: none; transition: border-color .15s, transform .15s; }
+  .game-card[hidden] { display: none; }
+  .game-card:hover { border-color: var(--primary); color: var(--text); transform: translateY(-2px); }
+  .game-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .game-card img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  :root[data-theme="dark"] .game-card img { opacity: .9; }
+  .gc-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; }
+  .gc-name { font-weight: 650; font-size: 18px; color: var(--primary); }
+  .gc-line { font-size: 14.5px; color: var(--text); }
+  .gc-tags { font-size: 13px; color: var(--muted); }
+  @media (max-width: 599px) {
+    .game-card { flex-direction: row; }
+    .game-card img { width: 38%; flex: none; aspect-ratio: auto; height: auto; min-height: 100%; object-position: left center; border-bottom: 0; border-right: 1px solid var(--border); }
+    .gc-body { padding: 12px 14px; gap: 4px; } .gc-name { font-size: 17px; } .gc-line { font-size: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .game-card, .game-card:hover { transition: none; transform: none; } }
   .class-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--s3); margin-bottom: var(--s4); }
   .class-tile { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border);
     border-radius: var(--r-lg, 12px); text-decoration: none; color: var(--text); }
@@ -203,8 +224,8 @@
 <link rel="apple-touch-icon" href="../fp-apple-touch-icon.png?v=2">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../fonts/inter-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=24">
-<script src="../theme.js?v=17"></script>
+<link rel="stylesheet" href="../style.css?v=25">
+<script src="../theme.js?v=18"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -229,7 +250,7 @@
 <script src="qr.js?v=1"></script>
 <script src="setcopy.js?v=3"></script>
 <script src="../write.js?v=2"></script>
-<script src="../teach.js?v=18"></script>
+<script src="../teach.js?v=19"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e8b9cb7a7af74dd491214899812fb2fe"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

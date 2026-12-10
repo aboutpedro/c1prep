@@ -10,12 +10,14 @@
 <link rel="icon" href="../fp-icon.svg?v=2" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../fonts/inter-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=24">
-<script src="../theme.js?v=17"></script>
+<link rel="stylesheet" href="../style.css?v=25">
+<script src="../theme.js?v=18"></script>
 <style>
   html, body { height: 100%; }
   body.present { margin: 0; display: flex; flex-direction: column; min-height: 100vh; background: var(--bg); color: var(--text); --pf: 1; }
   .pr-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .pr-back { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 6px; font-size: 14px; font-weight: 600; text-decoration: none; }
+  @media print { .pr-back { display: none; } }
   .pr-title { flex: 1 1 16rem; min-width: 0; font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pr-title small { color: var(--muted); font-weight: 500; margin-left: 6px; }
   .pr-bar button, .pr-bar a.btn { margin: 0; min-height: 40px; padding: 0 14px; font-size: 15px; }
@@ -153,6 +155,7 @@
 </head>
 <body class="present battle">
 <div class="pr-bar" role="toolbar" aria-label="Team battle">
+  <a class="pr-back" href="./#games">← Teacher area</a>
   <span class="pr-title" id="tb-title">Loading…</span>
   <span class="pr-count" id="tb-count" aria-live="polite"></span>
   <button type="button" id="tb-main" hidden></button>
