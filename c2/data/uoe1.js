@@ -298,5 +298,223 @@ Much of the familiar story, it seems, can be traced to moralising pamphlets publ
     8: { options: ["unchallenged", "unchartered", "unchastened", "uncharted"], answer: 0,
          explain: "'Unchallenged' = without anyone questioning it. 'Uncharted' means not mapped, 'unchastened' means not made humbler, and 'unchartered' (often confused with 'uncharted') means without a charter." }
   }
+},
+/* ---------------- Set 11 ---------------- */
+{
+  type: "mc-cloze",
+  textTitle: "Lost at sea",
+  text: `For centuries, sailors could [0] their latitude with relative ease by measuring the height of the sun at midday. Longitude, however, remained stubbornly elusive, and ships routinely ran [1] on rocks they believed to be many miles away. After one such disaster in 1707 cost the lives of over a thousand sailors, the British government offered a prize of £20,000, a [2] sum at the time, to anyone who could [3] a practical method of finding longitude at sea. The difficulty was easy enough to state: to know how far east or west you had travelled, you needed to know the time at home and the time on board at the same moment.
+
+The scientific establishment was convinced that the answer [4] in the stars, and the astronomers who sat on the board that judged the prize regarded with [5] the efforts of John Harrison, a self-taught carpenter who believed the problem could be solved with an accurate clock. Harrison spent four decades building ever more ingenious timepieces, while the board, in his view, kept [6] the goalposts. It was only after the personal [7] of King George III that the elderly clockmaker was finally paid most of what he was owed, a [8] reward for a lifetime's work. His clocks, meanwhile, had changed navigation for ever, and the descendants of his designs were carried on ships for the next two centuries.`,
+  gaps: {
+    0: { options: ["determine", "decide", "resolve", "settle"], answer: 0 },
+    1: { options: ["ashore", "aground", "afloat", "abroad"], answer: 1,
+         explain: "'Run aground' = hit the bottom or rocks so that the ship can't move. 'Ashore' means onto land in a controlled way, and 'afloat' is the opposite." },
+    2: { options: ["regal", "noble", "princely", "lordly"], answer: 2,
+         explain: "Collocation: 'a princely sum' = a very large amount of money. The other adjectives aren't used with 'sum'." },
+    3: { options: ["hatch", "concoct", "brew", "devise"], answer: 3,
+         explain: "'Devise a method' = invent it after careful thought. You 'hatch' a plot, 'concoct' a story or dish, and 'brew' trouble or tea." },
+    4: { options: ["lay", "rested", "dwelt", "stayed"], answer: 0,
+         explain: "'The answer lies in something' = it is found there. 'Lay' is the past of 'lie'. 'Dwell' means live or think at length about something." },
+    5: { options: ["dismay", "disrepute", "disdain", "discord"], answer: 2,
+         explain: "'Regard something with disdain' = think it unworthy of respect. 'Dismay' is a feeling of shock, 'disrepute' a bad reputation, and 'discord' disagreement." },
+    6: { options: ["moving", "swapping", "turning", "trading"], answer: 0,
+         explain: "Idiom: 'move the goalposts' = change the rules unfairly while someone is trying to succeed." },
+    7: { options: ["interjection", "intervention", "interruption", "interception"], answer: 1,
+         explain: "'Intervention' = becoming involved in order to change what happens. An 'interjection' is something said suddenly, and an 'interception' stops something on its way." },
+    8: { options: ["tardy", "lagging", "dilatory", "belated"], answer: 3,
+         explain: "'A belated reward' = one that comes late. 'Tardy' and 'dilatory' describe people or actions that are slow, and 'lagging' means falling behind." }
+  }
+},
+/* ---------------- Set 12 ---------------- */
+{
+  type: "mc-cloze",
+  textTitle: "Nothing but sugar",
+  text: `It has long been [0] that sugar pills can make patients feel better, provided they believe they are taking real medicine. The placebo effect is so [1] that every new drug must be tested against a dummy pill before it can be approved, and a drug that performs no better than sugar is, in effect, worthless. What researchers had not expected was that the effect might survive the truth. They were therefore somewhat taken [2] when, in a series of trials, patients who were knowingly given placebos reported real improvements, [3] having been told that the pills contained nothing but sugar.
+
+The findings have [4] a lively debate. Some argue that the ritual of treatment itself – the consultation, the prescription, the act of swallowing a pill – sets in [5] the body's own mechanisms for coping with pain. On this view, the pill is merely the occasion for a response that the patient was capable of all along. Others pour cold [6] on the results, pointing out that the improvements were mostly in symptoms that patients reported themselves, such as tiredness and discomfort, rather than in anything that could be [7] measured. The placebo, it seems, is proving a hard nut to [8].`,
+  gaps: {
+    0: { options: ["founded", "established", "settled", "fixed"], answer: 1 },
+    1: { options: ["invasive", "pervasive", "evasive", "persuasive"], answer: 1,
+         explain: "'Pervasive' = present everywhere. 'Invasive' means spreading harmfully, 'evasive' avoiding questions, and 'persuasive' convincing." },
+    2: { options: ["back", "apart", "about", "aback"], answer: 3,
+         explain: "Idiom: 'be taken aback' = be very surprised or shocked." },
+    3: { options: ["despite", "although", "whereas", "however"], answer: 0,
+         explain: "'Despite' is followed by an -ing form (having been told). 'Although' and 'whereas' need a full clause." },
+    4: { options: ["flared", "blazed", "sparked", "glowed"], answer: 2,
+         explain: "'Spark a debate' = cause it to start. The other verbs have no object in this sense." },
+    5: { options: ["action", "movement", "operation", "motion"], answer: 3,
+         explain: "Fixed phrase: 'set something in motion' = start a process." },
+    6: { options: ["ice", "water", "rain", "air"], answer: 1,
+         explain: "Idiom: 'pour cold water on something' = criticise an idea so that people lose enthusiasm for it." },
+    7: { options: ["objectively", "neutrally", "impartially", "fairly"], answer: 0,
+         explain: "'Objectively measured' = measured in a way that doesn't depend on anyone's opinion. 'Impartially', 'neutrally' and 'fairly' describe judging people or disputes." },
+    8: { options: ["break", "split", "crack", "open"], answer: 2,
+         explain: "Idiom: 'a hard (tough) nut to crack' = a difficult problem to solve." }
+  }
+},
+/* ---------------- Set 13 ---------------- */
+{
+  type: "mc-cloze",
+  textTitle: "To be continued",
+  text: `When Charles Dickens's novels first appeared, they were published in monthly [0], and readers waited with [1] breath for each new episode. Legend has it that in 1841 crowds [2] the docks in New York as a ship arrived from England, shouting to the sailors to find out whether Little Nell, the heroine of The Old Curiosity Shop, had [3]. Whether or not the story is true, it captures something of the extraordinary hold that his characters had over the reading public.
+
+Serial publication obliged writers to end each episode on a note of suspense, a [4] that television dramas still follow today. Critics have sometimes [5] the cliffhanger as a cheap trick, a way of manipulating readers rather than rewarding them. At its best, however, it is a [6] of considerable skill. Keeping a complex story [7] over months or even years, and introducing new characters without the reader ever losing the [8], demands careful planning and an acute sense of timing. Dickens, who often wrote only days ahead of his printers, managed it with apparent ease.`,
+  gaps: {
+    0: { options: ["instalments", "portions", "segments", "fractions"], answer: 0 },
+    1: { options: ["baited", "abated", "bated", "held"], answer: 2,
+         explain: "Fixed phrase: 'with bated breath' = anxiously or excitedly. 'Baited' (with bait) is a common misspelling, and 'abated' means reduced." },
+    2: { options: ["flocked", "thronged", "teemed", "swarmed"], answer: 1,
+         explain: "'Throng a place' = fill it in large numbers (it takes a direct object). 'Flock' needs 'to', 'swarm' needs 'over/into', and 'teem' needs 'with'." },
+    3: { options: ["withstood", "outlasted", "endured", "survived"], answer: 3,
+         explain: "'Survive' can be used without an object = stay alive. 'Withstand', 'endure' and 'outlast' all need an object." },
+    4: { options: ["convention", "convocation", "contention", "conversion"], answer: 0,
+         explain: "'A convention' = a usual way of doing something in an art form. A 'convocation' is a formal meeting, and 'contention' is disagreement." },
+    5: { options: ["disposed", "dismissed", "discarded", "dispelled"], answer: 1,
+         explain: "'Dismiss something as…' = decide it is not worth considering. 'Discard' means throw away, and 'dispel' means make a feeling or belief disappear." },
+    6: { options: ["feat", "deed", "stunt", "exploit"], answer: 0,
+         explain: "'A feat of skill' = an impressive achievement. A 'stunt' is done for attention, and a 'deed' or 'exploit' is a brave or notable action." },
+    7: { options: ["live", "living", "lively", "alive"], answer: 3,
+         explain: "'Keep something alive' = keep it interesting or in existence. 'Live' before a noun means not recorded; after 'keep' we need the adjective 'alive'." },
+    8: { options: ["strand", "string", "thread", "line"], answer: 2,
+         explain: "Idiom: 'lose the thread' = stop being able to follow a story or argument." }
+  }
+},
+/* ---------------- Set 14 ---------------- */
+{
+  type: "mc-cloze",
+  textTitle: "In praise of the hedge",
+  text: `Hedgerows are so [0] a feature of the British countryside that they are easily taken for [1]. Yet many are centuries old, and some [2] back to the Bronze Age. They provide food and shelter for a [3] of wildlife, from dormice to songbirds, and act as [4] along which animals can move safely from one patch of woodland to another. A single ancient hedge may support dozens of species of insect, which in turn feed the birds and mammals that nest there.
+
+In the decades after the Second World War, thousands of miles of hedgerow were removed as farmers came under [5] to produce more food, and larger fields made it easier to use modern machinery. Today, the tide has turned. Farmers are now paid to plant new hedges, [6] something of a reversal in official thinking. Hedge-laying, the traditional method of [7] a hedge by partly cutting through the stems and bending them over so that they grow thick at the base, is a highly skilled craft, and one which has enjoyed something of a [8] in recent years, with competitions drawing enthusiasts from all over the country.`,
+  gaps: {
+    0: { options: ["familiar", "accustomed", "habitual", "customary"], answer: 0 },
+    1: { options: ["granted", "allowed", "given", "assumed"], answer: 0,
+         explain: "Idiom: 'take something for granted' = not appreciate it because it is always there." },
+    2: { options: ["trace", "hark", "date", "stretch"], answer: 2,
+         explain: "'Date back to' = have existed since. 'Hark back to' means remind people of an earlier time, and 'trace' would need an object." },
+    3: { options: ["treasure", "wealth", "fortune", "bounty"], answer: 1,
+         explain: "'A wealth of something' = a large amount of it. 'Fortune' and 'treasure' aren't used with 'of' in this way." },
+    4: { options: ["passages", "aisles", "avenues", "corridors"], answer: 3,
+         explain: "'Wildlife corridors' = strips of habitat that connect larger areas, so animals can travel between them." },
+    5: { options: ["force", "strain", "pressure", "stress"], answer: 2,
+         explain: "'Come under pressure to do something' = be strongly urged to do it." },
+    6: { options: ["signing", "marking", "noting", "showing"], answer: 1,
+         explain: "'Mark a reversal / a change' = be a sign that something important has happened." },
+    7: { options: ["obtaining", "sustaining", "retaining", "maintaining"], answer: 3,
+         explain: "'Maintain a hedge' = look after it and keep it in good condition. 'Sustain' means keep something going, and 'retain' means keep possession of." },
+    8: { options: ["revival", "survival", "arrival", "retrieval"], answer: 0,
+         explain: "'Enjoy a revival' = become popular again after a period of decline." }
+  }
+},
+/* ---------------- Set 15 ---------------- */
+{
+  type: "mc-cloze",
+  textTitle: "The eye of the beholder",
+  text: `Few things are as [0] to a jury as an eyewitness who can point across a courtroom and [1] the defendant. Yet decades of research have shown that human memory is [2] fallible. Rather than a faithful recording, a memory is a reconstruction, and one that is [3] to error every time it is recalled. Witnesses who are shown a photograph of a suspect, for instance, may unknowingly blend that face with their memory of the crime, and later identify the person in the photograph with complete sincerity.
+
+Confidence, moreover, is a poor [4] for accuracy. Witnesses often grow more certain with the passing of time, and wrongful convictions based on mistaken identification are [5] from rare. In the United States, they have been a factor in the majority of convictions later overturned by DNA evidence.
+
+In response, some police forces have [6] their procedures. Identity parades are now conducted by officers who do not know which person is the suspect, so that they cannot [7] influence the witness, and the witness's level of confidence is recorded immediately, before it has had [8] to grow.`,
+  gaps: {
+    0: { options: ["persuasive", "pervasive", "permissive", "perceptive"], answer: 0 },
+    1: { options: ["specify", "classify", "identify", "verify"], answer: 2,
+         explain: "'Identify someone' = say who they are. 'Specify' means state exactly, 'classify' means put into groups, and 'verify' means check that something is true." },
+    2: { options: ["infamously", "notoriously", "reputedly", "famously"], answer: 1,
+         explain: "'Notoriously' = well known for something bad: memory is well known to be unreliable. 'Infamously' is used about shocking acts, and 'reputedly' means according to what people say." },
+    3: { options: ["prone", "apt", "inclined", "disposed"], answer: 0,
+         explain: "'Prone to error' = likely to have errors. 'Apt' and 'inclined' are followed by 'to do', and 'disposed to' is about attitude." },
+    4: { options: ["deputy", "envoy", "delegate", "proxy"], answer: 3,
+         explain: "'A proxy for something' = something used to represent or measure something else. The other words describe people who act for others." },
+    5: { options: ["long", "far", "wide", "away"], answer: 1,
+         explain: "'Far from rare' = not at all rare." },
+    6: { options: ["overturned", "overrun", "overtaken", "overhauled"], answer: 3,
+         explain: "'Overhaul a system' = examine it and change it completely to improve it. 'Overturn' a decision means reverse it." },
+    7: { options: ["inadvertently", "inaccurately", "inadequately", "indefinitely"], answer: 0,
+         explain: "'Inadvertently' = without meaning to. The officer might influence the witness by accident." },
+    8: { options: ["occasion", "period", "time", "span"], answer: 2,
+         explain: "'Have time to do something' = have enough time. 'Occasion', 'period' and 'span' aren't used in this pattern without an article." }
+  }
+},
+/* ---------------- Set 16 ---------------- */
+{
+  type: "mc-cloze",
+  textTitle: "Mine, all mine",
+  text: `Economists once [0] that people value an object according to what they would be willing to pay for it. Experiments have since shown, however, that we [1] far greater value to things simply because they belong to us. In one well-known study, half the students in a class were given a coffee mug. Those who had received one demanded roughly twice as much to [2] with it as those without a mug were [3] to pay. The mugs were identical, and the students had owned them for only a few minutes.
+
+This 'endowment effect' has [4] decades of scrutiny, and it may help to explain why investors [5] on to shares long after they should have sold them, or why homeowners set asking prices that [6] all sense of the market. Intriguingly, the effect appears to be largely [7] among experienced traders, who learn to see goods not as possessions but as [8] to be bought and sold. For the rest of us, it seems, the mere fact of ownership is enough to change the way we see an object.`,
+  gaps: {
+    0: { options: ["assumed", "ascribed", "presumed", "attributed"], answer: 0 },
+    1: { options: ["attach", "affix", "append", "annex"], answer: 0,
+         explain: "'Attach value/importance to something' = consider it valuable or important." },
+    2: { options: ["split", "part", "break", "divide"], answer: 1,
+         explain: "'Part with something' = give it away or sell it, often unwillingly." },
+    3: { options: ["apt", "bound", "liable", "prepared"], answer: 3,
+         explain: "'Be prepared to do something' = be willing to do it. 'Liable' and 'bound' are about likelihood or obligation, not willingness." },
+    4: { options: ["sustained", "resisted", "withstood", "endured"], answer: 2,
+         explain: "'Withstand scrutiny' = remain convincing after careful examination. 'Sustained' and 'endured' would mean suffered it, and 'resisted' means refused to accept it." },
+    5: { options: ["clutch", "cling", "grip", "grasp"], answer: 1,
+         explain: "'Cling on to something' = refuse to let it go. 'Clutch', 'grip' and 'grasp' take a direct object without 'on to'." },
+    6: { options: ["decry", "deny", "deter", "defy"], answer: 3,
+         explain: "'Defy (all) sense / logic' = be completely unreasonable. 'Decry' means criticise publicly, and 'deter' means discourage." },
+    7: { options: ["absent", "missing", "lacking", "wanting"], answer: 0,
+         explain: "'Absent among a group' = not found in it. 'Lacking' and 'wanting' are followed by 'in', and 'missing' describes things that have been lost." },
+    8: { options: ["amenities", "utilities", "commodities", "facilities"], answer: 2,
+         explain: "'Commodities' = things that are bought and sold. The other words describe services or features of a place." }
+  }
+},
+/* ---------------- Set 17 ---------------- */
+{
+  type: "mc-cloze",
+  textTitle: "Letting the land go wild",
+  text: `When the owners of a [0] estate in southern England decided to stop farming it at the turn of the century, the decision was met with [1] by their neighbours. Fields that had been [2] for centuries were left to their own devices, and within a few years thorny scrub had [3] over. To many eyes, the land looked [4] and neglected, and some local farmers complained that it was a waste of good land.
+
+But wildlife returned in remarkable numbers. Rare species, among them nightingales and turtle doves, began to [5] there, and the estate is now held up as a [6] for what so-called rewilding can achieve. Not everyone is convinced. Critics [7] that taking land out of food production is a luxury the country can ill afford, and that the approach could never be adopted on a large scale. The owners counter that the farm had been losing money for years, and that the heavy clay soil was never particularly productive to begin [8].`,
+  gaps: {
+    0: { options: ["sprawling", "straggling", "spreading", "sprinkling"], answer: 0 },
+    1: { options: ["constellation", "conservation", "consternation", "conflagration"], answer: 2,
+         explain: "'Consternation' = shock and worry. The others mean a group of stars, protection of nature and a large fire." },
+    2: { options: ["toiled", "tilted", "tolled", "tilled"], answer: 3,
+         explain: "'Till the land/fields' = prepare and use them for growing crops. 'Toil' means work hard but has no object, and bells are 'tolled'." },
+    3: { options: ["taken", "come", "run", "gone"], answer: 0,
+         explain: "Phrasal verb: 'take over' = become dominant, gain control of a place." },
+    4: { options: ["uncouth", "unkempt", "unkind", "unwieldy"], answer: 1,
+         explain: "'Unkempt' = untidy and not looked after. 'Uncouth' describes rude people, and 'unwieldy' things that are difficult to carry or manage." },
+    5: { options: ["brood", "breach", "breed", "brew"], answer: 2,
+         explain: "'Breed' (without an object) = produce young. A bird 'broods' its eggs by sitting on them, which needs an object." },
+    6: { options: ["model", "mould", "mode", "modal"], answer: 0,
+         explain: "'A model for something' = an example to copy." },
+    7: { options: ["contest", "content", "contain", "contend"], answer: 3,
+         explain: "'Contend that…' = argue or claim. 'Contest' means challenge something and isn't followed by 'that'." },
+    8: { options: ["by", "with", "for", "from"], answer: 1,
+         explain: "Fixed phrase: 'to begin with' = from the start, in the first place." }
+  }
+},
+/* ---------------- Set 18 ---------------- */
+{
+  type: "mc-cloze",
+  textTitle: "The unfinished genius",
+  text: `Leonardo da Vinci is [0] regarded as one of the greatest minds in history, yet he was also a [1] procrastinator. He took some sixteen years to complete the Mona Lisa and [2] a great many commissions altogether, and his patrons' patience was frequently [3] to breaking point. On one occasion, a duke who had paid him in advance was reduced to threatening legal action.
+
+Some historians have [4] this habit down to a lack of discipline. Others suggest that his curiosity was simply too [5] to be confined to a single project for long. A commission for a painting would lead him to study the anatomy of the human eye, which would lead to the properties of light, and so on: he was forever being [6] by new questions. His notebooks are a [7] trove of ideas, from flying machines to canal systems, most of which never came to [8]. Perhaps, for Leonardo, the pleasure lay in the thinking rather than the finishing. It is a thought that may offer some comfort to anyone with a drawer full of half-finished projects.`,
+  gaps: {
+    0: { options: ["widely", "broadly", "vastly", "extensively"], answer: 0 },
+    1: { options: ["notional", "notorious", "noteworthy", "notable"], answer: 1,
+         explain: "'Notorious' = famous for something bad. 'Notable' and 'noteworthy' mean deserving attention, which is positive." },
+    2: { options: ["abolished", "abated", "abandoned", "abstained"], answer: 2,
+         explain: "'Abandon a project' = stop doing it before it is finished. 'Abolish' is used about laws and systems, and 'abstain' has no object." },
+    3: { options: ["spread", "lengthened", "widened", "stretched"], answer: 3,
+         explain: "Idiom: 'stretch someone's patience to breaking point' = test it until they can bear no more." },
+    4: { options: ["put", "set", "lay", "write"], answer: 0,
+         explain: "'Put something down to something' = say that it is caused by it." },
+    5: { options: ["careless", "listless", "restless", "helpless"], answer: 2,
+         explain: "'Restless' = unable to stay still or be satisfied. 'Listless' means lacking energy." },
+    6: { options: ["sidelined", "sidetracked", "sidestepped", "sideswiped"], answer: 1,
+         explain: "'Be sidetracked' = be distracted from what you should be doing. 'Sidelined' means excluded from an important role." },
+    7: { options: ["treasure", "gold", "jewel", "gem"], answer: 0,
+         explain: "Fixed phrase: 'a treasure trove' = a collection of valuable or interesting things." },
+    8: { options: ["maturity", "harvest", "ripeness", "fruition"], answer: 3,
+         explain: "Fixed phrase: 'come to fruition' = be successfully completed or achieved." }
+  }
 }
 ];

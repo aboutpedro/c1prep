@@ -97,7 +97,7 @@ window.SETS = [
       explain: "for + a period: for ages = for a very long time." },
     { s: "The film has only ___ started, so you haven't missed much.", options: ["just", "yet", "still"], answer: 0,
       explain: "only just = a moment ago." },
-    { s: "It's ten o'clock and Max is ___ asleep.", options: ["still", "yet", "already"], answer: 0,
+    { s: "It's ten o'clock in the morning and Max is ___ asleep.", options: ["still", "yet", "already"], answer: 0,
       explain: "still = continuing longer than expected." },
     { s: "I've had this phone ___ two years.", options: ["for", "since", "yet"], answer: 0,
       explain: "for + a period of time." },

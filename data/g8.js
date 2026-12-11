@@ -81,8 +81,8 @@ window.SETS = [
   textTitle: "Cleft sentences and emphatic do",
   intro: "Choose the correct option or write one word in each gap.",
   items: [
-    { s: "___ I need right now is a long holiday.", answers: ["What"],
-      explain: "What + clause + is… puts the focus on the end of the sentence." },
+    { s: "___ I need right now is a long holiday.", answers: ["What", "All"],
+      explain: "What (or All) + clause + is… puts the focus on the end of the sentence." },
     { s: "It was my sister ___ told me about the job.", answers: ["who", "that"],
       explain: "It was + person + who / that…" },
     { s: "All I did ___ ask a simple question!", answers: ["was"],

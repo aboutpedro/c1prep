@@ -148,8 +148,8 @@ window.SETS = [
   intro: "Complete the sentences with words from the box. There are two words you don't need.",
   bank: ["angry", "bored", "cold", "excited", "happy", "hot", "hungry", "ill", "sad", "scared", "thirsty", "tired"],
   items: [
-    { s: "It's my birthday today! I'm very ___.", answers: ["happy"],
-      explain: "happy = feeling good." },
+    { s: "It's my birthday today! I'm very ___.", answers: ["happy", "excited"],
+      explain: "happy = feeling good (excited is also possible)." },
     { s: "I didn't sleep last night. I'm really ___.", answers: ["tired"],
       explain: "tired = you need to sleep or rest." },
     { s: "Can I have a sandwich? I'm ___.", answers: ["hungry"],

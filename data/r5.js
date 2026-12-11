@@ -488,5 +488,161 @@ I still feel uneasy in front of certain enclosures, and I suspect I always will.
       answer: 2,
       explain: "Her niece wanted the lions, not the endangered frogs: 'a fair summary of the problem' described in the third paragraph." }
   ]
+},
+/* ---------------- Set 12 ---------------- */
+{
+  type: "mc-reading", startAt: 31, pointsEach: 2,
+  intro: "You are going to read an article in which a journalist discusses online reviews.",
+  textTitle: "Four and a half stars",
+  textSub: "We have never had more opinions to help us choose. So why is choosing getting harder?",
+  text: `Last month, I spent the best part of an evening choosing a kettle. I want to be clear that I am not, by temperament, an indecisive person, nor do I have particularly strong feelings about kettles. But having narrowed the field to three models of roughly similar price and appearance, I found myself reading review after review, trying to establish whether the occasional complaint about a leaking lid was a genuine design fault or the work of a single unlucky customer. Two hours later, I bought the one my mother has. It is fine.
+
+My experience is, I suspect, far from unusual. Online reviews were supposed to liberate us from the tyranny of advertising, giving ordinary customers a voice and allowing us to benefit from each other's experience. In many ways, they have. It is now far harder for a hotel to hide a cockroach problem or for a restaurant to disguise the fact that its 'homemade' desserts arrive frozen in a lorry. Yet the sheer volume of opinion available has created a problem of its own. When every purchase, however trivial, can be researched exhaustively, the temptation to do so is hard to resist, and the anxiety of getting it wrong grows in proportion.
+
+There is also the question of how much the reviews can be trusted. Fake reviews, written by companies about their own products or, more sinisterly, about their rivals', are a well-documented problem, and despite the efforts of the major platforms they remain stubbornly common. But even genuine reviews are less reliable than they appear. People who write reviews are not a representative sample of customers: they tend to be those who were either delighted or furious, while the large majority who were merely satisfied say nothing. The result is a distorted picture in which everything appears to be either wonderful or a disaster.
+
+Then there is what researchers call 'rating inflation'. On many platforms, the average score has crept steadily upwards over the years, to the point where anything below four stars out of five is treated as a warning sign. A taxi driver with a rating of 4.6 may be in danger of losing work, although by any reasonable standard that represents a very good performance. The scale has, in effect, been compressed into its top fifth, making it almost useless for distinguishing between the excellent and the merely adequate.
+
+Some businesses have suffered badly as a result. The owner of a small café near my home told me that a single one-star review, posted by a customer who had been annoyed that the café did not accept cards, had cost her, by her estimate, a significant amount of trade. She had replied politely, explaining that the 'no cards' policy was clearly displayed on the door, but the damage had been done. 'People don't read the replies,' she said. 'They just see the stars.'
+
+None of this means we should abandon reviews altogether. Used sensibly, they remain a valuable source of information, particularly for expensive or important purchases. But it may be worth reminding ourselves that, for most decisions, the cost of a slightly imperfect choice is very small, and certainly smaller than the cost of two hours spent avoiding it. My mother, who has never read an online review in her life, chose her kettle in about four minutes. It has not leaked once.`,
+  questions: [
+    { q: "Why does the writer describe buying a kettle in the first paragraph?",
+      options: ["to illustrate how much time research can take over a minor decision", "to show how hard it is to find good-quality products", "to explain why she usually trusts her mother's judgement", "to suggest that most online complaints are unfair"],
+      answer: 0, explain: "She is 'not an indecisive person' and doesn't care about kettles, yet spent two hours reading reviews: research takes over even a trivial choice." },
+    { q: "What does the writer say about the effect of online reviews in the second paragraph?",
+      options: ["They have done more harm than good.", "They have made advertising more honest.", "Their benefits have come with a new difficulty.", "They are mainly useful for hotels and restaurants."],
+      answer: 2, explain: "Reviews have helped ('In many ways, they have'), 'Yet the sheer volume of opinion available has created a problem of its own'." },
+    { q: "Why, according to the writer, do genuine reviews give a misleading impression?",
+      options: ["Customers often exaggerate their experiences.", "Reviews are mostly written by people with extreme views.", "Most reviewers do not use the products for long enough.", "Reviewers are often influenced by other people's reviews."],
+      answer: 1, explain: "Reviewers 'tend to be those who were either delighted or furious, while the large majority who were merely satisfied say nothing'." },
+    { q: "What point does the writer make about 'rating inflation'?",
+      options: ["It has encouraged businesses to improve.", "It mainly affects people who work in transport.", "It is caused by fake reviews.", "It makes good scores less meaningful."],
+      answer: 3, explain: "The scale has been 'compressed into its top fifth, making it almost useless for distinguishing between the excellent and the merely adequate'." },
+    { q: "What does the story of the café owner show?",
+      options: ["A single unfair review can have a serious effect.", "Customers rarely notice information displayed in shops.", "Businesses should always reply to negative reviews.", "Small businesses should accept payment by card."],
+      answer: 0, explain: "One one-star review, based on a clearly displayed policy, cost her significant trade: 'They just see the stars.'" },
+    { q: "What is the writer's conclusion?",
+      options: ["Online reviews should be regulated more strictly.", "People should rely on advice from friends and family.", "Reviews should only be used for expensive purchases.", "People should keep the importance of small choices in perspective."],
+      answer: 3, explain: "Reviews are still valuable, but 'for most decisions, the cost of a slightly imperfect choice is very small… smaller than the cost of two hours spent avoiding it'." }
+  ]
+},
+/* ---------------- Set 13 ---------------- */
+{
+  type: "mc-reading", startAt: 31, pointsEach: 2,
+  intro: "You are going to read an article in which a writer describes learning to draw as an adult.",
+  textTitle: "Learning to see",
+  textSub: "At forty-three, after years of insisting she 'couldn't draw', the writer decided to find out if it was true",
+  text: `For most of my adult life, I have described myself, cheerfully and without embarrassment, as someone who cannot draw. It was simply a fact about me, like my shoe size or my inability to whistle. At school, I had produced the usual awkward pictures of houses with smoke coming out of the chimney, and at some point, I could not tell you exactly when, I had stopped. Drawing was something other people did: people with a gift.
+
+What changed my mind was, of all things, a birthday card. My niece, who is nine, had drawn me a picture of my dog, and it was startlingly good – not because it was technically accomplished, but because it was so obviously him: the slightly anxious tilt of the head, the one ear that never quite stands up. When I asked her how she had done it, she looked at me as if the question made no sense. 'I just looked at him,' she said.
+
+I signed up for an evening class at the local college the following week. There were eleven of us, mostly adults in their forties and fifties, and almost every one of us began the first session by apologising for how bad we were going to be. Our teacher, a retired illustrator called Margaret, listened to this patiently and then gave us our first exercise. We were to draw our own hand, without looking at the paper at all.
+
+The results were, predictably, ridiculous: tangled scribbles that bore only a passing resemblance to anything human. But that, Margaret explained, was not the point. The exercise was designed to break a habit that almost all adult beginners share. When we try to draw something, we do not, as a rule, draw what we see. We draw what we think the thing looks like – a symbol stored somewhere in our memory, usually formed in childhood. Ask an adult to draw an eye, and most will produce an almond shape with a circle in the middle, regardless of what the eye in front of them actually looks like.
+
+Learning to draw, in other words, turned out to be less about learning to move a pencil than about learning to look. This was, I discovered, extraordinarily difficult. It required a kind of attention I had not paid to anything for years: slow, patient and almost entirely free of judgement. For the first few weeks, I found the classes exhausting. I would come home with a headache, as though I had been doing complicated sums.
+
+Gradually, though, something shifted. I began to notice things I had never noticed before: the way the shadow under a cup is darkest right where it meets the table, the fact that a distant tree is not green at all but a kind of bluish grey. Walking to work, I found myself mentally drawing the faces of people on the bus. My drawings did not become remarkable; they are still, by any objective standard, the work of a beginner. But they began, occasionally, to look like what I had been looking at.
+
+I have kept going, and I now draw most evenings, usually for no more than twenty minutes. I am not sure I would describe it as relaxing, exactly; it requires too much concentration for that. But it has given me something I had not expected: a sense that the world is far more detailed, and far more interesting, than I had allowed myself to see. My niece, I should add, remains unimpressed. 'It's quite good,' she said of my latest attempt at the dog. 'But you've made his ear too straight.'`,
+  questions: [
+    { q: "How did the writer feel about her inability to draw before the class?",
+      options: ["She was ashamed of it.", "She blamed her teachers at school.", "She accepted it without concern.", "She had always hoped to overcome it."],
+      answer: 2, explain: "She described herself 'cheerfully and without embarrassment' as someone who cannot draw; it was 'simply a fact about me'." },
+    { q: "What impressed the writer about her niece's drawing?",
+      options: ["It showed great technical skill.", "It captured the character of the dog.", "It was much better than her own drawings as a child.", "It had been done very quickly."],
+      answer: 1, explain: "It was good 'not because it was technically accomplished, but because it was so obviously him'." },
+    { q: "What does the writer say about the other people in her class?",
+      options: ["Most of them had some previous experience.", "Several of them gave up after the first session.", "They were younger than she had expected.", "They expected to do badly."],
+      answer: 3, explain: "'Almost every one of us began the first session by apologising for how bad we were going to be.'" },
+    { q: "According to Margaret, what is the main problem for adult beginners?",
+      options: ["They rely on fixed ideas of how things look.", "They try to draw too quickly.", "They are too critical of their own work.", "They have lost the confidence they had as children."],
+      answer: 0, explain: "'We draw what we think the thing looks like – a symbol stored somewhere in our memory.'" },
+    { q: "Why did the writer find the early classes exhausting?",
+      options: ["Margaret expected the students to work very fast.", "They took place late in the evening after work.", "They demanded an unfamiliar kind of concentration.", "She was frustrated by how little progress she made."],
+      answer: 2, explain: "Learning to look 'required a kind of attention I had not paid to anything for years', and she came home with a headache." },
+    { q: "What has been the most important result of learning to draw, according to the writer?",
+      options: ["She has started to notice much more around her.", "She now produces drawings she is proud of.", "She has found a relaxing hobby.", "She has finally impressed her niece."],
+      answer: 0, explain: "It gave her 'a sense that the world is far more detailed, and far more interesting, than I had allowed myself to see'." }
+  ]
+},
+/* ---------------- Set 14 ---------------- */
+{
+  type: "mc-reading", startAt: 31, pointsEach: 2,
+  intro: "You are going to read an article about how habits are formed.",
+  textTitle: "Creatures of habit",
+  textSub: "Why is it so hard to start a good habit, and so easy to keep a bad one?",
+  text: `Every January, millions of people resolve to go to the gym more often, eat less sugar or spend less time on their phones, and by February most of them have given up. The usual explanation is a lack of willpower, a conclusion that tends to leave people feeling not only unhealthy but morally deficient. Research on habits, however, suggests that willpower may have rather less to do with it than we think.
+
+A habit, in the psychological sense, is not simply something we do often. It is a behaviour that has become automatic, triggered by a particular situation without any conscious decision on our part. We do not decide to reach for our phone when we sit down on the bus; we simply find that it is in our hand. This automaticity is enormously useful. It frees the conscious mind for other tasks, which is why an experienced driver can hold a conversation while negotiating a busy roundabout. The difficulty is that the brain is quite indifferent to whether a habit is good or bad. It simply learns to repeat whatever has been repeated before.
+
+How long does it take for a behaviour to become a habit? The figure of twenty-one days is often quoted, but it appears to have no scientific basis whatsoever. In one of the few careful studies of the question, volunteers chose a simple new behaviour, such as eating a piece of fruit with lunch or going for a short run after breakfast, and recorded each day how automatic it felt. On average, it took around two months for the behaviour to reach its peak of automaticity, although the range was enormous – from under three weeks to almost a year, depending on the person and the behaviour. Encouragingly, missing a single day made little difference to the overall process.
+
+One of the most consistent findings in the research is that people who appear to have unusual self-control are not, in fact, resisting temptation more successfully than the rest of us. They are simply encountering it less often. They have arranged their lives, deliberately or otherwise, so that the right choice is the easy one: they do not keep biscuits in the house, they lay out their running clothes the night before, they leave their phones in another room. In other words, they rely less on willpower than on their environment.
+
+This has some practical implications. If you want to start a new habit, it helps to attach it to something you already do, so that the existing routine acts as a trigger: meditating for two minutes, say, immediately after brushing your teeth. It also helps to make the first step absurdly small. A person who aims to read for an hour every evening will very likely fail; one who aims to read a single page may well find that they read twenty. The point is not the page, but the repetition, which is what gradually builds the habit.
+
+Breaking a bad habit, by contrast, is usually a matter of disrupting the trigger. Simply trying to resist an urge each time it arises is exhausting and, in the long run, rarely effective. Changing the situation, so that the urge does not arise in the first place, tends to work far better. It is no coincidence that people often find it easiest to change their habits when they move house or start a new job. The old triggers have disappeared, and for a short time, everything is up for negotiation.`,
+  questions: [
+    { q: "What does the writer suggest about the usual explanation for failed resolutions?",
+      options: ["It is completely accurate.", "It is mainly used by people who sell gym memberships.", "It may make people feel unnecessarily guilty.", "It applies more to some habits than to others."],
+      answer: 2, explain: "Blaming willpower leaves people feeling 'morally deficient', while research suggests 'willpower may have rather less to do with it than we think'." },
+    { q: "Why does the writer mention an experienced driver?",
+      options: ["to show that habits can be dangerous", "to give an example of a habit that is hard to break", "to explain how long it takes to form a habit", "to illustrate the advantage of automatic behaviour"],
+      answer: 3, explain: "Automaticity 'frees the conscious mind for other tasks', which is why the driver can talk while driving." },
+    { q: "What did the study described in the third paragraph find?",
+      options: ["Most habits form in about three weeks.", "The time needed to form a habit varies widely.", "Missing a day can undo weeks of progress.", "Simple behaviours become habits faster than complex ones."],
+      answer: 1, explain: "The average was two months, but 'the range was enormous – from under three weeks to almost a year'." },
+    { q: "According to the fourth paragraph, people with apparently strong self-control",
+      options: ["face fewer situations where they need to resist.", "have learnt techniques for resisting temptation.", "are naturally less interested in unhealthy things.", "tend to set themselves less ambitious goals."],
+      answer: 0, explain: "'They are simply encountering it less often. They have arranged their lives… so that the right choice is the easy one.'" },
+    { q: "Why does the writer recommend making the first step 'absurdly small'?",
+      options: ["People tend to overestimate how much time they have.", "Small goals are less boring than large ones.", "Large goals can damage people's confidence.", "Repeating the behaviour matters more than the amount."],
+      answer: 3, explain: "'The point is not the page, but the repetition, which is what gradually builds the habit.'" },
+    { q: "What does the writer say about moving house or starting a new job?",
+      options: ["They often cause people to develop bad habits.", "They provide a good opportunity to change habits.", "They make it harder to keep up good habits.", "They are stressful situations that weaken willpower."],
+      answer: 1, explain: "People find it easiest to change then because 'the old triggers have disappeared'." }
+  ]
+},
+/* ---------------- Set 15 ---------------- */
+{
+  type: "mc-reading", startAt: 31, pointsEach: 2,
+  intro: "You are going to read an article about a man who records natural sounds.",
+  textTitle: "Listening to the world",
+  textSub: "For forty years, a sound recordist has been capturing the voices of wild places, many of which have since fallen silent",
+  text: `Peter Lindgren keeps his recordings in a converted barn behind his house: thousands of hours of sound, stored on everything from reel-to-reel tape to hard drives. Some are of famous places – the Amazon rainforest, the Arctic ice – while others were made in unremarkable fields and woods within a few miles of his home. Taken together, they amount to an extraordinary archive. They also, he says, tell a deeply troubling story.
+
+Lindgren began recording in the early 1980s, initially to provide sound effects for films and television. A producer would ask for 'a forest at dawn' or 'a stormy coastline', and he would go out and capture it. Over time, he became less interested in the commercial work and more absorbed by the sounds themselves. He started returning to the same places year after year, recording them at the same time of day and in the same season, without any clear idea of what he would do with the results.
+
+It was only in the late 1990s, listening back to some early recordings, that he realised what he had. 'I put on a tape I'd made in a wood in 1983,' he says, 'and then one from the same spot fifteen years later. The difference was shocking. The first was a wall of sound – dozens of species of birds and insects, all overlapping. The second was thin. You could pick out individual birds, because there were so few of them.' By his estimate, around half of the habitats in his archive are now so altered that their original sound can no longer be heard anywhere.
+
+Scientists have been slow, Lindgren believes, to appreciate what sound can reveal. Traditionally, the health of an ecosystem has been measured by counting species, a laborious process that relies on experts being in the right place at the right time. A recording, by contrast, captures everything audible in a place at once, including creatures that are rarely seen. In recent years, researchers have begun to develop methods for analysing such recordings automatically, and Lindgren's archive, much of it made long before anyone was thinking in these terms, has become an unexpectedly valuable resource.
+
+He is wary, however, of presenting his work as purely scientific. What draws him back to the field, even in his seventies, is something harder to define. He describes sitting alone before dawn in a forest in Borneo, waiting for the first birds, as the nearest thing he has had to a religious experience. 'When the chorus starts,' he says, 'you realise that every one of those voices has its own space. No two species use exactly the same frequencies. It's like an orchestra that nobody conducts.'
+
+It is this sense of a natural order being lost that makes his archive so painful to listen to. Lindgren is not, by nature, a pessimist, and he points to places where habitats have been restored and the sound has gradually returned. But he admits that he sometimes finds it hard to play the old recordings. 'They're like photographs of people who have died,' he says. 'You're glad you have them. But you'd rather have the people.'
+
+Asked what he hopes the archive will achieve, he thinks for a long time. 'I'd like people to listen,' he says finally. 'Not to my recordings, necessarily. Just to go outside, somewhere they know well, and really listen. Most people have no idea what they're missing until it's gone.'`,
+  questions: [
+    { q: "What do we learn about Lindgren's archive in the first paragraph?",
+      options: ["It mainly contains recordings of famous places.", "It was originally intended as a scientific project.", "It has been made available to the public.", "It is stored in a variety of formats."],
+      answer: 3, explain: "It is stored 'on everything from reel-to-reel tape to hard drives'. It includes ordinary local places too, and it began as commercial work." },
+    { q: "Why did Lindgren start returning to the same places?",
+      options: ["He was asked to do so by film producers.", "He wanted to measure changes in the environment.", "He had become fascinated by the sounds for their own sake.", "He was trying to record particular rare species."],
+      answer: 2, explain: "He became 'more absorbed by the sounds themselves' and went back 'without any clear idea of what he would do with the results'." },
+    { q: "What did Lindgren notice when he compared recordings from 1983 and 1998?",
+      options: ["The later recording contained far fewer animal sounds.", "The quality of the earlier recording was much worse.", "Different species had moved into the wood.", "The birds were singing at a different time of day."],
+      answer: 0, explain: "'The first was a wall of sound… The second was thin… because there were so few of them.'" },
+    { q: "According to the fourth paragraph, what advantage do sound recordings have?",
+      options: ["They are cheaper than other methods of research.", "They can include animals that are hard to observe.", "They are easier for non-experts to understand.", "They are more accurate than counting species."],
+      answer: 1, explain: "A recording 'captures everything audible in a place at once, including creatures that are rarely seen'." },
+    { q: "What does Lindgren mean when he compares the dawn chorus to 'an orchestra that nobody conducts'?",
+      options: ["The sounds are often confused and disorganised.", "The birds learn their songs from each other.", "Some species dominate the others.", "Each species fits naturally into the whole without direction."],
+      answer: 3, explain: "'Every one of those voices has its own space. No two species use exactly the same frequencies' – a natural harmony without a conductor." },
+    { q: "How does Lindgren feel about his old recordings?",
+      options: ["He believes they prove that the damage cannot be reversed.", "He is pleased they exist but saddened by what they represent.", "He prefers not to share them with anyone.", "He regrets not having made more of them."],
+      answer: 1, explain: "'They're like photographs of people who have died… You're glad you have them. But you'd rather have the people.' He is not a pessimist, and he mentions places where the sound has returned." }
+  ]
 }
 ];

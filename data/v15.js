@@ -96,7 +96,7 @@ window.SETS = [
       explain: "Behind schedule = later than planned." },
     { s: "He arrived in the ___ of time, just as the doors were closing.", options: ["nick", "edge", "point", "tip"], answer: 0,
       explain: "In the nick of time = only just in time." },
-    { s: "The report needs to be finished ___ notice.", options: ["at short", "in short", "on short", "by short"], answer: 0,
+    { s: "The report needs to be finished ___ notice.", options: ["at short", "in short", "under short", "by short"], answer: 0,
       explain: "At short notice = with little warning." },
     { s: "She's been working on the novel ___ and off for years.", options: ["on", "in", "up", "out"], answer: 0,
       explain: "On and off = from time to time, not continuously." },

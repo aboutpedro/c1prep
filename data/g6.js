@@ -127,7 +127,7 @@ window.SETS = [
       explain: "No do / does in reported questions. The present can stay if it is still true." },
     { s: "The doctor recommended that he ___ (rest) for a week.", answers: ["rest", "should rest"],
       explain: "recommend that + person + (should) + base form." },
-    { s: "'Can you help me?' → She asked ___ help her.", answers: ["if I could", "whether I could"],
+    { s: "'Can you help me?' → She asked ___ help her.", answers: ["if I could", "whether I could", "me if I could", "me whether I could", "me to"],
       explain: "can → could in reported speech." },
     { s: "The committee insisted that the report ___ (publish) immediately.", answers: ["be published", "should be published"],
       explain: "insist that + (should) + base form; here passive: be published." },

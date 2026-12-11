@@ -117,7 +117,7 @@ window.SETS = [
 {
   type: "sentences", shuffle: true,
   textTitle: "Reduced relative clauses",
-  intro: "Choose the correct option or write the verb in brackets as a participle (-ing or past participle).",
+  intro: "Choose the correct option or write the verb in brackets as a participle (-ing or past participle) or to-infinitive.",
   items: [
     { s: "The man ___ (stand) by the door is my uncle.", answers: ["standing"],
       explain: "Active, in progress: -ing (= who is standing)." },

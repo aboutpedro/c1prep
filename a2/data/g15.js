@@ -147,7 +147,7 @@ window.SETS = [
       explain: "if + present simple." },
     { s: "What ___ if the shop is closed? (you / do)", answers: ["will you do"],
       explain: "The result question: will + you + do." },
-    { s: "If you mix red and white, you ___ pink. (get)", answers: ["get"],
+    { s: "If you mix red and white, you ___ pink. (get)", answers: ["get", "will get"],
       explain: "Always true: if + present, present." }
   ]
 },

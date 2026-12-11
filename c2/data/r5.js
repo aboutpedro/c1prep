@@ -404,5 +404,207 @@ If I were to make a list at all, I think it would look rather different. It woul
       options: ["paying attention to the present matters more than collecting experiences.", "she intends to make a list of her own in the future.", "simple pleasures are more impressive than people realise.", "lists are only useful if they are kept private."],
       answer: 0, explain: "Her list would be 'of things to pay attention to while I am alive… none of them can ever be crossed off. That… is rather the point.' 'If I were to make a list at all' shows she has no plans to make one (B), and she admits these things would not 'sound very impressive' (C)." }
   ]
+},
+/* ---------------- Set 11 ---------------- */
+{
+  type: "mc-reading", startAt: 31, pointsEach: 2,
+  intro: "You are going to read an article in which a writer reflects on walking in cities.",
+  textTitle: "The art of aimless walking",
+  textSub: "Why wandering through a city without a destination may be one of the last truly free activities",
+  text: `There is a particular kind of walk that I have come to value above all others, and it is one that most people would struggle to justify. It has no destination and no purpose; it is undertaken neither for exercise nor for errands; and it ends, more often than not, somewhere I did not intend to be. The French, who have a word for most of the subtler pleasures of urban life, call the person who walks in this way a flâneur, a term that has never comfortably crossed the Channel. In English, the nearest equivalent is probably 'loiterer', which tells you a good deal about the respective attitudes of the two cultures.
+
+I came to it late, and somewhat by accident. For most of my adult life, I walked the way most city dwellers do: briskly, with my head down, from the front door to the station and back again. Walking was simply the slowest available means of getting from one place to another, and I resented every minute of it. It was only when an injury left me unable to cycle for several months that I began, reluctantly at first, to walk to work, and then, with growing curiosity, to take the long way home.
+
+What I discovered, or rather rediscovered, was that the city I had lived in for fifteen years was, to a large extent, unknown to me. I had passed through it without ever really being in it. On foot and without a schedule, I began to notice things: the faded lettering of a long-closed shop above a mobile phone repair stall; a tiny garden squeezed between two office blocks, tended, I later learnt, by a retired postman; the way the light falls along a particular street at about five o'clock in October. None of these things is remarkable in itself. Their value, I came to realise, lay precisely in the fact that I had not gone looking for them.
+
+This, I think, is what distinguishes aimless walking from almost every other activity we engage in. We have become extraordinarily good at finding what we want. Our phones will direct us to the nearest café with the highest ratings, route us around traffic and suggest, on the basis of our previous behaviour, what we might like to see. What they cannot do, by definition, is lead us to something we did not know we wanted. The algorithm can only offer us more of ourselves. A city explored on foot, by contrast, is under no such obligation.
+
+I am aware that this can sound like the self-indulgent musing of someone with too much time on his hands, and there is some truth in the charge. Aimless walking is, undeniably, a luxury, and one that is not equally available to all. It requires time, a degree of physical safety and a certain confidence that one will not be challenged or suspected simply for being somewhere without an obvious reason. Women, in particular, have pointed out that the romantic figure of the solitary wanderer has historically been a man, and that the freedom to drift unnoticed through city streets is not one that everyone can take for granted.
+
+Nonetheless, I would argue that it is a luxury worth defending, and worth extending. Cities are increasingly designed to move us efficiently from one point of consumption to another. Benches are removed or divided into single seats so that nobody can lie on them; public squares are handed over to private companies who decide who may linger and for how long. The space for purposeless presence is shrinking, and with it, I suspect, a certain kind of attention.
+
+My own walks have become shorter since I returned to cycling, but I try to take one every week, usually on a Sunday morning, when the streets are quiet. I leave my phone at home, choose a direction more or less at random and keep going until I feel like stopping. Sometimes nothing happens at all. Occasionally, I come home having found something that I will remember for years. I have never been able to predict which it will be, and that, I have come to think, is entirely the point.`,
+  questions: [
+    { q: "In the first paragraph, the writer suggests that the English word 'loiterer'",
+      options: ["reflects a suspicion of people who walk without purpose.", "is an accurate translation of a French term.", "has become more widely used in recent years.", "describes a type of walking that the writer dislikes."],
+      answer: 0, explain: "Comparing 'flâneur' with 'loiterer' 'tells you a good deal about the respective attitudes of the two cultures': 'loiterer' suggests someone hanging around suspiciously." },
+    { q: "What does the writer say about the way he used to walk?",
+      options: ["He chose routes that took him through quiet areas.", "He enjoyed it more than cycling.", "He used it as a way of keeping fit.", "He regarded it as a waste of time."],
+      answer: 3, explain: "'Walking was simply the slowest available means of getting from one place to another, and I resented every minute of it.'" },
+    { q: "What point does the writer make about the things he noticed on his walks?",
+      options: ["They were more interesting than the city's famous sights.", "They had been hidden from him by changes to the city.", "Their importance came from being found by chance.", "They told him a great deal about the city's history."],
+      answer: 2, explain: "'Their value, I came to realise, lay precisely in the fact that I had not gone looking for them.'" },
+    { q: "What is the writer's main criticism of phone technology in the fourth paragraph?",
+      options: ["It encourages people to spend too long looking at screens.", "It prevents people from discovering anything new to them.", "It often gives people inaccurate information.", "It has made people less confident in finding their own way."],
+      answer: 1, explain: "'What they cannot do… is lead us to something we did not know we wanted. The algorithm can only offer us more of ourselves.'" },
+    { q: "In the fifth paragraph, the writer acknowledges that",
+      options: ["his walks are less enjoyable when he is alone.", "he has been criticised for writing about his walks.", "most people have no interest in walking aimlessly.", "his argument does not apply equally to everyone."],
+      answer: 3, explain: "He admits that aimless walking 'is not equally available to all': it requires time, safety and confidence, and women in particular cannot take it for granted." },
+    { q: "What concern does the writer express about modern cities?",
+      options: ["They are becoming too crowded for people to walk comfortably.", "They are losing spaces where people can simply spend time.", "They are increasingly unsafe for people walking alone.", "They are being designed without any consideration for pedestrians."],
+      answer: 1, explain: "Benches are removed and squares privatised: 'The space for purposeless presence is shrinking.'" }
+  ]
+},
+/* ---------------- Set 12 ---------------- */
+{
+  type: "mc-reading", startAt: 31, pointsEach: 2,
+  intro: "You are going to read an extract from a novel. A woman has returned to her childhood home after her mother's death.",
+  textTitle: "The inventory",
+  textSub: "",
+  text: `The estate agent had suggested, with the gentle tact of a man who did this sort of thing every week, that it might be easier to get 'someone in' to clear the house. There were firms that specialised in it, he said. They would take everything away, sell what could be sold and dispose of the rest, and Ruth need never set foot in the place again. She had thanked him and said she would think about it, and then, on the Friday morning, she had found herself driving north on the motorway with a roll of bin bags and a box of sandwiches on the passenger seat, as though the decision had been made by someone else.
+
+The key still stuck in the lock in the way it always had, and she still had to lift the door slightly on its hinges before it would turn. Inside, the house smelt of polish and, faintly, of her mother's perfume, which seemed to Ruth an almost unbearable unkindness. She had prepared herself for many things on the long drive – for grief, for anger, for the clutter of eighty-three years – but not for the house to smell exactly as it always had.
+
+She began, sensibly, in the kitchen, on the grounds that kitchens were impersonal. This proved to be a miscalculation. In the drawer beside the cooker, among the string and the rubber bands and the batteries of uncertain charge, she found a recipe for lemon cake written in her own childish handwriting, the spelling corrected in her mother's neat blue ink. She had no memory of writing it. She sat down at the kitchen table with it for some time.
+
+By the afternoon, she had developed a system of sorts. Three piles – keep, give away, throw away – and a rule that nothing could be considered for more than ten seconds. The rule did not survive the first wardrobe. Her mother had kept everything, it seemed, but not in the indiscriminate manner of the hoarders Ruth had seen on television. Each object had been chosen and kept for a reason, and the reasons were, almost without exception, Ruth herself: school reports, birthday cards, a plaster cast of her six-year-old hand, every letter she had written home from university, tied in bundles with ribbon and arranged by year.
+
+It was the letters that undid her. Not because of anything they said – she skimmed a few and was mildly embarrassed by her younger self's self-importance – but because of the ribbon. Her mother had not been a sentimental woman, or not visibly so. She had been brisk, practical and sparing with praise, and Ruth had spent a large part of her adolescence and early adulthood convinced that she was a disappointment to her. They had not quarrelled, exactly, in later years. They had simply settled into a careful, courteous distance, speaking every Sunday on the phone about the weather and the neighbours, and never about anything that mattered.
+
+And all this time, in a wardrobe in a house in the north of England, her mother had been tying her letters with ribbon.
+
+Ruth did not cry, which surprised her. Instead, she felt something closer to indignation, as though she had been the victim of a long and elaborate deception. Why had her mother never said anything? Why had she allowed Ruth to believe, for thirty years, in a coldness that had evidently never existed? But even as she asked herself these questions, she recognised in them an echo of her mother's own voice – the same reluctance, the same pride – and understood that she would have done exactly the same.
+
+She put the letters in the 'keep' pile, which was by now considerably larger than the other two. Then she rang the estate agent and told him that she would not, after all, be needing anyone to clear the house. She would do it herself, she said, though it might take a little longer than she had thought.`,
+  questions: [
+    { q: "What does the first paragraph suggest about Ruth's decision to clear the house herself?",
+      options: ["She made it after careful thought.", "She made it to avoid upsetting the estate agent.", "She made it because the agent's suggestion was too expensive.", "She made it without fully deciding to."],
+      answer: 3, explain: "She found herself driving north 'as though the decision had been made by someone else': it was not a conscious, deliberate choice." },
+    { q: "Why did the smell of the house affect Ruth so strongly?",
+      options: ["It reminded her that her mother had been ill.", "It showed that the house had been neglected.", "It was something she had not expected to have to face.", "It was different from what she remembered."],
+      answer: 2, explain: "She had prepared herself for grief, anger and clutter, 'but not for the house to smell exactly as it always had'." },
+    { q: "What does the writer mean by 'This proved to be a miscalculation'?",
+      options: ["The kitchen was more disorganised than Ruth had expected.", "Even the kitchen contained things that affected her emotionally.", "The kitchen took much longer to clear than she had planned.", "Ruth should have started with the more valuable items."],
+      answer: 1, explain: "She chose the kitchen because it was 'impersonal', but found a recipe she had written as a child, corrected by her mother, and had to sit down with it." },
+    { q: "What did Ruth realise when she looked in the wardrobe?",
+      options: ["Her mother's possessions were mostly connected with Ruth.", "Her mother had been more organised than she remembered.", "Her mother had kept many things that had no value.", "Her mother had kept things Ruth had thought were lost."],
+      answer: 0, explain: "'Each object had been chosen and kept for a reason, and the reasons were, almost without exception, Ruth herself.'" },
+    { q: "Why did the ribbon on the letters affect Ruth so much?",
+      options: ["It made her feel ashamed of what she had written.", "It reminded her of a present she had once given her mother.", "It showed a tenderness her mother had never expressed openly.", "It suggested that her mother had read the letters many times."],
+      answer: 2, explain: "Her mother had been 'brisk, practical and sparing with praise', and Ruth thought she was a disappointment. The carefully tied letters revealed hidden affection." },
+    { q: "How did Ruth's feelings change in the penultimate paragraph?",
+      options: ["Her resentment gave way to recognition of her own similar nature.", "Her anger turned into a deep sadness.", "Her surprise turned to suspicion of her mother's motives.", "Her indignation increased as she read more of the letters."],
+      answer: 0, explain: "She felt indignation, but 'recognised in them an echo of her mother's own voice… and understood that she would have done exactly the same'." }
+  ]
+},
+/* ---------------- Set 13 ---------------- */
+{
+  type: "mc-reading", startAt: 31, pointsEach: 2,
+  intro: "You are going to read an article in which a scientist discusses uncertainty and public trust in science.",
+  textTitle: "In praise of 'we don't know'",
+  textSub: "A climate scientist argues that admitting uncertainty strengthens science rather than weakening it",
+  text: `Early in my career, I was asked by a radio presenter whether a particular storm, which had flooded several towns the previous week, had been caused by climate change. I gave what I considered a careful and honest answer. It was not possible, I said, to attribute any single weather event to a long-term change in the climate, although warming did make such events more likely and more severe. The presenter thanked me and moved on, and I went home rather pleased with myself. It was only later that a friend pointed out that the only phrase most listeners would have remembered was 'not possible'.
+
+I have thought about that interview a great deal since, because it captures in miniature a problem that runs through the relationship between science and the public. Scientists are trained to be cautious. We hedge our statements with qualifications, we report margins of error, and we are acutely aware of the limits of what our data can tell us. To us, this caution is a mark of integrity. To a listener who wants a straight answer, it can sound evasive, or worse, as though we do not really know what we are talking about.
+
+The temptation, in the face of this, is to simplify: to drop the caveats, round off the uncertainties and present our conclusions with a confidence we do not entirely feel. I understand the impulse, and I have occasionally given in to it myself. But I have come to believe that it is a mistake, and potentially a serious one.
+
+The reason is that uncertainty does not go away simply because we stop mentioning it. Scientific understanding changes as new evidence comes in; that is, after all, the whole point of the enterprise. If we present our current conclusions as settled and final, then every subsequent revision, however minor, looks like an admission that we were wrong. Those who, for their own reasons, wish to discredit science are quick to seize on such moments. 'They told us one thing,' they say, 'and now they're telling us another. Why should we believe anything they say?' The very process that makes science reliable is turned into evidence of its unreliability.
+
+There is some encouraging evidence that the public is more comfortable with uncertainty than scientists tend to assume. In a number of studies, people who were given information about a risk together with an honest account of what was not yet known did not, on the whole, lose trust in the source. Some trusted it more. What damaged trust was not uncertainty itself, but the sense that it had been concealed and then revealed. People, it turns out, can tell the difference between someone who says 'we don't know yet' and someone who claims to know and is subsequently proved wrong.
+
+None of this means that scientists should retreat into endless qualification. There is a difference between communicating uncertainty and drowning in it, and the art lies in being clear about what is known with confidence, what is probable, and what remains genuinely open. On the question of whether the climate is warming because of human activity, for instance, the evidence is overwhelming, and to pretend otherwise in the name of balance would be its own kind of dishonesty. On the question of exactly how much sea levels will rise by the end of the century, there is a range of plausible answers, and saying so is simply accurate.
+
+If I were asked that question about the storm today, I would answer differently. I would say that we now have methods for estimating how much more likely an event has been made by warming, and that for this storm the answer was 'considerably'. I would say what we are sure of, what we are not, and why it matters. I would try, in other words, to treat the listener as an adult capable of handling a complicated answer. It took me a long time to learn that this is not only more honest, but more persuasive.`,
+  questions: [
+    { q: "What did the writer realise after the radio interview?",
+      options: ["The presenter had misunderstood the question.", "The interview had been edited unfairly.", "The answer had been scientifically inaccurate.", "The main message of the answer had been lost."],
+      answer: 3, explain: "His friend pointed out that 'the only phrase most listeners would have remembered was \"not possible\"' – the opposite of the overall point." },
+    { q: "What does the writer say about the caution of scientists in the second paragraph?",
+      options: ["It can be interpreted very differently by non-scientists.", "It is a habit that most scientists would like to lose.", "It is often deliberately used to avoid difficult questions.", "It is less common now than it was in the past."],
+      answer: 0, explain: "'To us, this caution is a mark of integrity. To a listener who wants a straight answer, it can sound evasive.'" },
+    { q: "Why does the writer believe that hiding uncertainty is a mistake?",
+      options: ["It means that scientists cannot change their minds.", "It makes normal scientific progress look like failure.", "It encourages scientists to stop collecting evidence.", "It prevents the public from understanding complex issues."],
+      answer: 1, explain: "If conclusions are presented as final, 'every subsequent revision… looks like an admission that we were wrong', and the process that makes science reliable is used to discredit it." },
+    { q: "According to the research mentioned in the fifth paragraph, what reduces public trust?",
+      options: ["being given too much detailed information", "hearing experts disagree with each other", "learning that uncertainty had been hidden", "being told that something is not yet known"],
+      answer: 2, explain: "'What damaged trust was not uncertainty itself, but the sense that it had been concealed and then revealed.'" },
+    { q: "In the sixth paragraph, the writer warns against",
+      options: ["giving the same weight to all scientific questions.", "focusing too much on predictions about the future.", "discussing topics outside one's own area of expertise.", "presenting climate science as more certain than it is."],
+      answer: 0, explain: "He distinguishes between what is overwhelming (human-caused warming) and what is open (exact sea-level rise): treating the settled question as uncertain 'in the name of balance' would be dishonest." },
+    { q: "What does the final paragraph suggest about the writer's views now?",
+      options: ["He regrets agreeing to give media interviews.", "He believes the public prefers simple answers.", "He thinks scientists should avoid discussing individual events.", "He has more confidence in people's ability to deal with complexity."],
+      answer: 3, explain: "He would 'treat the listener as an adult capable of handling a complicated answer', which he now sees as 'more persuasive'." }
+  ]
+},
+/* ---------------- Set 14 ---------------- */
+{
+  type: "mc-reading", startAt: 31, pointsEach: 2,
+  intro: "You are going to read an article about whether ruined buildings should be rebuilt.",
+  textTitle: "Leave the ruins alone?",
+  textSub: "A historian considers the long and bitter argument over what to do with the remains of the past",
+  text: `Few questions in the world of conservation provoke quite as much passion as the fate of a ruin. When a great building is destroyed, whether by war, fire or simply the passage of centuries, there are always those who want to rebuild it as it was, and those who believe that to do so would be a kind of forgery. The argument is an old one, and it shows no sign of being resolved.
+
+It was the English critic John Ruskin who, in the middle of the nineteenth century, put the case against restoration most forcefully. Restoration, he wrote, meant 'the most total destruction which a building can suffer'. A medieval cathedral was not merely an arrangement of stones but a record of the hands and minds that had shaped them; replace the stones, however skilfully, and that record was lost for ever. What remained might look like the original, but it would be a lie. Better, Ruskin argued, to care for old buildings so that they did not need restoring, and when they finally fell, to let them fall.
+
+Ruskin's view was enormously influential, and it still underpins much of the thinking of conservation bodies today. The ruined abbeys of the English countryside, carefully maintained in a state of picturesque decay, are in a sense its monument. But it has always had its critics, and their objections have grown louder in recent decades. To insist that a destroyed building must remain a ruin, they argue, is to privilege the perspective of the expert over that of the people who actually live with it. A shattered church at the heart of a town may be a fascinating document for the historian; for the townspeople, it may simply be a wound.
+
+This is precisely what happened in Dresden. The city's great baroque church, the Frauenkirche, was reduced to rubble in the bombing of 1945, and for almost half a century the ruins were left as a memorial. After the reunification of Germany, a campaign to rebuild it gathered momentum, and despite considerable opposition from some architects and historians, the church was reconstructed, using the original plans and incorporating as many of the surviving stones as could be identified. The old, blackened stones are clearly visible among the new, pale ones, so that the building wears its history openly.
+
+The reconstruction is, by almost any measure, a popular success. Visitors come in their millions, and for many residents of the city the church's return has been a source of profound emotion. Yet some critics remain unconvinced. A ruin, they point out, can say things that a restored building cannot. The broken walls of the Frauenkirche bore witness to the destruction of war in a way that no plaque or museum display could match. In rebuilding it, the city may have gained a beautiful church, but it lost a uniquely powerful reminder.
+
+There is, perhaps, no satisfactory general answer to this dilemma. Much depends on the particular building, its meaning for the people around it, and the quality of the evidence for what it looked like. A reconstruction based on detailed plans and photographs is a very different proposition from one based largely on guesswork. Equally, the meaning of a ruin changes over time. A building destroyed in living memory carries a weight of grief and anger that a medieval abbey, ruined five hundred years ago, does not.
+
+What seems clear is that Ruskin's absolutism, however admirable, is difficult to sustain. Buildings are not only historical documents; they are places where people live, worship and gather. To deny a community the chance to restore something it has lost, in the name of an abstract principle of authenticity, is to treat the past as something to be preserved for its own sake rather than as part of a living present. At the same time, the critics of reconstruction are right to remind us that the scars of history have their own value, and that the desire to erase them is not always as innocent as it looks.`,
+  questions: [
+    { q: "What was Ruskin's main objection to restoration?",
+      options: ["It removed evidence of the people who had made the building.", "It was usually carried out by unskilled workers.", "It was too expensive to be justified.", "It made buildings less attractive to visitors."],
+      answer: 0, explain: "A cathedral was 'a record of the hands and minds that had shaped them; replace the stones… and that record was lost for ever'." },
+    { q: "What do critics of Ruskin's view argue in the third paragraph?",
+      options: ["Most people prefer ruins to restored buildings.", "Ruined buildings are rarely of real historical interest.", "Ruskin's ideas have been misunderstood by conservation bodies.", "Experts' views are given more importance than those of local people."],
+      answer: 3, explain: "Insisting on ruins 'is to privilege the perspective of the expert over that of the people who actually live with it'." },
+    { q: "What does the writer say about the rebuilt Frauenkirche?",
+      options: ["It looks exactly as it did before 1945.", "It makes no attempt to hide its past.", "It was built entirely from new materials.", "It was rebuilt without any opposition."],
+      answer: 1, explain: "'The old, blackened stones are clearly visible among the new, pale ones, so that the building wears its history openly.'" },
+    { q: "What point do the critics of the reconstruction make?",
+      options: ["The new church is less beautiful than the original.", "The money could have been spent on other buildings.", "Something of value was lost when the ruin disappeared.", "The church does not attract as many visitors as expected."],
+      answer: 2, explain: "The ruins 'bore witness to the destruction of war' in a unique way: 'it lost a uniquely powerful reminder'." },
+    { q: "In the sixth paragraph, the writer suggests that decisions about ruins should",
+      options: ["always be left to the local community.", "follow a single clear rule.", "be based mainly on what visitors want.", "take into account the particular circumstances."],
+      answer: 3, explain: "'There is, perhaps, no satisfactory general answer… Much depends on the particular building, its meaning… and the quality of the evidence.'" },
+    { q: "What is the writer's overall conclusion?",
+      options: ["Ruskin was right, but his ideas are no longer practical.", "Both sides of the debate have something valid to say.", "Restoration should only be allowed for religious buildings.", "Ruins are more important than restored buildings."],
+      answer: 1, explain: "Ruskin's absolutism is 'difficult to sustain', but 'the critics of reconstruction are right to remind us that the scars of history have their own value'." }
+  ]
+},
+/* ---------------- Set 15 ---------------- */
+{
+  type: "mc-reading", startAt: 31, pointsEach: 2,
+  intro: "You are going to read an article about solitude.",
+  textTitle: "Alone, not lonely",
+  textSub: "Why are we so afraid of our own company?",
+  text: `A few years ago, a group of psychologists carried out an experiment that has since become something of a modern parable. Participants were asked to sit alone in a bare room for between six and fifteen minutes, with nothing to do but think. They had no phones, no books and nothing to write with. The only thing in the room was a button which, if pressed, would give them a mild but unpleasant electric shock. Before the experiment began, every participant had been given a sample of the shock and had said that they would pay money to avoid experiencing it again. Nevertheless, a quarter of the women and two-thirds of the men chose to press the button at least once rather than sit quietly with their own thoughts. One man pressed it 190 times.
+
+The study has been criticised, as such studies often are, on the grounds that the situation was artificial and the participants were bored rather than distressed. But that, in a sense, is precisely the point. What it seemed to reveal was not some deep psychological disturbance but something far more ordinary: a widespread inability, or unwillingness, to be alone with ourselves, even briefly, without some form of distraction.
+
+It is tempting to blame this on smartphones, and it would be foolish to pretend that they have played no part. Never before has it been so easy to avoid a moment's solitude. The queue at the supermarket, the walk to the bus stop, the minutes before sleep – all the small gaps in the day that were once filled, whether we liked it or not, with our own thoughts are now filled instead with messages, news and videos. Yet the unease with solitude is far older than any technology. Writers and philosophers have been complaining about it for centuries. Pascal, in the seventeenth century, famously observed that all of humanity's problems stem from man's inability to sit quietly in a room alone.
+
+Part of the difficulty is that we tend to confuse solitude with loneliness, and loneliness, as a growing body of research makes clear, is genuinely harmful. It is associated with depression, heart disease and a shorter life. But the two are not the same. Loneliness is the painful sense of being disconnected from others, and it can be felt as acutely in a crowd as in an empty house. Solitude, by contrast, is simply the state of being alone, and it can be chosen, enjoyed and even sought out. A person can be lonely without ever being alone, and alone for long periods without ever feeling lonely.
+
+Those who have studied solitude more sympathetically point to a range of benefits. Time alone, they suggest, allows us to process experiences, to consolidate memories and to reflect on our own feelings and motives in a way that is difficult in company. It is associated with creativity: many artists and scientists have described their best ideas arriving during long, solitary walks or quiet hours at a desk. It may even make us better companions, since people who are comfortable in their own company tend to seek out others for pleasure rather than out of need.
+
+None of this comes naturally to everyone, and there are clearly differences of temperament involved. For some people, an evening alone is a treat; for others, it is something to be endured. But researchers who have asked people to practise spending short periods alone without distraction report that most become more comfortable with it over time. Like many skills, it seems, the capacity for solitude can be developed.
+
+Perhaps the real lesson of the electric-shock experiment, then, is not that we are incapable of being alone, but that we have had too little practice. Whether we choose to get more is, of course, up to us. But it seems a pity that so many of us would rather give ourselves a small electric shock than spend fifteen minutes in the company of our own minds.`,
+  questions: [
+    { q: "What was surprising about the results of the experiment described in the first paragraph?",
+      options: ["More women than men chose to press the button.", "Participants were unwilling to take part for more than a few minutes.", "Participants chose an unpleasant experience over doing nothing.", "Participants had not been warned about the electric shock."],
+      answer: 2, explain: "They had said they would pay to avoid the shock, but many 'chose to press the button… rather than sit quietly with their own thoughts'." },
+    { q: "How does the writer respond to criticism of the study?",
+      options: ["He accepts that its results cannot be trusted.", "He claims that the critics have misunderstood how it was carried out.", "He suggests that the study should be repeated in a more realistic setting.", "He argues that the criticism actually supports its main finding."],
+      answer: 3, explain: "Critics say participants were merely bored, but 'that, in a sense, is precisely the point': ordinary boredom with one's own thoughts is what it revealed." },
+    { q: "What point does the writer make by referring to Pascal?",
+      options: ["Discomfort with being alone is not a new phenomenon.", "Philosophers have always valued solitude.", "Modern technology has made people less thoughtful.", "People in the past spent more time alone than we do."],
+      answer: 0, explain: "'The unease with solitude is far older than any technology', and Pascal complained about it in the seventeenth century." },
+    { q: "What distinction does the writer draw in the fourth paragraph?",
+      options: ["Solitude is harmful, but loneliness is not.", "Being alone and feeling isolated are different things.", "Loneliness depends on circumstances rather than feelings.", "People who live alone are more likely to feel lonely."],
+      answer: 1, explain: "Loneliness is 'the painful sense of being disconnected', while solitude is 'simply the state of being alone'; one can exist without the other." },
+    { q: "According to the fifth paragraph, one benefit of solitude is that it",
+      options: ["makes people less dependent on others.", "encourages people to take up artistic hobbies.", "helps people to make decisions more quickly.", "improves people's relationships with others."],
+      answer: 3, explain: "'It may even make us better companions, since people who are comfortable in their own company tend to seek out others for pleasure rather than out of need.'" },
+    { q: "What does the writer suggest in the last two paragraphs?",
+      options: ["People's ability to be alone is fixed by their personality.", "The ability to be alone improves with practice.", "People should avoid spending long periods alone.", "Most people would benefit from less contact with others."],
+      answer: 1, explain: "People who practise 'become more comfortable with it over time… the capacity for solitude can be developed', and the problem is 'too little practice'." }
+  ]
 }
 ];

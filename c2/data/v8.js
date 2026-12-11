@@ -33,7 +33,7 @@ window.SETS = [
   textTitle: "Phrases with at, by, under and out of",
   intro: "Choose the correct preposition.",
   items: [
-    { s: "The decision was made ___ short notice.", options: ["at", "in", "on", "by"], answer: 0,
+    { s: "The decision was made ___ short notice.", options: ["at", "in", "under", "by"], answer: 0,
       explain: "at short notice = with little warning." },
     { s: "He was released ___ bail.", options: ["on", "in", "at", "under"], answer: 0,
       explain: "on bail." },
@@ -91,7 +91,7 @@ window.SETS = [
   items: [
     { s: "The area is prone ___ flooding.", answers: ["to"],
       explain: "prone to." },
-    { s: "She's oblivious ___ the danger.", answers: ["to"],
+    { s: "She's oblivious ___ the danger.", answers: ["to", "of"],
       explain: "oblivious to (or of)." },
     { s: "The job is fraught ___ difficulties.", answers: ["with"],
       explain: "fraught with." },

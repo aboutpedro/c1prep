@@ -376,5 +376,190 @@ Pip has now moved on to another school, and the children made it a card. [[42]] 
     42: "'Something similar' means another robot, and 'it' in the next sentence refers to this kind of technology."
   },
   extra: { label: "E", explain: "It contradicts the article: Pip 'could not tell when a child was upset'." }
+},
+/* ---------------- Set 11 ---------------- */
+{
+  type: "gapped", unit: "sentence", pointsEach: 2,
+  intro: "You are going to read an article about a man who swam across the English Channel.",
+  textTitle: "Thirty-four kilometres of cold water",
+  textSub: "Office worker Dan Price trained for two years to swim from England to France",
+  text: `Three years ago, Dan Price could barely swim two lengths of his local pool. He had never been sporty at school, and he spent his working days sitting at a desk in an insurance office. [[37]] 'I'd watched a documentary about Channel swimmers,' he says, 'and I just thought: I want to do that.'
+
+His family thought he was joking. The English Channel is thirty-four kilometres wide at its narrowest point, the water is cold even in summer, and it is one of the busiest shipping lanes in the world. [[38]] Many more give up long before the day of their swim.
+
+Dan started by taking lessons to improve his technique, then joined a club that trained in the sea all year round. The cold was the hardest thing to get used to. [[39]] 'The first time I went in, in March, I lasted about four minutes,' he says. 'By the summer I could do six hours.'
+
+Channel swimmers are not allowed to wear wetsuits, so Dan also had to put on weight to protect himself against the cold. For someone who had spent years trying to lose weight, this felt strange. [[40]] 'I was eating five meals a day and still feeling hungry,' he says.
+
+He finally set off from a beach near Dover at four o'clock one August morning, with a small boat beside him carrying his pilot and two friends. Every half an hour, they passed him a warm drink on the end of a rope. [[41]] Swimmers are not allowed to touch the boat at any point, or their attempt does not count.
+
+After fourteen hours and twenty minutes, Dan walked out of the water onto a beach in France. [[42]] 'I sat on the sand and cried,' he says. 'Then I realised I'd have to get back on the boat and go home the same way, which wasn't nearly as much fun.'`,
+  paragraphs: {
+    A: "Of the people who try to swim it each year, only around half succeed.",
+    B: "He drank it while floating on his back, careful not to go near the side.",
+    C: "Then, on his fortieth birthday, he made a decision that surprised everyone who knew him.",
+    D: "Swimmers build up their tolerance slowly, adding a few minutes each week.",
+    E: "His friends on the boat had been seasick for most of the journey.",
+    F: "Over eight months, he gained almost fifteen kilos.",
+    G: "There was nobody there to meet him, apart from a dog walker who clapped politely."
+  },
+  answers: { 37: "C", 38: "A", 39: "D", 40: "F", 41: "B", 42: "G" },
+  explain: {
+    37: "The 'decision that surprised everyone' is explained in the next sentence: he wanted to swim the Channel. 'Then' contrasts with his unsporty past.",
+    38: "This continues the list of difficulties. 'Many more give up' follows 'only around half succeed'.",
+    39: "'Build up their tolerance slowly' is illustrated by his progress from four minutes to six hours.",
+    40: "'Gained almost fifteen kilos' is how he put on weight, and the next sentence explains how: eating five meals a day.",
+    41: "'It' is the warm drink. Being careful not to go near the side is explained by the rule about touching the boat.",
+    42: "This describes his arrival in France: the quiet welcome contrasts with his emotional reaction."
+  },
+  extra: { label: "E", explain: "The text never mentions his friends being seasick, and it doesn't link to the sentences around any gap." }
+},
+/* ---------------- Set 12 ---------------- */
+{
+  type: "gapped", unit: "sentence", pointsEach: 2,
+  intro: "You are going to read an article about a teenager who designed a mobile phone app.",
+  textTitle: "The app that started in a classroom",
+  textSub: "At sixteen, Leah Morgan created an app now used by thousands of students",
+  text: `Like many teenagers, Leah Morgan found it hard to stay organised at school. She regularly forgot her homework, missed deadlines and turned up for tests she didn't know were happening. [[37]] So she decided to make her own.
+
+She had taught herself some basic programming during the long summer holidays, mostly by watching free online videos. [[38]] For the first few months, the app only worked on her own phone, and it crashed so often that she nearly gave up.
+
+The idea was simple. Students take a photo of the whiteboard at the end of a lesson, and the app reads the dates and tasks written on it and adds them to a calendar. [[39]] It then reminds them a few days before each deadline.
+
+Leah shared the app with a few friends, who shared it with their friends. Within a month, more than half the students in her year were using it. [[40]] 'I didn't even know what a user review was,' she says. 'Suddenly people I'd never met were telling me what was wrong with my app.'
+
+Some teachers were doubtful at first. They worried that students would use their phones in class for other things, or stop writing anything down. [[41]] 'One of my teachers told me she'd started writing more clearly on the board so that the app could read it,' Leah says, laughing.
+
+The app has now been downloaded more than forty thousand times, and Leah has been invited to speak at technology events. She is in her final year at school and plans to study computer science at university. [[42]] 'Honestly, the best part is when someone tells me they haven't missed a deadline all term. That's what I wanted, really.'`,
+  paragraphs: {
+    A: "But when they saw that it was helping students, most of them changed their minds.",
+    B: "None of the apps she tried seemed to have been designed with students in mind.",
+    C: "Building the app, however, was much harder than she had expected.",
+    D: "Users can also add their own notes and tick off tasks when they have finished.",
+    E: "Then students at other schools began to download it, and the messages started arriving.",
+    F: "Her teachers had always said she would become a successful designer.",
+    G: "She has already had offers from companies that want to buy the app, but she has turned them all down for now."
+  },
+  answers: { 37: "B", 38: "C", 39: "D", 40: "E", 41: "A", 42: "G" },
+  explain: {
+    37: "'So she decided to make her own' follows from the fact that existing apps weren't designed for students.",
+    38: "'Much harder than she had expected' is shown by the next sentence: it only worked on her phone and crashed often.",
+    39: "'Also' adds another feature to the description of how the app works.",
+    40: "'The messages' are the user reviews in her quote from people she had never met.",
+    41: "'They' refers to the doubtful teachers; the teacher who writes more clearly is an example of a teacher who changed her mind.",
+    42: "Turning down the offers fits before her comment that what matters most is helping students, not money."
+  },
+  extra: { label: "F", explain: "Nothing in the text says her teachers predicted this, and it contradicts the doubtful teachers in paragraph 5." }
+},
+/* ---------------- Set 13 ---------------- */
+{
+  type: "gapped", unit: "sentence", pointsEach: 2,
+  intro: "You are going to read an article about a woman who makes costumes for the theatre.",
+  textTitle: "Behind the curtain",
+  textSub: "Costume maker Ruth Ellis has dressed hundreds of actors, but you will never see her on stage",
+  text: `Ruth Ellis's workroom is at the top of a theatre in London, up four flights of narrow stairs. It is crowded with sewing machines, rolls of fabric and headless dummies wearing half-finished dresses. [[37]] 'It's always a mess in here,' Ruth says. 'But it's an organised mess. I know where everything is.'
+
+Ruth has been making costumes for over twenty-five years. She studied fashion at college, but soon realised that the fashion industry was not for her. [[38]] 'In fashion, a dress just has to look good,' she explains. 'On stage, it also has to tell the audience something about the character.'
+
+Every production starts with the designer's drawings. Ruth's job is to turn these into real clothes that fit the actors and that will survive months of performances. [[39]] An actor may have to change from one costume to another in under a minute, in the dark, at the side of the stage.
+
+This means that Ruth has to think about things that most dressmakers never consider. Buttons are often replaced with hidden magnets or hooks. [[40]] And everything has to be strong enough to be worn eight times a week, sometimes for years.
+
+Period costumes, from plays set in the past, are her favourite. She spends hours in museums studying how clothes were made in different centuries. [[41]] 'Audiences can tell when something isn't right,' she says, 'even if they don't know why.'
+
+After all these years, Ruth still gets nervous on the opening night of a show. She usually watches from the back of the theatre. [[42]] 'When the lights go up and the actors walk on in my costumes, I still get goosebumps,' she says. 'That never gets old.'`,
+  paragraphs: {
+    A: "Even the colour of the thread can make a difference to how a costume looks under the lights.",
+    B: "Fabric that looks expensive from the audience may be quite cheap close up.",
+    C: "A large board on one wall is covered in photographs of actors, each with a list of measurements.",
+    D: "From there, she can watch the audience as well as the actors.",
+    E: "That is not as easy as it sounds.",
+    F: "Theatre, on the other hand, seemed to offer much more interesting challenges.",
+    G: "Zips are put in places where an assistant can reach them quickly."
+  },
+  answers: { 37: "C", 38: "F", 39: "E", 40: "G", 41: "A", 42: "D" },
+  explain: {
+    37: "This continues the description of the crowded workroom, before she calls it 'an organised mess'.",
+    38: "'On the other hand' contrasts theatre with the fashion industry, and the quote explains the difference.",
+    39: "'That is not as easy as it sounds' refers to making costumes that fit and survive; the quick changes explain why.",
+    40: "Another practical detail in the list: buttons replaced… zips put where they can be reached… everything strong.",
+    41: "Getting even the thread colour right explains why she studies old clothes so carefully, and leads to 'audiences can tell when something isn't right'.",
+    42: "'From there' refers to the back of the theatre, and watching both the audience and the actors leads to her description of the lights going up."
+  },
+  extra: { label: "B", explain: "The text doesn't talk about the cost of fabric." }
+},
+/* ---------------- Set 14 ---------------- */
+{
+  type: "gapped", unit: "sentence", pointsEach: 2,
+  intro: "You are going to read an article about a family who sailed around the world.",
+  textTitle: "Our classroom was the ocean",
+  textSub: "The Hendersons spent two years sailing around the world with their two children",
+  text: `When Mark and Julie Henderson told their friends they were selling their house to sail around the world with their children, most people thought they had gone mad. Their son, Sam, was nine, and their daughter, Ella, was seven. [[37]] 'We'd been talking about it for years,' says Julie. 'In the end, we realised that if we didn't do it then, we never would.'
+
+They bought a second-hand boat and spent a year learning to sail it properly, mostly on weekends and holidays. Neither of them had any experience of long-distance sailing. [[38]] 'Every time we got back to the harbour, we'd learnt something new,' says Mark, 'usually by getting it wrong first.'
+
+The children did their school work on the boat every morning, using lessons sent by an online school. [[39]] In the Galápagos Islands, they swam with sea lions; in New Zealand, they visited a volcano; and in Indonesia, they spent a week with a family who made their living from fishing.
+
+Life on board was not always easy. The boat was only twelve metres long, and there was very little space for four people. [[40]] 'There were days when the children didn't speak to each other,' Julie admits, 'and to be honest, there were days when Mark and I didn't either.'
+
+The most frightening moment came in the middle of the Indian Ocean, when a storm lasted for three days. [[41]] 'The children were amazingly calm,' says Mark. 'They just read their books and played cards as if nothing was happening.'
+
+Back home, the children have settled into their old school without any problems. Their teachers say they are more independent and confident than before. [[42]] 'Whenever it rains,' says Ella, 'Sam says it's not a real storm.'`,
+  paragraphs: {
+    A: "In the afternoons, though, their education continued in very different ways.",
+    B: "Arguments were common, especially when bad weather kept everyone inside.",
+    C: "Waves higher than the boat crashed over the deck, and nobody slept.",
+    D: "Many people felt the children were too young for such an adventure.",
+    E: "They also have a slightly different idea of what counts as difficult.",
+    F: "So they took courses and practised whenever they could.",
+    G: "The children were far behind their classmates when they returned."
+  },
+  answers: { 37: "D", 38: "F", 39: "A", 40: "B", 41: "C", 42: "E" },
+  explain: {
+    37: "This follows the children's ages and explains why friends thought the plan was mad.",
+    38: "'So' follows from their lack of experience, and practising leads to Mark's comment about learning something new each time.",
+    39: "'Though' contrasts the online lessons with the afternoons, and the next sentence gives examples of their very different education.",
+    40: "Arguments follow from having little space, and the quote about not speaking to each other supports it.",
+    41: "This describes the storm, before Mark says the children stayed calm.",
+    42: "Ella's joke about storms is an example of their 'different idea of what counts as difficult'."
+  },
+  extra: { label: "G", explain: "This contradicts the text: they settled in 'without any problems'." }
+},
+/* ---------------- Set 15 ---------------- */
+{
+  type: "gapped", unit: "sentence", pointsEach: 2,
+  intro: "You are going to read an article about a woman who opened a café where customers can play with cats.",
+  textTitle: "Coffee with a purr",
+  textSub: "Anna Kowalski explains how she turned an idea into one of the busiest cafés in town",
+  text: `The first thing you notice when you walk into The Sleepy Cat café is that nobody is looking at their phone. Instead, customers are stroking the ginger cat asleep on the sofa, or trying to persuade a kitten to chase a piece of string. [[37]] 'People come in stressed,' says the owner, Anna Kowalski, 'and they leave smiling.'
+
+Anna got the idea for the café on holiday in Japan, where cat cafés have been popular for years. She was working in a bank at the time and was looking for a change. [[38]] 'Everyone said it was a crazy idea,' she says. 'My bank manager laughed when I asked him for a loan.'
+
+All twelve cats in the café came from a local animal rescue centre. [[39]] If a customer falls in love with one of them, they can apply to adopt it, and so far more than sixty cats have gone to new homes this way.
+
+Running the café is more complicated than it looks. The food has to be prepared in a separate kitchen that the cats can never enter, and every customer has to wash their hands on arrival. [[40]] Anna also employs a vet who visits every week to check on the animals' health.
+
+The cats' wellbeing always comes first, Anna says. There are rules: no picking the cats up, no waking them if they are asleep, and no children under eight. [[41]] 'Some customers are disappointed,' she admits, 'but the cats can't tell us when they've had enough, so we have to decide for them.'
+
+The café is now so popular that customers have to book a table several weeks in advance. Anna is planning to open a second café next year. [[42]] 'At least I can tell my bank manager that he was wrong,' she says with a smile.`,
+  paragraphs: {
+    A: "There are also high shelves and quiet rooms where the cats can go when they want to be alone.",
+    B: "Many of them had been abandoned or had lived on the streets.",
+    C: "This time, she has found it much easier to get the money she needs.",
+    D: "It is hard to imagine a more relaxing place to spend an afternoon.",
+    E: "When she got home, she started making plans straight away.",
+    F: "Customers are not allowed to bring their own pets into the café.",
+    G: "Each of the cats has its own favourite customer."
+  },
+  answers: { 37: "D", 38: "E", 39: "B", 40: "A", 41: "F", 42: "C" },
+  explain: {
+    37: "This sums up the calm scene described, before Anna says people leave smiling.",
+    38: "'When she got home' follows her holiday in Japan; 'everyone said it was a crazy idea' is the reaction to her plans.",
+    39: "'Many of them' refers to the cats from the rescue centre, and leads to the idea that they need new homes.",
+    40: "'Also' adds another arrangement to the list: separate kitchen, washing hands, shelves and quiet rooms, a vet.",
+    41: "Another rule in the list, before Anna explains why some customers are disappointed.",
+    42: "'This time' refers to the second café, and it contrasts with the bank manager who laughed at her the first time."
+  },
+  extra: { label: "G", explain: "The text never says the cats have favourite customers." }
 }
 ];

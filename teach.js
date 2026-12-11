@@ -1,6 +1,6 @@
 /* Future Perfect English: the teacher area (teach/index.html). One page, drawn from the site's API (/api/…):
    - signed out: Google sign-in
-   - #            the home, in tabs: Classes (#), My sets (#sets), Worksheets (#worksheets), Class screen (#screen),
+   - #            the home, in tabs: Classes (#), My sets (#sets), Worksheets (#worksheets), Games (#screen, or #games),
                   Account (#account)
    - #class/<id>  one class, in tabs: Students (personal links, QR codes, email), Homework, Results, Writing, Settings
    - #invite=…    a co-teacher invitation (kept through the sign-in if needed)
@@ -109,7 +109,8 @@
     let seen = false;
     try { seen = localStorage.getItem(NOTICE_KEY) === "1"; } catch (e) {}
     // The intro and the free-until notice belong to the home; inside a class or a set the class's own name is the title.
-    if (head) head.hidden = view !== "home" && view !== "out";
+    // signed in, the home's greeting takes the place of the page's intro (Dec 2026)
+    if (head) head.hidden = view !== "out";
     if (n) {
       n.hidden = !(view === "out" || (view === "home" && !seen));
       const x = n.querySelector(".tn-hide");
@@ -124,7 +125,7 @@
     ["Results as they come in", "Every set a student checks: score, time, mistakes, and which parts are weakest. A grid for each homework, and CSV files for Excel or Google Sheets."],
     ["Writing, marked by you", "Students write on the site and press Send. You mark each text with the four Cambridge criteria, comment on words in the text, and send it back."],
     ["Your own sets", "Write questions, texts with gaps, reading texts, matching or writing tasks, or copy any set from the site and change it: your students’ names, sentences, answers, more questions. Add a picture or a YouTube video."],
-    ["On the class screen", "Show any set on the projector, one question at a time in big type. One key shows the answer and why, the next one moves on."],
+    ["Games for the class screen", "Any set on the board one question at a time, or as a game: Team battle, Spin the wheel and Bingo (free, no account), plus Taboo, a Grammar auction and a Live quiz on phones with the teacher plan."],
     ["Worksheets to print", "Any sets as a real worksheet: lines to write on, options to circle, an answer key or a teacher’s copy, and Version A and B for tests."],
     ["Progress reports", "A one-page report for each student, in English or Portuguese, to print or save as PDF for parents and schools."],
     ["Co-teachers", "Invite a colleague to share a class. Archive a class at the end of the term, with everything kept."],
@@ -144,6 +145,8 @@
       (why && MESSAGES[why] ? note("bad", MESSAGES[why]) : "") +
       (inv ? note("ok", "You’ve been invited to co-teach a class. Sign in to accept.") : "") +
       signIn +
+      '<div class="card teach-card teach-try"><h2 class="ch">Try the class games now</h2><p>Present, Team battle, Spin the wheel and Bingo work with any exercise on the site, with no account. Put one on the board in a minute.</p>' +
+      '<div class="move-actions"><a class="btn" href="games.html">Games for your class</a></div></div>' +
       "<h2>What you can do here</h2>" +
       '<div class="feat-grid">' + FEATURES.map(([t, d]) => '<div class="feat"><h3>' + esc(t) + "</h3><p>" + esc(d) + "</p></div>").join("") + "</div>" +
       "<h2>How it works</h2>" +
@@ -173,8 +176,8 @@
     }
     const ms = h.match(/^#set\/([0-9A-Za-z]{12})$/);
     if (ms) { openSet(ms[1]); return; }
-    const mt = h.match(/^#(classes|sets|worksheets|screen|account)$/);
-    S.htab = mt ? mt[1] : "classes";
+    const mt = h.match(/^#(classes|sets|worksheets|screen|games|account)$/);
+    S.htab = mt ? (mt[1] === "games" ? "screen" : mt[1]) : "classes";     // #games: the Games tab (its key is still "screen")
     home();
   }
   window.addEventListener("hashchange", route);
@@ -190,6 +193,47 @@
       drawHome();
     }, offline);
   }
+  /* ---------- the teacher home (Dec 2026): a greeting, four jobs, the classes, then what to continue ---------- */
+  const JOB_ICONS = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>',
+    make: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>',
+    hw: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+    classes: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M16 6a3 3 0 0 1 0 6M21 19c0-2-1-4-3-5"/></svg>'
+  };
+  function homeJobs(t, active) {
+    const h = new Date().getHours(), part = h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+    const name = String(t.name || "").trim().split(/\s+/)[0];
+    const jobs = [
+      ["play", "#games", "Play a game now", "Pick an exercise, pick a game, play it on the board. Team battle, Spin the wheel and Bingo work with any set."],
+      ["make", "#sets", "Make an exercise", "Copy questions from the site, paste a word list, use a template or start blank."],
+      ["hw", "#my-classes", "Set homework", "Any exercise or your own set, with a due date. Results arrive by themselves."],
+      ["classes", "#my-classes", "My classes", active.length ? active.length + " class" + (active.length === 1 ? "" : "es") + ": students and their links, homework, results and writing to mark." : "Make your first class: students join with a link, a QR code or the class code."]
+    ];
+    return '<h1 class="home-hello">' + esc(part + (name ? ", " + name : "")) + ". What are we doing today?</h1>" +
+      '<div class="jobs">' + jobs.map(([k, href, title, line], i) => '<a class="job' + (i ? "" : " main") + '" data-job="' + k + '" href="' + href + '">' + JOB_ICONS[k] +
+        '<span class="job-t">' + title + '</span><span class="job-l">' + esc(line) + "</span></a>").join("") + "</div>";
+  }
+  /* The last game opened (the launcher, teach/launcher.js, and the set editor's Play it in class keep it in this browser) */
+  const LAST_GAME = "fpe-last-game";
+  function rememberGame(a, what) {
+    const u = new URL(a.getAttribute("href"), location.href);
+    try { localStorage.setItem(LAST_GAME, JSON.stringify({ name: a.textContent.trim(), what, href: u.pathname + u.hash, at: Date.now() })); } catch (e) {}
+  }
+  function homeContinue(active) {
+    const out = [];
+    let g = null;
+    try { g = JSON.parse(localStorage.getItem(LAST_GAME) || "null"); } catch (e) {}
+    if (g && g.href && /^\/teach\/[a-z]+\.html/.test(g.href)) out.push('<a class="cont" href="' + esc(g.href) + '" target="_blank" rel="noopener"><span class="cont-k">Last game · ' + esc(fmt(DAY, Math.floor(g.at / 1000))) + "</span><b>" + esc(g.name + (g.what ? ": " + g.what : "")) + '</b><span class="cont-go">Play again</span></a>');
+    const last = (S.sets || []).slice().sort((a, b) => (b.updated_at || 0) - (a.updated_at || 0))[0];
+    if (last) out.push('<a class="cont" href="#set/' + esc(last.id) + '"><span class="cont-k">Last edited</span><b>' + esc(last.title) + (last.level ? " (" + esc(last.level) + ")" : "") + " · " + last.items + " question" + (last.items === 1 ? "" : "s") + '</b><span class="cont-go">Keep editing</span></a>');
+    active.forEach((c) => {
+      if (!c.next_hw && !c.tomark) return;
+      out.push('<a class="cont" href="#class/' + esc(c.id) + "/" + (c.tomark ? "writing" : "homework") + '"><span class="cont-k">' + esc(c.name) + (c.next_hw ? " · due " + esc(fmt(DAY, c.next_hw.due_at)) : "") + "</span>" +
+        "<b>" + (c.next_hw ? esc(c.next_hw.title) : "Writing from your students") + "</b>" +
+        (c.tomark ? '<span class="cont-go todo">' + c.tomark + " text" + (c.tomark === 1 ? "" : "s") + " to mark</span>" : '<span class="cont-go">See the results</span>') + "</a>");
+    });
+    return out.length ? '<h2 class="ch home-h">Continue</h2><div class="conts">' + out.slice(0, 6).join("") + "</div>" : "";
+  }
   function drawHome() {
     box.onclick = null;
     const t = S.teacher, list = S.classes || [];
@@ -197,8 +241,9 @@
     const card = (c) => '<a class="class-tile" href="#class/' + esc(c.id) + '">' +
       '<span class="ct-name">' + esc(c.name) + "</span>" +
       '<span class="ct-meta">' + (c.level ? esc(c.level) + " · " : "") + c.students + " student" + (c.students === 1 ? "" : "s") +
-      (c.students ? " · " + c.joined + " joined" : "") + (c.role === "co" ? " · co-teacher" : "") + "</span></a>";
-    const HT = [["classes", "Classes", active.length], ["sets", "My sets", (S.sets || []).length], ["worksheets", "Worksheets"], ["screen", "Class screen"], ["account", "Account"]];
+      (c.students ? " · " + c.joined + " joined" : "") + (c.role === "co" ? " · co-teacher" : "") + "</span>" +
+      (c.tomark ? '<span class="ct-todo">' + c.tomark + " text" + (c.tomark === 1 ? "" : "s") + " to mark</span>" : "") + "</a>";
+    const HT = [["classes", "Home", active.length], ["sets", "My sets", (S.sets || []).length], ["worksheets", "Worksheets"], ["screen", "Games"], ["account", "Account"]];
     const tab = HT.some((x) => x[0] === S.htab) ? S.htab : "classes";
     const panel = (k, html) => '<section class="home-panel" id="hp-' + k + '" role="tabpanel" aria-labelledby="ht-' + k + '"' + (k === tab ? "" : " hidden") + ">" + html + "</section>";
     const newClass = '<form class="card teach-card" id="new-class"><h2 class="ch">' + (active.length ? "New class" : "Make your first class") + "</h2>" +
@@ -211,9 +256,12 @@
         '<a role="tab" id="ht-' + k + '" href="#' + k + '" aria-controls="hp-' + k + '" aria-selected="' + (k === tab) + '"' + (k === tab ? "" : ' tabindex="-1"') + ">" + l +
         (n ? ' <span class="tab-n">' + n + "</span>" : "") + "</a>").join("") + "</div>" +
       panel("classes",
+        homeJobs(t, active) +
+        '<h2 class="ch home-h" id="my-classes" tabindex="-1">My classes</h2>' +
         (active.length ? '<div class="class-tiles">' + active.map(card).join("") + "</div>" : '<p class="teach-empty">No classes yet. Make one: type a name, then add your students’ names and send each one their link.</p>') +
         newClass +
-        (old.length ? '<details class="teach-old"><summary>Archived classes (' + old.length + ")</summary>" + '<div class="class-tiles">' + old.map(card).join("") + "</div></details>" : "")) +
+        (old.length ? '<details class="teach-old"><summary>Archived classes (' + old.length + ")</summary>" + '<div class="class-tiles">' + old.map(card).join("") + "</div></details>" : "") +
+        homeContinue(active)) +
       panel("sets",
         '<p class="small-note panel-intro">Write your own questions, or copy any set from the site and change it, and add a picture or a YouTube video. Then set it as homework, or send the link.</p>' +
         ((S.sets || []).length ? '<div class="class-tiles">' + S.sets.map((x) => '<a class="class-tile" href="#set/' + esc(x.id) + '"><span class="ct-name">' + esc(x.title) + "</span>" +
@@ -228,11 +276,7 @@
       panel("worksheets",
         '<div class="card teach-card"><h2 class="ch">Worksheets to print</h2><p class="small-note">Any sets from any level, and your own sets, as one worksheet: lines to write on, options to circle, an answer key or a teacher’s copy, and Version A and B for tests. Save it as a PDF or print it.</p>' +
         '<div class="move-actions"><a class="btn" href="../worksheet.html" target="_blank" rel="noopener">Make a worksheet</a></div></div>') +
-      panel("screen",
-        '<div class="card teach-card" id="pr-pick"><h2 class="ch">On the class screen</h2><p class="small-note">Show a set on the projector or the class TV, one question at a time in big type. Press Space to show the answer and the explanation, and Space again for the next question. Nothing is saved. Speaking tests (Speaking, at each level) show each task with its pictures full screen, with a timer.</p>' +
-        '<p class="small-note"><b>Live quiz:</b> the same set as a game. Your students answer each question on their phones (in the class they joined, at <b>' + esc(location.host) + '/live</b>), against the clock, with points, scores after each question and a podium at the end. <b>Team battle:</b> no phones: teams answer in turns on this screen, you click their answer, and a wrong answer can be stolen by the next team. <b>Grammar auction:</b> teams bid for sentences, right or with a mistake, from the set’s multiple-choice sentences or the level’s Spot the error game. <b>Taboo:</b> a player in the hot seat guesses the words their team describes, from the vocabulary topics at the level chosen, or your own words. <b>Spin the wheel:</b> the wheel picks a question from the set (or a picture word at A1 and A2, a kids’ word, or a line of your own list, such as names), and a runner from each team races to the board to write the answer. <b>Bingo:</b> cards to print, each one different (or words to copy, with no printer), and the clues one at a time on the screen: the set’s sentences with a gap, pictures, or your own clues.</p>' +
-        '<div class="teach-row"><select id="pr-level" aria-label="Level"></select><select id="pr-page" aria-label="Exercise"></select><select id="pr-set" aria-label="Set"></select>' +
-        '<a class="btn" id="pr-go" href="present.html" target="_blank" rel="noopener">Present</a><a class="btn secondary" id="pr-live" href="live.html" target="_blank" rel="noopener">Live quiz</a><a class="btn secondary" id="pr-battle" href="battle.html" target="_blank" rel="noopener">Team battle</a><a class="btn secondary" id="pr-auction" href="auction.html" target="_blank" rel="noopener">Grammar auction</a><a class="btn secondary" id="pr-taboo" href="taboo.html" target="_blank" rel="noopener">Taboo</a><a class="btn secondary" id="pr-wheel" href="wheel.html" target="_blank" rel="noopener">Spin the wheel</a><a class="btn secondary" id="pr-bingo" href="bingo.html" target="_blank" rel="noopener">Bingo</a></div></div>') +
+      panel("screen", '<div id="pr-pick"></div>') +
       panel("account",
         '<div class="card teach-card"><h2 class="ch">Your account</h2>' +
         "<p>Signed in as <b>" + esc(t.name) + "</b> (" + esc(t.email) + ").</p>" +
@@ -264,6 +308,22 @@
         const go = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
         if (go) { e.preventDefault(); show(tabs[(i + go + tabs.length) % tabs.length].id.slice(3), true); }
       });
+    });
+    // the home's four jobs (Dec 2026): a game, a new exercise, homework, the classes
+    $("#hp-classes").addEventListener("click", (e) => {
+      const j = e.target.closest("[data-job]");
+      if (!j) return;
+      e.preventDefault();
+      const job = j.dataset.job;
+      if (job === "play") { show("screen", true); window.scrollTo(0, 0); }
+      else if (job === "make") { show("sets"); const ti = $("#new-set input[name=title]"); if (ti) { ti.scrollIntoView({ block: "center" }); ti.focus(); } }
+      else if (job === "hw") {
+        const act = (S.classes || []).filter((c) => !c.archived);
+        if (act.length === 1) { S.tab = "homework"; S.hwOpen = {}; location.hash = "#class/" + act[0].id + "/homework"; }
+        else if (!act.length) { const n = $("#new-class input[name=name]"); n.scrollIntoView({ block: "center" }); n.focus(); toast("Make a class first: then set its homework."); }
+        else { const h = $("#my-classes"); h.scrollIntoView({ block: "start" }); h.focus(); toast("Choose the class: its Homework tab has Set homework."); }
+      }
+      else if (job === "classes") { const h = $("#my-classes"); h.scrollIntoView({ block: "start" }); h.focus(); }
     });
     presentPicker();
     copyPicker();
@@ -576,35 +636,14 @@
       });
     });
   }
+  /* The Games tab: the shared launcher (teach/launcher.js), with the teacher's own sets first. */
   function presentPicker() {
     const host = $("#pr-pick");
-    if (!host) return;
-    loadCatalogue().then((site) => {
+    if (!host || !window.fpLauncher) return;
+    loadCatalogue().then(() => {
+      if (!host.isConnected) return;               // the teacher has moved on to another view
       const own = (S.sets || []).filter((x) => !["write", "reading", "matching", "gapped"].includes(x.kind)).map((x) => ({ l: "My sets", f: "/custom/" + x.id, t: x.title, s: ["The whole set"], mine: true }));
-      const cat = own.concat(site.filter((e) => SHOWABLE.includes(e.y) || e.y === "speaking"));
-      const levels = Array.from(new Set(cat.map((e) => e.l)));
-      const lv = $("#pr-level"), pg = $("#pr-page"), st = $("#pr-set"), goBtn = $("#pr-go");
-      if (!lv || !host.isConnected) return;               // the teacher has moved on to another view
-      lv.innerHTML = levels.map((l) => "<option>" + esc(l) + "</option>").join("");
-      const pages = () => { pg.innerHTML = cat.map((e, k) => (e.l === lv.value ? '<option value="' + k + '">' + esc((e.k && !e.mine ? e.k.replace(/^Reading and Use of English, /, "") + ": " : "") + e.t) + "</option>" : "")).join(""); sets(); };
-      const sets = () => { const e = cat[+pg.value]; if (e && !e.s) { st.innerHTML = ""; st.hidden = true; link(); return; } st.innerHTML = e ? e.s.map((t, k) => '<option value="' + (k + 1) + '">' + esc(e.mine ? t : "Set " + (k + 1) + (t !== "Set " + (k + 1) ? ": " + t : "")) + "</option>").join("") : ""; st.hidden = !!(e && e.mine); link(); };
-      const link = () => {
-        const e = cat[+pg.value], lv2 = $("#pr-live");
-        goBtn.href = e ? presentHref(e.f, +st.value) : "present.html";
-        if (lv2) { lv2.hidden = !e || isSpeaking(e.f); lv2.href = e ? liveHref(e.f, +st.value) : "live.html"; }
-        const tb = $("#pr-battle");
-        if (tb) { tb.hidden = !e || isSpeaking(e.f); tb.href = e ? liveHref(e.f, +st.value).replace(/^live\.html/, "battle.html") : "battle.html"; }
-        const ga = $("#pr-auction"), lc = (lv.value.match(/^([ABC][12])\b/) || [, ""])[1].toLowerCase();
-        const tt = $("#pr-taboo");
-        if (tt) tt.href = "taboo.html" + (lc ? "#l=" + lc : "");
-        const sw = $("#pr-wheel");
-        if (sw) sw.href = "wheel.html#" + [e && !isSpeaking(e.f) ? liveHref(e.f, +st.value).replace(/^live\.html#/, "") : "", lc === "a1" || lc === "a2" ? "pic=" + lc : ""].filter(Boolean).join("&");
-        const bg = $("#pr-bingo");
-        if (bg) bg.setAttribute("href", sw.getAttribute("href").replace(/^wheel\.html/, "bingo.html"));
-        if (ga) ga.href = "auction.html#" + (lc ? "l=" + lc + "&" : "") + (e && !isSpeaking(e.f) ? liveHref(e.f, +st.value).replace(/^live\.html#/, "") : "");
-      };
-      lv.addEventListener("change", pages); pg.addEventListener("change", sets); st.addEventListener("change", link);
-      pages();
+      window.fpLauncher.mount(host, { own, signedIn: true });
     }, () => { host.hidden = true; });
   }
 
@@ -1529,7 +1568,8 @@
 
   /* ---------- a teacher's own set: the editor ---------- */
   const KIND = { mc: "Multiple choice", gap: "Write the answer", kwt: "Key word transformation", text: "Text with gaps", notice: "Short text" };
-  const MAX_UP = 450 * 1024;     // the API's limit (api/sets.js MAX_IMAGE)
+  const MAX_UP = 150 * 1024;     // the API's limit (api/sets.js MAX_IMAGE)
+  const PER_SET = 20;            // pictures in one set (api/sets.js MAX_SET_PICS)
   let E = null, saveTimer = 0, saving = null;
   function openSet(id) {
     chrome("set");
@@ -1538,6 +1578,7 @@
       if (failed(d)) return;
       if (d.status === 404 || !d.mine) { flash("bad", "That set isn’t in your list."); location.hash = ""; return; }
       E = Object.assign({}, d.set, { youtube: d.set.youtube || "" });
+      E.pictures = d.pictures || { used: 0, max: 100, perSet: PER_SET };
       drawSet();
     }, offline);
   }
@@ -1547,7 +1588,7 @@
       ' <span class="ct-meta">· ' + it.options.map((o, i) => (i === it.answer ? "<b>" + esc(o) + "</b>" : esc(o))).join(" / ") + "</span>";
     if (it.kind === "kwt") return esc(it.first) + ' <span class="ct-meta">→ ' + esc(it.before) + " <b>[" + esc(it.key) + "]</b> " + esc(it.after) + " · " + esc(it.answers.join(" / ")) + "</span>";
     const ans = it.kind === "mc" ? it.options.map((o, i) => (i === it.answer ? "<b>" + esc(o) + "</b>" : esc(o))).join(" / ") : esc(it.answers.join(" / "));
-    return esc(it.s).replace(/_{3,}/, '<span class="gapmark">___</span>') + ' <span class="ct-meta">· ' + ans + "</span>";
+    return (it.image ? '<img class="set-thumb tiny" src="/api/media/' + esc(it.image) + '" alt=""> ' : "") + esc(it.s).replace(/_{3,}/, '<span class="gapmark">___</span>') + ' <span class="ct-meta">· ' + ans + "</span>";
   }
   function setStatus(t, kind) { const st = $("#set-status"); if (st) { st.textContent = t; st.className = "set-status " + (kind || ""); } }
   function saveSet(now) {
@@ -1557,9 +1598,9 @@
       const body = { title: E.title, level: E.level, intro: E.intro, youtube: E.youtube, image: E.image, items: E.items };
       saving = api("/api/sets/" + E.id, body).then((r) => {
         saving = null;
-        if (r.saved) setStatus("✓ Saved", "ok");
+        if (r.saved) { setStatus("✓ Saved", "ok"); if (E.pictures && typeof r.pictures === "number") E.pictures.used = r.pictures; drawPicCount(); }
         else if (r.status === 401) signedOut();
-        else setStatus(r.error === "youtube" ? "That isn’t a YouTube link: the set wasn’t saved." : r.error === "title" ? "The set needs a title." : r.error === "image" ? "A picture couldn’t be found: upload it again. The set wasn’t saved." : r.error === "images" ? "A set can have at most 40 pictures in its questions. The set wasn’t saved." : "Couldn’t save. Check your connection.", "bad");
+        else setStatus(r.error === "youtube" ? "That isn’t a YouTube link: the set wasn’t saved." : r.error === "title" ? "The set needs a title." : r.error === "image" ? "A picture couldn’t be found: upload it again. The set wasn’t saved." : r.error === "images" ? "A set can have at most " + (r.max || PER_SET) + " pictures. The set wasn’t saved." : "Couldn’t save. Check your connection.", "bad");
       }, () => { saving = null; setStatus("Couldn’t save. Check your connection.", "bad"); });
     };
     if (now) go(); else { setStatus("Unsaved changes…"); saveTimer = setTimeout(go, 700); }
@@ -1568,21 +1609,42 @@
     const link = location.origin + "/set.html#" + E.id;
     const mode = E.mode || modeOf(E.items[0]);
     const textMode = mode === "text", writeMode = mode === "write", listMode = mode === "questions" || mode === "notices";
+    // a new, empty set starts with four ways in (Dec 2026); the usual editor once one is chosen
+    const starting = mode === "questions" && !E.items.length && !E.mode && !E.started;
     box.innerHTML = takeFlash() +
       '<p class="teach-back"><a href="#sets">← My sets</a></p>' +
       '<div class="class-head"><h1>' + esc(E.title) + '</h1><span class="set-status" id="set-status" aria-live="polite"></span></div>' +
-      '<div class="teach-bar"><a class="btn secondary small" href="../set.html#' + esc(E.id) + '" target="_blank" rel="noopener">Preview</a>' +
+      '<div class="teach-bar set-use"><a class="btn secondary small" href="../set.html#' + esc(E.id) + '" target="_blank" rel="noopener">Preview</a>' +
       '<button type="button" class="secondary small" data-act="copylink">Copy link</button>' +
-      (["write", "reading", "matching", "gapped"].includes(mode) ? "" : '<a class="btn secondary small" href="' + esc(presentHref("/custom/" + E.id)) + '" target="_blank" rel="noopener">Present</a>' +
-        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id)) + '" target="_blank" rel="noopener">Live quiz</a>' +
-        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "battle.html")) + '" target="_blank" rel="noopener">Team battle</a>' +
-        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "auction.html")) + '" target="_blank" rel="noopener">Grammar auction</a>' +
-        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "wheel.html")) + '" target="_blank" rel="noopener">Spin the wheel</a>' +
-        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "bingo.html")) + '" target="_blank" rel="noopener">Bingo</a>') +
       '<a class="btn secondary small" href="' + esc(worksheetHref([{ page: "/custom/" + E.id, set: 1 }], "")) + '" target="_blank" rel="noopener">Worksheet</a>' +
       '<button type="button" class="secondary small" data-act="assign">Set as homework</button>' +
       '<button type="button" class="secondary small" data-act="dup">Duplicate</button></div>' +
+      // Play it in class: only for kinds the class screen and games can show, and only once the set has something to play.
+      (["write", "reading", "matching", "gapped"].includes(mode) ? "" : !E.items.length
+        ? '<p class="small-note set-play wait">Add questions below, then play them in class: Present, Team battle, Spin the wheel, Bingo, Grammar auction or a Live quiz.</p>'
+        : '<div class="teach-bar set-play"><span class="field-label">Play it in class:</span><a class="btn secondary small" href="' + esc(presentHref("/custom/" + E.id)) + '" target="_blank" rel="noopener">Present</a>' +
+        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "battle.html")) + '" target="_blank" rel="noopener">Team battle</a>' +
+        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "wheel.html")) + '" target="_blank" rel="noopener">Spin the wheel</a>' +
+        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "bingo.html")) + '" target="_blank" rel="noopener">Bingo</a>' +
+        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id).replace(/^live\.html/, "auction.html")) + '" target="_blank" rel="noopener">Grammar auction</a>' +
+        '<a class="btn secondary small" href="' + esc(liveHref("/custom/" + E.id)) + '" target="_blank" rel="noopener">Live quiz</a></div>') +
       '<div id="assign-out"></div>' +
+      (starting ? startScreen() :
+      '<fieldset class="set-mode"><legend class="field-label">What kind of set?</legend>' +
+      MODES.map(([k, l]) => '<label><input type="radio" name="set-mode" value="' + k + '"' + (mode === k ? " checked" : "") + "> " + esc(l) + "</label>").join("") + "</fieldset>" +
+      findCard() +
+      (!listMode ? '<div id="part-editor"></div>' :
+      "<h2 class='ch'>" + (mode === "notices" ? "Short texts" : "Questions") + " (<span class=\"q-count\">" + E.items.length + "</span>)</h2>" +
+      (E.items.length ? '<ol class="q-list">' + E.items.map((it, i) => '<li data-i="' + i + '"><div class="ql-text"><span class="q-kind">' + KIND[it.kind] + (it.src ? " · from " + esc(it.src.label) : "") + "</span>" + preview(it) + "</div>" +
+        '<div class="ql-acts"><button type="button" class="secondary small" data-act="up"' + (i ? "" : " disabled") + ' aria-label="Move up">↑</button>' +
+        '<button type="button" class="secondary small" data-act="down"' + (i < E.items.length - 1 ? "" : " disabled") + ' aria-label="Move down">↓</button>' +
+        '<button type="button" class="secondary small" data-act="edit">Edit</button><button type="button" class="secondary small" data-act="qdup">Duplicate</button><button type="button" class="danger small" data-act="del">Delete</button></div>' +
+        '<div class="q-edit"></div></li>').join("") + "</ol>" : '<p class="small-note">No questions yet.</p>') +
+      (mode === "notices" ? '<div class="teach-bar add-q"><button type="button" class="secondary small" data-new="notice">Add a short text</button></div>' :
+      '<div class="teach-bar add-q"><span class="field-label">Add:</span>' +
+      '<button type="button" class="secondary small" data-new="mc">Multiple choice</button><button type="button" class="secondary small" data-new="gap">Write the answer</button>' +
+      '<button type="button" class="secondary small" data-new="kwt">Key word transformation</button><button type="button" data-act="site" class="small">From the site’s exercises</button></div>') +
+      '<div id="q-new"></div><div id="site-pick"></div>')) +
       '<div class="card teach-card"><h2 class="ch">About the set</h2>' +
       '<label class="field-label" for="set-title">Title</label><input class="text-in" id="set-title" maxlength="120" value="' + esc(E.title) + '">' +
       '<label class="field-label" for="set-level">Level</label><select id="set-level">' + LEVELS.map((l) => '<option value="' + l + '"' + (l === E.level ? " selected" : "") + ">" + (l || "Not set") + "</option>").join("") + "</select>" +
@@ -1592,21 +1654,6 @@
         : '<label class="field-label" for="set-file">A picture (JPEG, PNG or WebP; it’s made smaller before upload)</label><input type="file" id="set-file" accept="image/jpeg,image/png,image/webp">') + "</div>" +
       '<label class="field-label" for="set-yt">YouTube video (paste its link)</label><input class="text-in" id="set-yt" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" value="' + esc(E.youtube ? "https://youtu.be/" + E.youtube : "") + '">' +
       '<p class="small-note">The video plays from youtube-nocookie.com, above the questions.</p></div>' +
-      '<fieldset class="set-mode"><legend class="field-label">What kind of set?</legend>' +
-      MODES.map(([k, l]) => '<label><input type="radio" name="set-mode" value="' + k + '"' + (mode === k ? " checked" : "") + "> " + esc(l) + "</label>").join("") + "</fieldset>" +
-      findCard() +
-      (!listMode ? '<div id="part-editor"></div>' :
-      "<h2 class='ch'>" + (mode === "notices" ? "Short texts" : "Questions") + " (<span class=\"q-count\">" + E.items.length + "</span>)</h2>" +
-      (E.items.length ? '<ol class="q-list">' + E.items.map((it, i) => '<li data-i="' + i + '"><div class="ql-text"><span class="q-kind">' + KIND[it.kind] + (it.src ? " · from " + esc(it.src.label) : "") + "</span>" + preview(it) + "</div>" +
-        '<div class="ql-acts"><button type="button" class="secondary small" data-act="up"' + (i ? "" : " disabled") + ' aria-label="Move up">↑</button>' +
-        '<button type="button" class="secondary small" data-act="down"' + (i < E.items.length - 1 ? "" : " disabled") + ' aria-label="Move down">↓</button>' +
-        '<button type="button" class="secondary small" data-act="edit">Edit</button><button type="button" class="danger small" data-act="del">Delete</button></div>' +
-        '<div class="q-edit"></div></li>').join("") + "</ol>" : '<p class="small-note">No questions yet.</p>') +
-      (mode === "notices" ? '<div class="teach-bar add-q"><button type="button" class="secondary small" data-new="notice">Add a short text</button></div>' :
-      '<div class="teach-bar add-q"><span class="field-label">Add:</span>' +
-      '<button type="button" class="secondary small" data-new="mc">Multiple choice</button><button type="button" class="secondary small" data-new="gap">Write the answer</button>' +
-      '<button type="button" class="secondary small" data-new="kwt">Key word transformation</button><button type="button" data-act="site" class="small">From the site’s exercises</button></div>') +
-      '<div id="q-new"></div><div id="site-pick"></div>') +
       '<details class="teach-danger"><summary>Delete this set</summary><p>Homework that uses it will show “set not found”. It can’t be undone.</p>' +
       '<div class="move-actions"><button type="button" class="danger" data-act="delset">Delete this set</button></div></details>';
 
@@ -1620,7 +1667,18 @@
     if (writeMode) writeEditor($("#part-editor"));
     if (mode === "reading" || mode === "matching") partEditor($("#part-editor"), mode);
     if (mode === "gapped") gappedEditor($("#part-editor"));
-    findWire();
+    if (!starting) findWire();
+    else $("#set-start").addEventListener("click", (e) => {
+      const c = e.target.closest("[data-start]");
+      if (!c) return;
+      const how = c.dataset.start;
+      if (how === "paste") { wordListForm($("#start-paste")); return; }
+      E.started = true;
+      drawSet();
+      if (how === "site") { sitePicker($("#site-pick")); $("#site-pick").scrollIntoView({ block: "start" }); }
+      else if (how === "blank") questionForm($("#q-new"), { kind: "mc" }, -1);
+      else if (how === "template") { const fs = $(".set-mode"); if (fs) { fs.classList.add("flash-in"); fs.scrollIntoView({ block: "center" }); const r = fs.querySelector("input"); if (r) r.focus(); } }
+    });
     $$("input[name=set-mode]").forEach((r) => r.addEventListener("change", () => {
       const want = r.value;
       if (E.items.length) {     // switching throws away what is there: ask first
@@ -1634,6 +1692,8 @@
       drawSet();
     }));
     box.onclick = (e) => {
+      const pl = e.target.closest(".set-play a");
+      if (pl) { rememberGame(pl, E.title); return; }
       const nb = e.target.closest("[data-new]");
       if (nb) { (nb.dataset.new === "notice" ? noticeForm : questionForm)($("#q-new"), { kind: nb.dataset.new }, -1); return; }
       const b = e.target.closest("[data-act]");
@@ -1645,6 +1705,7 @@
         saveSet(true); drawSet();
       } else if (act === "edit") (E.items[i].kind === "notice" ? noticeForm : questionForm)($(".q-edit", li), E.items[i], i);
       else if (act === "del") twice(b, "Yes, delete", () => { E.items.splice(i, 1); saveSet(true); drawSet(); });
+      else if (act === "qdup") { E.items.splice(i + 1, 0, JSON.parse(JSON.stringify(E.items[i]))); saveSet(true); drawSet(); toast("✓ Question copied: edit the copy below the first one"); }
       else if (act === "site") sitePicker($("#site-pick"));
       else if (act === "noimg") { E.image = null; saveSet(true); drawSet(); }
       else if (act === "copylink") copy(link);
@@ -1666,6 +1727,50 @@
       if (!c) return;
       S.hwOpen = { set_id: E.id }; S.tab = "homework";
       location.hash = "#class/" + c.dataset.cls + "/homework";
+    });
+  }
+
+  /* ---------- a new set: four ways in, and a word list made into questions ---------- */
+  const STARTS = [
+    ["site", "Copy from the site", "Pick ready questions from any grammar or vocabulary set, A1 to C2, then change names, sentences and answers."],
+    ["paste", "Paste a word list", "Word – meaning, one per line. Each becomes a “Which word means…?” question, ready for the class games."],
+    ["template", "Use a template", "A text with gaps, short texts, a reading text, matching, a gapped text or a writing task."],
+    ["blank", "Start blank", "Write your own questions one by one: choose the answer, type the word, or key word transformations."]
+  ];
+  function startScreen() {
+    return '<div class="card teach-card set-start-card"><h2 class="ch">Make your exercise</h2><p class="small-note">Pick a starting point. You can change everything afterwards.</p>' +
+      '<div class="set-start" id="set-start">' + STARTS.map(([k, t, l], i) => '<button type="button" class="start-card" data-start="' + k + '"><span class="sc-n">' + (i + 1) + '</span><b>' + esc(t) + "</b><span>" + esc(l) + "</span></button>").join("") + "</div>" +
+      '<div id="start-paste"></div></div><div id="q-new"></div><div id="site-pick"></div>';
+  }
+  /* "apple – a round red or green fruit" (or with -, :, = or a tab): [word, meaning] */
+  const wordLine = (l) => { const m = l.match(/^(.+?)\s*(?:\t|\s[–—-]\s|:\s|=\s?)\s*(.+)$/); return m && m[1].trim() && m[2].trim() ? [m[1].trim(), m[2].trim()] : null; };
+  /* Each word → "Which word means “…”? ___" with the word and two (or three) others from the list as options. */
+  function wordQuestions(pairs) {
+    return pairs.map(([w, m], i) => {
+      const others = pairs.map((x) => x[0]).filter((x, j) => j !== i && x.toLowerCase() !== w.toLowerCase());
+      for (let j = others.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [others[j], others[r]] = [others[r], others[j]]; }
+      const opts = [w].concat(others.slice(0, pairs.length >= 8 ? 3 : 2));
+      for (let j = opts.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [opts[j], opts[r]] = [opts[r], opts[j]]; }
+      return { kind: "mc", s: "Which word means “" + m.replace(/[.\s]+$/, "") + "”? ___", options: opts, answer: opts.indexOf(w) };
+    });
+  }
+  function wordListForm(host) {
+    host.innerHTML = '<form class="word-paste"><label class="field-label" for="wl-in">Paste your words, one per line: word – meaning</label>' +
+      '<textarea class="text-in" id="wl-in" rows="7" placeholder="apple – a round red or green fruit\nbread – food made from flour, baked\ncheese – food made from milk\ncarrot – a long orange vegetable"></textarea>' +
+      '<p class="move-msg bad" id="wl-msg" aria-live="polite"></p><div class="move-actions"><button type="submit" id="wl-go">Make the questions</button></div>' +
+      '<p class="small-note">You can add a picture to any question afterwards. Words work in Bingo and the wheel too.</p></form>';
+    const ta = $("#wl-in", host), go = $("#wl-go", host), msg = $("#wl-msg", host);
+    const count = () => { const n = lines(ta.value).map(wordLine).filter(Boolean).length; go.textContent = n ? "Make " + n + " question" + (n > 1 ? "s" : "") : "Make the questions"; };
+    ta.addEventListener("input", count);
+    ta.focus();
+    host.querySelector("form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const all = lines(ta.value), pairs = all.map(wordLine).filter(Boolean).slice(0, 60);
+      if (pairs.length < 3) { msg.textContent = "Write at least three words, each with its meaning: apple – a round red or green fruit"; return; }
+      E.items = wordQuestions(pairs);
+      E.started = true;
+      saveSet(true); drawSet();
+      toast("✓ " + pairs.length + " questions made" + (all.length > pairs.length ? " (" + (all.length - pairs.length) + " lines without a meaning were left out)" : ""));
     });
   }
 
@@ -2039,8 +2144,29 @@
           '<input class="text-in" name="opt" maxlength="150" value="' + esc(o) + '" placeholder="Option ' + (i + 1) + '"></label>').join("") + "</fieldset>"
         : '<label class="field-label">Right answers, one per line (all are accepted)</label><textarea class="text-in" name="answers" rows="2" maxlength="1500">' + esc((it.answers || []).join("\n")) + "</textarea>") +
       '<label class="field-label">Explanation (shown after checking; optional)</label><textarea class="text-in" name="explain" rows="2" maxlength="600">' + esc(it.explain || "") + "</textarea>" +
+      (k === "kwt" ? "" : '<div class="nf-pic q-pic-box"></div><p class="small-note pic-count"></p>') +
+      (k === "kwt" ? "" : '<div class="q-preview" aria-live="polite"><p class="q-preview-h">What students see</p><div class="q-preview-in"></div></div>') +
       '<p class="move-msg bad q-msg"></p><div class="move-actions"><button type="submit">' + (index < 0 ? "Add the question" : "Save") + '</button><button type="button" class="secondary" data-cancel>Cancel</button></div>';
     host.appendChild(f);
+    // a picture with the question (Dec 2026): shown above it on the site, on the class screen and in the games
+    let pic = it.image || null;
+    const picBox = f.querySelector(".q-pic-box");
+    const drawPreview = () => {
+      const pv = f.querySelector(".q-preview-in");
+      if (!pv) return;
+      const sv = (f.elements.s ? f.elements.s.value : "") || "Your sentence with a ___ gap.";
+      const op = $$("input[name=opt]", f).map((x) => x.value.trim()).filter(Boolean);
+      pv.innerHTML = (pic ? '<img class="set-thumb small" src="/api/media/' + esc(pic) + '" alt="">' : "") +
+        '<p class="q-preview-s">' + esc(sv).replace(/_{3,}/, '<span class="gapmark">' + (k === "mc" ? "&emsp;&emsp;&emsp;" : "______") + "</span>") + "</p>" +
+        (k === "mc" && op.length ? '<p class="q-preview-o">' + op.map((o, i) => "<span>" + "ABCDEF"[i] + " " + esc(o) + "</span>").join("") + "</p>" : "");
+    };
+    const drawPic = () => { if (picBox) { picBox.innerHTML = picField(pic, "A picture (optional): shown with the question and in the class games."); drawPicCount(); } drawPreview(); };
+    if (picBox) {
+      picBox.addEventListener("change", (e) => { const fi = e.target.closest("[data-pic]"); if (fi && fi.files[0]) resizeUpload(fi.files[0]).then((id) => { pic = id; drawPic(); }, () => { fi.value = ""; }); });
+      picBox.addEventListener("click", (e) => { if (e.target.closest("[data-pic-rm]")) { pic = null; drawPic(); } });
+      f.addEventListener("input", drawPreview);
+      drawPic();
+    }
     f.querySelector("input, textarea").focus();
     f.querySelector("[data-cancel]").addEventListener("click", () => f.remove());
     f.addEventListener("submit", (e) => {
@@ -2066,18 +2192,30 @@
       if (k !== "mc" && !out.answers.length) { msg.textContent = "Write at least one right answer."; return; }
       const ex = v("explain");
       if (ex) out.explain = ex;
+      if (pic && k !== "kwt") out.image = pic;
       if (index < 0) E.items.push(out); else E.items[index] = out;
       saveSet(true); drawSet();
       if (index < 0) toast("✓ Question added");
     });
   }
 
+  /* The pictures this set uses (its own picture and those in its questions), each once. */
+  function setPics() {
+    const ids = new Set();
+    if (E.image) ids.add(E.image);
+    (E.items || []).forEach((it) => { if (it.image) ids.add(it.image); (it.sections || []).forEach((x) => { if (x.image) ids.add(x.image); }); });
+    return ids.size;
+  }
+  const picCount = () => setPics() + " of " + ((E.pictures && E.pictures.perSet) || PER_SET) + " pictures in this set · " +
+    ((E.pictures && E.pictures.used) || 0) + " of " + ((E.pictures && E.pictures.max) || 100) + " in your account";
+  function drawPicCount() { $$(".pic-count").forEach((x) => { x.textContent = picCount(); }); }
   function uploadImage(fileObj) {
     resizeUpload(fileObj).then((id) => { E.image = id; saveSet(true); drawSet(); }, () => {});
   }
   /* A picture made smaller in the browser (and re-drawn, so no camera data goes with it), uploaded: → its id. */
   function resizeUpload(fileObj) {
    return new Promise((done, no) => {
+    if (setPics() >= ((E.pictures && E.pictures.perSet) || PER_SET)) { setStatus("This set already has " + PER_SET + " pictures, the most a set can have. Remove one first.", "bad"); no(new Error("full")); return; }
     setStatus("Making the picture smaller…");
     const fail = (t) => { setStatus(t, "bad"); no(new Error(t)); };
     const img = new Image();
@@ -2095,12 +2233,14 @@
       });
       (async () => {
         let b = null;
-        for (const [m, q] of [[1600, 0.82], [1280, 0.75], [1024, 0.7], [800, 0.65]]) { b = await encode(m, q); if (b && b.size <= MAX_UP) break; }
+        // about 800 px on the longer side, WebP: sharp on a class screen, small enough to keep (Dec 2026)
+        for (const [m, q] of [[800, 0.8], [800, 0.7], [800, 0.6], [640, 0.6], [480, 0.55]]) { b = await encode(m, q); if (b && b.size <= MAX_UP) break; }
         if (!b || b.size > MAX_UP) { fail("That picture is too big, even made smaller. Try another one."); return; }
         setStatus("Uploading the picture…");
         const r = await fetch("/api/media", { method: "POST", credentials: "same-origin", headers: { "content-type": b.type }, body: b });
         const d = await r.json().catch(() => ({}));
-        if (!d.id) { fail(d.error === "too_many" ? "You have too many pictures: delete some sets first." : "The picture couldn’t be uploaded."); return; }
+        if (!d.id) { fail(d.error === "too_many" ? "You’ve used all " + (d.max || 100) + " pictures in your account. Remove pictures from sets you don’t need, or delete those sets." : "The picture couldn’t be uploaded."); return; }
+        if (E && E.pictures && d.used) E.pictures.used = d.used;
         setStatus("✓ Picture uploaded", "ok");
         done(d.id);
       })().catch(() => fail("The picture couldn’t be uploaded. Check your connection."));
@@ -2237,6 +2377,9 @@
   api("/api/me").then((d) => {
     if (!d.signedIn) { if (d.status === 200) signedOut(why); else offline(); return; }
     S.teacher = d.teacher;
+    // Signed in from a teacher-plan game (teach/gate.js): back to that game.
+    const back = sessionStorage.getItem("fpe-return");
+    if (back) { sessionStorage.removeItem("fpe-return"); if (/^\/teach\/[a-z]+\.html(?:#[^<>"\s]*)?$/.test(back)) { location.replace(back); return; } }
     if (sessionStorage.getItem("fpe-invite")) acceptInvite();
     else route();
   }, offline);

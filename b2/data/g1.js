@@ -123,7 +123,7 @@ window.SETS = [
       explain: "since + a point in time (2019)." },
     { s: "We've been friends ___ more than twenty years.", options: ["for", "since", "during"], answer: 0,
       explain: "for + a period of time." },
-    { s: "Have you finished your report ___?", options: ["yet", "already", "still"], answer: 0,
+    { s: "Have you finished your report ___?", options: ["yet", "since", "still"], answer: 0,
       explain: "yet in questions and negatives, usually at the end." },
     { s: "Don't tell me the ending! I haven't seen the film ___.", options: ["yet", "already", "just"], answer: 0,
       explain: "haven't … yet = not until now (but I expect to)." },

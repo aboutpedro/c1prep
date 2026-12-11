@@ -9,7 +9,7 @@ window.SETS = [
       explain: "a sore throat." },
     { s: "The doctor gave me a ___ for some antibiotics.", options: ["prescription", "recipe", "receipt"], answer: 0,
       explain: "a prescription = a doctor's note for medicine. A recipe is for cooking." },
-    { s: "She ___ her ankle playing football.", options: ["twisted", "turned", "bent"], answer: 0,
+    { s: "She ___ her ankle playing football.", options: ["twisted", "folded", "bent"], answer: 0,
       explain: "twist your ankle = injure it by turning it suddenly." },
     { s: "He's in bed with a high ___.", options: ["temperature", "heat", "warm"], answer: 0,
       explain: "have a high temperature (or a fever)." },

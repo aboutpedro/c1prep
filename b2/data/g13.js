@@ -179,7 +179,7 @@ window.SETS = [
       explain: "the internet." },
     { s: "What ___ awful day!", options: ["an", "a", "the"], answer: 0,
       explain: "What + a/an + adjective + singular noun." },
-    { s: "I play ___ guitar in a band.", options: ["the", "a", "– (nothing)"], answer: 0,
+    { s: "I play ___ guitar in a band.", options: ["the", "a", "an"], answer: 0,
       explain: "play the + instrument." },
     { s: "He's ___ youngest in his family.", options: ["the", "a", "an"], answer: 0,
       explain: "Superlatives: the." },

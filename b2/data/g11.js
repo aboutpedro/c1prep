@@ -195,8 +195,8 @@ window.SETS = [
   textTitle: "Gradable and extreme adjectives; adverb position",
   intro: "Choose the correct option or write the missing words.",
   items: [
-    { s: "The view from the top was absolutely ___.", options: ["stunning", "beautiful", "nice"], answer: 0,
-      explain: "Absolutely goes with extreme adjectives like stunning, not with gradable ones like beautiful." },
+    { s: "The view from the top was absolutely ___.", options: ["stunning", "good", "nice"], answer: 0,
+      explain: "Absolutely goes with extreme adjectives like stunning, not with gradable ones like good or nice." },
     { s: "It was ___ cold, so we stayed inside.", options: ["very", "absolutely", "completely"], answer: 0,
       explain: "Cold is gradable: very cold. (But: absolutely freezing.)" },
     { s: "I was ___ exhausted after the race.", options: ["absolutely", "very", "a bit"], answer: 0,

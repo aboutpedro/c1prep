@@ -119,8 +119,8 @@ window.SETS = [
   items: [
     { s: "The festival happens every August. → The festival ___ August. (PLACE)", answers: ["takes place every"],
       explain: "take place = happen." },
-    { s: "I assumed you knew. → I took ___ you knew. (GRANTED)", answers: ["it for granted that"],
-      explain: "take it for granted that." },
+    { s: "I assumed you knew. → I took ___ you knew. (GRANTED)", answers: ["it for granted that", "it for granted"],
+      explain: "take it for granted (that)." },
     { s: "It's obvious that we'll pay you. → It ___ that we'll pay you. (SAYING)", answers: ["goes without saying"],
       explain: "it goes without saying." },
     { s: "The plan failed completely. → The plan ___. (NOTHING)", answers: ["came to nothing"],

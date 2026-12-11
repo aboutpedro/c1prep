@@ -152,7 +152,7 @@ window.SETS = [
       explain: "win a medal." },
     { s: "He's a keen player, but he's a bad ___ – he hates losing.", options: ["loser", "looser", "winner", "player"], answer: 0,
       explain: "a bad loser = someone who gets angry when they lose." },
-    { s: "The match was ___ off because of the storm.", options: ["called", "put", "taken", "set"], answer: 0,
+    { s: "The match was ___ off because of the storm.", options: ["called", "kept", "taken", "set"], answer: 0,
       explain: "call off = cancel." },
     { s: "Our team was knocked ___ of the competition in the first round.", options: ["out", "off", "down", "over"], answer: 0,
       explain: "be knocked out = lose and leave a competition." },

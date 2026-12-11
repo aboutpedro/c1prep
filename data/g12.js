@@ -101,7 +101,7 @@ window.SETS = [
       explain: "Be that as it may = even so (formal)." },
     { s: "The tickets are expensive; ___, they're worth every penny.", answers: ["however", "nevertheless", "nonetheless", "still"],
       explain: "A contrast linker after a semicolon." },
-    { s: "The hotel was dirty and, to make ___ worse, the staff were rude.", options: ["things", "matters", "it"], answer: 1,
+    { s: "The hotel was dirty and, to make ___ worse, the staff were rude.", options: ["problems", "matters", "it"], answer: 1,
       explain: "to make matters worse." },
     { s: "___ the whole, the conference was a success.", options: ["In", "On", "At"], answer: 1,
       explain: "On the whole = generally." },

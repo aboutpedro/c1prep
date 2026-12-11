@@ -240,5 +240,126 @@ window.SETS = [
     { q: "watched the audience grow?", answer: "D", explain: "'About fifteen people… by the end there were a few hundred.'" },
     { q: "has to work long hours at festivals?", answer: "B", explain: "'You work three eight-hour shifts over the weekend… The shifts can be long and tiring.'" }
   ]
+},
+/* ---------------- Set 11 ---------------- */
+{
+  type: "matching", startAt: 43, pointsEach: 1,
+  intro: "You are going to read an article in which four people describe a holiday that went wrong. For questions 43–52, choose from the people (A–D). The people may be chosen more than once.",
+  sections: [
+    { label: "A", title: "Marcus", text: `We'd booked a week in a beach apartment in Greece, and the photos online looked amazing. When we arrived, it turned out the apartment was above a nightclub that stayed open until five in the morning. We complained to the owner, who just shrugged and said it was the summer. In the end, we found a small family hotel in the next village, which cost us extra, but it was the best decision we made. The family who ran it cooked dinner for all the guests every evening, and we're still in touch with them. We've been back twice since, and we always stay there now.` },
+    { label: "B", title: "Sofia", text: `My boyfriend and I had planned a cycling holiday in France for months. On the second day, I fell off my bike on a steep hill and broke my wrist. I spent the rest of the week with my arm in plaster, sitting in cafés while he cycled. I was furious with myself at first, because it was entirely my fault – I'd been going far too fast. But actually, I discovered that I quite liked spending time on my own. I read three books, practised my French on the café owners and went to a cooking class. I've been on a few solo trips since then.` },
+    { label: "C", title: "Ben", text: `Our flight to Mexico was cancelled because of a storm, and the airline couldn't find us another one for four days. We spent the first night sleeping on the airport floor, which I wouldn't recommend to anyone. The airline did eventually pay for a hotel, but it took hours of phone calls and a lot of patience. By the time we got to Mexico, we only had three days left. I'll be honest – I didn't really enjoy them, because I was so tired and annoyed. I learnt a lesson, though: I always buy travel insurance now, and I always read the small print.` },
+    { label: "D", title: "Grace", text: `I went to Scotland with three friends, and it rained every single day. Not light rain, either – it was so heavy that we couldn't see the mountains we'd come to climb. Our tent leaked on the first night, so we moved into a hostel, where we spent most of the week playing cards and drinking hot chocolate. It sounds terrible, and at the time it felt terrible. But now, whenever the four of us meet, it's the holiday we always talk about. We laugh about it more than any other trip we've been on. Sometimes the disasters are what make the memories.` }
+  ],
+  questionsIntro: "Which person",
+  questions: [
+    { q: "was injured on holiday?", answer: "B", explain: "'I fell off my bike on a steep hill and broke my wrist.'" },
+    { q: "had to spend more money than planned?", answer: "A", explain: "They found another hotel 'which cost us extra'." },
+    { q: "now enjoys remembering the holiday with friends?", answer: "D", explain: "'Whenever the four of us meet, it's the holiday we always talk about. We laugh about it.'" },
+    { q: "admits being responsible for what went wrong?", answer: "B", explain: "'It was entirely my fault – I'd been going far too fast.'" },
+    { q: "has returned to the same place?", answer: "A", explain: "'We've been back twice since.'" },
+    { q: "did not enjoy the holiday even after the problem was solved?", answer: "C", explain: "'By the time we got to Mexico… I didn't really enjoy them, because I was so tired and annoyed.'" },
+    { q: "was unable to do what they had travelled to do?", answer: "D", explain: "'We couldn't see the mountains we'd come to climb.'" },
+    { q: "changed the way they prepare for trips?", answer: "C", explain: "'I always buy travel insurance now, and I always read the small print.'" },
+    { q: "discovered a new way of travelling?", answer: "B", explain: "She liked spending time alone: 'I've been on a few solo trips since then.'" },
+    { q: "got little help from the person they complained to?", answer: "A", explain: "'We complained to the owner, who just shrugged.'" }
+  ]
+},
+/* ---------------- Set 12 ---------------- */
+{
+  type: "matching", startAt: 43, pointsEach: 1,
+  intro: "You are going to read an article in which four teenagers talk about their part-time jobs. For questions 43–52, choose from the teenagers (A–D). The teenagers may be chosen more than once.",
+  sections: [
+    { label: "A", title: "Jasmine", text: `I work in a supermarket on Saturdays, mostly on the tills. It's not the most exciting job in the world, and some customers can be quite rude, especially when they've been waiting in a long queue. But I've become much better at dealing with people, and I'm not as shy as I used to be. I'm saving most of what I earn for a car, which I'm hoping to buy when I pass my driving test next year. My parents said they'd pay half if I could save the rest myself, so I've got a real reason to keep going.` },
+    { label: "B", title: "Owen", text: `I help out at a riding school three afternoons a week. I don't get paid very much, but I get free riding lessons, which would cost a fortune otherwise. The work is hard – cleaning out the stables, carrying heavy bags of food, and being outside in all weathers. My friends think I'm mad, especially in winter. But I've always loved horses, and I'd like to work with animals in the future, maybe as a vet. The owner has said she'll give me a reference when I apply to university, which should really help.` },
+    { label: "C", title: "Mei", text: `I tutor two younger children in maths, online, twice a week. I found the work through a website, and I can do it from my bedroom, which is perfect because I don't have to travel anywhere. The pay is surprisingly good. The hardest part was at the beginning, when I had to work out how to explain things I'd always just understood. I've actually got better at maths myself, because I've had to really think about how it works. One of my students was failing at the start of the year and now she's near the top of her class, which feels amazing.` },
+    { label: "D", title: "Callum", text: `I work in my uncle's café during the school holidays. I started off washing dishes, but now I make coffee and serve customers. Working for a relative isn't always easy – my uncle expects more from me than from the other staff, and he's not afraid to tell me when I've done something wrong. But I've learnt a lot about running a business, like ordering stock and dealing with complaints. I'd quite like to open my own café one day. I spend most of my wages as soon as I get them, mainly on going out with friends, though my mum keeps telling me to save some.` }
+  ],
+  questionsIntro: "Which teenager",
+  questions: [
+    { q: "gets something valuable instead of much money?", answer: "B", explain: "'I don't get paid very much, but I get free riding lessons, which would cost a fortune otherwise.'" },
+    { q: "has become more confident through their job?", answer: "A", explain: "'I'm not as shy as I used to be.'" },
+    { q: "is treated differently from other employees?", answer: "D", explain: "'My uncle expects more from me than from the other staff.'" },
+    { q: "has improved in a school subject?", answer: "C", explain: "'I've actually got better at maths myself.'" },
+    { q: "is saving up for something specific?", answer: "A", explain: "'I'm saving most of what I earn for a car.'" },
+    { q: "says the job may help them get into further education?", answer: "B", explain: "'She'll give me a reference when I apply to university, which should really help.'" },
+    { q: "found the job difficult when they first started?", answer: "C", explain: "'The hardest part was at the beginning, when I had to work out how to explain things.'" },
+    { q: "has been given more responsibility over time?", answer: "D", explain: "'I started off washing dishes, but now I make coffee and serve customers.'" },
+    { q: "is proud of someone else's progress?", answer: "C", explain: "'One of my students was failing… now she's near the top of her class, which feels amazing.'" },
+    { q: "works in difficult physical conditions?", answer: "B", explain: "'The work is hard… carrying heavy bags of food, and being outside in all weathers.'" }
+  ]
+},
+/* ---------------- Set 13 ---------------- */
+{
+  type: "matching", startAt: 43, pointsEach: 1,
+  intro: "You are going to read an article in which four people describe moving to another country. For questions 43–52, choose from the people (A–D). The people may be chosen more than once.",
+  sections: [
+    { label: "A", title: "Lucas, from Brazil to Ireland", text: `I came to Dublin to study English for six months, and that was eight years ago. I fell in love with the city, and then with an Irish woman, who's now my wife. The weather was the hardest thing to get used to. I'd never been so cold in my life, and I still miss the sun. What surprised me was how friendly people were. Within a week, my neighbours had invited me round for dinner. I work as a software developer now, and I speak English every day, but I still dream in Portuguese.` },
+    { label: "B", title: "Hana, from Japan to Canada", text: `My company sent me to Toronto for two years. I didn't choose it, and at first I was quite unhappy. My English wasn't good enough for long conversations, and I felt very lonely in the evenings. Things got better when I joined a running club. Running doesn't need much language, and after a few months I had a group of good friends. When my two years were finished, I asked to stay longer. My parents are not very pleased about it, because they want me to come home, but I'm not ready yet.` },
+    { label: "C", title: "Daniel, from Germany to Spain", text: `I retired to the south of Spain with my wife five years ago. We'd been coming here on holiday for twenty years, so we knew the area well, or thought we did. Living somewhere is very different from visiting it. Dealing with the paperwork took months, and we had to learn Spanish properly, which at our age wasn't easy. We still make mistakes, and people are very patient with us. But we have a much better quality of life here: we walk every day, we eat well and we're outside much more than we were in Germany.` },
+    { label: "D", title: "Amara, from Nigeria to the UK", text: `I moved to Manchester to do a master's degree in engineering. English is one of the official languages of Nigeria, so language wasn't a problem, but the culture was very different. People here are much more reserved, and it took me a long time to make real friends. I also found the food quite boring at first. I've since discovered some great places, and I cook Nigerian food for my British friends, who now love it. I've just got a job with an engineering company here, so I'm staying, at least for a few years.` }
+  ],
+  questionsIntro: "Which person",
+  questions: [
+    { q: "did not decide to move themselves?", answer: "B", explain: "'My company sent me to Toronto… I didn't choose it.'" },
+    { q: "stayed much longer than originally planned?", answer: "A", explain: "'I came to Dublin to study English for six months, and that was eight years ago.'" },
+    { q: "says their family would prefer them to return?", answer: "B", explain: "'My parents are not very pleased about it, because they want me to come home.'" },
+    { q: "had visited the country many times before moving?", answer: "C", explain: "'We'd been coming here on holiday for twenty years.'" },
+    { q: "was surprised by how welcoming local people were?", answer: "A", explain: "'What surprised me was how friendly people were. Within a week, my neighbours had invited me round for dinner.'" },
+    { q: "found people less open than in their own country?", answer: "D", explain: "'People here are much more reserved, and it took me a long time to make real friends.'" },
+    { q: "made friends through a sport?", answer: "B", explain: "'Things got better when I joined a running club.'" },
+    { q: "had to deal with a lot of official documents?", answer: "C", explain: "'Dealing with the paperwork took months.'" },
+    { q: "shares food from their home country with new friends?", answer: "D", explain: "'I cook Nigerian food for my British friends, who now love it.'" },
+    { q: "says their health and lifestyle have improved?", answer: "C", explain: "'We have a much better quality of life here: we walk every day, we eat well.'" }
+  ]
+},
+/* ---------------- Set 14 ---------------- */
+{
+  type: "matching", startAt: 43, pointsEach: 1,
+  intro: "You are going to read an article in which five people describe volunteering in their free time. For questions 43–52, choose from the people (A–E). The people may be chosen more than once.",
+  sections: [
+    { label: "A", title: "Rosa", text: `Every Sunday morning, I help at a food bank, sorting donations and packing bags for families who can't afford to buy enough food. I started after I lost my job and had to use a food bank myself for a few months. I know how embarrassing it can feel to ask for help, so I always try to make people feel welcome. I've got a new job now, but I'll never stop volunteering.` },
+    { label: "B", title: "Tom", text: `I'm a volunteer coach for an under-twelves football team. I'm not a great player myself, but I did a coaching course, and I love seeing the kids improve. We lose more than we win, but that's not really the point. The thing I find hardest is dealing with some of the parents, who shout at the referee and get far more upset about results than their children do.` },
+    { label: "C", title: "Precious", text: `I volunteer at the hospital two evenings a week, pushing a trolley of books and magazines round the wards and chatting to patients. Some of them don't have any visitors, and you can see how much it means to them just to talk to someone. It can be sad, especially when someone you've got to know doesn't get better. But it's taught me not to take anything for granted.` },
+    { label: "D", title: "Harry", text: `I clean litter from the beach near my home with a group of volunteers once a month. It started with just me and my dog, but I posted some photos online and other people started joining in. Now there are sometimes fifty of us. It's quite shocking how much plastic we find, but it's also good fun, and we always go to the café afterwards.` },
+    { label: "E", title: "Ines", text: `I volunteer as a guide at a museum in my town. I studied history at university, so it's a chance to use what I learnt. I had to do two months of training before I could take groups round on my own, which was more than I'd expected. My favourite groups are school children, because they ask the most unexpected questions, and sometimes I don't know the answer!` }
+  ],
+  questionsIntro: "Which person",
+  questions: [
+    { q: "had personal experience of the service they now help with?", answer: "A", explain: "'I had to use a food bank myself for a few months.'" },
+    { q: "started an activity that others then joined?", answer: "D", explain: "'It started with just me and my dog… other people started joining in.'" },
+    { q: "finds some adults difficult?", answer: "B", explain: "'The thing I find hardest is dealing with some of the parents.'" },
+    { q: "uses knowledge from their studies?", answer: "E", explain: "'I studied history at university, so it's a chance to use what I learnt.'" },
+    { q: "says the role can be emotionally difficult?", answer: "C", explain: "'It can be sad, especially when someone you've got to know doesn't get better.'" },
+    { q: "says winning is not the most important thing?", answer: "B", explain: "'We lose more than we win, but that's not really the point.'" },
+    { q: "needed more preparation than they expected?", answer: "E", explain: "'I had to do two months of training… which was more than I'd expected.'" },
+    { q: "tries to make people feel comfortable?", answer: "A", explain: "'I always try to make people feel welcome.'" },
+    { q: "is sometimes unable to answer questions?", answer: "E", explain: "'Sometimes I don't know the answer!'" },
+    { q: "has changed their attitude to life?", answer: "C", explain: "'It's taught me not to take anything for granted.'" }
+  ]
+},
+/* ---------------- Set 15 ---------------- */
+{
+  type: "matching", startAt: 43, pointsEach: 1,
+  intro: "You are going to read an article in which four people describe taking up a new sport as an adult. For questions 43–52, choose from the people (A–D). The people may be chosen more than once.",
+  sections: [
+    { label: "A", title: "Kemi, climbing", text: `I'd always been scared of heights, so when a colleague suggested trying an indoor climbing wall, I almost said no. The first time, I got about two metres up and froze. But the instructor was very patient, and I kept going back. Two years later, I climb three times a week, and last summer I climbed outdoors for the first time, in Wales. I'm still nervous at the top sometimes, but I've learnt to control it. It's made me braver in other parts of my life, too – I recently asked for a promotion, which I'd never have done before.` },
+    { label: "B", title: "Paul, rowing", text: `I took up rowing when I turned fifty, after my doctor told me I needed to get fitter. I joined the local rowing club, where most of the members are much younger than me. I was worried I'd slow them down, but the club has a team for older beginners, and we train together every Saturday morning on the river. Getting up at six isn't much fun in winter, I'll admit. But I've lost twelve kilos, my back pain has disappeared, and my doctor is delighted with me.` },
+    { label: "C", title: "Yuki, roller derby", text: `I'd never even heard of roller derby until I saw a poster in a café. It's a team sport on roller skates, and it's fast and quite rough – you're allowed to push other players. I hadn't skated since I was a child, so the first few months were mostly about learning not to fall over. What I love is the team. Players come in all shapes, sizes and ages, and nobody cares what you look like. I've made more friends in two years of roller derby than in ten years of living in this city.` },
+    { label: "D", title: "Sam, swimming", text: `I learnt to swim as a child, but I'd hardly been in a pool for twenty years. After a knee injury stopped me running, a physiotherapist suggested swimming instead. I hated it at first – it felt slow and boring, just going up and down. Then I joined a group that swims in a lake every weekend, all year round, even in winter. That changed everything. The cold water is a shock, but afterwards I feel fantastic, and I sleep much better than I used to. I'm doing my first long-distance race next month.` }
+  ],
+  questionsIntro: "Which person",
+  questions: [
+    { q: "started the sport for medical reasons?", answer: "B", explain: "'After my doctor told me I needed to get fitter.'" },
+    { q: "had to overcome a fear?", answer: "A", explain: "'I'd always been scared of heights… I've learnt to control it.'" },
+    { q: "found out about the sport by chance?", answer: "C", explain: "'I'd never even heard of roller derby until I saw a poster in a café.'" },
+    { q: "did not enjoy the sport at the beginning?", answer: "D", explain: "'I hated it at first – it felt slow and boring.'" },
+    { q: "says the sport has given them confidence in other areas?", answer: "A", explain: "'It's made me braver in other parts of my life, too.'" },
+    { q: "was worried about being older than other people?", answer: "B", explain: "'Most of the members are much younger than me. I was worried I'd slow them down.'" },
+    { q: "has a competition coming up soon?", answer: "D", explain: "'I'm doing my first long-distance race next month.'" },
+    { q: "values the social side of the sport most?", answer: "C", explain: "'What I love is the team… I've made more friends in two years of roller derby than in ten years.'" },
+    { q: "switched to the sport after an injury?", answer: "D", explain: "'After a knee injury stopped me running, a physiotherapist suggested swimming instead.'" },
+    { q: "mentions the disadvantage of training early in the day?", answer: "B", explain: "'Getting up at six isn't much fun in winter, I'll admit.'" }
+  ]
 }
 ];

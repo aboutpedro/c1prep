@@ -145,7 +145,7 @@ Although the phenomenon was first observed in women, later research has shown th
     9: { answers: ["out"], explain: "Phrasal verb: 'find someone out' = discover that they have been dishonest. Here it is passive: 'be found out'." },
     10: { answers: ["that", "which"], explain: "A relative pronoun as the subject of the clause 'has stuck ever since': a name that has stuck." },
     11: { answers: ["put"], explain: "Phrasal verb: 'put something down to something' = say that it is caused by something." },
-    12: { answers: ["Rather"], explain: "'Rather than + -ing' = instead of." },
+    12: { answers: ["Rather", "Far"], explain: "'Rather than + -ing' = instead of. 'Far from + -ing' (= not at all) is also possible." },
     13: { answers: ["the"], explain: "The double comparative 'the + comparative…, the + comparative…' = as one thing increases, so does the other." },
     14: { answers: ["anything"], explain: "'Anything but' = not at all: 'anything but harmless' = very harmful." },
     15: { answers: ["to"], explain: "Dependent preposition: 'immune to something' = not affected by it." },
@@ -170,7 +170,7 @@ The strategy paid off. [14] well as making Tudor extremely rich, it changed the 
     13: { answers: ["Not"], explain: "A negative participle clause: 'Not content with…' = because he was not satisfied with…" },
     14: { answers: ["As"], explain: "'As well as + -ing' = in addition to." },
     15: { answers: ["however", "though", "nevertheless", "nonetheless"], explain: "A linking word at the end of a clause showing contrast with the success described before. 'Though' and 'however' are common in this position." },
-    16: { answers: ["before"], explain: "Fixed phrase: 'it is only a matter of time before…' = it will certainly happen eventually." }
+    16: { answers: ["before", "until", "till"], explain: "Fixed phrase: 'it is only a matter of time before (until)…' = it will certainly happen eventually." }
   }
 },
 /* ---------------- Set 9 ---------------- */
@@ -211,6 +211,168 @@ The experiment has [13] become something of a tourist attraction, and a webcam n
     14: { answers: ["watch", "vigil"], explain: "'Keep watch (for something)' = watch carefully so as not to miss it." },
     15: { answers: ["for"], explain: "'An award for something' = given because of it." },
     16: { answers: ["match", "equal", "beat", "challenge", "surpass"], explain: "A verb meaning 'be as good as or better than': match / equal / beat a record or claim." }
+  }
+},
+/* ---------------- Set 11 ---------------- */
+{
+  type: "open-cloze",
+  textTitle: "Spoilt for choice",
+  text: `Common sense suggests that the more options we have, the happier we [0] be. Psychologists, [9], have found that an abundance of choice can be paralysing. In one well-known experiment, shoppers who were offered six varieties of jam were ten times [10] likely to buy a jar than those offered twenty-four. The larger display attracted more attention, but it seemed to discourage people from actually making a decision.
+
+[11] more options there are, the harder it becomes to compare them, and the greater our fear of making the wrong decision. Even [12] we do eventually choose, we tend to be less satisfied with the result, haunted [13] we are by thoughts of the alternatives we turned down.
+
+Not [14] researchers accept these findings, it should be said. Later studies have struggled to reproduce the jam experiment, suggesting that the effect depends [15] great deal on circumstances. Still, [16] who has spent an evening scrolling through films without ever actually watching one will recognise the problem. The answer, some psychologists suggest, is to settle for something that is good enough, rather than searching endlessly for the best.`,
+  gaps: {
+    0: { answers: ["will", "would", "should"] },
+    9: { answers: ["however", "though"], explain: "A linker of contrast placed after the subject, between commas: 'Psychologists, however, have found…'." },
+    10: { answers: ["more"], explain: "A comparative after 'ten times': 'ten times more likely… than'." },
+    11: { answers: ["The"], explain: "'The more…, the harder…' – the double comparative, in which each half starts with 'the'." },
+    12: { answers: ["when", "if", "once", "after"], explain: "A time conjunction: at the moment we do choose." },
+    13: { answers: ["as"], explain: "'Adjective/participle + as + subject + verb' = because: 'haunted as we are' = because we are haunted." },
+    14: { answers: ["all"], explain: "'Not all researchers' = some researchers don't." },
+    15: { answers: ["a"], explain: "Fixed phrase: 'a great deal' = a lot." },
+    16: { answers: ["anyone", "anybody"], explain: "'Anyone who…' = every person who." }
+  }
+},
+/* ---------------- Set 12 ---------------- */
+{
+  type: "open-cloze",
+  textTitle: "Born to run",
+  text: `Compared [0] most four-legged animals, humans are painfully slow. Even the fastest Olympic sprinter would [9] no match for a rabbit, let alone a horse. In a short race, most domestic cats would leave us far behind. Over long distances, [10], we are among the finest runners on the planet.
+
+Some scientists believe that our ancestors hunted by chasing animals across the hot African plains [11] they collapsed from exhaustion, a technique known [12] persistence hunting. We were able to do this largely [13] to our ability to sweat, which allows us to keep cool while [14] animals, which cool down mainly by panting, are forced to stop.
+
+The theory is not without [15] critics, who point out that persistence hunting is rarely seen in hunter-gatherer societies today. Even [16], it might go some way towards explaining why so many of us feel the urge to run marathons, and why the runner's high, that sudden feeling of wellbeing that comes after a long run, exists at all.`,
+  gaps: {
+    0: { answers: ["with", "to"] },
+    9: { answers: ["be"], explain: "'Be no match for' = be much weaker or slower than. After 'would', the bare infinitive 'be'." },
+    10: { answers: ["however", "though"], explain: "A linker of contrast: slow over short distances, but excellent over long ones." },
+    11: { answers: ["until", "till"], explain: "'Until' = up to the moment when." },
+    12: { answers: ["as"], explain: "'Known as' introduces the name of something." },
+    13: { answers: ["thanks", "due", "owing"], explain: "'Thanks to / due to / owing to' = because of." },
+    14: { answers: ["other"], explain: "'Other animals' = the animals that are not human." },
+    15: { answers: ["its"], explain: "A possessive referring back to 'the theory': its critics." },
+    16: { answers: ["so"], explain: "'Even so' = despite this." }
+  }
+},
+/* ---------------- Set 13 ---------------- */
+{
+  type: "open-cloze",
+  textTitle: "The city beneath the city",
+  text: `Beneath the streets of Paris [0] some three hundred kilometres of tunnels. Originally quarries from [9] limestone was taken to build the city above, they had by the eighteenth century become so extensive that whole streets were in danger of [10] into them.
+
+[11] was at around the same time that the city's cemeteries had become dangerously overcrowded, and the authorities hit [12] an ingenious solution. Over [13] course of several decades, the remains of some six million people were moved, at night and in great secrecy, into the old quarries. The bones were arranged in elaborate patterns along the walls, and the result is one of the strangest sights in Europe.
+
+Today a small section is open to the public, [14] the rest is officially off limits. That has not stopped a community of explorers, [15] as cataphiles, from venturing into the tunnels. Some spend days at a time underground, holding parties and painting murals, [16] is strictly illegal and occasionally dangerous. The police patrol the tunnels regularly, but with hundreds of hidden entrances, they have little hope of keeping everyone out.`,
+  gaps: {
+    0: { answers: ["lie"] },
+    9: { answers: ["which"], explain: "A relative pronoun after a preposition: 'quarries from which limestone was taken'." },
+    10: { answers: ["falling", "collapsing", "sinking", "disappearing"], explain: "An -ing form after the preposition 'of': in danger of falling into them." },
+    11: { answers: ["It"], explain: "A cleft sentence: 'It was at around the same time that…' emphasises the time." },
+    12: { answers: ["on", "upon"], explain: "Phrasal verb: 'hit on/upon an idea or solution' = think of it suddenly." },
+    13: { answers: ["the"], explain: "Fixed phrase: 'over the course of' = during." },
+    14: { answers: ["while", "whereas", "but", "though", "although", "whilst"], explain: "A conjunction of contrast between the public section and the rest." },
+    15: { answers: ["known"], explain: "'Known as' introduces the name the explorers are given." },
+    16: { answers: ["which"], explain: "'Which' after a comma refers back to the whole idea: spending days underground is illegal." }
+  }
+},
+/* ---------------- Set 14 ---------------- */
+{
+  type: "open-cloze",
+  textTitle: "The power of the pause",
+  text: `Most of us find silence in conversation deeply uncomfortable, and rush to fill it [0] soon as it occurs. Research suggests that a gap of [9] more than four seconds is enough to make people feel uneasy. Interestingly, the tolerance for silence varies considerably between cultures, and in some countries much longer pauses are perfectly normal. Yet skilled speakers know [10] to use pauses to their advantage. A well-timed silence gives an audience a chance to absorb [11] has just been said, and can make a speaker seem considerably more confident [12] they really are.
+
+Negotiators, too, are trained to resist the temptation to speak, [13] the other side will often fill the silence with information or even concessions. [14] uncomfortable it may feel at first, saying nothing at the right moment can be remarkably effective. The hard part is getting used [15] it, and [16] a good deal of practice, most of us will simply go on talking. Next time a conversation falls silent, it might be worth counting to five before saying anything.`,
+  gaps: {
+    0: { answers: ["as"] },
+    9: { answers: ["no"], explain: "'No more than' = only, not more than." },
+    10: { answers: ["how"], explain: "'Know how to do something' = have the skill to do it." },
+    11: { answers: ["what"], explain: "'What' = the thing that: absorb the thing that has just been said." },
+    12: { answers: ["than"], explain: "A comparative ('more confident') is followed by 'than'." },
+    13: { answers: ["as", "since", "because", "for"], explain: "A conjunction giving the reason why they resist the temptation." },
+    14: { answers: ["However"], explain: "'However + adjective + it may be' = no matter how." },
+    15: { answers: ["to"], explain: "'Get used to something' = become accustomed to it." },
+    16: { answers: ["without"], explain: "'Without' = if we don't have: without practice, we will go on talking." }
+  }
+},
+/* ---------------- Set 15 ---------------- */
+{
+  type: "open-cloze",
+  textTitle: "Telling tales",
+  text: `Most of us are convinced that we [0] tell when someone is lying to us. In fact, study [9] study has shown that we are little better at it than if we simply tossed a coin. The signs we commonly associate [10] lying, such as avoiding eye contact or fidgeting, turn [11] to be poor guides. Liars, it seems, are just as [12] to look you in the eye as anyone else. Indeed, practised liars may deliberately hold your gaze, precisely because they know what people expect.
+
+Some researchers now believe that the key lies not in watching the body [13] in listening to the story. Invented accounts tend to [14] less detail than true ones, and liars find it far harder to tell their story backwards, [15] doing so requires considerably more mental effort when the events never actually took place.
+
+Even so, [16] method has yet been devised that is anything like foolproof. Lie detectors, despite their reputation, measure only nervousness, and an honest person under suspicion may well be more nervous than a confident liar.`,
+  gaps: {
+    0: { answers: ["can"] },
+    9: { answers: ["after"], explain: "'Study after study' = many studies, one after another." },
+    10: { answers: ["with"], explain: "'Associate something with something' = connect them in your mind." },
+    11: { answers: ["out"], explain: "'Turn out to be' = be discovered to be in the end." },
+    12: { answers: ["likely", "able", "willing", "ready"], explain: "'Just as likely/able to do something as…' compares liars with everyone else." },
+    13: { answers: ["but"], explain: "'Not in X but in Y' contrasts the wrong place to look with the right one." },
+    14: { answers: ["contain", "include", "have", "provide", "give"], explain: "A verb meaning 'have in them': less detail." },
+    15: { answers: ["since", "as", "because"], explain: "A conjunction giving the reason: it needs more mental effort." },
+    16: { answers: ["no"], explain: "'No method has been devised' = there is not a single method." }
+  }
+},
+/* ---------------- Set 16 ---------------- */
+{
+  type: "open-cloze",
+  textTitle: "Borrowed words",
+  text: `English has always been a magpie of a language, borrowing words from almost [0] language it has come into contact with. Some loanwords are so thoroughly absorbed that few speakers realise [9] foreign origins: 'shampoo' comes from Hindi, 'robot' from Czech, and 'ketchup' [10] all likelihood from a southern Chinese dialect.
+
+The traffic is by no [11] one-way, however. Japanese has adopted [12] many English words that one dictionary of them runs to more [13] three thousand entries, and young people across Europe sprinkle their speech with English expressions, often using them in ways that would puzzle a native speaker.
+
+Not everyone welcomes the trend. France, [14] example, has an official body whose job it is to propose French alternatives to English terms, though [15] many of these alternatives actually catch on is open to debate. Language, it seems, has a habit of going its own way, [16] officials may wish. Words are adopted because people find them useful, or fashionable, and no committee has ever been able to change that.`,
+  gaps: {
+    0: { answers: ["every", "any"] },
+    9: { answers: ["their"], explain: "A possessive referring back to the loanwords: their foreign origins." },
+    10: { answers: ["in"], explain: "Fixed phrase: 'in all likelihood' = very probably." },
+    11: { answers: ["means"], explain: "Fixed phrase: 'by no means' = not at all." },
+    12: { answers: ["so"], explain: "'So many… that' introduces a result." },
+    13: { answers: ["than"], explain: "'More than' + a number." },
+    14: { answers: ["for"], explain: "'For example' introduces an example." },
+    15: { answers: ["how"], explain: "'How many of these catch on' is an indirect question, acting as the subject of 'is open to debate'." },
+    16: { answers: ["whatever"], explain: "'Whatever' = no matter what: language goes its own way regardless of what officials wish." }
+  }
+},
+/* ---------------- Set 17 ---------------- */
+{
+  type: "open-cloze",
+  textTitle: "Looking on the sunny side",
+  text: `Ask newly married couples [0] likely they are to divorce, and almost all of them will put the chance at close to zero. Most of them will also say, if asked, that they know the statistics perfectly well. This is despite the [9] that a large proportion of marriages in many countries end in divorce. Psychologists call this the optimism bias: a tendency to believe that bad things are [10] likely to happen to us than to other people.
+
+The bias is not [11] confined to love. Smokers underestimate their risk of illness, and most of us consider [12] to be better-than-average drivers, which cannot statistically be true of everyone. [13] is the bias necessarily a bad thing. Optimists tend to work harder and recover from setbacks more quickly, [14] it is perhaps no coincidence that the bias is so widespread. The danger comes [15] it leads us to ignore genuine risks, such as failing to save for old age [16] to take out insurance. A little realism, it seems, is no bad thing.`,
+  gaps: {
+    0: { answers: ["how"] },
+    9: { answers: ["fact"], explain: "'Despite the fact that' + clause." },
+    10: { answers: ["less"], explain: "'Less likely… than': a comparison of probability." },
+    11: { answers: ["only", "just", "merely", "simply", "solely"], explain: "'Not only/just confined to' = it is found in other areas too." },
+    12: { answers: ["ourselves"], explain: "A reflexive pronoun: 'consider ourselves to be…' (the subject is 'most of us')." },
+    13: { answers: ["Nor", "Neither"], explain: "'Nor is…' adds a second negative statement, with inversion." },
+    14: { answers: ["so", "and"], explain: "'So' introduces the result: because optimism is useful, it is common." },
+    15: { answers: ["when", "if"], explain: "A conjunction introducing the situation in which there is danger." },
+    16: { answers: ["or"], explain: "'Or' joins two alternatives after 'failing to': failing to save or (failing) to take out insurance." }
+  }
+},
+/* ---------------- Set 18 ---------------- */
+{
+  type: "open-cloze",
+  textTitle: "Larks and owls",
+  text: `Some people leap out of bed at dawn, while [0] can barely function before ten. These differences, known as chronotypes, are partly genetic, which means there is only so [9] we can do to change them. They also shift over [10] course of our lives. Teenagers, for instance, are biologically programmed to fall asleep and wake up a couple of hours later [11] adults, which has led some scientists to argue that secondary schools should start later [12] the day.
+
+[13] the few schools that have tried this, the results have been encouraging, with pupils attending more regularly and performing better in exams. Teachers, who had been sceptical at first, reported that pupils were noticeably more alert in morning lessons. Some employers, too, are beginning to take chronotypes [14] account, allowing staff to choose their own working hours [15] far as possible. For the world's night owls, the change cannot come soon [16]. For the larks, of course, nothing much will change.`,
+  gaps: {
+    0: { answers: ["others"] },
+    9: { answers: ["much"], explain: "Fixed phrase: 'there is only so much (that) we can do' = there is a limit." },
+    10: { answers: ["the"], explain: "Fixed phrase: 'over the course of' = during." },
+    11: { answers: ["than"], explain: "A comparative ('later') is followed by 'than'." },
+    12: { answers: ["in"], explain: "'Later in the day' = at a later time." },
+    13: { answers: ["In", "At", "Among", "For"], explain: "A preposition introducing where the results were found: in the schools that tried it." },
+    14: { answers: ["into"], explain: "Fixed phrase: 'take something into account' = consider it." },
+    15: { answers: ["as", "so"], explain: "Fixed phrase: 'as far as possible' = to the greatest extent possible." },
+    16: { answers: ["enough"], explain: "'Cannot come soon enough' = people are impatient for it to happen." }
   }
 }
 ];

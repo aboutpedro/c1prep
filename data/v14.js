@@ -35,7 +35,7 @@ window.SETS = [
   items: [
     { s: "The hotel was rather basic. ___, the staff couldn't have been more helpful.", options: ["That said", "Even though", "Whereas"], answer: 0,
       explain: "That said, … = even so, despite what I've just said." },
-    { s: "The project was a success, ___ a costly one.", options: ["albeit", "although", "despite"], answer: 0,
+    { s: "The project was a success, ___ a costly one.", options: ["albeit", "however", "despite"], answer: 0,
       explain: "albeit + adjective or noun phrase = although it was (formal)." },
     { s: "Some people thrive under pressure; ___, others find it paralysing.", options: ["conversely", "inversely", "contrarily"], answer: 0,
       explain: "conversely = in the opposite way." },
@@ -103,7 +103,7 @@ window.SETS = [
       explain: "Ironically = in a way that is the opposite of what you'd expect." },
     { s: "Prices ___ rose after the tax increase.", options: ["inevitably", "inevitable", "avoidably"], answer: 0,
       explain: "inevitably = as was certain to happen." },
-    { s: "___, nobody was injured in the crash.", options: ["Miraculously", "Hopefully", "Supposedly"], answer: 0,
+    { s: "___, nobody was injured: the car was completely destroyed, but all four passengers walked away without a scratch.", options: ["Miraculously", "Hopefully", "Supposedly"], answer: 0,
       explain: "Miraculously = surprisingly and luckily." },
     { s: "The drug is ___ safe, but some doctors have their doubts.", options: ["supposedly", "admittedly", "needlessly"], answer: 0,
       explain: "supposedly = people say so, but it may not be true." },

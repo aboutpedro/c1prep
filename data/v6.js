@@ -73,8 +73,8 @@ window.SETS = [
       explain: "besides = in addition to." },
     { s: "Come and sit ___ me.", options: ["beside", "besides"], answer: 0,
       explain: "beside = next to." },
-    { s: "We need an ___ plan in case it rains.", options: ["alternative", "alternate"], answer: 0,
-      explain: "alternative = another possible choice." },
+    { s: "We had no ___ but to cancel the trip.", options: ["alternative", "alternate"], answer: 0,
+      explain: "have no alternative but to = be forced to. alternative (noun) = another possible choice." },
     { s: "She plays ___ music – mainly Mozart and Bach.", options: ["classical", "classic"], answer: 0,
       explain: "classical music = serious traditional music." },
     { s: "That was a ___ mistake – everyone makes it.", options: ["classic", "classical"], answer: 0,
@@ -107,7 +107,7 @@ window.SETS = [
       explain: "introduce someone to someone." },
     { s: "Don't ___ your keys again!", options: ["lose", "loose", "loosen"], answer: 0,
       explain: "lose (verb). loose is an adjective (= not tight)." },
-    { s: "This plant will ___ in a sunny spot.", options: ["thrive", "survive", "revive"], answer: 0,
+    { s: "This plant will ___ in a sunny spot, growing to two metres in a single summer.", options: ["thrive", "survive", "revive"], answer: 0,
       explain: "thrive = grow well. survive = continue to live." }
   ]
 },

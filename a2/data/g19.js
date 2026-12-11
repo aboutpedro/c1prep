@@ -181,7 +181,7 @@ window.SETS = [
       explain: "Experience: have + seen." },
     { s: "We ___ in Paris last year.", options: ["were", "have been", "are"], answer: 0,
       explain: "Last year: past simple." },
-    { s: "___ to the new café yet?", options: ["Have you been", "Did you go", "Were you go"], answer: 0,
+    { s: "___ to the new café yet?", options: ["Have you been", "Do you go", "Were you go"], answer: 0,
       explain: "yet → present perfect." },
     { s: "He ___ his job in 2021.", options: ["left", "has left", "leaves"], answer: 0,
       explain: "in 2021: past simple." },

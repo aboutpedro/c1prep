@@ -106,7 +106,7 @@ window.SETS = [
       explain: "bury the hatchet = stop arguing." },
     { s: "The new law will ___ a heavy burden on small businesses.", options: ["impose", "expose", "dispose", "propose"], answer: 0,
       explain: "impose a burden on." },
-    { s: "Many people are living below the poverty ___.", options: ["line", "level", "limit", "border"], answer: 0,
+    { s: "Many people are living below the poverty ___.", options: ["line", "edge", "limit", "border"], answer: 0,
       explain: "the poverty line." },
     { s: "The changes will ___ effect next month.", options: ["take", "come", "have", "make"], answer: 0,
       explain: "take effect = start to apply." }

@@ -27,7 +27,7 @@ window.SETS = [
       explain: "Repeated attempts over a period that are not finished: present perfect continuous." },
     { s: "I ___ to contact him for days, but he never answers.", options: ["'ve tried", "'ve been trying", "tried"], answer: 1,
       explain: "A repeated activity up to now, not finished: continuous." },
-    { s: "She ___ four novels, all of them bestsellers.", options: ["has been writing", "wrote", "has written"], answer: 2,
+    { s: "She ___ four novels so far, all of them bestsellers.", options: ["has been writing", "wrote", "has written"], answer: 2,
       explain: "How many: present perfect simple." },
     { s: "You ___ that same song all morning – please play something else!", options: ["'ve played", "'ve been playing", "play"], answer: 1,
       explain: "An activity that has been annoying for a while: continuous." },

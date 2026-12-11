@@ -104,7 +104,7 @@ window.SETS = [
       explain: "make your blood boil = make you very angry." },
     { s: "I nearly jumped out of my ___ when the door slammed.", options: ["skin", "body", "clothes", "shoes"], answer: 0,
       explain: "jump out of your skin = be very frightened." },
-    { s: "The operation was a ___ success.", options: ["resounding", "resonating", "roaring", "rousing"], answer: 0,
+    { s: "The operation was a ___ success.", options: ["resounding", "resonating", "echoing", "sounding"], answer: 0,
       explain: "a resounding success = a great success." },
     { s: "She burst into ___ when she heard.", options: ["tears", "crying", "weeps", "cries"], answer: 0,
       explain: "burst into tears = suddenly start crying." },

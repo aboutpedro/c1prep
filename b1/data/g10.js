@@ -19,7 +19,7 @@ window.SETS = [
       explain: "A prediction with I think: will." },
     { s: "What ___ this weekend? – We're going to the coast.", options: ["are you doing", "will you do", "do you do"], answer: 0,
       explain: "Asking about plans and arrangements: What are you doing this weekend?" },
-    { s: "Be careful! You ___ that glass!", options: ["'re going to drop", "'ll drop", "drop"], answer: 0,
+    { s: "Be careful! You ___ that glass!", options: ["'re going to drop", "dropped", "drop"], answer: 0,
       explain: "We can see it's about to happen: going to." },
     { s: "I promise I ___ anyone your secret.", options: ["won't tell", "'m not telling", "don't tell"], answer: 0,
       explain: "Promises: will / won't." },

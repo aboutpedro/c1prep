@@ -78,7 +78,7 @@ window.SETS = [
       explain: "sum up = summarise." },
     { s: "He ___ the conversation to talk about his holiday.", options: ["butted into", "butted out", "butted off", "butted at"], answer: 0,
       explain: "butt into a conversation = interrupt rudely." },
-    { s: "The minister ___ the importance of the problem.", options: ["played down", "played up", "played out", "played off"], answer: 0,
+    { s: "The minister ___ the importance of the problem, insisting there was nothing to worry about.", options: ["played down", "played up", "played out", "played off"], answer: 0,
       explain: "play down = make something seem less important." },
     { s: "The truth finally ___ at the trial.", options: ["came out", "came off", "came about", "came round"], answer: 0,
       explain: "come out = become known." }

@@ -302,5 +302,243 @@ Not everyone is a [6], however. Fireworks can be extremely frightening for pets 
     8: { options: ["discuss", "talk", "argue", "tell"], answer: 2,
          explain: "'Argue that…' = give reasons why you think something is true. 'Discuss' and 'tell' need an object, and 'talk' isn't followed by 'that'." }
   }
+},
+/* ---------------- Set 11 ---------------- */
+{
+  type: "mc-cloze",
+  textTitle: "Take a book, leave a book",
+  text: `The idea behind the little street libraries that have appeared in many towns is very [0]: take a book, or leave one for someone else. The first was built in 2009 by an American man who filled a wooden box with books and put it outside his house. Word quickly [1], and there are now more than 150,000 of them in over a hundred countries, [2] it one of the largest book-sharing schemes in the world.
+
+The libraries come in all shapes and [3]. Most are simple boxes on a post, but some are old telephone boxes or fridges that have been given a new [4].
+
+The whole system [5] on trust. When the first libraries appeared, some people predicted that the books would all be stolen, but this rarely [6] out to be a problem. In many streets, neighbours [7] it in turns to keep the shelves tidy and replace books that have been damaged by the rain. For many people, the libraries have also become an easy way of getting to know the people who live next [8].`,
+  gaps: {
+    0: { options: ["simple", "plain", "easy", "light"], answer: 0 },
+    1: { options: ["ran", "spread", "flew", "passed"], answer: 1,
+         explain: "'Word spread' = news about something passed quickly from person to person. The other verbs aren't used with 'word' in this way." },
+    2: { options: ["doing", "causing", "turning", "making"], answer: 3,
+         explain: "'Make + object + noun': this makes it one of the largest schemes. 'Turn' would need 'into', and 'cause' and 'do' don't work this way." },
+    3: { options: ["sizes", "measures", "scales", "lengths"], answer: 0,
+         explain: "Fixed phrase: 'in all shapes and sizes' = in many different forms." },
+    4: { options: ["time", "age", "life", "period"], answer: 2,
+         explain: "'Give something a new life' = use something old in a new way, so that it is useful again." },
+    5: { options: ["trusts", "relies", "expects", "believes"], answer: 1,
+         explain: "'Rely on something' = need it in order to work. 'Trust' and 'expect' take a direct object, and 'believe' would need 'in'." },
+    6: { options: ["turns", "works", "comes", "finds"], answer: 0,
+         explain: "'Turn out to be' = be discovered to be, in the end. Here: in reality, it is rarely a problem." },
+    7: { options: ["make", "do", "take", "have"], answer: 2,
+         explain: "Fixed phrase: 'take it in turns (to do something)' = do something one after the other." },
+    8: { options: ["home", "house", "street", "door"], answer: 3,
+         explain: "'The people who live next door' = your neighbours, in the house beside yours." }
+  }
+},
+/* ---------------- Set 12 ---------------- */
+{
+  type: "mc-cloze",
+  textTitle: "Back to the board",
+  text: `Not so long ago, many people [0] that board games would soon disappear, replaced by computer games and smartphones. In fact, the opposite has happened. Sales of board games have risen every year for more than a decade, and board game cafés, where customers [1] a small fee to play as many games as they like, have opened in cities all over the world.
+
+So why are people going back to cardboard and dice? One reason is that board games [2] people together in a way that screens rarely do. Sitting around a table, players talk, laugh and argue, and many say that games are a great way of [3] to know new people.
+
+Another reason is the games themselves. The board games of the past often [4] mostly on luck, but many modern games require careful planning, and some can [5] several hours to finish. Players may have to work as a team, trade with each other or build a city from [6].
+
+Game designers have also [7] good use of the internet. Many new games are paid for by fans before they are even made, which [8] that designers can take risks that big companies would avoid.`,
+  gaps: {
+    0: { options: ["predicted", "warned", "advised", "informed"], answer: 0 },
+    1: { options: ["spend", "charge", "pay", "cost"], answer: 2,
+         explain: "Customers 'pay a fee'. The café 'charges' a fee, 'cost' needs the thing as its subject, and you 'spend' money, not a fee." },
+    2: { options: ["bring", "join", "take", "put"], answer: 0,
+         explain: "'Bring people together' = make them meet or spend time with each other." },
+    3: { options: ["making", "getting", "meeting", "finding"], answer: 1,
+         explain: "'Get to know someone' = start to know them as you spend time with them." },
+    4: { options: ["counted", "based", "stood", "relied"], answer: 3,
+         explain: "'Rely on luck' = need luck in order to win. 'Based' would need 'were based on', and 'count on' means expect someone to help you." },
+    5: { options: ["take", "spend", "last", "pass"], answer: 0,
+         explain: "'Take + time + to do something': some games can take several hours to finish. 'Last' isn't followed by 'to finish'." },
+    6: { options: ["nothing", "start", "zero", "scratch"], answer: 3,
+         explain: "Fixed phrase: 'from scratch' = from the very beginning, with nothing to start with." },
+    7: { options: ["done", "made", "had", "taken"], answer: 1,
+         explain: "Fixed phrase: 'make (good) use of something' = use it in a helpful way." },
+    8: { options: ["results", "causes", "means", "leads"], answer: 2,
+         explain: "'Which means that…' introduces a consequence. 'Result' and 'lead' would need 'in' or 'to', and 'cause' isn't followed by 'that'." }
+  }
+},
+/* ---------------- Set 13 ---------------- */
+{
+  type: "mc-cloze",
+  textTitle: "Never too late to swim",
+  text: `It is estimated that around one in five adults in Britain cannot swim, and many of them feel too embarrassed to [0] anyone. Yet swimming teachers say that more and more adults are now deciding to [1] something about it.
+
+For some, the [2] for learning is a holiday by the sea or a child who has started lessons. For others, it is simply a feeling that they have [3] out on something important. Whatever their reasons, adult learners usually [4] one thing in common: fear. Many had a bad experience in the water as children, and the memory has never really [5] away.
+
+Teachers say that the first step is not learning to swim, but learning to relax. Beginners spend their first lessons in shallow water, getting used to the feeling of floating and putting their face in the water. Only when they feel completely [6] do they move on to arm and leg movements.
+
+Progress can be slow, and many learners need twenty or thirty lessons before they can swim a length of the pool. But teachers agree that the [7] are enormous. 'When an adult swims on their own for the first time,' says one, 'the look on their face makes it all [8].'`,
+  gaps: {
+    0: { options: ["say", "tell", "speak", "explain"], answer: 1 },
+    1: { options: ["do", "make", "take", "get"], answer: 0,
+         explain: "Fixed phrase: 'do something about a problem' = take action to solve it." },
+    2: { options: ["cause", "purpose", "occasion", "reason"], answer: 3,
+         explain: "'The reason for (doing) something' = why you do it. A 'cause' makes something bad happen, and 'purpose' is followed by 'of'." },
+    3: { options: ["lost", "left", "missed", "passed"], answer: 2,
+         explain: "Phrasal verb: 'miss out on something' = not have the chance to do or enjoy something." },
+    4: { options: ["share", "have", "hold", "keep"], answer: 1,
+         explain: "Fixed phrase: 'have something in common' = share a feature. 'Share' isn't used with 'in common'." },
+    5: { options: ["got", "run", "moved", "gone"], answer: 3,
+         explain: "'Go away' = disappear. A bad memory that has never gone away is still there." },
+    6: { options: ["pleasant", "comfortable", "convenient", "easy"], answer: 1,
+         explain: "'Feel comfortable' = feel relaxed and not worried. 'Pleasant' and 'convenient' describe things or situations, not how you feel." },
+    7: { options: ["rewards", "prizes", "awards", "profits"], answer: 0,
+         explain: "'Rewards' = the good things you get from doing something. Prizes and awards are given in competitions, and profits are money." },
+    8: { options: ["valuable", "precious", "worthwhile", "useful"], answer: 2,
+         explain: "'Make it (all) worthwhile' = make the effort feel worth it." }
+  }
+},
+/* ---------------- Set 14 ---------------- */
+{
+  type: "mc-cloze",
+  textTitle: "Forty winks",
+  text: `In many countries, sleeping during the working day is [0] as a sign of laziness. But in Japan, falling asleep at your desk is sometimes viewed differently. It is thought to show that you have been working so hard that you are completely [1] out.
+
+Scientists have long known that a short sleep in the afternoon can be good for us. Studies have shown that a nap of just twenty minutes can [2] people's memory and concentration, and make them [3] likely to make mistakes. It is important to keep it short, though. If you sleep for longer than half an hour, you may [4] up feeling worse than before, because your body has entered a deeper stage of sleep.
+
+Encouraged [5] this research, a growing number of companies now provide quiet rooms where employees can lie down for a few minutes and [6] their batteries.
+
+Not everyone is convinced, however. Some bosses worry that staff will [7] advantage of the rooms, and many employees would feel uncomfortable being seen asleep by their colleagues. For now, most of us will just have to [8] for a cup of coffee.`,
+  gaps: {
+    0: { options: ["seen", "looked", "thought", "believed"], answer: 0 },
+    1: { options: ["run", "used", "broken", "worn"], answer: 3,
+         explain: "'Worn out' = extremely tired. 'Used up' and 'run out' are about supplies, not people." },
+    2: { options: ["rise", "improve", "raise", "grow"], answer: 1,
+         explain: "'Improve your memory' = make it better. 'Rise' and 'grow' have no object here, and you 'raise' a level or a price, not a memory." },
+    3: { options: ["lower", "fewer", "less", "smaller"], answer: 2,
+         explain: "'Less likely to' = not as probable. 'Fewer' goes with plural nouns, and 'lower' and 'smaller' aren't used before 'likely'." },
+    4: { options: ["end", "come", "result", "stay"], answer: 0,
+         explain: "'End up doing/feeling something' = be in a situation in the end, often one you didn't plan." },
+    5: { options: ["with", "of", "from", "by"], answer: 3,
+         explain: "A passive participle: 'encouraged by something' shows what encouraged them." },
+    6: { options: ["recharge", "renew", "refill", "restore"], answer: 0,
+         explain: "Idiom: 'recharge your batteries' = rest so that you have energy again." },
+    7: { options: ["have", "make", "take", "get"], answer: 2,
+         explain: "Fixed phrase: 'take advantage of something' = use it for your own benefit, often unfairly." },
+    8: { options: ["agree", "settle", "accept", "decide"], answer: 1,
+         explain: "'Settle for something' = accept something that is less than you wanted. 'Accept' and 'decide' aren't followed by 'for', and 'agree' needs 'to' or 'with'." }
+  }
+},
+/* ---------------- Set 15 ---------------- */
+{
+  type: "mc-cloze",
+  textTitle: "The longest race",
+  text: `Every year, more than a million people [0] part in marathons around the world. The race is [1] on a legend from ancient Greece. According to the story, a messenger ran all the way from the town of Marathon to Athens with news of a great victory. When he arrived, he gave his message and then [2] dead.
+
+Whether or not the story is true, it [3] the organisers of the first modern Olympic Games in 1896, who decided to [4] a race over the same route. The strange distance of 42.195 kilometres came later, at the 1908 Olympics in London. The race was planned so that it could start at Windsor Castle and finish in [5] of the royal box in the stadium.
+
+Today, people of all ages and [6] run marathons, from top athletes to people raising money for charity in fancy dress. [7] months of training, many runners suddenly find it hard to go on at around thirty kilometres. This is known as 'hitting the wall', and it happens when the body runs [8] of the energy stored in the muscles.`,
+  gaps: {
+    0: { options: ["take", "have", "make", "do"], answer: 0 },
+    1: { options: ["built", "set", "based", "founded"], answer: 2,
+         explain: "'Be based on something' = use it as the starting point. A city is 'founded', and a story is 'set' in a place." },
+    2: { options: ["went", "came", "turned", "dropped"], answer: 3,
+         explain: "Idiom: 'drop dead' = die suddenly." },
+    3: { options: ["inspired", "encouraged", "persuaded", "motivated"], answer: 0,
+         explain: "'Inspire someone' = give them the idea for something. 'Encourage', 'persuade' and 'motivate' would need 'to do something' after the object." },
+    4: { options: ["make", "hold", "do", "play"], answer: 1,
+         explain: "'Hold a race / an event' = organise it and make it happen." },
+    5: { options: ["front", "face", "head", "place"], answer: 0,
+         explain: "'In front of' = facing something, near it." },
+    6: { options: ["talents", "abilities", "skills", "powers"], answer: 1,
+         explain: "Collocation: 'people of all ages and abilities' = people of every age and every level." },
+    7: { options: ["Although", "However", "Even", "Despite"], answer: 3,
+         explain: "'Despite' is followed by a noun phrase (months of training). 'Although' needs a clause, and 'however' and 'even' don't work before a noun like this." },
+    8: { options: ["off", "away", "out", "down"], answer: 2,
+         explain: "'Run out of something' = have none left." }
+  }
+},
+/* ---------------- Set 16 ---------------- */
+{
+  type: "mc-cloze",
+  textTitle: "The writing on the wall",
+  text: `For a long time, painting on walls in public was [0] as vandalism, and graffiti artists had to work at night to avoid being [1]. Today, however, many cities hold street art festivals, which [2] thousands of visitors every year, and huge, colourful murals cover the sides of buildings from Lisbon to Melbourne.
+
+In some neighbourhoods, these paintings have [3] an important part in bringing visitors and money back to areas that had been neglected for years. Artists often [4] local residents what they would like to see before they start, so the finished paintings often [5] a story about the area and the people who live there.
+
+Not everyone is in [6] of street art, however. Some residents complain that, as an area becomes fashionable, it [7] up the price of housing, making it harder for local families to [8] to live there. Others simply say that a wall painted by a famous artist is still just a painted wall.`,
+  gaps: {
+    0: { options: ["seen", "looked", "named", "called"], answer: 0 },
+    1: { options: ["taken", "caught", "held", "kept"], answer: 1,
+         explain: "'Be caught' = be discovered doing something wrong." },
+    2: { options: ["appeal", "call", "interest", "attract"], answer: 3,
+         explain: "'Attract visitors' = make people want to come. 'Appeal' would need 'to'." },
+    3: { options: ["made", "taken", "played", "done"], answer: 2,
+         explain: "Fixed phrase: 'play a part in something' = help to cause it. 'Take part in' means participate." },
+    4: { options: ["ask", "question", "enquire", "wonder"], answer: 0,
+         explain: "'Ask someone what…' = put a question to them. 'Enquire' and 'wonder' don't take a person as the object, and 'question' would mean interrogate." },
+    5: { options: ["say", "speak", "tell", "talk"], answer: 2,
+         explain: "Collocation: 'tell a story'. 'Say', 'speak' and 'talk' aren't used with 'a story'." },
+    6: { options: ["support", "favour", "agreement", "approval"], answer: 1,
+         explain: "Fixed phrase: 'be in favour of something' = support it." },
+    7: { options: ["pushes", "raises", "rises", "grows"], answer: 0,
+         explain: "'Push up the price' = make it go up. 'Raise' has no 'up', and 'rise' and 'grow' have no object." },
+    8: { options: ["pay", "spend", "cost", "afford"], answer: 3,
+         explain: "'Afford to do something' = have enough money for it." }
+  }
+},
+/* ---------------- Set 17 ---------------- */
+{
+  type: "mc-cloze",
+  textTitle: "Where's my suitcase?",
+  text: `There are few things more [0] than standing by the baggage carousel at an airport, watching everyone else [1] up their bags while yours is nowhere to be seen. Fortunately, the chances of it happening to you are quite [2]. Most bags that go missing have simply been [3] onto the wrong plane, and the vast majority are back with their owners [4] a couple of days.
+
+If your bag doesn't appear, you should report it before you leave the airport. Keep the receipts for anything you have to buy while you are waiting, such as clothes or a toothbrush, as you may be able to [5] for these later.
+
+To reduce the [6] of losing your bag in the first place, experts recommend removing old labels from previous trips, which can [7] the scanning machines. It is also a good idea to put your name and phone number inside the bag as well as outside, and to tie something bright to the handle so that it [8] out on the carousel.`,
+  gaps: {
+    0: { options: ["annoying", "annoyed", "angry", "upset"], answer: 0 },
+    1: { options: ["get", "pick", "bring", "hold"], answer: 1,
+         explain: "'Pick up a bag' = lift it and take it." },
+    2: { options: ["small", "few", "little", "short"], answer: 0,
+         explain: "Collocation: 'the chances are small' = it is not likely. 'Little' and 'few' don't follow 'are' here, and 'short' is about length or time." },
+    3: { options: ["charged", "filled", "fitted", "loaded"], answer: 3,
+         explain: "'Load something onto a plane, lorry or ship' = put it there to be carried." },
+    4: { options: ["among", "during", "within", "inside"], answer: 2,
+         explain: "'Within + a period of time' = before the end of it." },
+    5: { options: ["claim", "ask", "demand", "request"], answer: 0,
+         explain: "'Claim for something' = ask officially to be paid back for money you have spent." },
+    6: { options: ["hazard", "risk", "threat", "fear"], answer: 1,
+         explain: "'Reduce the risk of something' = make it less likely to happen." },
+    7: { options: ["puzzle", "mix", "disturb", "confuse"], answer: 3,
+         explain: "'Confuse a machine' = stop it from working out what something is. 'Mix' would need 'up', and you 'puzzle' people, not machines." },
+    8: { options: ["looks", "shows", "stands", "comes"], answer: 2,
+         explain: "'Stand out' = be easy to see because it is different." }
+  }
+},
+/* ---------------- Set 18 ---------------- */
+{
+  type: "mc-cloze",
+  textTitle: "The town with no bins",
+  text: `The small Japanese town of Kamikatsu has [0] itself a remarkable goal: to produce no rubbish [1] all. There are no bins in the streets, and there is no rubbish [2] service either. Instead, people have to deal [3] their own waste. They wash it, sort it into more than forty different categories and take it to the town's recycling centre.
+
+At first, the system was far from [4], and many people found it extremely time-consuming. But over time, it has become a normal [5] of daily life. Today, the town recycles about 80% of its waste, [6] with about 20% in the rest of Japan.
+
+The recycling centre also has a shop where people can leave things they no longer need, from clothes to toys and furniture, and [7] home anything they want for free. Visitors now come from all over the world to see the system in [8], and some of them go home with ideas for their own towns.`,
+  gaps: {
+    0: { options: ["set", "made", "put", "given"], answer: 0 },
+    1: { options: ["in", "at", "for", "of"], answer: 1,
+         explain: "'At all' after a negative (no rubbish) makes it stronger: none whatsoever." },
+    2: { options: ["gathering", "taking", "picking", "collection"], answer: 3,
+         explain: "Collocation: 'rubbish collection' = the service that takes rubbish away." },
+    3: { options: ["with", "for", "about", "on"], answer: 0,
+         explain: "'Deal with something' = take action to solve or manage it." },
+    4: { options: ["known", "famous", "popular", "liked"], answer: 2,
+         explain: "'Far from popular' = not at all popular. 'Far from' isn't used with 'liked' or 'known' in this way, and 'famous' doesn't fit the meaning." },
+    5: { options: ["part", "bit", "piece", "section"], answer: 0,
+         explain: "'A part of daily life' = something that belongs to ordinary life." },
+    6: { options: ["contrasted", "compared", "opposed", "related"], answer: 1,
+         explain: "'Compared with' = when you look at how it is different. 'Contrasted' and 'related' don't work here, and 'opposed' would need 'as opposed to'." },
+    7: { options: ["carry", "fetch", "take", "pick"], answer: 2,
+         explain: "'Take something home' = carry it away to your house. 'Pick' would need 'up', and 'fetch' means go and get something and bring it back." },
+    8: { options: ["progress", "motion", "movement", "action"], answer: 3,
+         explain: "Fixed phrase: 'see something in action' = see it working." }
+  }
 }
 ];

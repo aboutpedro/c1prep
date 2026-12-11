@@ -105,7 +105,7 @@ window.SETS = [
       explain: "wait and see = be patient to find out." },
     { s: "It was touch and ___ whether we'd make it in time.", options: ["go", "run", "see"], answer: 0,
       explain: "touch and go = very uncertain." },
-    { s: "They arrived home safe and ___.", options: ["sound", "well", "secure"], answer: 0,
+    { s: "They arrived home safe and ___.", options: ["sound", "steady", "secure"], answer: 0,
       explain: "safe and sound = unharmed." },
     { s: "There are no hard and ___ rules about this.", options: ["fast", "firm", "strong"], answer: 0,
       explain: "hard and fast rules = fixed rules that can't be changed." }

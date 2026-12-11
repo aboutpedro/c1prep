@@ -212,5 +212,175 @@ However, there are also [21]. Many small shops have struggled to compete, and so
     23: { stem: "PACK", answers: ["packaging"], explain: "An uncountable noun after 'amount of': packaging = the boxes and materials used to wrap goods." },
     24: { stem: "SKILL", answers: ["skilful", "skillful", "skilled"], explain: "An adjective after 'extremely': skilful (US skillful) or skilled at doing something." }
   }
+},
+/* ---------------- Set 11 ---------------- */
+{
+  type: "word-form",
+  textTitle: "Music to move to",
+  text: `Many people listen to music while they exercise, and scientists have found that this is more than just a [0] habit. Music acts as a [17], taking our minds off the effort and making the exercise feel less tiring. It can also help us to move with greater [18], because we tend to match our steps to the beat.
+
+In one study, runners who listened to music ran [19] faster than those who ran in silence. The [20] of music matters, though. Songs with a strong beat of around 120 to 140 beats per minute seem to be the most [21].
+
+However, not everyone is a fan. Some athletes prefer to train without music because they like to concentrate on their own [22]. And in many races, headphones are [23] banned for safety reasons, as runners need to be able to hear [24] from race officials.`,
+  gaps: {
+    0: { stem: "PERSON", answers: ["personal"] },
+    17: { stem: "DISTRACT", answers: ["distraction"], explain: "A noun after 'a': distract → distraction = something that takes your attention away." },
+    18: { stem: "EFFICIENT", answers: ["efficiency"], explain: "A noun after 'greater': efficient → efficiency." },
+    19: { stem: "CONSIDER", answers: ["considerably"], explain: "An adverb before the comparative 'faster': considerably = much." },
+    20: { stem: "CHOOSE", answers: ["choice"], explain: "A noun after 'the': choose → choice." },
+    21: { stem: "EFFECT", answers: ["effective"], explain: "An adjective after 'the most': effect → effective = working well." },
+    22: { stem: "BREATHE", answers: ["breathing"], explain: "A noun after 'their own': breathe → breathing." },
+    23: { stem: "OFFICIAL", answers: ["officially"], explain: "An adverb before the verb 'banned': officially = by the rules." },
+    24: { stem: "INSTRUCT", answers: ["instructions"], explain: "A plural noun after 'hear': instruct → instructions." }
+  }
+},
+/* ---------------- Set 12 ---------------- */
+{
+  type: "word-form",
+  textTitle: "Life in the kitchen",
+  text: `Cooking shows on television have turned chefs into [0], and a growing number of young people dream of a career in the [17] industry. But the reality of working in a professional kitchen can be [18] different from what they see on screen.
+
+Chefs often work very long hours, including evenings, [19] and public holidays, and the kitchen can be a hot, noisy and [20] place to work. Most chefs begin as [21], doing simple jobs such as peeling vegetables and washing pans under the [22] of more experienced cooks.
+
+It can take many years to reach the top, and [23] is essential. Yet for those who love food, there are few more [24] jobs. As one head chef puts it, 'There's nothing better than seeing a plate come back to the kitchen completely empty.'`,
+  gaps: {
+    0: { stem: "CELEBRATE", answers: ["celebrities"] },
+    17: { stem: "CATER", answers: ["catering"], explain: "A noun used before 'industry': the catering industry = the business of providing food." },
+    18: { stem: "DRAMATIC", answers: ["dramatically"], explain: "An adverb before the adjective 'different': dramatically = very much." },
+    19: { stem: "WEEK", answers: ["weekends"], explain: "A plural noun in a list of times: evenings, weekends and public holidays." },
+    20: { stem: "STRESS", answers: ["stressful"], explain: "An adjective before 'place', in a list with 'hot' and 'noisy': stress → stressful." },
+    21: { stem: "TRAIN", answers: ["trainees"], explain: "A plural noun for people: trainees = people who are learning a job." },
+    22: { stem: "SUPERVISE", answers: ["supervision"], explain: "A noun after 'under the': under the supervision of = watched and guided by." },
+    23: { stem: "PATIENT", answers: ["patience"], explain: "A noun as the subject of the clause: patient → patience." },
+    24: { stem: "SATISFY", answers: ["satisfying"], explain: "An adjective after 'few more': satisfying = giving you pleasure because you have achieved something." }
+  }
+},
+/* ---------------- Set 13 ---------------- */
+{
+  type: "word-form",
+  textTitle: "Good friends, good health",
+  text: `Most of us know that friends make life more [0]. But research suggests that [17] can also affect our health. People with strong social connections tend to live longer, and they recover more [18] from illness. By [19], loneliness can be as harmful to our health as smoking.
+
+Making new friends as an adult can be [20] difficult, however. At school, we spend hours every day with the same people, but in [21], life is busier and we have fewer chances to meet people.
+
+Experts say that the key to friendship is [22]: seeing the same people regularly over a long period. Joining a club, playing a team sport or doing [23] work all give friendships a chance to develop [24].`,
+  gaps: {
+    0: { stem: "ENJOY", answers: ["enjoyable"] },
+    17: { stem: "FRIEND", answers: ["friendship", "friendships"], explain: "An abstract noun as the subject: friend → friendship." },
+    18: { stem: "QUICK", answers: ["quickly"], explain: "An adverb after 'recover more': quick → quickly." },
+    19: { stem: "COMPARE", answers: ["comparison"], explain: "Fixed phrase: 'by comparison' = when you compare the two." },
+    20: { stem: "SURPRISE", answers: ["surprisingly"], explain: "An adverb before the adjective 'difficult': surprisingly = more than you would expect." },
+    21: { stem: "ADULT", answers: ["adulthood"], explain: "A noun after 'in': adulthood = the time of your life when you are an adult." },
+    22: { stem: "REPEAT", answers: ["repetition"], explain: "A noun after 'is': repeat → repetition = doing the same thing again and again." },
+    23: { stem: "VOLUNTEER", answers: ["voluntary"], explain: "An adjective before 'work': voluntary work = work you do without being paid." },
+    24: { stem: "NATURE", answers: ["naturally"], explain: "An adverb after the verb 'develop': nature → naturally = without being forced." }
+  }
+},
+/* ---------------- Set 14 ---------------- */
+{
+  type: "word-form",
+  textTitle: "Help on the hills",
+  text: `In Britain, mountain rescue teams are made up [0] of volunteers, who give up their free time to help walkers and climbers in [17]. Team members are not paid, and they often have to buy much of their own [18].
+
+Most rescues are not particularly [19]. Many involve walkers who have simply got lost, or who have [20] how long a walk will take and are still on the hills when it gets dark.
+
+Teams say that a large number of call-outs are [21]. If walkers checked the weather forecast and carried a paper map, rather than relying [22] on their phones, they would be much safer. Phone batteries can run down very quickly in freezing [23].
+
+Even so, rescue teams stress that nobody should ever feel [24] to call for help. 'We would much rather come out for nothing,' says one volunteer, 'than arrive too late.'`,
+  gaps: {
+    0: { stem: "ENTIRE", answers: ["entirely"] },
+    17: { stem: "DIFFICULT", answers: ["difficulty", "difficulties"], explain: "A noun after 'in': in difficulty = in a dangerous or problematic situation." },
+    18: { stem: "EQUIP", answers: ["equipment"], explain: "An uncountable noun after 'their own': equip → equipment." },
+    19: { stem: "DRAMA", answers: ["dramatic"], explain: "An adjective after 'particularly': drama → dramatic = exciting." },
+    20: { stem: "ESTIMATE", answers: ["underestimated"], explain: "A past participle after 'have'. The prefix under- = they thought the walk would take less time than it did." },
+    21: { stem: "AVOID", answers: ["avoidable"], explain: "An adjective after 'are': avoid → avoidable = could be prevented." },
+    22: { stem: "COMPLETE", answers: ["completely", "entirely"], explain: "An adverb after 'relying': completely = only on their phones." },
+    23: { stem: "TEMPERATE", answers: ["temperatures"], explain: "A plural noun after 'freezing': temperatures." },
+    24: { stem: "EMBARRASS", answers: ["embarrassed"], explain: "An adjective describing how a person feels: embarrassed (-ed for feelings)." }
+  }
+},
+/* ---------------- Set 15 ---------------- */
+{
+  type: "word-form",
+  textTitle: "Grow your own",
+  text: `Gardening has become [0] popular in recent years, and in many towns there is now a long [17] list for allotments, the small pieces of land that people rent to grow fruit and vegetables.
+
+Growing your own food brings a real sense of [18], but spending time outdoors also has [19] benefits. Studies have shown that gardening can reduce [20] and help people to sleep better. For [21], it offers a chance to learn where food really comes from.
+
+You don't need a large garden to get started. Even people with very [22] space can grow herbs and tomatoes in pots on a balcony. The biggest mistake beginners make is being too [23]. They plant far more than they can look after, and then end up feeling [24] when half of it dies.`,
+  gaps: {
+    0: { stem: "INCREASE", answers: ["increasingly"] },
+    17: { stem: "WAIT", answers: ["waiting"], explain: "Compound noun: a waiting list = a list of people waiting for something." },
+    18: { stem: "ACHIEVE", answers: ["achievement"], explain: "A noun after 'a sense of': achieve → achievement." },
+    19: { stem: "PSYCHOLOGY", answers: ["psychological"], explain: "An adjective before 'benefits': psychology → psychological = for the mind." },
+    20: { stem: "ANXIOUS", answers: ["anxiety"], explain: "A noun as the object of 'reduce': anxious → anxiety." },
+    21: { stem: "CHILD", answers: ["children"], explain: "A plural noun after 'for': the irregular plural of child." },
+    22: { stem: "LIMIT", answers: ["limited"], explain: "An adjective before 'space': limited = small, not much." },
+    23: { stem: "AMBITION", answers: ["ambitious"], explain: "An adjective after 'too': ambition → ambitious = trying to do a lot." },
+    24: { stem: "DISAPPOINT", answers: ["disappointed"], explain: "An adjective after 'feeling': disappointed (-ed for feelings)." }
+  }
+},
+/* ---------------- Set 16 ---------------- */
+{
+  type: "word-form",
+  textTitle: "Is it really a dream job?",
+  text: `A [0] number of teenagers say that they would like to become social media influencers, earning money by [17] products to their audience. From the outside, it can look [18]: all you need is a phone and a nice place to take photos.
+
+In reality, most [19] influencers spend hours every day planning posts, editing photos and replying to messages from their [20]. Their income can be extremely [21], changing from month to month, and there is constant [22] to post something new.
+
+Some influencers say they feel [23] to switch off, even on holiday, and many worry about their [24], as strangers seem to know everything about their lives.`,
+  gaps: {
+    0: { stem: "GROW", answers: ["growing"] },
+    17: { stem: "RECOMMEND", answers: ["recommending"], explain: "An -ing form after the preposition 'by'." },
+    18: { stem: "EFFORT", answers: ["effortless"], explain: "An adjective after 'look'. The suffix -less = without: easy, needing no effort." },
+    19: { stem: "SUCCESS", answers: ["successful"], explain: "An adjective before 'influencers': success → successful." },
+    20: { stem: "FOLLOW", answers: ["followers"], explain: "A plural noun for people after 'their': followers = people who follow an account." },
+    21: { stem: "PREDICT", answers: ["unpredictable"], explain: "An adjective after 'extremely'. It changes every month, so it needs the negative prefix un-." },
+    22: { stem: "PRESS", answers: ["pressure"], explain: "A noun after 'constant': pressure to do something." },
+    23: { stem: "ABLE", answers: ["unable"], explain: "An adjective after 'feel', negative: unable = not able." },
+    24: { stem: "PRIVATE", answers: ["privacy"], explain: "A noun after 'their': private → privacy." }
+  }
+},
+/* ---------------- Set 17 ---------------- */
+{
+  type: "word-form",
+  textTitle: "Cleaning up the oceans",
+  text: `Plastic [0] is one of the biggest threats to life in the sea. Most of the plastic that ends up in the ocean [17] breaks down into tiny pieces, which are almost [18] for fish and birds to tell apart from food.
+
+In 2013, a Dutch teenager called Boyan Slat came up with a highly [19] idea: to collect the plastic using long [20] barriers that would be carried along by the ocean currents. Many [21] doubted that it would work, and the first tests were [22]. The barriers broke, and the plastic escaped.
+
+But Slat refused to give up. After years of [23], his organisation's systems have now removed [24] of tonnes of rubbish from the ocean and from some of the world's most polluted rivers.`,
+  gaps: {
+    0: { stem: "POLLUTE", answers: ["pollution"] },
+    17: { stem: "EVENTUAL", answers: ["eventually"], explain: "An adverb before the verb 'breaks': eventually = in the end, after a long time." },
+    18: { stem: "POSSIBLE", answers: ["impossible"], explain: "An adjective after 'almost'. Fish can't tell the difference, so it needs the negative prefix im-." },
+    19: { stem: "ORIGIN", answers: ["original"], explain: "An adjective after 'highly': origin → original = new and different." },
+    20: { stem: "FLOAT", answers: ["floating"], explain: "An adjective before 'barriers': floating = staying on the surface of the water." },
+    21: { stem: "SCIENCE", answers: ["scientists"], explain: "A plural noun for people after 'many': science → scientists." },
+    22: { stem: "SUCCESS", answers: ["unsuccessful"], explain: "An adjective after 'were'. The barriers broke, so it needs the negative prefix un-." },
+    23: { stem: "IMPROVE", answers: ["improvements", "improvement"], explain: "A noun after 'years of': improve → improvement(s)." },
+    24: { stem: "THOUSAND", answers: ["thousands"], explain: "'Thousands of' = a very large number of." }
+  }
+},
+/* ---------------- Set 18 ---------------- */
+{
+  type: "word-form",
+  textTitle: "A short history of chocolate",
+  text: `Chocolate is enjoyed by millions of people [0], but for most of its history it was not eaten at all. The ancient peoples of Central America [17] drank it as a bitter drink, often flavoured with chilli, and it was an important part of religious [18]. Cocoa beans were so [19] that they were even used as money.
+
+When the Spanish brought chocolate back to Europe in the sixteenth century, it quickly became [20] among the rich, who added sugar to make it [21]. The first chocolate bar was not produced until 1847, and the [22] of milk chocolate came some thirty years later.
+
+Today, there is growing [23] of the problems faced by the farmers who grow cocoa, many of whom are paid [24] low prices for their beans.`,
+  gaps: {
+    0: { stem: "WORLD", answers: ["worldwide"] },
+    17: { stem: "ORIGIN", answers: ["originally"], explain: "An adverb before the verb 'drank': originally = at first." },
+    18: { stem: "CEREMONY", answers: ["ceremonies"], explain: "A plural noun after the adjective 'religious'." },
+    19: { stem: "VALUE", answers: ["valuable"], explain: "An adjective after 'so': value → valuable = worth a lot." },
+    20: { stem: "FASHION", answers: ["fashionable"], explain: "An adjective after 'became': fashion → fashionable = popular at a particular time." },
+    21: { stem: "SWEET", answers: ["sweeter"], explain: "A comparative adjective: they added sugar, so it became sweeter than before." },
+    22: { stem: "INTRODUCE", answers: ["introduction"], explain: "A noun after 'the': introduce → introduction." },
+    23: { stem: "AWARE", answers: ["awareness"], explain: "A noun after 'growing': awareness of = knowledge that something exists." },
+    24: { stem: "EXTREME", answers: ["extremely"], explain: "An adverb before the adjective 'low': extremely = very." }
+  }
 }
 ];

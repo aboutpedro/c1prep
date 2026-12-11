@@ -157,8 +157,8 @@ window.SETS = [
   textTitle: "Rewrite the sentence",
   intro: "Complete the second sentence so that it means the same as the first. Use the word in brackets and between two and five words.",
   items: [
-    { s: "'I didn't break the vase,' said Max. → Max ___ the vase. (DENIED)", answers: ["denied breaking", "denied having broken"],
-      explain: "deny + -ing (or having + past participle)." },
+    { s: "'I didn't break the vase,' said Max. → Max ___ the vase. (DENIED)", answers: ["denied breaking", "denied having broken", "denied that he had broken", "denied he had broken", "denied that he broke", "denied he broke"],
+      explain: "deny + -ing (or having + past participle), or deny (that) + clause: denied that he had broken." },
     { s: "'Let's go to the beach,' said Ellie. → Ellie ___ to the beach. (SUGGESTED)", answers: ["suggested going", "suggested that we go", "suggested that we went", "suggested we go", "suggested we went", "suggested that we should go", "suggested we should go"],
       explain: "suggest + -ing, or suggest (that) + subject + verb." },
     { s: "'I'm sorry I forgot your birthday,' he said to me. → He apologised ___ my birthday. (FOR)", answers: ["for forgetting", "for having forgotten"],

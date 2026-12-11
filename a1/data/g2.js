@@ -9,7 +9,7 @@ window.SETS = [
       explain: "Maria is a woman: she." },
     { s: "My dad is a cook. ___ works in a restaurant.", options: ["He", "She", "They"], answer: 0,
       explain: "My dad is a man: he." },
-    { s: "I have a cat. ___ is black and white.", options: ["It", "She", "They"], answer: 0,
+    { s: "I have a cat. ___ is black and white.", options: ["It", "We", "They"], answer: 0,
       explain: "A cat is an animal, one thing: it." },
     { s: "Ben and I are brothers. ___ live in Leeds.", options: ["We", "They", "You"], answer: 0,
       explain: "Ben and I = we." },

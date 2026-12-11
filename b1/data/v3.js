@@ -51,7 +51,7 @@ window.SETS = [
       explain: "look forward to = feel happy about something that is going to happen." },
     { s: "I ___ up some Italian when I lived in Rome.", options: ["picked", "put", "gave"], answer: 0,
       explain: "pick up a language = learn it without studying, by being around it." },
-    { s: "She ___ up smoking last year.", options: ["gave", "put", "took"], answer: 0,
+    { s: "She ___ up smoking last year.", options: ["gave", "put", "set"], answer: 0,
       explain: "give up = stop doing something." }
   ]
 },

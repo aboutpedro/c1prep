@@ -548,5 +548,280 @@ This year, the team has already been called out more than eighty times, and the 
     43: "G answers the question of how Jo keeps doing it. The waving light and the dinner she left behind link back to the earlier parts of the article."
   },
   extra: { label: "D", explain: "D says Margaret was flown to hospital by helicopter, but the main text describes a long stretcher carry down to an ambulance waiting at the road." }
+},
+/* ---------------- Set 11 ---------------- */
+{
+  type: "gapped", startAt: 37, pointsEach: 2,
+  intro: "You are going to read an article in which a journalist spends a night at a mountain-top observatory.",
+  textTitle: "The night shift",
+  textSub: "A night with the astronomers on a volcano in the Canary Islands",
+  text: `The road up to the observatory winds for more than an hour through pine forest and then across bare volcanic rock. By the time we reach the summit, the sun is sinking into a sea of cloud far below us, and the white domes of the telescopes have turned a delicate shade of pink. Dr Elena Ruiz, who has been observing here for almost twenty years, is already at work in the control room, frowning at a screen full of numbers.
+
+[[37]]
+
+Tonight, mercifully, the numbers are good. At about nine o'clock, Elena gives the word, and with a long mechanical groan the roof of the dome begins to slide open. Above us, the sky is filling with more stars than I have ever seen. I had imagined, I realise, that I would be invited at some point to put my eye to the telescope.
+
+[[38]]
+
+There is, I have to admit, something faintly anticlimactic about this. The control room could be the back office of any small business: desks, screens, a kettle and a packet of biscuits. But Elena insists that the romance has not been lost. She calls up an image taken an hour earlier. To me, it is a faint grey smudge. To her, it is a galaxy so distant that its light set out before the first dinosaurs walked the Earth.
+
+[[39]]
+
+Elena's own research concerns exploding stars, or supernovae, which she uses to measure how quickly the universe is expanding. Each night's observations add a handful of points to a graph that she and colleagues around the world have been building for years.
+
+[[40]]
+
+Staying awake, I discover, is harder than it sounds. By three in the morning, the conversation has dwindled and the biscuits are gone. Only Tomás, the night assistant who actually operates the telescope, seems entirely unaffected.
+
+[[41]]
+
+The new ones are a sore point. Ground-based observatories face fierce competition for funding from telescopes in space, which are untroubled by weather or by the atmosphere. And on the ground, a more insidious threat is creeping up the mountain: the glow of artificial light from the towns below.
+
+[[42]]
+
+At around six, the first grey light appears along the horizon and the dome rumbles shut. Elena saves the night's data, switches off her screens and stretches.
+
+[[43]]`,
+  paragraphs: {
+    A: "That light, she explains, has been travelling across space for something like three hundred million years, only to end its journey tonight on a sensor no bigger than a postage stamp. 'If we hadn't opened the dome,' she says, 'it would simply have landed on the mountain.' It is a thought that stays with me for the rest of the night.",
+    B: "Here, at least, the island's authorities have taken action. Strict laws govern outdoor lighting: street lamps are shielded so that they shine only downwards, and are tinted a soft orange that the instruments can filter out. Visitors are often struck by how dark the towns are at night. Without such measures, Elena says, the observatory would have had to close years ago.",
+    C: "He has worked here for twenty-six years, longer than any of the astronomers, and knows the old machine's moods intimately. When a motor makes an unfamiliar whine, he is on his feet before anyone else has noticed. 'She is old,' he says, patting the console affectionately, 'but she still works better than the new ones.'",
+    D: "'Good night,' she says to Tomás, and then, glancing at the window, corrects herself with a laugh. She has been doing this for two decades, she tells me as we walk out into the cold, and she has never once grown tired of the moment when the roof slides open. Driving back down the mountain, with the sun rising over the clouds, I think I understand why.",
+    E: "They are weather readings. Astronomers, I quickly learn, are obsessed with the weather, though not in quite the way the rest of us are. Rain is only the most obvious enemy. High humidity can damage the instruments, strong winds make the telescope shake, and even a thin veil of high cloud, invisible to the naked eye, can ruin a night's work. 'People imagine we spend our time gazing at the stars,' Elena says. 'Mostly we spend it staring at forecasts.'",
+    F: "As so often happens up here, the clouds roll in shortly after midnight, and the dome has to be closed. Elena shrugs; there is nothing to be done. She spends the rest of the night analysing data from a previous visit, and I fall asleep in my chair.",
+    G: "Nothing could be further from the truth. Nobody has looked through this telescope with their own eyes for decades. The light it gathers is fed into cameras and instruments, and the astronomers spend the night in a warm room next door, watching the results appear on their screens.",
+    H: "It is painstaking, repetitive work, and progress is measured in years rather than nights. Elena has been following some of these stars since she was a doctoral student. 'Patience is the main qualification,' she tells me. 'That, and being able to stay awake.'"
+  },
+  answers: { 37: "E", 38: "G", 39: "A", 40: "H", 41: "C", 42: "B", 43: "D" },
+  explain: {
+    37: "'They are weather readings' explains the 'screen full of numbers', and the next paragraph's 'the numbers are good' refers back to these readings.",
+    38: "'Nothing could be further from the truth' answers the writer's expectation that he would look through the telescope, and the screens lead into the 'control room' described next.",
+    39: "'That light' refers to the light from the distant galaxy in the image.",
+    40: "'It is painstaking, repetitive work' describes the slow building of the graph, and 'being able to stay awake' leads into 'Staying awake… is harder than it sounds'.",
+    41: "'He' is Tomás, and 'the new ones' at the end of C is picked up by 'The new ones are a sore point'.",
+    42: "'Here, at least' contrasts La Palma's lighting laws with the general threat of light pollution mentioned just before.",
+    43: "'Good night… corrects herself' follows the dawn and Elena stretching at the end of her shift, and the drive down the mountain closes the article."
+  },
+  extra: { label: "F", explain: "F says the clouds came in and the dome closed after midnight, but in the main text the observation continues all night until the dome closes at dawn." }
+},
+/* ---------------- Set 12 ---------------- */
+{
+  type: "gapped", startAt: 37, pointsEach: 2,
+  intro: "You are going to read an article in which a journalist watches a church bell being cast.",
+  textTitle: "The voice of the tower",
+  textSub: "At one of the last bell foundries in Britain, a centuries-old craft is still practised much as it always was",
+  text: `The foundry occupies a cluster of soot-darkened brick buildings at the end of an unremarkable industrial estate, and it would be easy to drive past it without a second glance. Inside, however, the air is thick with the smell of hot metal and damp sand, and the walls are lined with bells of every size, from handbells no bigger than a teacup to a great bronze giant waiting to be shipped to a cathedral in Australia.
+
+[[37]]
+
+Today's casting is a modest affair by those standards: a single bell of about half a tonne, ordered by a village church in Yorkshire whose old bell cracked during a particularly cold winter. The mould has been prepared over the past week, and it now sits in a pit in the foundry floor, packed round with sand, waiting.
+
+[[38]]
+
+When the metal is ready, it glows a colour somewhere between orange and white, and the heat from the furnace is so fierce that I instinctively take a step back. Four men in heavy leather aprons tilt the crucible, and a thick stream of liquid bronze pours into the mould. The whole operation takes less than two minutes. Nobody speaks.
+
+[[39]]
+
+The bell will be left to cool for several days before it can be dug out of the pit. Only then will anyone know whether the casting has succeeded. Sarah Pemberton, the foundry's master tuner, tells me that failures are rare these days, but not unknown.
+
+[[40]]
+
+Tuning is Sarah's speciality, and it is, she says, the part of the process that has changed most over the centuries. A bell produces not a single note but a complex mixture of tones, and the art lies in bringing these into harmony with one another.
+
+[[41]]
+
+She is careful to stress, however, that the machines can only tell her what is happening. Deciding what to do about it is still a matter of judgement, built up over years of listening. 'Two bells can be perfectly in tune on paper,' she says, 'and one will still sound better than the other. I couldn't tell you why. You just know.'
+
+[[42]]
+
+As I leave, I ask her whether she ever hears her own bells ringing. She smiles. She has, she says, a habit of stopping her car whenever she hears church bells, to work out whether they are hers.
+
+[[43]]`,
+  paragraphs: {
+    A: "It is, I suspect, the same instinct that her predecessors relied on before any of the technology existed, and it is the one thing that cannot be taught from a manual. Sarah spent six years as an apprentice before she was allowed to tune a bell on her own.",
+    B: "'Sometimes there's an air bubble you can't see until you strike it,' she says. 'Then the whole thing goes back into the furnace and you start again. It's heartbreaking, but there's no way round it. A bell with a flaw will never sound right, and it'll crack in the end.'",
+    C: "Business, I am told, has never been better. Bells from this foundry hang in churches, town halls and universities on every continent, and orders are booked up for more than a year ahead. The largest bell it has ever produced weighed over sixteen tonnes and took a team of twenty men three days to load onto a ship.",
+    D: "Often, she says, they are. 'There's hardly a village in this part of the country that doesn't have one of ours,' she says. 'Some of them were cast before I was born, by people I never met. But I'd know them anywhere.'",
+    E: "Bell-casting has always been a family business, passed down from father to son, and Sarah is one of only a handful of women ever to have worked in the trade. She was, she admits, regarded with some suspicion when she first arrived.",
+    F: "That falls to the furnace, which has been roaring since dawn. Copper and tin are melted together in carefully measured proportions – roughly four parts to one – to produce bell metal, an alloy that has hardly changed in a thousand years. Too much tin, and the bell will be brittle; too little, and it will sound dull.",
+    G: "In the past, this was done entirely by ear, with a tuning fork and a great deal of patience. Today, Sarah uses an electronic analyser that displays each tone as a line on a screen. Metal is shaved from the inside of the bell on a huge rotating lathe, a fraction of a millimetre at a time, until the lines fall into place.",
+    H: "Then, quite suddenly, the tension breaks. Somebody laughs, the furnace is turned down, and the men peel off their gloves and wander off towards the canteen, leaving the bell, invisible beneath the sand, to its own slow transformation."
+  },
+  answers: { 37: "C", 38: "F", 39: "H", 40: "B", 41: "G", 42: "A", 43: "D" },
+  explain: {
+    37: "C develops the idea of bells for distant places (the bell for Australia), and 'by those standards' in the next paragraph refers to the huge bells mentioned in C.",
+    38: "'That falls to the furnace' follows the mould 'waiting' in the pit: the next stage is melting the metal. 'When the metal is ready' then continues.",
+    39: "H describes the moment after the silent pouring: 'the tension breaks'. The bell left beneath the sand leads into its cooling for several days.",
+    40: "B gives Sarah's explanation of how a casting can still fail, after she says failures are 'rare… but not unknown'.",
+    41: "'This' in G refers to bringing the tones into harmony. The machines in G are picked up by 'the machines can only tell her what is happening'.",
+    42: "'The same instinct' refers to Sarah's ability to 'just know' which bell sounds better.",
+    43: "'Often… they are' answers the question of whether the bells she hears are hers."
+  },
+  extra: { label: "E", explain: "E introduces a new topic (women in the trade) that is not connected to anything around the gaps." }
+},
+/* ---------------- Set 13 ---------------- */
+{
+  type: "gapped", startAt: 37, pointsEach: 2,
+  intro: "You are going to read an article in which a journalist joins archaeologists excavating a shipwreck.",
+  textTitle: "Beneath the harbour",
+  textSub: "Divers are slowly uncovering the secrets of a Roman cargo ship",
+  text: `From the surface, there is nothing to see: just a patch of grey-green water a few hundred metres off the harbour wall, marked by a ring of orange buoys and a small flat-bottomed boat. It is only when I follow the archaeologists over the side and down a weighted rope, six metres to the seabed, that the ship begins to take shape.
+
+[[37]]
+
+The wreck was discovered seven years ago by a local fisherman whose nets kept catching on something. When a diver went down to free them, she found the necks of dozens of clay jars poking out of the sand. Those jars, called amphorae, were the shipping containers of the ancient world, used to carry everything from wine and olive oil to fish sauce.
+
+[[38]]
+
+Dr Marco Bellini, who leads the excavation, describes the ship as 'a time capsule'. Most of what we know about Roman trade, he explains, comes from written sources, which tend to record what was supposed to happen rather than what actually did. A wreck offers something rarer: a single moment, frozen.
+
+[[39]]
+
+The work itself is painfully slow. The divers can only stay down for about an hour at a time, and visibility is often less than two metres. Sand is removed not with spades but with a kind of underwater vacuum cleaner, a few centimetres at a time, and every object is photographed and its position recorded before it can be moved.
+
+[[40]]
+
+Some of the finds have been unexpected. Among the amphorae, the divers have found a set of bronze scales, a bone comb and, most poignantly, a small leather shoe, apparently belonging to a child.
+
+[[41]]
+
+Marco is cautious about drawing conclusions. A single shoe, he points out, could have ended up on board for any number of reasons. But it is clear that his imagination has been caught by it, as mine has. On my second dive, I find myself looking for it among the timbers, though I know it has long since been taken to the laboratory.
+
+[[42]]
+
+The excavation has perhaps two more seasons to run before the funding runs out. After that, the timbers will be covered with sand again, which, paradoxically, is the best way of preserving them.
+
+[[43]]`,
+  paragraphs: {
+    A: "Their contents, analysed in the laboratory, have already revealed that this ship was carrying wine from southern Spain, probably bound for Rome itself. Some jars still bear the stamp of the estate where the wine was made, and one has the name of a merchant scratched into the clay, as if to claim it.",
+    B: "Even then, the job is far from over. Waterlogged wood that has survived two thousand years under the sand will crumble to dust within days if it is allowed to dry out, so the timbers are kept in tanks of water while specialists decide how best to treat them. A single plank may take years to conserve.",
+    C: "Its presence raises intriguing questions. Did the crew include a boy, perhaps a sailor's son learning the trade? Or were there passengers on board? Roman merchant ships were not designed to carry people, but it was common for travellers to pay for a place on deck.",
+    D: "It lies on its side, half buried, the long curved timbers of its hull rising from the sand like the ribs of some enormous animal. Around it, scattered in heaps, are hundreds of clay jars, some still standing upright in the rows in which they were stacked two thousand years ago.",
+    E: "Exactly how the ship sank is still unclear. There is no sign of fire, and the hull appears to be intact. Marco suspects that it was caught by a sudden storm within sight of the harbour, and that the crew may have swum to safety.",
+    F: "It is a sobering thought that the most important finds may be those that are never lifted at all. Marco hopes that, in a hundred years' time, archaeologists with better tools than his will come back and finish what his team has started. 'We are only borrowing it,' he says.",
+    G: "'Everything on this ship was here on the day it sank,' he says. 'The cargo, the crew's belongings, the food they were eating. It tells us what people were really doing, not what the officials said they were doing.'",
+    H: "The shoe is the most frequently mentioned of all the objects, by visitors and by the team itself. There is something about such an ordinary, personal thing, Marco says, that connects us to the past more directly than any number of jars."
+  },
+  answers: { 37: "D", 38: "A", 39: "G", 40: "B", 41: "C", 42: "H", 43: "F" },
+  explain: {
+    37: "D describes the ship as it 'begins to take shape' on the seabed. The jars in D are then explained in the next paragraph as amphorae.",
+    38: "'Their contents' refers to the amphorae described at the end of the previous paragraph.",
+    39: "G is Marco's own explanation of why the ship is a 'time capsule' and 'a single moment, frozen'.",
+    40: "'Even then' follows the recording and moving of objects: once lifted, the timbers still need years of conservation.",
+    41: "'Its presence' refers to the child's shoe, and the questions it raises lead to Marco being 'cautious about drawing conclusions'.",
+    42: "H continues the idea that the shoe has caught everyone's imagination, after the writer looks for it on his second dive.",
+    43: "F follows the timbers being covered with sand again: future archaeologists may finish the work, and 'We are only borrowing it' ends the article."
+  },
+  extra: { label: "E", explain: "E is about how the ship sank, which the main text never discusses, and it does not link to the sentences around any gap." }
+},
+/* ---------------- Set 14 ---------------- */
+{
+  type: "gapped", startAt: 37, pointsEach: 2,
+  intro: "You are going to read an article in which a journalist joins a family taking their cows to summer pastures in the Alps.",
+  textTitle: "Up to the high meadows",
+  textSub: "Every June, a Swiss farming family leads its herd up the mountain, as its ancestors have done for centuries",
+  text: `It is barely five o'clock in the morning, and still dark, when the first of the cows is led out of the barn. She is a handsome brown animal called Rosa, and around her neck hangs a bell the size of a bucket, decorated with embroidered leather and flowers. She is, I am told, the lead cow, and she knows it.
+
+[[37]]
+
+For the Bühler family, this is the most important day of the year. Every summer for at least four generations, they have taken their herd from the valley floor to the high pastures, or alps, that give the mountains their name. The cows will spend the next hundred days grazing on grass and wild flowers at almost two thousand metres.
+
+[[38]]
+
+The climb takes most of the day. We follow narrow tracks through forest and across steep meadows, with the cows strung out in a long, noisy line, their bells clanking. Every so often, one of them wanders off in pursuit of a particularly tempting patch of grass, and Anna Bühler's teenage son, Lukas, is sent to retrieve it.
+
+[[39]]
+
+By mid-afternoon, we reach the summer farm: a low wooden hut with a stone roof, a cheese cellar and a single cold-water tap. This will be home to Anna and her husband for the whole summer. There is no road, no electricity apart from a small solar panel, and no phone signal.
+
+[[40]]
+
+The cheese is the point of the whole enterprise. Milk from cows grazing on mountain flowers produces a richer, more aromatic cheese than anything made in the valley, and it fetches a considerably higher price.
+
+[[41]]
+
+Anna admits that the life is not for everyone. The days are long and physically exhausting, and the weather can turn dangerous with very little warning. Several neighbouring families have given up the summer migration in recent years, selling their high pastures or leaving them to grow wild.
+
+[[42]]
+
+I leave the next morning, walking down the mountain alone. Halfway down, I stop and look back. The hut is a tiny speck against the vast green slope, and somewhere above it, faintly, I can hear Rosa's bell.
+
+[[43]]`,
+  paragraphs: {
+    A: "He does so with an air of weary patience, a long stick in one hand and his phone in the other, though there will soon be no signal to use it. He is sixteen, and has made this journey every year of his life. Next year, he says, he may not come. He has been offered a summer job in Zurich, and the city is calling.",
+    B: "Behind her, the rest of the herd emerges one by one, jostling and stamping in the cold air, each wearing a bell of its own. The sound is extraordinary: a deep, clanging chorus that echoes off the sides of the valley and must, I suspect, be waking every household for miles around.",
+    C: "Some of them still keep cows, but they now feed them all year round on hay in the valley, which is easier and, in the short term, cheaper. Anna understands their reasons, but she believes something important is being lost. 'Once the pastures go back to forest,' she says, 'they never come back.'",
+    D: "Anna laughs when I ask whether she minds. 'People pay a lot of money to come to places like this on holiday,' she says. 'We get paid to be here.' Every morning and evening, the cows will be milked, and the milk will be turned into cheese in a great copper pot over a wood fire.",
+    E: "It is an ancient practice, and one that serves several purposes at once. It frees the valley fields to grow hay for the winter, it keeps the high pastures from turning back into forest, and it produces, according to the Bühlers, the best cheese in Switzerland.",
+    F: "Each wheel is turned and rubbed with salt water every day for months. By the end of the summer, the cellar will hold more than two hundred of them, and in September they will be carried down the mountain and sold, many of them to customers who order the same cheese year after year.",
+    G: "It strikes me that this is a sound that has drifted down these slopes every summer for hundreds of years, and I find myself hoping, a little sentimentally perhaps, that Lukas will be there to hear it next summer, too.",
+    H: "Halfway up, we stop for a breakfast of bread, cheese and coffee from a flask. Below us, the valley is filling with sunlight, and above, the snow on the peaks has turned gold. The cows, unimpressed, carry on eating."
+  },
+  answers: { 37: "B", 38: "E", 39: "A", 40: "D", 41: "F", 42: "C", 43: "G" },
+  explain: {
+    37: "'Behind her' refers to Rosa, the lead cow, and the rest of the herd follows her out of the barn.",
+    38: "'It is an ancient practice' refers to taking the herd up to the high pastures, and lists its purposes.",
+    39: "'He does so' refers to Lukas being sent to retrieve wandering cows. His wish to go to the city prepares for the ending.",
+    40: "'Whether she minds' refers to the hard conditions of the hut just described, and the cheese-making leads into 'The cheese is the point'.",
+    41: "'Each wheel' refers to the cheese, and the September sale follows the point that it fetches a high price.",
+    42: "'Some of them' refers to the neighbouring families who have given up the summer migration.",
+    43: "'This… sound' refers to Rosa's bell, and the hope about Lukas links back to his plans in A."
+  },
+  extra: { label: "H", explain: "H describes a breakfast stop during the climb, but no gap allows it: the climb paragraph is followed by A (Lukas), which must come straight after the mention of him." }
+},
+/* ---------------- Set 15 ---------------- */
+{
+  type: "gapped", startAt: 37, pointsEach: 2,
+  intro: "You are going to read an article about a man who tunes pianos for concert halls.",
+  textTitle: "The man before the music",
+  textSub: "Every great piano recital depends on someone the audience never sees",
+  text: `Two hours before the concert, the hall is empty and silent apart from a single, repeated note. Daniel Weiss is sitting at the open piano, his head tilted slightly to one side, striking the same key over and over while he makes tiny adjustments with a tuning lever. To an untrained ear, nothing seems to change. To Daniel, every movement makes a difference.
+
+[[37]]
+
+He came to the job by an indirect route. As a teenager, he wanted to be a concert pianist, and he spent years practising for up to eight hours a day. At nineteen, he failed to get into the conservatoire he had set his heart on.
+
+[[38]]
+
+It was during this period, while working in a piano shop to pay the rent, that he discovered he had a gift for tuning. The shop's tuner, an elderly man with a fearsome reputation, took him on as an apprentice, and for the next five years Daniel did almost nothing else.
+
+[[39]]
+
+The work is far more physical than most people imagine. A concert grand has more than two hundred strings, under a combined tension of around twenty tonnes, and each must be adjusted by hand. A full tuning takes between one and two hours, and Daniel may do three or four in a single day.
+
+[[40]]
+
+The relationship between tuners and pianists can be delicate. Some performers know exactly what they want and can describe it precisely; others can only say that something 'doesn't feel right'. Part of Daniel's job is translating these vague impressions into practical adjustments.
+
+[[41]]
+
+Pianists who travel the world performing in different halls rarely play the same instrument twice, and this, Daniel believes, is one of the most underrated challenges of their profession. Each piano has its own personality, and the performer has perhaps an hour to get to know it before going on stage.
+
+[[42]]
+
+As the audience begins to arrive, Daniel packs away his tools and slips out through a side door. He rarely stays for the concert itself.
+
+[[43]]`,
+  paragraphs: {
+    A: "Pressure of this kind is something Daniel understands well, and it is one reason he takes such care. 'If I've done my job properly,' he says, 'it's one less thing for them to worry about. They should be able to forget the piano altogether and just think about the music.'",
+    B: "It was, he says now, the best thing that could have happened to him, though it certainly didn't feel like it at the time. For almost a year, he barely touched a piano, and he seriously considered giving up music altogether.",
+    C: "He listens to me too carefully, he says with a smile, to enjoy it. 'I'm always waiting for something to go wrong. I'd rather go home and listen to the recording.' Tonight, though, he admits that he might stay for the second half. The programme includes his favourite sonata.",
+    D: "He tunes, he explains, not by machine but by ear, listening for the faint 'beats' – tiny pulses in the sound – that occur when two strings are not quite in harmony. Electronic tuners exist, and some of his colleagues use them, but Daniel believes they cannot match the subtlety of the human ear.",
+    E: "That apprenticeship, he says, taught him not only how to tune but how to listen. His teacher would make him tune the same piano again and again, then undo his work and tell him to start again. 'He was right every time,' Daniel says. 'I just couldn't hear it yet.'",
+    F: "Sometimes, the problem turns out not to be the tuning at all, but the action – the mechanism of keys and hammers – which may feel too heavy or too light. One famous pianist once asked him to make a piano sound 'more like autumn'. He did his best.",
+    G: "Concert pianists are notoriously particular about their instruments, and stories of temper tantrums in the green room are legendary. Daniel, however, insists that most of the performers he works with are perfectly reasonable.",
+    H: "And at the end of the day, he says, his hands ache and his ears are exhausted. 'People think it's a quiet job. It isn't. You spend the whole day listening to the same notes at full volume, concentrating on the tiniest differences. By the evening, I don't want to hear another sound.'"
+  },
+  answers: { 37: "D", 38: "B", 39: "E", 40: "H", 41: "F", 42: "A", 43: "C" },
+  explain: {
+    37: "D explains how Daniel works on the note he keeps striking: by ear, listening for differences that an untrained ear can't hear.",
+    38: "'It' refers to failing to get into the conservatoire. 'During this period' in the next paragraph refers to the year when he hardly played.",
+    39: "'That apprenticeship' refers to his years with the shop's tuner.",
+    40: "H continues the description of how physical and tiring the work is, after three or four tunings a day.",
+    41: "F gives an example of the vague impressions pianists describe ('more like autumn') and of the practical adjustments Daniel makes.",
+    42: "'Pressure of this kind' refers to having only an hour to get to know an unfamiliar piano before going on stage.",
+    43: "C explains why he rarely stays for the concert: he listens too carefully to enjoy it."
+  },
+  extra: { label: "G", explain: "G is about pianists' bad temper, which the article doesn't discuss; the paragraph on pianists is followed by F, not G, as only F explains what Daniel does about their complaints." }
 }
 ];

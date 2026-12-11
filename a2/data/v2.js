@@ -89,7 +89,7 @@ window.SETS = [
   textTitle: "Mixed verbs",
   intro: "Choose the correct verb.",
   items: [
-    { s: "I'd like to ___ an appointment with the dentist.", options: ["make", "do", "have", "get"], answer: 0,
+    { s: "I'd like to ___ an appointment with the dentist.", options: ["make", "do", "have", "go"], answer: 0,
       explain: "make an appointment." },
     { s: "We ___ camping in the mountains last summer.", options: ["went", "got", "had", "did"], answer: 0,
       explain: "go camping (past: went camping)." },

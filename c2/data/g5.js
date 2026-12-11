@@ -121,8 +121,8 @@ window.SETS = [
   items: [
     { s: "It was Ana ___ found the solution, not me.", answers: ["who", "that"],
       explain: "It was + person + who / that." },
-    { s: "___ I need is a long holiday.", answers: ["What"],
-      explain: "What I need is… (cleft)." },
+    { s: "___ I need is a long holiday.", answers: ["What", "All"],
+      explain: "What I need is… (cleft); All I need is… also works." },
     { s: "All I ___ was ask a simple question!", answers: ["did"],
       explain: "All I did was + infinitive." },
     { s: "The reason ___ I'm calling is to apologise.", answers: ["why", "that"],

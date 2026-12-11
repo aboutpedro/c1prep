@@ -120,8 +120,8 @@ Some libraries now let you borrow e-books, so you can read them on your phone or
           explain: "lots of + plural noun (services). Much is for uncountable nouns; every needs a singular noun." },
     20: { options: ["join", "enter", "meet"], answer: 0,
           explain: "join a class/club = become a member of it." },
-    21: { options: ["for example", "such as", "like as"], answer: 1,
-          explain: "such as = for example, used before a list. 'Like as' is not correct." },
+    21: { options: ["so as", "such as", "like as"], answer: 1,
+          explain: "such as = for example, used before a list. 'Like as' and 'so as' are not correct." },
     22: { options: ["write", "fill", "complete"], answer: 1,
           explain: "fill in a form. 'Complete' and 'write' don't take in here." },
     23: { options: ["lately", "slow", "late"], answer: 2,
@@ -402,11 +402,11 @@ Some libraries now let you borrow e-books, so you can read them on your phone or
   "24": {
    "options": [
     "visit",
-    "see",
+    "watch",
     "go"
    ],
    "answer": 0,
-   "explain": "visit a website = go to it on the internet. Go needs to."
+   "explain": "visit a website = go to it on the internet. Go needs to; we don't watch a website."
   }
  }
 },

@@ -539,5 +539,201 @@ Cleaning, too, demands restraint. Centuries of dirt can be removed, but some of 
     "46": "E describes the finished window being reinstalled, which ends the story begun in the first paragraph."
   },
   extra: { label: "C", explain: "C explains how stained glass is made in general. Nothing before or after any gap refers to it, and 'Cleaning, too, demands restraint' needs to follow the point about honesty in G." }
+},
+/* ---------------- Set 12 ---------------- */
+{
+  type: "gapped", pointsEach: 2,
+  intro: "You are going to read an article about a woman who became a blacksmith. Six paragraphs have been removed from the article. Choose from the paragraphs A–G the one which fits each gap (41–46). There is one extra paragraph which you do not need to use.",
+  textTitle: "Forged in fire",
+  textSub: "A former accountant explains why she swapped spreadsheets for an anvil",
+  text: `The forge is at the end of a muddy track, in a stone outbuilding that once housed cattle. Inside, it is dark and very hot, and the only light comes from the fire, which Hannah Clarke is coaxing into life with a hand-cranked bellows. She works here six days a week, making gates, tools and, increasingly, decorative pieces for gardens.
+
+[[41]]
+
+That life now seems very distant. Hannah spent twelve years working for a large firm in Manchester and was, by her own account, good at it. But she had begun to feel that nothing she did would outlast the next financial year. 'I wanted to make something you could touch,' she says.
+
+[[42]]
+
+She enjoyed it so much that she went back the following weekend, and the one after that. Within a year, she had left her job and begun a two-year apprenticeship with a blacksmith in North Wales, earning a fraction of her former salary.
+
+[[43]]
+
+The physical demands came as a shock. Hannah had always thought of herself as reasonably fit, but nothing had prepared her for eight hours a day of swinging a hammer. For the first few months, she went to bed at nine o'clock every night and woke up aching.
+
+[[44]]
+
+Today, she has more work than she can handle. There has been a revival of interest in traditional crafts in recent years, and customers are increasingly willing to pay for something handmade that will last for generations rather than something mass-produced.
+
+[[45]]
+
+That is not to say that the business is easy. Hannah works long hours, and the price of steel and fuel has risen sharply. She admits that there are months when she earns less than she would like, and she has no pension to speak of.
+
+[[46]]`,
+  paragraphs: {
+    A: "Strength, though, turned out to be less important than technique. Her teacher, a man in his seventies, could work all day without apparent effort. 'It's not about hitting hard,' he told her. 'It's about hitting in the right place, at the right moment.' It took her most of the first year to understand what he meant.",
+    B: "Her answer was a weekend course in blacksmithing, booked almost on a whim as a birthday present to herself. On the first morning, she was handed a hammer and a length of steel and shown how to heat it until it glowed orange. By the end of the day, she had made a simple hook.",
+    C: "It is a long way from the office where she spent most of her twenties and thirties, staring at spreadsheets on the fourteenth floor of a glass tower. 'I used to dress in suits and heels,' she says, laughing. 'Now I dress in leather and steel-capped boots.'",
+    D: "But she has no regrets. 'I come home filthy and exhausted,' she says, 'but I know exactly what I've done with my day. I can point at a gate and say: I made that. I never had that feeling before, not once.'",
+    E: "Some of her friends thought she had lost her mind. Her parents, who had paid for her university education, were openly dismayed. 'My dad kept asking when I was going to get a proper job,' she says. 'He's come round now. He's got one of my gates.'",
+    F: "Many of the old forging techniques were in danger of being lost altogether, as blacksmiths retired without anyone to pass their skills on to. Several organisations now run courses to train a new generation.",
+    G: "Many of her commissions come through word of mouth, and she has a waiting list of several months. Recently, she was asked to restore a set of eighteenth-century railings outside a country house, a job she describes as 'the most nerve-racking and rewarding thing I've ever done'."
+  },
+  answers: { 41: "C", 42: "B", 43: "E", 44: "A", 45: "G", 46: "D" },
+  explain: {
+    41: "C contrasts the forge with her old office life, and 'That life now seems very distant' refers back to it.",
+    42: "'Her answer' responds to her wish to 'make something you could touch', and making a hook explains why 'She enjoyed it so much'.",
+    43: "E describes the reaction to her leaving her job for a poorly paid apprenticeship.",
+    44: "'Strength, though' follows the description of the physical demands, and her teacher's advice explains what the apprenticeship taught her.",
+    45: "G gives examples of the demand mentioned just before: commissions, a waiting list and a restoration job.",
+    46: "'But she has no regrets' follows the difficulties of the business described in the paragraph before."
+  },
+  extra: { label: "F", explain: "F is about the craft in general, and does not link to the text on either side of any gap." }
+},
+/* ---------------- Set 13 ---------------- */
+{
+  type: "gapped", pointsEach: 2,
+  intro: "You are going to read an article about a man who makes violins. Six paragraphs have been removed from the article. Choose from the paragraphs A–G the one which fits each gap (41–46). There is one extra paragraph which you do not need to use.",
+  textTitle: "The sound of wood",
+  textSub: "A violin maker on the patient art of turning a tree into an instrument",
+  text: `The workshop is small and very quiet. Unfinished violins hang from hooks along one wall, pale and unvarnished, like a row of drying fish. Thomas Brennan sits at his bench by the window, scraping the inside of a curved piece of spruce with a tool not much bigger than a fingernail. He has been working on this single piece of wood all morning.
+
+[[41]]
+
+Thomas did not set out to be a violin maker. He trained as a furniture maker and spent ten years building tables and cabinets before a friend asked him to repair a cello that had been damaged in a car accident. He had never worked on a musical instrument before.
+
+[[42]]
+
+He began by reading everything he could find, then spent three years studying with a master craftsman in Italy. The first violin he made there took him nine months. 'It was terrible,' he says cheerfully. 'But it was a violin.'
+
+[[43]]
+
+The choice of wood is crucial. The front of a violin is usually made of spruce and the back of maple, and Thomas travels to the Alps every few years to choose the timber himself, tapping each piece and listening to the sound it makes.
+
+[[44]]
+
+For all this care, he admits that much about the process remains mysterious. Scientists have spent decades trying to explain why the violins made by Stradivari and his contemporaries in the early eighteenth century are so highly regarded, with very little success.
+
+[[45]]
+
+His own customers range from students to members of major orchestras. Most come to the workshop to try instruments in person, and some spend hours playing several violins before making a decision.
+
+[[46]]`,
+  paragraphs: {
+    A: "Thomas is not convinced that there is a single secret. 'They were very good makers,' he says, 'and their instruments have been played by great musicians for three hundred years. That makes a difference too. A violin changes as it is played. It learns.'",
+    B: "It is slow work, he admits, but that is the point. A violin is made from around seventy separate parts, and getting the thickness of the front and back exactly right can make the difference between an ordinary instrument and a great one. A tenth of a millimetre matters.",
+    C: "Once chosen, the wood is left to dry for at least ten years before it is used. Some of the timber in Thomas's store was cut before he was born, bought from the workshop of a maker who had retired.",
+    D: "Thomas regards this as the most important part of the process. 'In the end, it doesn't matter what I think of an instrument,' he says. 'It matters whether it's right for the person who is going to spend their life playing it.'",
+    E: "The job took him two months, and by the time he had finished, he knew what he wanted to do with the rest of his life. 'Furniture just sits there,' he says. 'An instrument sings.'",
+    F: "Many of the tools he uses are identical to those that would have been used three hundred years ago. Some he has made himself, and others were handed down from his teacher.",
+    G: "Since then, he has made over two hundred, and each now takes him about two months. He works on two or three at a time, so that the varnish on one can dry while he carves another."
+  },
+  answers: { 41: "B", 42: "E", 43: "G", 44: "C", 45: "A", 46: "D" },
+  explain: {
+    41: "'It is slow work' follows the image of Thomas spending all morning on one piece of wood.",
+    42: "'The job' is repairing the damaged cello, and it led him to change career.",
+    43: "'Since then' follows his first, terrible violin.",
+    44: "'Once chosen' follows the description of choosing timber in the Alps.",
+    45: "A gives Thomas's response to the scientists' failure to explain why Stradivari's violins are so good.",
+    46: "'This' refers to customers spending hours choosing the right violin."
+  },
+  extra: { label: "F", explain: "F is about tools, which the article does not mention elsewhere, and it does not fit with the paragraphs around any gap." }
+},
+/* ---------------- Set 14 ---------------- */
+{
+  type: "gapped", pointsEach: 2,
+  intro: "You are going to read an article about a beekeeper who collects swarms of bees. Six paragraphs have been removed from the article. Choose from the paragraphs A–G the one which fits each gap (41–46). There is one extra paragraph which you do not need to use.",
+  textTitle: "The swarm catcher",
+  textSub: "Every spring, Gwen Pritchard's phone rings with calls from people who have found thousands of bees in their gardens",
+  text: `The call comes just after lunch. A woman in a village eight miles away has found what she describes, with some alarm, as 'a giant ball of bees' hanging from the branch of an apple tree in her garden. Gwen Pritchard puts down her sandwich, picks up a cardboard box and a white sheet, and heads for her van.
+
+[[41]]
+
+Swarming is the way a bee colony reproduces. When a hive becomes overcrowded in late spring, the old queen leaves with around half the workers to find a new home, while the bees left behind raise a new queen. Before settling, the swarm gathers in a cluster, often on a branch, while scouts search for somewhere suitable.
+
+[[42]]
+
+When we arrive, the homeowner is watching from behind her kitchen window. The swarm is about the size of a rugby ball and makes a low, steady hum. Gwen spreads the sheet on the ground beneath it, holds the box underneath and gives the branch a single sharp shake.
+
+[[43]]
+
+The crucial question is whether the queen is among them. If she is, the bees outside the box will soon begin to march in after her, fanning their wings to spread her scent. If not, they will fly back to the branch, and the whole process must be repeated.
+
+[[44]]
+
+Gwen leaves the box under the tree until the evening, when the last of the stragglers have gone inside. Then she will take the bees home and introduce them to a new hive, where, with luck, they will settle and produce honey by the end of the summer.
+
+[[45]]
+
+She has been collecting swarms for almost thirty years and estimates that she has rehoused well over a thousand colonies. In that time, she has seen a marked change in the public's attitude to bees.
+
+[[46]]`,
+  paragraphs: {
+    A: "Most of the cluster drops neatly into the box with a soft thud. A few hundred bees take to the air, circling in confusion, and some land on Gwen's arms and face. She doesn't flinch. She is wearing no protective clothing at all, not even gloves.",
+    B: "Swarms like this are, she explains on the way, far less dangerous than they look. Before leaving the hive, the bees fill themselves with honey for the journey, which makes them sluggish and unlikely to sting. Without a home or young to defend, they have little reason to be aggressive.",
+    C: "Today, it appears, she is. Within twenty minutes, a steady stream of bees is walking up the sheet and into the box, like commuters at a station. Gwen watches with obvious satisfaction. 'That's what you want to see,' she says.",
+    D: "This is the stage at which people usually notice them, and when the phone calls begin. A swarm may stay in one place for a few hours or a few days. If nobody collects it, it will eventually move on, often into a chimney or the roof of a house, where it can cause real problems.",
+    E: "Not every collection is this straightforward. She has removed swarms from inside car bumpers, post boxes and, on one memorable occasion, a parked motorbike. 'The owner was not pleased,' she says. 'Neither were the bees.'",
+    F: "Honey bees are not the only species under threat. Many types of wild bee have declined sharply in recent decades, partly because of the loss of the wild flowers on which they depend.",
+    G: "'When I started, people wanted them killed,' she says. 'Now they ring up worried about the bees, not about themselves. They've read about how much trouble bees are in, and they want to help.' The woman with the apple tree, it turns out, is no exception. She wants to know if she can have some of the honey."
+  },
+  answers: { 41: "B", 42: "D", 43: "A", 44: "C", 45: "E", 46: "G" },
+  explain: {
+    41: "'On the way' follows Gwen heading for her van, and B explains why she isn't worried by the 'giant ball of bees'.",
+    42: "'This is the stage' refers to the swarm gathering in a cluster on a branch while scouts search for a home.",
+    43: "A describes the result of shaking the branch: the cluster drops into the box.",
+    44: "'Today, it appears, she is' answers the question of whether the queen is in the box.",
+    45: "'Not every collection is this straightforward' contrasts other jobs with the easy collection just described.",
+    46: "G describes the 'marked change in the public's attitude to bees', and the homeowner links back to the start."
+  },
+  extra: { label: "F", explain: "F is general information about wild bees, which the article doesn't discuss, and nothing on either side of a gap refers to it." }
+},
+/* ---------------- Set 15 ---------------- */
+{
+  type: "gapped", pointsEach: 2,
+  intro: "You are going to read an article about a man who rowed alone across the Atlantic Ocean. Six paragraphs have been removed from the article. Choose from the paragraphs A–G the one which fits each gap (41–46). There is one extra paragraph which you do not need to use.",
+  textTitle: "Alone on the ocean",
+  textSub: "After seventy-one days at sea, a former teacher reflects on what he learnt",
+  text: `For seventy-one days, Sam Okafor's world was seven metres long and less than two metres wide. He rowed for up to twelve hours a day, slept in a cabin barely big enough to lie down in, and saw no other human being from the moment he left the Canary Islands until he arrived, thin and sunburnt, in Antigua.
+
+[[41]]
+
+The idea came to him, he says, during a particularly dull staff meeting. He had read about ocean rowing races and been struck by the fact that most of the people who took part were not professional athletes but ordinary people looking for a challenge. 'I thought: if they can do it, why can't I?'
+
+[[42]]
+
+Preparation took almost three years. Sam had to learn to navigate, to repair every piece of equipment on the boat and to deal with medical emergencies on his own. He also had to raise the money, most of which came from friends, former pupils and local businesses.
+
+[[43]]
+
+The first week was the worst. Strong winds pushed him backwards, and he was violently seasick. At one point, a wave knocked the boat over, and he spent an anxious few seconds in the cabin before it turned the right way up again.
+
+[[44]]
+
+What he found hardest, surprisingly, was not the physical effort but the loneliness. He spoke to his family by satellite phone once a week, but the calls were short and expensive, and the silence in between was enormous.
+
+[[45]]
+
+Gradually, though, he learnt to enjoy his own company. He began to notice things: the colours of the sea, which changed constantly, and the creatures that came to investigate his boat. A pod of dolphins accompanied him for most of one afternoon.
+
+[[46]]`,
+  paragraphs: {
+    A: "Things gradually improved. His body adapted to the routine of rowing two hours and resting two hours, around the clock, and the seasickness passed. By the end of the second week, he was covering more than sixty kilometres a day.",
+    B: "To cope, he began talking to himself, and then to the boat, which he named Gertrude. 'By the end, we were having long conversations,' he says. 'She was a good listener.' He also recorded a daily video diary, which he says kept him sane.",
+    C: "Now that he is home, Sam is back in the classroom, though he finds it hard to sit still in staff meetings. He has given talks at dozens of schools about his journey. 'The message is simple,' he says. 'You can do far more than you think. You just have to start.'",
+    D: "It is hard to imagine a less likely candidate for such a journey. Until three years ago, Sam was a geography teacher at a secondary school in Birmingham, and the most strenuous exercise he took was a weekly game of five-a-side football.",
+    E: "Sharks were a constant worry, especially when he had to dive under the boat to scrape barnacles off the hull. He saw several, though none of them showed much interest in him.",
+    F: "His pupils followed his progress throughout the crossing on a map on the classroom wall. Many of them had sponsored him, some with their pocket money, and he felt a strong responsibility not to let them down.",
+    G: "His wife, he says, took the news remarkably calmly. 'She said she'd been waiting for something like this for years. I think she was mainly relieved I hadn't decided to climb Everest.'"
+  },
+  answers: { 41: "D", 42: "G", 43: "F", 44: "A", 45: "B", 46: "C" },
+  explain: {
+    41: "D introduces Sam as an unlikely adventurer, and 'The idea came to him… during a… staff meeting' follows from his job as a teacher.",
+    42: "'The news' is his decision to row the Atlantic, which he has just described.",
+    43: "F continues the point about money coming from former pupils, describing their support during the crossing.",
+    44: "'Things gradually improved' follows the bad first week.",
+    45: "'To cope' refers to coping with the loneliness and silence.",
+    46: "C ends the article with Sam back home; the staff meetings link back to where the idea began."
+  },
+  extra: { label: "E", explain: "E is about sharks, which could seem to fit near the dolphins, but 46 must be C, which ends the story, and there is no other place for E." }
 }
 ];

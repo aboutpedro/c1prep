@@ -242,5 +242,127 @@ window.SETS = [
     { q: "describes a meal put together from whatever happened to be available?", answer: "D", explain: "Potatoes, sardines, olives and the lorry driver's cheese: 'Nobody had planned for it.'" },
     { q: "compares the cost of the meal with a regular expense?", answer: "C", explain: "'The bill… came to more than my rent for a month.'" }
   ]
+},
+/* ---------------- Set 11 ---------------- */
+{
+  type: "matching", startAt: 44, pointsEach: 1,
+  intro: "You are going to read an article in which four musicians describe a performance that went wrong. For questions 44–53, choose from the musicians (A–D). The musicians may be chosen more than once.",
+  sections: [
+    { label: "A", title: "Helena Marsh, cellist", text: `It was my debut with a major orchestra, and halfway through the slow movement of the Elgar concerto, my A string snapped. The sound was like a gunshot, and I remember the conductor's face – a sort of frozen politeness. There's a convention for this: you swap instruments with the principal cellist, who passes his to the player behind him, and so on down the line while the last player goes off to restring. It all happened in about fifteen seconds, and I carried on, playing an unfamiliar cello in front of two thousand people. Oddly, the critics singled out that movement for praise. I suspect the shock knocked the self-consciousness out of me. I'd been trying so hard to impress that I'd forgotten to listen, and suddenly I had no choice but to.` },
+    { label: "B", title: "Marcus Bell, jazz pianist", text: `The piano had been tuned, I was told, that morning. I sat down, played the first chord of the opening number and realised that nobody had told the piano. Half the upper register was flat, some notes stuck, and one didn't sound at all. In classical music, that would be a catastrophe. In jazz, it's an invitation. I spent the whole first set rearranging pieces on the spot to avoid the worst keys, and the band, bless them, followed me without question. The audience had no idea anything was wrong; one reviewer described my 'daringly sparse' style. I've been dining out on it ever since, though I've never quite had the nerve to admit to the reviewer what was really going on.` },
+    { label: "C", title: "Sofia Lindqvist, singer", text: `I had a cold – nothing dramatic, just enough to make the top of my voice unreliable – and I should have cancelled. But it was a sold-out concert in my home town, my parents were in the front row, and I convinced myself I could get through it. For the first half, I did. Then, in the final aria, I went for a high note and nothing came out. Not a crack, not a squeak: nothing. I stood there with my mouth open in total silence. What saved me was the audience. Somebody started clapping, very gently, and then everyone joined in, and I laughed, and the pianist went back four bars and we tried again. I took it down an octave the second time. It's the most generous thing an audience has ever done for me, and I've never taken the risk of performing while unwell since.` },
+    { label: "D", title: "Tom Akinola, guitarist", text: `We were supporting a much bigger band at a festival, and there was a power cut three songs into our set. Everything went dead: amplifiers, lights, microphones. Our drummer, who has never been known for his patience, just kept playing, so the rest of us unplugged our guitars and crowded round him at the front of the stage, singing as loudly as we could. It wasn't exactly musical. You could barely hear us beyond the first few rows. But the people who could hear us went wild, and a video someone took on their phone did more for our career than any record we'd released. It taught me that audiences don't primarily want perfection. They want to feel they've witnessed something that will never happen again.` }
+  ],
+  questionsIntro: "Which musician",
+  questions: [
+    { q: "ignored a warning sign before the performance?", answer: "C", explain: "'I had a cold… and I should have cancelled. But… I convinced myself I could get through it.'" },
+    { q: "was misunderstood by a critic?", answer: "B", explain: "'One reviewer described my \"daringly sparse\" style', when he was really avoiding broken keys." },
+    { q: "says the problem helped them to perform better?", answer: "A", explain: "'The critics singled out that movement for praise… the shock knocked the self-consciousness out of me.'" },
+    { q: "benefited professionally from what happened?", answer: "D", explain: "'A video someone took… did more for our career than any record we'd released.'" },
+    { q: "says the audience was unaware of the problem?", answer: "B", explain: "'The audience had no idea anything was wrong.'" },
+    { q: "describes a well-established procedure for dealing with the problem?", answer: "A", explain: "'There's a convention for this: you swap instruments with the principal cellist…'" },
+    { q: "has changed their behaviour as a result of the experience?", answer: "C", explain: "'I've never taken the risk of performing while unwell since.'" },
+    { q: "credits another member of the group with a spontaneous decision that saved the performance?", answer: "D", explain: "'Our drummer… just kept playing, so the rest of us unplugged our guitars.'" },
+    { q: "has kept the truth about the performance to themselves?", answer: "B", explain: "'I've never quite had the nerve to admit to the reviewer what was really going on.'" },
+    { q: "draws a general conclusion about what audiences value?", answer: "D", explain: "'Audiences don't primarily want perfection. They want to feel they've witnessed something that will never happen again.'" }
+  ]
+},
+/* ---------------- Set 12 ---------------- */
+{
+  type: "matching", startAt: 44, pointsEach: 1,
+  intro: "You are going to read an article in which five people describe learning a language as an adult. For questions 44–53, choose from the people (A–E). The people may be chosen more than once.",
+  sections: [
+    { label: "A", title: "Richard, Japanese", text: `I started at fifty-five, after retiring, and I was warned by everyone that it was far too late. They had a point: my memory isn't what it was, and the writing system alone took me two years. But I had something younger learners lack, which is unlimited time and no exams to pass. I studied for pleasure, an hour every morning, and I never once felt I was falling behind. Last spring I spent a month in Kyoto and managed, haltingly, to have real conversations. I wouldn't call myself fluent, and I doubt I ever will be, but that was never really the aim.` },
+    { label: "B", title: "Amira, Portuguese", text: `I learnt Portuguese because I married into a Brazilian family, and at first I found family gatherings agonising. Everyone spoke at great speed, interrupting each other and laughing at jokes I couldn't follow, and I sat there smiling and understanding nothing. Classes helped with grammar, but what really made the difference was my mother-in-law, who refused to speak English to me. I resented it at the time. Now I'm enormously grateful, and the two of us talk on the phone in Portuguese every week.` },
+    { label: "C", title: "Jonas, English", text: `I'd studied English at school in Germany for eight years and could read it fairly well, but I couldn't hold a conversation. When I moved to London for work, I was shocked at how little I understood. I'd learnt a kind of textbook English that bore little relation to what people actually said. What I eventually realised was that I had to stop translating in my head. That took months, and it was exhausting, but once it happened, everything became easier. I still make mistakes, and colleagues tease me about some of my expressions, but I no longer worry about it.` },
+    { label: "D", title: "Mei, Spanish", text: `I'm a language teacher myself, so I approached Spanish very methodically: grammar tables, vocabulary lists, the lot. It didn't work. I knew all the rules and could barely speak. In the end, I joined an amateur theatre group in Madrid, which terrified me, and for the first time I had to use the language rather than study it. Learning lines by heart gave me whole phrases I could use without thinking. It's changed the way I teach, too. I now spend far less time on explicit grammar and far more on getting students to use the language for something real.` },
+    { label: "E", title: "Kwame, French", text: `I'd always assumed I had no talent for languages, because I'd done badly at school. Then I took a job that required French, and I discovered that the problem had never been me but the way I'd been taught. I used an app at first, then found a conversation partner online, a retired teacher in Lyon who wanted to practise her English. We'd spend half an hour in each language. It wasn't always smooth – there were plenty of awkward silences – but she was endlessly patient, and two years later I gave a presentation in French at a conference.` }
+  ],
+  questionsIntro: "Which person",
+  questions: [
+    { q: "found that an earlier way of learning had left them unprepared for real communication?", answer: "C", explain: "'I'd learnt a kind of textbook English that bore little relation to what people actually said.'" },
+    { q: "came to appreciate something they had initially found frustrating?", answer: "B", explain: "Her mother-in-law refused to speak English: 'I resented it at the time. Now I'm enormously grateful.'" },
+    { q: "was not aiming to reach a high level?", answer: "A", explain: "'I wouldn't call myself fluent… but that was never really the aim.'" },
+    { q: "has applied what they learnt to their own professional practice?", answer: "D", explain: "'It's changed the way I teach, too.'" },
+    { q: "had a mistaken belief about their own ability?", answer: "E", explain: "'I'd always assumed I had no talent for languages… the problem had never been me.'" },
+    { q: "felt excluded in social situations at first?", answer: "B", explain: "At family gatherings she 'sat there smiling and understanding nothing'." },
+    { q: "says that a method they relied on proved ineffective?", answer: "D", explain: "'I approached Spanish very methodically… It didn't work.'" },
+    { q: "mentions an exchange that benefited both people?", answer: "E", explain: "A partner 'who wanted to practise her English. We'd spend half an hour in each language.'" },
+    { q: "identifies a change in their thinking process as a turning point?", answer: "C", explain: "'I had to stop translating in my head… once it happened, everything became easier.'" },
+    { q: "says that their age brought certain advantages?", answer: "A", explain: "'I had something younger learners lack, which is unlimited time and no exams to pass.'" }
+  ]
+},
+/* ---------------- Set 13 ---------------- */
+{
+  type: "matching", startAt: 44, pointsEach: 1,
+  intro: "You are going to read an article in which four documentary film-makers describe someone they filmed. For questions 44–53, choose from the film-makers (A–D). The film-makers may be chosen more than once.",
+  sections: [
+    { label: "A", title: "Nadia Haddad", text: `I spent a year filming a lighthouse keeper on an island off the coast of Scotland, one of the last in Britain before the job was automated. I'd expected a lonely, taciturn man, and for the first few weeks that's exactly what I got: he would answer my questions in single words and then go back to his work. I nearly gave up. Then one evening he asked, quite unexpectedly, whether I'd like to hear him play the fiddle, and he played for two hours. After that, he talked to me as if he'd been waiting years for someone to listen. The film is really about that change, though I didn't plan it that way.` },
+    { label: "B", title: "Owen Pryce", text: `My subject was a politician I had always disliked, and I took the commission partly because I thought I could expose him. I'm not proud of that. What I found was more complicated than I'd bargained for. In private, he was thoughtful, self-critical and often funny, and he was far more aware of his own failings than his public image suggested. I kept the harder material in – I'm not a publicist – but the finished film was much fairer to him than the one I'd intended to make. Some of my colleagues accused me of going soft. I'd say I simply did my job properly.` },
+    { label: "C", title: "Lucia Moreno", text: `For three years, I followed a young woman training to become a professional dancer, from her audition at sixteen to her first role with a major company. The difficulty was that she was a natural performer, and she was always, at some level, performing for the camera. It took me a long time to get past that, and in the end I did it by leaving the camera running for hours at a time until she simply forgot about it. The most revealing scenes in the film are the dull ones: her eating alone, icing an injured foot, staring at her phone. That's where the truth was.` },
+    { label: "D", title: "Ben Okoro", text: `I made a film about my own grandfather, who had been a jazz musician in Lagos in the 1960s. I thought I knew him well, and I assumed the film would be a straightforward celebration of his career. But as I interviewed his old bandmates, I discovered things I'd never known, including the fact that he'd abandoned his music entirely for ten years after a falling-out with his closest friend. He'd never mentioned it. When I asked him about it on camera, he was silent for a long time. He agreed to let me use the footage, but I'm still not sure whether I was right to ask.` }
+  ],
+  questionsIntro: "Which film-maker",
+  questions: [
+    { q: "admits to having had unprofessional motives at first?", answer: "B", explain: "'I took the commission partly because I thought I could expose him. I'm not proud of that.'" },
+    { q: "found that their subject was conscious of being filmed?", answer: "C", explain: "'She was always, at some level, performing for the camera.'" },
+    { q: "learnt something about their subject that had been kept secret from them?", answer: "D", explain: "He discovered his grandfather had given up music for ten years: 'He'd never mentioned it.'" },
+    { q: "almost abandoned the project?", answer: "A", explain: "'I nearly gave up.'" },
+    { q: "was criticised by people in their own profession?", answer: "B", explain: "'Some of my colleagues accused me of going soft.'" },
+    { q: "has doubts about whether they behaved appropriately?", answer: "D", explain: "'I'm still not sure whether I was right to ask.'" },
+    { q: "says the film's focus developed without being intended?", answer: "A", explain: "'The film is really about that change, though I didn't plan it that way.'" },
+    { q: "found the most interesting material in apparently unremarkable moments?", answer: "C", explain: "'The most revealing scenes in the film are the dull ones… That's where the truth was.'" },
+    { q: "describes a sudden change in their subject's attitude towards them?", answer: "A", explain: "After the fiddle evening, 'he talked to me as if he'd been waiting years for someone to listen'." },
+    { q: "had expected to make a film that simply praised its subject?", answer: "D", explain: "'I assumed the film would be a straightforward celebration of his career.'" }
+  ]
+},
+/* ---------------- Set 14 ---------------- */
+{
+  type: "matching", startAt: 44, pointsEach: 1,
+  intro: "You are going to read an article in which four teachers describe a lesson they will never forget. For questions 44–53, choose from the teachers (A–D). The teachers may be chosen more than once.",
+  sections: [
+    { label: "A", title: "Graham Doyle", text: `In my second year of teaching, I had a class of fifteen-year-olds who were, frankly, impossible. Nothing I prepared seemed to interest them. One morning, out of sheer desperation, I abandoned the lesson plan and asked them what they thought school was for. There was a stunned silence, and then the most extraordinary discussion I've ever heard in a classroom. Students who never spoke said things of real depth. I hadn't taught them anything, in the conventional sense, but something shifted between us that day, and the rest of the year was transformed. I've tried to recreate that lesson many times since. It has never worked.` },
+    { label: "B", title: "Priya Raman", text: `I teach chemistry, and the lesson I remember best is the one where an experiment went spectacularly wrong. I'd miscalculated a quantity, and instead of a gentle fizz we got a foaming column that hit the ceiling. Nobody was hurt, I hasten to add. My first instinct was to apologise and move on, but one of the students asked why it had happened, and we spent the rest of the lesson working it out together. They learnt more about reaction rates in that hour than in the whole of the previous term. I've since built deliberate mistakes into my lessons, though never quite on that scale.` },
+    { label: "C", title: "Ana Ferreira", text: `I was teaching adult refugees, most of whom had little formal education, and I'd planned a lesson on describing your home town. It hadn't occurred to me how painful that might be. One woman began to talk about her village, which had been destroyed, and then stopped, unable to continue. I had no idea what to do. Another student, a man who had barely spoken all term, began quietly to describe his own village, and gradually others joined in. By the end, they were sharing photographs on their phones. I hadn't managed the situation at all; they had managed it themselves. It was a lesson in humility for me.` },
+    { label: "D", title: "Leon Fischer", text: `It was my very first lesson, as a trainee, and I was being observed by my tutor. I'd over-prepared to an absurd degree: forty slides for a fifty-minute lesson. Ten minutes in, the projector broke. I stood there in a cold sweat while thirty teenagers watched with great interest to see what I would do. I picked up a marker and did the lesson on the whiteboard, from memory, and it was probably the best lesson I gave that year, because I was forced to talk to them rather than at them. My tutor's only written comment was: 'Fewer slides.' I've followed that advice ever since.` }
+  ],
+  questionsIntro: "Which teacher",
+  questions: [
+    { q: "made an error in their preparation?", answer: "B", explain: "'I'd miscalculated a quantity.'" },
+    { q: "failed to anticipate how students would react to a topic?", answer: "C", explain: "'It hadn't occurred to me how painful that might be.'" },
+    { q: "was being assessed at the time?", answer: "D", explain: "'I was being observed by my tutor.'" },
+    { q: "has been unable to repeat a successful lesson?", answer: "A", explain: "'I've tried to recreate that lesson many times since. It has never worked.'" },
+    { q: "now deliberately includes something unplanned-looking in their lessons?", answer: "B", explain: "'I've since built deliberate mistakes into my lessons.'" },
+    { q: "says the students took control of a difficult situation?", answer: "C", explain: "'I hadn't managed the situation at all; they had managed it themselves.'" },
+    { q: "acted out of frustration with a group?", answer: "A", explain: "'Out of sheer desperation, I abandoned the lesson plan.'" },
+    { q: "says a technical failure improved their teaching?", answer: "D", explain: "When the projector broke, 'I was forced to talk to them rather than at them'." },
+    { q: "says the lesson changed their relationship with a class?", answer: "A", explain: "'Something shifted between us that day, and the rest of the year was transformed.'" },
+    { q: "was prompted by a student's question to change direction?", answer: "B", explain: "'One of the students asked why it had happened, and we spent the rest of the lesson working it out together.'" }
+  ]
+},
+/* ---------------- Set 15 ---------------- */
+{
+  type: "matching", startAt: 44, pointsEach: 1,
+  intro: "You are going to read an article in which five people describe leaving a secure career. For questions 44–53, choose from the people (A–E). The people may be chosen more than once.",
+  sections: [
+    { label: "A", title: "Fiona, former lawyer, now a potter", text: `I'd been a partner in a law firm for ten years when I took an evening pottery class to relax. Within a year, I was spending every weekend at the wheel and dreading Monday mornings. Leaving was terrifying, not least because I'd spent so long building a reputation. My income is now about a tenth of what it was, and I don't regret it for a moment, though I'd be lying if I said I never worried about money.` },
+    { label: "B", title: "Kenji, former banker, now a teacher", text: `People assume I left banking because of some dramatic crisis, but it wasn't like that. I simply woke up one day and realised I couldn't remember the last time my work had made any difference to anyone. Teaching is harder than banking in almost every way, and I was naïve about how exhausting it would be. But I go home tired rather than empty, which is a different thing altogether.` },
+    { label: "C", title: "Ruth, former civil servant, now a farmer", text: `My husband and I inherited a small farm from his uncle and intended to sell it. We went to look at it one weekend and never really came back. The first two years were brutal: we knew nothing, and we made almost every mistake it's possible to make. Our neighbours, who must have thought we were mad, were incredibly generous with advice. We're beginning to make a modest profit now, which still astonishes me.` },
+    { label: "D", title: "Marco, former engineer, now a chef", text: `I'd always cooked, but only for friends. At forty, I enrolled on a professional course, and then took a job as the most junior person in a restaurant kitchen, taking orders from people half my age. That was a shock to my pride. I'd been managing large teams. But being a beginner again was oddly liberating, and I learnt quickly. I now run my own small restaurant, and I find that my engineering background is surprisingly useful in organising a kitchen.` },
+    { label: "E", title: "Grace, former doctor, now a writer", text: `I left medicine after twenty years because of burnout, not because I had any other plan. For a while, I did nothing at all. The writing came later, almost by accident, when I started keeping a diary about my experiences in hospitals. A publisher saw some of it online. I miss my patients and I sometimes feel guilty about leaving a profession that needs people so badly. But I couldn't have carried on, and I think my books may reach people in a different way.` }
+  ],
+  questionsIntro: "Which person",
+  questions: [
+    { q: "had no intention of taking up their new career at first?", answer: "C", explain: "'We inherited a small farm… and intended to sell it.'" },
+    { q: "found it hard to accept a lower position?", answer: "D", explain: "'Taking orders from people half my age. That was a shock to my pride.'" },
+    { q: "admits to occasional financial anxiety?", answer: "A", explain: "'I'd be lying if I said I never worried about money.'" },
+    { q: "left without knowing what they would do next?", answer: "E", explain: "'Not because I had any other plan. For a while, I did nothing at all.'" },
+    { q: "underestimated the demands of their new job?", answer: "B", explain: "'I was naïve about how exhausting it would be.'" },
+    { q: "received support from people in their new community?", answer: "C", explain: "'Our neighbours… were incredibly generous with advice.'" },
+    { q: "has mixed feelings about the profession they left?", answer: "E", explain: "'I miss my patients and I sometimes feel guilty about leaving a profession that needs people so badly.'" },
+    { q: "says their previous experience has proved relevant to their new work?", answer: "D", explain: "'My engineering background is surprisingly useful in organising a kitchen.'" },
+    { q: "corrects a common assumption about why they left?", answer: "B", explain: "'People assume I left banking because of some dramatic crisis, but it wasn't like that.'" },
+    { q: "says their new career developed from a hobby?", answer: "A", explain: "She took a pottery class 'to relax', and within a year was spending every weekend at the wheel." }
+  ]
 }
 ];

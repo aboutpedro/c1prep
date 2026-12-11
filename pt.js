@@ -1,4 +1,4 @@
-/* Future Perfect English: Portuguese explanations (front page, A1 and A2). Loaded in <head> on those pages only
+/* Future Perfect English: Portuguese explanations (front page, A1, A2 and B1: exercises, guides, writing and games). Loaded in <head> on those pages only
    (generator/ptpages.py puts it there, with data-dict = the version of the level's dictionary).
    - A switch in the header's settings menu (theme.js gives it a slot) turns Portuguese on or off for the whole site
      (c1p:pt); the settings button shows a small "PT" while this page has Portuguese.
@@ -12,7 +12,7 @@
   const SITE = new URL(".", me.src);
   const path = location.pathname.indexOf(SITE.pathname) === 0 ? location.pathname.slice(SITE.pathname.length) : location.pathname;
   const page = (path.replace(/index\.html$/, "") || "/");
-  const level = (path.match(/^(a1|a2)\//) || [])[1] || "home";
+  const level = (path.match(/^(a1|a2|b1)\//) || [])[1] || "home";
   const KEY = "c1p:pt", PKEY = "c1p:pt:" + page;
   const get = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const set = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
@@ -68,7 +68,10 @@ html.pt-on .notes-list .pt-tr, html.pt-on .explain .pt-tr { margin-top: .15em; }
   };
   /* Blocks whose whole text is translated: the Portuguese goes inside, at the end. */
   const BLOCKS = [".lead", ".sec-note", ".card.instructions p", ".cta-text p", ".tb-text p", ".lc-desc", ".tile .desc", ".q-intro",
-    ".guide p:not(.ex-label)"].join(",");
+    ".guide p:not(.ex-label)",
+    /* writing pages: the marking guide, the task instructions and points, the notes on the model answers */
+    ".marking p", ".marking-list dt", ".marking-list dd", ".tabpanel > .card > p", ".tabpanel > .card .notes-box li",
+    ".model-note", ".model-body .plain-list li"].join(",");
   /* Text of a block for the dictionary: a tile's description leaves out its set count and anything scripts add. */
   function blockText(el) {
     if (!el.classList.contains("desc")) return norm(el.textContent);
@@ -80,7 +83,7 @@ html.pt-on .notes-list .pt-tr, html.pt-on .explain .pt-tr { margin-top: .15em; }
     return norm(s);
   }
   /* Explanations sit in a text node of their own (quiz.js writes them with esc()): the Portuguese goes right after. */
-  const EXPL = ".explain, .notes-list li, .notes-box";
+  const EXPL = ".explain, .notes-list li, .notes-box, .card.notes p";   /* .card.notes: the reading gapped-text notes */
   function annotate(scope) {
     if (!dict || !scope) return;
     const els = [];

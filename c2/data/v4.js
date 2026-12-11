@@ -127,7 +127,7 @@ window.SETS = [
       explain: "deny → undeniable → undeniably." },
     { s: "The cost of living has risen ___ (DRAMA).", answers: ["dramatically"],
       explain: "drama → dramatic → dramatically." },
-    { s: "His comments were ___ (DEFENCE).", answers: ["indefensible"],
+    { s: "His comments were ___ (DEFENCE): nobody could justify them.", answers: ["indefensible"],
       explain: "defence → defensible → indefensible." },
     { s: "The project suffered several ___ (BACK).", answers: ["setbacks"],
       explain: "set + back → setback (compound noun)." },

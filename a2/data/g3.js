@@ -117,7 +117,7 @@ window.SETS = [
 {
   type: "sentences",
   textTitle: "Present perfect or past simple?",
-  intro: "Choose the correct option or write the missing words.",
+  intro: "Choose the correct option or write the missing words. Use British English.",
   items: [
     { s: "I ___ to Rome in 2022.", options: ["went", "have been"], answer: 0,
       explain: "In 2022 is a finished time, so we use the past simple." },
@@ -181,7 +181,7 @@ window.SETS = [
       explain: "Last month is finished: past simple." },
     { s: "My brother ___ in Canada since 2020.", options: ["lived", "has lived", "lives"], answer: 1,
       explain: "since → present perfect." },
-    { s: "We ___ dinner yet.", options: ["didn't have", "haven't had", "don't have"], answer: 1,
+    { s: "We ___ dinner yet.", options: ["didn't had", "haven't had", "don't have"], answer: 1,
       explain: "yet → present perfect." },
     { s: "She ___ her homework an hour ago.", options: ["has finished", "finishes", "finished"], answer: 2,
       explain: "ago → past simple." },

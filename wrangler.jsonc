@@ -45,5 +45,11 @@
       "database_name": "fpe",
       "database_id": "4c44a578-7b18-489b-bf17-715e37aa0a8a"
     }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "fpe-uploads"
+    }
   ]
 }

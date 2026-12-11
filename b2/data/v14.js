@@ -11,7 +11,7 @@ window.SETS = [
       explain: "In addition to + noun. Moreover can't be followed by to." },
     { s: "Not ___ is the flat small, but it's also noisy.", options: ["only", "even", "also"], answer: 0,
       explain: "Not only … but also. After Not only at the start, the verb comes first: Not only is the flat…" },
-    { s: "We got lost, it started raining, and on top of ___, the car broke down.", options: ["that", "it", "this"], answer: 0,
+    { s: "We got lost, it started raining, and on top of ___, the car broke down.", options: ["that", "it", "so"], answer: 0,
       explain: "on top of that = and also (informal, often for problems)." },
     { s: "The new system is faster. ___, it's easier to use.", options: ["Furthermore", "Further", "Further more"], answer: 0,
       explain: "Furthermore, … = moreover. It's one word." },

@@ -34,7 +34,7 @@ window.SETS = [
   textTitle: "Chance and luck",
   intro: "Choose the word that best fits the gap.",
   items: [
-    { s: "We met by pure ___ in a café in Rome.", options: ["chance", "luck", "fortune", "fate"], answer: 0,
+    { s: "We met by pure ___ in a café in Rome.", options: ["chance", "event", "fortune", "fate"], answer: 0,
       explain: "by chance = without planning." },
     { s: "The ___ are that it will rain tomorrow.", options: ["odds", "luck", "risks", "hazards"], answer: 0,
       explain: "The odds are that… = it's likely that… (The chances are that… is also used.)" },
@@ -130,7 +130,7 @@ window.SETS = [
       explain: "destroy → destruction." },
     { s: "Some species are ___ (EXTREME) rare.", answers: ["extremely"],
       explain: "extreme → extremely." },
-    { s: "The village is ___ (ACCESS) by car in winter.", answers: ["inaccessible"],
+    { s: "The village is ___ (ACCESS) by car in winter because of the snow.", answers: ["inaccessible"],
       explain: "access → accessible → inaccessible." },
     { s: "There is growing ___ (AWARE) of environmental problems.", answers: ["awareness"],
       explain: "aware → awareness." },

@@ -96,7 +96,7 @@ window.SETS = [
       explain: "The plane takes off (leaves the ground)." },
     { s: "We ___ at the hotel at 6 p.m.", options: ["checked in", "checked on", "checked up"], answer: 0,
       explain: "check in = arrive and register at a hotel or airport." },
-    { s: "We have to ___ out of the room by 11.", options: ["check", "go", "get"], answer: 0,
+    { s: "We have to ___ out of the hotel room by 11.", options: ["check", "go", "make"], answer: 0,
       explain: "check out = pay and leave a hotel." },
     { s: "Let's ___ a trip to the mountains.", options: ["go on", "do", "make on"], answer: 0,
       explain: "go on a trip / go on holiday." },

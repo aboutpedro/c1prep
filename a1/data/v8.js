@@ -92,8 +92,8 @@ window.SETS = [
   items: [
     { s: "This bag isn't heavy. It's ___. (heavy)", answers: ["light"],
       explain: "heavy ↔ light." },
-    { s: "The film wasn't boring. It was ___. (boring)", answers: ["interesting"],
-      explain: "boring ↔ interesting." },
+    { s: "The film wasn't boring. It was ___. (boring)", answers: ["interesting", "exciting", "fun"],
+      explain: "boring ↔ interesting (or exciting)." },
     { s: "My room isn't clean. It's ___. (clean)", answers: ["dirty"],
       explain: "clean ↔ dirty." },
     { s: "The shop isn't open. It's ___. (open)", answers: ["closed"],

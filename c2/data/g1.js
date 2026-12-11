@@ -27,7 +27,7 @@ window.SETS = [
       explain: "Perfect participle: one action completed before another." },
     { s: "By the time the guests arrived, we ___ everything. (prepare)", answers: ["had prepared", "'d prepared"],
       explain: "Completed before a past moment: past perfect." },
-    { s: "She ___ abroad for most of her adult life. (live)", answers: ["has lived", "has been living", "'s lived", "'s been living"],
+    { s: "She ___ abroad for most of her adult life and has no plans to return. (live)", answers: ["has lived", "has been living", "'s lived", "'s been living"],
       explain: "A period up to now: present perfect." },
     { s: "Scarcely ___ my eyes when the alarm went off. (I / close)", answers: ["had I closed"],
       explain: "Scarcely + past perfect inversion." },

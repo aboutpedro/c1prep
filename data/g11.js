@@ -135,7 +135,7 @@ window.SETS = [
       explain: "not so much X as Y = Y rather than X." },
     { s: "It's one of the ___ beautiful places I've ever been to.", answers: ["most"],
       explain: "one of the most + adjective + plural noun." },
-    { s: "The more I read about it, the ___ I understand.", answers: ["less"],
+    { s: "The more I read about it, the ___ I understand – it's so confusing.", answers: ["less"],
       explain: "the more…, the less…" },
     { s: "He's a ___ better cook than I am.", answers: ["much", "far"],
       explain: "a much / far better + noun." },
@@ -185,7 +185,7 @@ window.SETS = [
       explain: "twice as much as." },
     { s: "The film wasn't as good as I'd hoped. → The film ___ my expectations. (UP)", answers: ["didn't live up to", "did not live up to"],
       explain: "live up to = be as good as expected." },
-    { s: "The tea was so hot that I couldn't drink it. → The tea was ___ drink. (TOO)", answers: ["too hot for me to", "far too hot for me to", "much too hot for me to"],
+    { s: "The tea was so hot that I couldn't drink it. → The tea was ___ drink. (TOO)", answers: ["too hot for me to", "far too hot for me to", "much too hot for me to", "too hot to", "far too hot to", "much too hot to"],
       explain: "too + adjective + for + object + to." }
   ]
 }

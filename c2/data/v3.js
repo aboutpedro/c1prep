@@ -132,9 +132,9 @@ window.SETS = [
       explain: "lift a ban." },
     { s: "I felt a bit guilty about not calling her. → I felt ___ about not calling her. (PANG)", answers: ["a pang of guilt"],
       explain: "a pang of guilt." },
-    { s: "It's certain they'll find out soon. → It's only ___ they find out. (MATTER)", answers: ["a matter of time before"],
-      explain: "a matter of time before." },
-    { s: "The audience applauded her loudly. → She ___ applause. (ROUND)", answers: ["got a big round of", "received a huge round of", "was given a round of"],
+    { s: "It's certain they'll find out soon. → It's only ___ they find out. (MATTER)", answers: ["a matter of time before", "a matter of time until", "a matter of time till"],
+      explain: "a matter of time before / until." },
+    { s: "The audience applauded her loudly. → She ___ applause. (ROUND)", answers: ["got a big round of", "got a huge round of", "got a loud round of", "got a thunderous round of", "got a rousing round of", "received a big round of", "received a huge round of", "received a loud round of", "received a thunderous round of", "received a rousing round of", "was given a big round of", "was given a huge round of", "was given a loud round of", "was given a thunderous round of", "was given a rousing round of"],
       explain: "a round of applause." },
     { s: "The two companies compete fiercely. → There is ___ the two companies. (RIVALRY)", answers: ["a fierce rivalry between", "fierce rivalry between"],
       explain: "a fierce rivalry between." }

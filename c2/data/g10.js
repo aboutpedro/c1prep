@@ -31,7 +31,7 @@ window.SETS = [
       explain: "should + perfect passive." },
     { s: "This room ___ (not / clean) for weeks.", answers: ["hasn't been cleaned", "has not been cleaned"],
       explain: "Present perfect passive." },
-    { s: "Nobody likes ___ (laugh) at.", answers: ["being laughed"],
+    { s: "Nobody likes ___ (laugh) at.", answers: ["being laughed", "to be laughed"],
       explain: "Passive -ing." },
     { s: "By the time we arrived, the food ___ (eat).", answers: ["had been eaten", "'d been eaten"],
       explain: "Past perfect passive." }

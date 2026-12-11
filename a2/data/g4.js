@@ -177,7 +177,7 @@ window.SETS = [
       explain: "An offer: will ('ll) carry." },
     { s: "Mia has saved lots of money. She ___ a new laptop.", options: ["is going to buy", "will buy", "buys"], answer: 0,
       explain: "An intention she already has (she has saved the money): going to." },
-    { s: "I think it ___ tomorrow. (snow)", answers: ["will snow"],
+    { s: "I think it ___ tomorrow. (snow)", answers: ["will snow", "is going to snow", "'s going to snow"],
       explain: "A prediction with I think: will." },
     { s: "We ___ to Rome next Friday. Our tickets are here. (fly)", answers: ["are flying", "are going to fly"],
       explain: "A fixed arrangement: present continuous (going to is also fine)." },

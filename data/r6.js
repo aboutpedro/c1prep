@@ -240,5 +240,93 @@ window.SETS = [
     { q: "has a different opinion from D about limiting the number of visitors?", answer: "A",
       explain: "D (like B) thinks limits would be 'far more effective'. A doubts 'how these could be enforced'." }
   ]
+},
+/* ---------------- Set 12 ---------------- */
+{
+  type: "matching", startAt: 37, pointsEach: 2,
+  intro: "You are going to read four extracts in which commentators give their views on the four-day working week. For questions 37–40, choose from the writers A–D. The writers may be chosen more than once.",
+  sections: [
+    { label: "A", text: `The trials of a four-day week have produced results that even sceptics find hard to dismiss: in most participating companies, output held steady or even rose, as staff cut pointless meetings and concentrated harder in the time available. Employees also reported sleeping better and feeling less anxious, and I see no reason to doubt that these benefits are real and lasting. That said, the model clearly works best in offices. A hospital ward or a supermarket cannot simply close on Fridays, and I struggle to see how it could be adapted for them. Nor do I think governments should be in the business of imposing it; this is a decision for individual employers, who know their own organisations best.` },
+    { label: "B", text: `There is now good evidence that a shorter week need not reduce productivity; in many cases, it appears to increase it. I am less persuaded by claims about wellbeing. Squeezing five days' work into four can simply concentrate the pressure, and some staff in the trials reported feeling more rushed, not less. Where I part company with many critics is on the question of which jobs it suits. With imaginative rota planning, there are very few workplaces – hospitals and shops included – where some version of it could not work. Left to employers, however, change will be patchy and slow, which is why I believe the government should set a legal framework, as it once did for the forty-hour week.` },
+    { label: "C", text: `Advocates of the four-day week point to impressive productivity figures, and on that score they are right: companies that have tried it have generally done at least as well as before. The improvements in staff wellbeing are equally convincing; lower rates of sickness and burnout are not the kind of thing people invent. But it would be naïve to pretend that the model translates easily to every sector. Care homes, schools and emergency services operate under constraints that office-based companies simply do not face. Even so, I would like to see the government go further than encouragement. Without legislation, the benefits will remain largely confined to well-paid professionals.` },
+    { label: "D", text: `I remain unconvinced by the productivity claims. The companies that volunteered for the trials were, almost by definition, those most likely to succeed, and when the novelty wears off, I suspect output will quietly fall. The early boost to morale is also likely to fade once the extra day off is taken for granted. In principle, though, I see no reason why it should be limited to particular industries; if it worked anywhere, it could be made to work almost everywhere. And if the policy is to be pursued at all, it should be done properly, through legislation that gives every worker the same rights, rather than as a perk handed out by generous employers.` }
+  ],
+  questionsIntro: "Which writer",
+  questions: [
+    { q: "has a different view from the others about the effect of a four-day week on productivity?", answer: "D",
+      explain: "A, B and C say output held steady or rose. D suspects that 'output will quietly fall'." },
+    { q: "shares A's view about the effect of a four-day week on employees' wellbeing?", answer: "C",
+      explain: "A sees no reason to doubt the wellbeing benefits; C finds them 'equally convincing'. B thinks pressure may increase, and D says the boost will fade." },
+    { q: "agrees with D about whether a four-day week could work in every kind of workplace?", answer: "B",
+      explain: "D says it 'could be made to work almost everywhere'; B says there are 'very few workplaces… where some version of it could not work'. A and C think some sectors can't adapt." },
+    { q: "has a different opinion from B about whether the government should introduce laws on a four-day week?", answer: "A",
+      explain: "B, C and D all want legislation. A thinks it is 'a decision for individual employers'." }
+  ]
+},
+/* ---------------- Set 13 ---------------- */
+{
+  type: "matching", startAt: 37, pointsEach: 2,
+  intro: "You are going to read four extracts in which educationalists discuss banning mobile phones in schools. For questions 37–40, choose from the writers A–D. The writers may be chosen more than once.",
+  sections: [
+    { label: "A", text: `Schools that have banned phones report that pupils concentrate noticeably better in lessons, and I find that entirely plausible: a phone in a pocket is a constant distraction, even when it is switched off. Bullying, too, seems to decrease when pupils cannot film or message each other during the day. Enforcement is less of a headache than critics suggest; lockable pouches or a simple box at the classroom door solve most problems. But no school ban will work unless parents support it. If children spend every evening glued to their screens, a few hours without them at school will make little lasting difference.` },
+    { label: "B", text: `It is often claimed that removing phones improves concentration, but the studies are far from conclusive, and some found no measurable effect on results at all. Where a ban does seem to help is in reducing the casual cruelty of group chats and photos taken without permission. The practical difficulties should not be underestimated, however. Teachers already have more than enough to do, and confiscating phones from reluctant teenagers can turn every lesson into a battle. Ultimately, success depends on families: if parents insist on being able to reach their children at all times, schools will struggle to hold the line.` },
+    { label: "C", text: `I would be cautious about the claims that banning phones transforms pupils' concentration. The evidence is mixed, and better teaching probably matters far more. I am more confident that a ban reduces bullying, since much of it now happens through phones during the school day. Making it work in practice is another matter. Pupils are endlessly inventive at hiding devices, and a ban that is not consistently enforced quickly becomes a joke. Parents have a vital role here too: schools need their backing, both in keeping phones at home and in reinforcing the message about why it matters.` },
+    { label: "D", text: `Few teachers would deny that phones are a distraction, and in my experience pupils pay more attention once they are removed. But I am sceptical of the claim that bans reduce bullying. It does not disappear; it simply moves to the hours after school, where it is even harder for teachers to see and deal with. Practically speaking, a ban is easy to run if the rules are clear from the start. And I would argue that schools should not wait for parents to agree. Many parents are themselves heavy phone users, and if schools depend on their cooperation, nothing will ever change.` }
+  ],
+  questionsIntro: "Which writer",
+  questions: [
+    { q: "shares C's view about whether banning phones improves pupils' concentration?", answer: "B",
+      explain: "C says 'the evidence is mixed'; B says the studies are 'far from conclusive'. A and D believe concentration improves." },
+    { q: "has a different view from the others about whether a ban reduces bullying?", answer: "D",
+      explain: "A, B and C think a ban reduces bullying. D says 'it simply moves to the hours after school'." },
+    { q: "agrees with B about how easy it is to enforce a ban?", answer: "C",
+      explain: "B says 'the practical difficulties should not be underestimated'; C says 'making it work in practice is another matter'. A and D think it is easy." },
+    { q: "has a different opinion from A about the importance of parents' support?", answer: "D",
+      explain: "A, B and C say success depends on parents. D says 'schools should not wait for parents to agree'." }
+  ]
+},
+/* ---------------- Set 14 ---------------- */
+{
+  type: "matching", startAt: 37, pointsEach: 2,
+  intro: "You are going to read four reviews of a television adaptation of a classic novel, 'Harrowmere'. For questions 37–40, choose from the reviewers A–D. The reviewers may be chosen more than once.",
+  sections: [
+    { label: "A", text: `This adaptation treats its source with a respect that is increasingly rare. Whole passages of dialogue are lifted directly from the novel, and the plot is followed almost scene for scene. Holding it all together is Clara Venn as the heroine, Eleanor, a performance of extraordinary subtlety. My one reservation concerns the look of the thing. Every frame is gorgeous, but the director seems so in love with misty landscapes and candlelit interiors that the story sometimes stalls while we admire the view. Still, I have no doubt it will send thousands of viewers back to the book, which can only be a good thing.` },
+    { label: "B", text: `Purists will be horrified, and with some justification: characters have been merged, the ending altered and a good deal of new material invented. Yet the series has a vitality that more reverent adaptations often lack, and Clara Venn is simply magnificent as Eleanor, conveying her fierce intelligence with barely a word. The cinematography is breathtaking throughout, and for once the beauty of the images serves the drama rather than distracting from it. I suspect many viewers will be curious enough to pick up the novel afterwards, though they may be surprised by how different it is.` },
+    { label: "C", text: `On paper, this is a model adaptation. The script follows the novel closely, rarely departing from the original even in small details. The trouble lies elsewhere. Clara Venn, so effective in lighter roles, seems out of her depth as Eleanor; she plays every scene at the same pitch of quiet suffering, and the character's wit is entirely lost. Nor is she helped by the direction, which lingers so long on picturesque scenery that one begins to long for some plot. That said, the series will no doubt do wonders for sales of the book, and if it introduces a new generation to the novel, it will have served a purpose.` },
+    { label: "D", text: `Anyone who loves the novel should approach this with caution. The writers have taken considerable liberties, cutting key scenes and adding a romance that has no basis in the text. It is a credit to Clara Venn that she makes Eleanor so compelling despite this; hers is a performance of real depth. The production design is competent rather than inspired, neither adding much nor getting in the way. I am less optimistic than some about its effect on reading habits. Viewers who enjoy this version are likely to find the real thing slow and disappointing, and will probably not get far.` }
+  ],
+  questionsIntro: "Which reviewer",
+  questions: [
+    { q: "has a different view from the others about Clara Venn's performance?", answer: "C",
+      explain: "A, B and D praise her. C says she 'seems out of her depth' and the character's wit is lost." },
+    { q: "shares D's opinion about how faithful the adaptation is to the novel?", answer: "B",
+      explain: "D says the writers 'have taken considerable liberties'; B says characters have been merged and the ending altered. A and C say it follows the novel closely." },
+    { q: "agrees with A about the visual style of the series?", answer: "C",
+      explain: "A says the story 'stalls while we admire the view'; C says the direction 'lingers so long on picturesque scenery'. B says the images serve the drama, and D finds the design competent." },
+    { q: "has a different opinion from C about whether the series will encourage people to read the novel?", answer: "D",
+      explain: "A, B and C think viewers will turn to the book. D thinks they 'will probably not get far'." }
+  ]
+},
+/* ---------------- Set 15 ---------------- */
+{
+  type: "matching", startAt: 37, pointsEach: 2,
+  intro: "You are going to read four extracts in which writers give their views on space tourism. For questions 37–40, choose from the writers A–D. The writers may be chosen more than once.",
+  sections: [
+    { label: "A", text: `The environmental objections to space tourism are, in my view, greatly exaggerated; a few dozen launches a year produce a tiny fraction of the emissions of the airline industry. And the technology developed for these flights, from reusable rockets to new materials, is already finding uses elsewhere. As for the cost, today's ticket prices will fall, just as they did for air travel, and within a generation a trip into space may be within reach of ordinary people. I am puzzled by those who object that it is a playground for the rich. They are spending their own money, and it creates jobs.` },
+    { label: "B", text: `Rocket launches release soot directly into the upper atmosphere, where it lingers far longer than at ground level, and the damage could be considerable if flights become frequent. I accept that the industry has driven useful innovation in engineering. I also expect prices to come down eventually, perhaps dramatically. What troubles me is the spectacle of billionaires paying vast sums for a few minutes of weightlessness while so many people on the planet below lack the basics. It sends a message about our priorities that I find deeply uncomfortable.` },
+    { label: "C", text: `The climate cost of space tourism is not trivial. Each launch burns enormous quantities of fuel, and the particles released at high altitude have a disproportionate warming effect. Supporters point, fairly, to the technological advances the industry has produced, some of which will benefit science. But the idea that ordinary people will one day holiday in orbit seems to me a fantasy; the physics simply does not allow it to become cheap. Meanwhile, it is hard to watch the super-rich competing to go ever higher without feeling that something has gone badly wrong with the distribution of wealth.` },
+    { label: "D", text: `Concerns about pollution, though understandable, seem to me overstated given the small number of flights involved. My objection is a different one. For all the talk of innovation, I can see nothing the space tourism industry has produced that government space agencies were not already developing; it is marketing dressed up as progress. Nor will prices ever fall far enough for most people to afford a ticket. It will remain an extravagant hobby for a tiny elite, and at a time of widening inequality, that seems to me indefensible.` }
+  ],
+  questionsIntro: "Which writer",
+  questions: [
+    { q: "agrees with B about the environmental impact of space tourism?", answer: "C",
+      explain: "B says the damage 'could be considerable'; C says the climate cost 'is not trivial'. A and D think the concerns are exaggerated." },
+    { q: "has a different view from the others about whether space tourism has produced useful technology?", answer: "D",
+      explain: "A, B and C accept that it has driven innovation. D calls it 'marketing dressed up as progress'." },
+    { q: "shares A's opinion about whether space travel will become affordable for ordinary people?", answer: "B",
+      explain: "A thinks prices will fall 'just as they did for air travel'; B expects prices 'to come down eventually, perhaps dramatically'. C and D think it will never be cheap." },
+    { q: "has a different opinion from D about whether space tourism is a fair use of wealth?", answer: "A",
+      explain: "B, C and D are troubled by billionaires spending on space. A says 'they are spending their own money'." }
+  ]
 }
 ];

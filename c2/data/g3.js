@@ -3,7 +3,7 @@ window.SETS = [
 {
   type: "sentences", shuffle: true,
   textTitle: "Mixed and inverted conditionals",
-  intro: "Choose the correct option or write the missing words.",
+  intro: "Choose the correct option or write the missing words. When the gap starts the sentence, use inversion (no if).",
   items: [
     { s: "If I ___ harder at school, I'd have a better job now.", options: ["had worked", "worked", "would work"], answer: 0,
       explain: "Past condition, present result: if + past perfect, would + infinitive." },
@@ -27,8 +27,8 @@ window.SETS = [
       explain: "If I were you…" },
     { s: "___ you were coming, I would have baked a cake. (I / know)", answers: ["Had I known"],
       explain: "Inverted third conditional." },
-    { s: "If he ___ so lazy, he'd have finished by now. (not / be)", answers: ["weren't", "wasn't", "were not", "was not"],
-      explain: "Mixed: present condition, past result." },
+    { s: "If he ___ so lazy, he'd have finished by now. (not / be)", answers: ["weren't", "wasn't", "were not", "was not", "hadn't been", "had not been"],
+      explain: "Mixed: present condition, past result (hadn't been = a past condition, also possible)." },
     { s: "___ assistance, press the red button. (you / require)", answers: ["Should you require"],
       explain: "Should + subject + verb = if." },
     { s: "___ it not for the language barrier, I'd move there tomorrow.", answers: ["Were"],
@@ -117,7 +117,7 @@ window.SETS = [
 {
   type: "sentences", shuffle: true,
   textTitle: "What would have happened?",
-  intro: "Choose the correct option or write the verb in brackets in the correct form.",
+  intro: "Choose the correct option or write the verb in brackets in the correct form. When the gap starts the sentence, use inversion (no if).",
   items: [
     { s: "If I hadn't missed the bus, I ___ (not / meet) my wife.", answers: ["wouldn't have met", "would not have met"],
       explain: "Past condition, past result." },
@@ -143,7 +143,7 @@ window.SETS = [
       explain: "Third conditional: past perfect." },
     { s: "___ you to change your mind, let us know.", options: ["Were", "Should", "Had"], answer: 0,
       explain: "Were + subject + to-infinitive = if." },
-    { s: "Supposing you ___ to retire tomorrow, what would you do?", options: ["were", "are", "had"], answer: 0,
+    { s: "Supposing you ___ to retire tomorrow, what would you do?", options: ["were", "are", "would"], answer: 0,
       explain: "Supposing + past (or were to)." },
     { s: "If only I ___ the truth sooner!", options: ["had known", "knew", "would know"], answer: 0,
       explain: "A past regret: past perfect." },

@@ -378,5 +378,201 @@ I got my licence last September, eighteen months after that first lesson. It is 
       options: ["He hopes his daughter will learn to fly one day.", "He has finally done what he dreamed of as a child.", "He wishes he could fly more often than he does now.", "He is proud that he has never had an accident."],
       answer: 1, explain: "'Him' is 'the boy with the posters on his wall': he has achieved his childhood dream." }
   ]
+},
+/* ---------------- Set 11 ---------------- */
+{
+  type: "mc-reading", startAt: 31, pointsEach: 2,
+  intro: "You are going to read an extract from a novel about a girl who goes walking with her father.",
+  textTitle: "Into the cloud",
+  textSub: "",
+  text: `Dad had promised that the weather would hold. He had checked the forecast three times before we left the car park, reading it aloud to me in the voice he used for important announcements. 'Sunny spells,' he said, 'with a small chance of showers later.' He folded the map into his jacket pocket with the satisfied air of a man who has thought of everything.
+
+For the first two hours, he was right. The path wound up through the pine forest and out onto the open hillside, and the whole valley spread out beneath us, green and gold in the September sun. I was fourteen and had complained all the way there in the car, but even I had to admit it was beautiful. Dad walked ahead of me, stopping every so often to point out a bird or the name of a distant peak, and I pretended not to be interested while secretly trying to remember everything he said.
+
+We had just stopped for lunch on a flat rock near the top when I noticed the cloud. It was coming up the valley from the west, low and grey, swallowing the trees one by one. 'We should go down,' I said. Dad glanced at it and took another bite of his sandwich. 'It'll pass,' he said. 'It's only a bit of mist.'
+
+It did not pass. Within ten minutes, it had reached us, and the world shrank to a small circle of wet grass and grey rock. I could hear Dad's voice, but when I turned towards it, he was just a dark shape that seemed to be moving away from me. I called his name. He answered, but the cloud did something strange to the sound, so that it seemed to come from everywhere at once.
+
+I don't know how long I stood there. Probably no more than a few minutes, though it felt like an hour. I remember thinking, very clearly and calmly, that I had two choices: I could walk in the direction I thought he was, or I could stay exactly where I was. Something he had told me years before came back to me – if you are ever lost, stay still and let people find you. So I sat down on the wet rock, pulled my hood over my head and started to sing, loudly and badly, the first song that came into my head.
+
+It worked. After what seemed like a very long time, a large figure came out of the grey, and Dad was kneeling beside me, his face pale and his hands shaking. He didn't say anything at first. He just held on to me as if I might disappear again.
+
+On the way down, when the cloud had finally lifted and we could see the car park far below us, he said, 'I should have listened to you.' It was the first time I could remember him saying anything like that. I didn't know how to reply, so I just took his hand, which I had not done since I was about eight, and we walked the rest of the way in silence.`,
+  questions: [
+    { q: "What does the first paragraph suggest about the writer's father?",
+      options: ["He was confident that he was well prepared.", "He was worried about the weather.", "He was annoyed that his daughter wasn't listening.", "He found the forecast difficult to understand."],
+      answer: 0, explain: "He folded the map away 'with the satisfied air of a man who has thought of everything'." },
+    { q: "How did the writer feel during the first part of the walk?",
+      options: ["She wished her father would stop talking.", "She was too tired to enjoy the view.", "She regretted complaining in the car.", "She was more interested than she showed."],
+      answer: 3, explain: "'I pretended not to be interested while secretly trying to remember everything he said.'" },
+    { q: "When the writer first noticed the cloud, her father",
+      options: ["agreed that they should start walking down.", "pointed out the safest route back.", "didn't think it was a cause for concern.", "decided to finish his lunch more quickly."],
+      answer: 2, explain: "He 'glanced at it and took another bite of his sandwich' and said 'It's only a bit of mist'." },
+    { q: "What made it difficult for the writer to find her father in the cloud?",
+      options: ["He had walked much further ahead than she realised.", "She couldn't tell where his voice was coming from.", "He didn't hear her when she called him.", "She had lost the path they had been following."],
+      answer: 1, explain: "'The cloud did something strange to the sound, so that it seemed to come from everywhere at once.' He did answer her when she called." },
+    { q: "Why did the writer decide to stay where she was?",
+      options: ["She could hear her father coming towards her.", "She was too frightened to move.", "She remembered some advice from her father.", "She thought the cloud would soon lift."],
+      answer: 2, explain: "'Something he had told me years before came back to me – if you are ever lost, stay still and let people find you.'" },
+    { q: "What do we learn about the writer and her father in the final paragraph?",
+      options: ["They argued about what had happened.", "She felt closer to him than she had for years.", "He promised never to take her walking again.", "She was still angry with him for ignoring her."],
+      answer: 1, explain: "He admitted he was wrong, and she took his hand, 'which I had not done since I was about eight'. They walked in silence, but they didn't argue." }
+  ]
+},
+/* ---------------- Set 12 ---------------- */
+{
+  type: "mc-reading", startAt: 31, pointsEach: 2,
+  intro: "You are going to read an article in which a young woman describes working at a summer camp.",
+  textTitle: "Ten weeks in the woods",
+  textSub: "Last summer, Chloe Barnes swapped her university library for a summer camp in Canada.",
+  text: `When I applied to work at a summer camp in Canada, I imagined long sunny days spent canoeing across lakes and toasting marshmallows round a campfire. There was some of that, of course. But nobody had warned me how little sleep I would get, or how many times a day I would be asked where the toilets were.
+
+I was given a cabin of eight girls aged ten and eleven, and for ten weeks I was responsible for them almost twenty-four hours a day. I woke them up, made sure they ate their breakfast, took them to activities and stayed with them until they were asleep. Then, as often as not, I was woken at two in the morning by someone who had had a bad dream or felt homesick. At the end of the first week, I phoned my mum and told her I wanted to come home. She listened patiently and then told me to give it one more week. I'm very glad I did.
+
+What changed was that I stopped trying to be the perfect counsellor. In the first few days, I had tried to plan every minute and solve every problem, and I was exhausted. Gradually, I realised that the girls didn't need me to be perfect. They needed me to be there, to listen, and to make them laugh occasionally. Once I relaxed, so did they.
+
+The thing I hadn't expected was how much I would learn from the children themselves. One girl in my cabin, Maya, had never spent a night away from home before, and for the first few days she hardly spoke. I spent a lot of time sitting with her, not saying much. By the end of the summer, she was the one who organised the cabin's performance at the final concert, and she gave a speech in front of three hundred people. Watching her, I felt prouder than I had ever felt about anything I had done myself.
+
+The other counsellors were another unexpected highlight. They came from all over the world – Australia, Mexico, Japan, Germany – and on our rare evenings off, we would sit on the jetty and talk late into the night about our lives at home. Some of them are now among my closest friends, and I spent two weeks with one of them in Melbourne last Christmas.
+
+It wasn't all easy. There were days when it rained non-stop and eight bored children had to be entertained in a small wooden cabin, and there was a week when half the camp caught a stomach bug. But when people ask me whether they should do it, I always say yes. You come home tired, but you also come home with a much clearer idea of what you are capable of.`,
+  questions: [
+    { q: "What does the writer say about her expectations of the summer camp?",
+      options: ["She thought the work would be harder than it was.", "She had expected to spend more time with adults.", "She had been given wrong information about the activities.", "She hadn't realised how demanding the job would be."],
+      answer: 3, explain: "'Nobody had warned me how little sleep I would get': she had imagined sunny days, not hard work." },
+    { q: "What happened at the end of the first week?",
+      options: ["Her mother persuaded her not to give up yet.", "She asked to be given a different cabin.", "Her mother offered to come and visit her.", "She decided to go home early."],
+      answer: 0, explain: "She wanted to come home, but her mother 'told me to give it one more week. I'm very glad I did.'" },
+    { q: "What does the writer say she learnt in her first weeks at the camp?",
+      options: ["Children need clear rules and a fixed routine.", "It is important to plan activities carefully.", "She didn't have to get everything right.", "She should ask other counsellors for help."],
+      answer: 2, explain: "'I realised that the girls didn't need me to be perfect… Once I relaxed, so did they.'" },
+    { q: "Why does the writer mention Maya?",
+      options: ["to show how quickly some children made friends", "to give an example of a child who changed during the summer", "to explain why some children didn't enjoy the camp", "to describe the most difficult part of her job"],
+      answer: 1, explain: "Maya 'hardly spoke' at first, but at the end she organised the performance and gave a speech." },
+    { q: "What does the writer say about the other counsellors?",
+      options: ["They often helped her with the children.", "She found it hard to get to know them at first.", "She has stayed in touch with some of them.", "They had more free time than she did."],
+      answer: 2, explain: "'Some of them are now among my closest friends, and I spent two weeks with one of them in Melbourne.'" },
+    { q: "What is the writer's main point in the final paragraph?",
+      options: ["The bad weather spoilt part of the summer.", "The camp should be better organised.", "People should think carefully before applying.", "The difficulties of the job are worth it."],
+      answer: 3, explain: "Despite the rain and the stomach bug, she always tells people to do it: 'You come home with a much clearer idea of what you are capable of.'" }
+  ]
+},
+/* ---------------- Set 13 ---------------- */
+{
+  type: "mc-reading", startAt: 31, pointsEach: 2,
+  intro: "You are going to read an article about a man who repairs old bicycles.",
+  textTitle: "Back on the road",
+  textSub: "In a garage behind his house, a retired engineer gives unwanted bikes a second life.",
+  text: `Every Saturday morning, a small queue forms outside Frank Delaney's garage. Some people are pushing bicycles with flat tyres or broken chains. Others have come to collect a bike that Frank has spent the week rebuilding. A few have simply come for a cup of tea and a chat. Frank, who is seventy-three, seems happy to see all of them.
+
+Frank spent most of his working life as an engineer, designing parts for aircraft engines. When he retired, he found the days long and empty. 'I'd always been busy,' he says, 'and suddenly there was nothing to get up for. My wife said that if I didn't find something to do, she'd find something for me.' One morning, he noticed a perfectly good bicycle lying in a skip at the end of his road. He took it home, cleaned it, replaced the brakes and gave it to a neighbour's son. 'That was eight years ago,' he says. 'I've lost count of how many I've done since.'
+
+His neighbours estimate the number at well over a thousand. People leave unwanted bikes outside his garage, and the local council now brings him those that are abandoned in the town centre. Frank repairs them and gives them away, mostly to people who could not otherwise afford one: children from low-income families, students, and people who have recently arrived in the country and need a way to get to work.
+
+He does not charge for his work, and he refuses to accept money even when people offer it. 'If I started charging, it would become a job,' he explains, 'and I've had a job. This is something else.' The parts he cannot get from old bikes, he buys himself, though a local bike shop gives him a large discount.
+
+For Frank, the bikes are only part of it. Over the years, the garage has become a kind of meeting place. Teenagers come to learn how to fix their own bikes, and several of them now help him on Saturdays. 'They teach me as much as I teach them,' he says. 'One of them showed me how to set up a website, though I've no idea what to do with it.'
+
+The thing that gives him the most pleasure, he says, is seeing the bikes being used. 'I'll be driving through town and I'll see one of my bikes go past. I always recognise them – I can tell by the way I've done the brakes. That's a good feeling. A bike's not meant to sit in a shed. It's meant to be ridden.'
+
+Frank says he has no plans to stop. 'My hands aren't as steady as they were,' he admits, 'and I'm slower than I used to be. But as long as people keep bringing them, I'll keep fixing them.'`,
+  questions: [
+    { q: "What does the first paragraph show about Frank's garage on Saturdays?",
+      options: ["It is too small for the number of people who come.", "Frank finds the visitors tiring.", "People come for a variety of reasons.", "Most visitors have to wait a long time."],
+      answer: 2, explain: "Some bring broken bikes, some collect repaired ones, and 'a few have simply come for a cup of tea and a chat'." },
+    { q: "Why did Frank start repairing bikes?",
+      options: ["He needed something to fill his time.", "He had always been interested in cycling.", "His wife suggested it as a hobby.", "A neighbour asked him to fix a bike."],
+      answer: 0, explain: "After retiring, 'the days were long and empty… there was nothing to get up for'. He found the bike by chance; his wife didn't suggest bikes." },
+    { q: "Who does Frank give most of the bikes to?",
+      options: ["the local council", "people who have little money", "children in his neighbourhood", "people who help him in the garage"],
+      answer: 1, explain: "'Mostly to people who could not otherwise afford one': children from low-income families, students and new arrivals." },
+    { q: "Why does Frank refuse to accept money for his work?",
+      options: ["He doesn't need the money.", "He would have to pay tax on it.", "The bike shop gives him parts for free.", "He wants it to remain different from paid work."],
+      answer: 3, explain: "'If I started charging, it would become a job, and I've had a job. This is something else.' The shop gives him a discount, not free parts." },
+    { q: "What does Frank say about the teenagers who come to the garage?",
+      options: ["They are learning skills that will help them find jobs.", "He has learnt things from them too.", "They have built a website for his work.", "Some of them don't take the work seriously."],
+      answer: 1, explain: "'They teach me as much as I teach them.' One showed him how to set up a website, but he doesn't know what to do with it." },
+    { q: "What does Frank enjoy most about his work?",
+      options: ["seeing the bikes he has repaired being ridden", "teaching people how to fix their own bikes", "finding bikes that other people have thrown away", "working on the brakes of old bikes"],
+      answer: 0, explain: "'The thing that gives him the most pleasure… is seeing the bikes being used.'" }
+  ]
+},
+/* ---------------- Set 14 ---------------- */
+{
+  type: "mc-reading", startAt: 31, pointsEach: 2,
+  intro: "You are going to read an extract from a short story about a boy who has moved to a new country.",
+  textTitle: "The new boy",
+  textSub: "",
+  text: `On his first morning at Westfield School, Tomás stood at the gate for so long that his mother had to give him a gentle push. 'Go on,' she said in Spanish, and then, remembering what they had agreed, she said it again in English. 'Go on. You'll be fine.' He wasn't sure which of them she was trying to convince.
+
+They had arrived in England three weeks earlier. In that time, Tomás had learnt that the English talked about the weather constantly, that they said sorry when you bumped into them, and that the English he had learnt at school in Madrid was not quite the same as the English people actually spoke. In class, he had been one of the best students. Here, listening to two boys arguing at the bus stop, he had understood perhaps one word in five.
+
+The school secretary, a cheerful woman with bright red glasses, took him to his classroom. The teacher, Mr Okafor, shook his hand and introduced him to the class. Twenty-eight faces turned to look at him. Tomás had prepared a sentence about himself, practising it over and over in front of the bathroom mirror, but now it would not come out. He said 'Hello' and then stood there, his face burning, until Mr Okafor kindly pointed to an empty seat by the window.
+
+The boy at the next desk was called Callum. He had untidy hair and a pencil case covered in drawings of football players. For most of the first lesson, he ignored Tomás completely, which Tomás found almost a relief. Then, halfway through a maths exercise, Callum leaned over and pointed at Tomás's book. 'That's wrong,' he whispered. Tomás looked at the sum. It was not wrong. He shook his head and showed Callum how he had done it. Callum looked at it for a long time, then rubbed out his own answer and copied Tomás's.
+
+At lunchtime, Tomás sat at the end of a long table and ate his sandwiches slowly, to make them last. Around him, conversations went on that he could not follow. He was beginning to wonder whether he could pretend to be ill for the rest of the week when Callum sat down opposite him with a tray of chips.
+
+'Do you play football?' Callum asked, speaking slowly and rather too loudly, as if Tomás were very old. Tomás nodded. 'Real Madrid?' Callum asked. Tomás shook his head and said the name of the much smaller team his grandfather had supported all his life. Callum had obviously never heard of it, but he grinned anyway. 'We need a goalkeeper,' he said. 'Our one's rubbish.'
+
+That afternoon, Tomás let in four goals. Nobody seemed to mind. On the way home, his mother asked him how his day had been, in English, and he told her, in English, that it had been fine. This time he thought it might actually be true.`,
+  questions: [
+    { q: "What does 'He wasn't sure which of them she was trying to convince' suggest about Tomás's mother?",
+      options: ["She was nervous too.", "She was annoyed with Tomás.", "She didn't speak English well.", "She was in a hurry to leave."],
+      answer: 0, explain: "Tomás thinks she may be trying to persuade herself that things will be fine, so she was also worried." },
+    { q: "What had Tomás discovered since arriving in England?",
+      options: ["People were less friendly than he had expected.", "The weather was worse than in Madrid.", "He preferred English schools to Spanish ones.", "His English was not as useful as he had thought."],
+      answer: 3, explain: "The English he had learnt 'was not quite the same as the English people actually spoke', and he understood 'perhaps one word in five'." },
+    { q: "What happened when Tomás was introduced to the class?",
+      options: ["The other children laughed at him.", "He forgot the sentence he had prepared.", "The teacher asked him to talk about himself.", "He was given a seat next to the teacher."],
+      answer: 1, explain: "He had practised a sentence 'but now it would not come out'. Nobody laughed, and Mr Okafor didn't ask him to speak." },
+    { q: "What happened during the maths lesson?",
+      options: ["Callum helped Tomás with a difficult sum.", "Tomás corrected one of Callum's answers.", "Callum realised that he had made a mistake.", "The teacher noticed that Callum was copying."],
+      answer: 2, explain: "Callum said Tomás's answer was wrong, but after Tomás showed him, Callum rubbed out his own answer and copied Tomás's." },
+    { q: "How did Tomás feel at the start of lunchtime?",
+      options: ["curious about the other children", "relieved to have a break", "hungry after the morning", "lonely and unhappy"],
+      answer: 3, explain: "He sat alone, couldn't follow the conversations, and wondered about pretending to be ill for the rest of the week." },
+    { q: "What do we learn in the final paragraph?",
+      options: ["Tomás was beginning to feel more positive.", "Tomás's mother was worried about his first day.", "Tomás was disappointed with how he had played.", "Tomás had decided to speak only English from now on."],
+      answer: 0, explain: "He told his mother his day had been fine, and 'this time he thought it might actually be true'." }
+  ]
+},
+/* ---------------- Set 15 ---------------- */
+{
+  type: "mc-reading", startAt: 31, pointsEach: 2,
+  intro: "You are going to read an article in which a journalist describes a month without her smartphone.",
+  textTitle: "Thirty days offline",
+  textSub: "Journalist Priya Shah swapped her smartphone for a basic phone for a month. Here's what happened.",
+  text: `I didn't think of myself as someone with a phone problem. I didn't take it to bed, I didn't check it during meals, and I certainly didn't feel anxious when I left it at home. At least, that's what I told my editor when she suggested I give it up for a month. Then I downloaded an app that measures how much you use your phone, and discovered that I picked it up, on average, ninety-six times a day.
+
+So I put my smartphone in a drawer and bought a basic phone that could only make calls and send texts. The first thing I noticed was how often I reached for it without thinking: waiting for the kettle to boil, standing at the bus stop, during the adverts on television. Each time, I found myself holding a phone that had nothing to offer me. It was slightly embarrassing how often this happened.
+
+The practical problems were more serious than I had expected. I had no idea how much I relied on my phone to find my way around. On the second day, I got completely lost looking for a café where I was meeting a friend, and arrived forty minutes late. I couldn't pay for parking in my town, which now only accepts payment through an app, and I had to ask a stranger to scan the code for a concert ticket. By the end of the first week, I had started carrying a paper map and a notebook, and I felt rather like my grandmother.
+
+But something else was happening too. Without the constant interruption of messages and news alerts, I found I could concentrate for much longer. I read four novels in a month, more than I had read in the whole of the previous year. I noticed things on my walk to work that I must have walked past hundreds of times: a beautiful old door, a café I'd never seen, a man who played the violin at the same corner every morning.
+
+My friends were less enthusiastic. Several of them complained that I was 'impossible to get hold of', because I wasn't in any of the group chats where plans were made. I missed a birthday party because the invitation had been sent on social media. It made me realise how much of our social life now happens on our phones, and how easy it is to be left out without one.
+
+When the month ended, I took my smartphone out of the drawer. I would like to say that I was a changed person, but within a few days, I was checking it almost as often as before. I have kept a few new habits, though. I don't take my phone into the bedroom any more, and I've switched off almost all the notifications. And I still carry a paper map, just in case.`,
+  questions: [
+    { q: "What did the writer discover before the experiment began?",
+      options: ["Her editor was worried about how much she used her phone.", "She used her phone more than she had realised.", "She felt anxious when she didn't have her phone.", "She often used her phone in bed."],
+      answer: 1, explain: "She thought she had no problem, but the app showed she picked up her phone 'ninety-six times a day'." },
+    { q: "What does the writer say about the first few days without her smartphone?",
+      options: ["She kept forgetting to take the basic phone with her.", "She found the basic phone difficult to use.", "She often picked up her phone out of habit.", "She felt embarrassed using an old-fashioned phone in public."],
+      answer: 2, explain: "'How often I reached for it without thinking… It was slightly embarrassing how often this happened.' She was embarrassed by the habit, not by the phone." },
+    { q: "In the third paragraph, the writer says that she",
+      options: ["couldn't do some everyday things without help.", "asked her grandmother for advice.", "was late for most of her appointments.", "stopped going to concerts."],
+      answer: 0, explain: "She couldn't pay for parking and had to ask a stranger to scan her ticket. She was late once, not for most appointments." },
+    { q: "What was the main benefit of the experiment for the writer?",
+      options: ["She made new friends on her walk to work.", "She had more time to spend with her family.", "She learnt to play the violin.", "She was able to focus better."],
+      answer: 3, explain: "'Without the constant interruption… I found I could concentrate for much longer.'" },
+    { q: "What did the experiment make the writer realise about her friends?",
+      options: ["They had stopped inviting her to things.", "Much of their communication happened online.", "They didn't understand why she was doing it.", "They were spending too much time on their phones."],
+      answer: 1, explain: "'It made me realise how much of our social life now happens on our phones.'" },
+    { q: "How did the experiment affect the writer in the long term?",
+      options: ["She now rarely uses her smartphone.", "She has decided to keep using a basic phone.", "It has had little effect on her at all.", "She has made some small changes to her habits."],
+      answer: 3, explain: "She went back to checking it often, but she has 'kept a few new habits': no phone in the bedroom, fewer notifications, a paper map." }
+  ]
 }
 ];

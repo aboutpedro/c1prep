@@ -212,5 +212,179 @@ There is also evidence that cats use a special kind of purr when they are hungry
     15: { answers: ["to"], explain: "'Similar to something' – the adjective is followed by 'to'." },
     16: { answers: ["words"], explain: "'In other words' = to say it more simply." }
   }
+},
+/* ---------------- Set 11 ---------------- */
+{
+  type: "open-cloze",
+  textTitle: "The first selfie",
+  text: `Today, millions of selfies are taken [0] day. But the very first one was taken in 1839, long [9] anyone had imagined the smartphone. Its creator was Robert Cornelius, a young American [10] family ran a business selling lamps in Philadelphia.
+
+Cornelius was fascinated by the new technology of photography, and one autumn day he set [11] his camera outside the family shop. In those days, a photograph could take several minutes to make, [12] meant that he had to stand completely still for up to fifteen minutes. The result is a slightly blurred picture of a young man with untidy hair, looking [13] though he is not quite sure what he is doing.
+
+Cornelius did not take [14] interest in photography for long. Within a few years, he had gone back to the family business, [15] he worked for the rest of his life. Yet his picture is now regarded [16] one of the most important images in the history of photography.`,
+  gaps: {
+    0: { answers: ["every"] },
+    9: { answers: ["before"], explain: "'Long before' = a long time earlier than something else happened." },
+    10: { answers: ["whose"], explain: "'Whose' is the possessive relative pronoun: the man's family ran the business." },
+    11: { answers: ["up"], explain: "Phrasal verb: 'set up a camera' = put it in position, ready to use." },
+    12: { answers: ["which"], explain: "'Which' after a comma refers back to the whole idea of the previous clause." },
+    13: { answers: ["as"], explain: "'Look as though…' = appear to be. 'As though' is a fixed pair, like 'as if'." },
+    14: { answers: ["much", "any"], explain: "'Not take much interest in' = not be very interested in. 'Much' goes with the uncountable noun 'interest' in negatives." },
+    15: { answers: ["where"], explain: "'Where' introduces a relative clause about a place: the family business." },
+    16: { answers: ["as"], explain: "'Be regarded as something' = be considered to be it." }
+  }
+},
+/* ---------------- Set 12 ---------------- */
+{
+  type: "open-cloze",
+  textTitle: "Home is where the boat is",
+  text: `Britain's canals were built more than two hundred years ago [0] carry coal and other goods around the country. Today, few boats on them carry anything [9] than people, but around 15,000 people live on the canals all year round.
+
+For many, the main attraction is the cost. A second-hand narrowboat can cost a fraction [10] the price of a small flat, and there is no rent to pay. It is not always [11] easy life, though. Boats have to be repaired regularly, and in winter the water [12] freeze, trapping boats in the ice for days.
+
+Most people who live on boats also have to move their home [13] least every two weeks. [14] means that they are constantly finding new places to tie up, and new ways of getting to work and school. Many children who live on boats cycle to school along the towpath, [15] is the path that runs beside the canal.
+
+Despite the difficulties, very few people who choose this way of life seem to regret [16].`,
+  gaps: {
+    0: { answers: ["to"], explain: "A to-infinitive of purpose: they were built to carry goods." },
+    9: { answers: ["other"], explain: "'Anything other than' = anything except." },
+    10: { answers: ["of"], explain: "'A fraction of the price' = a very small part of it." },
+    11: { answers: ["an"], explain: "An article before a singular countable noun phrase: 'an easy life' ('an' before a vowel sound)." },
+    12: { answers: ["can", "may", "might", "could", "sometimes", "often"], explain: "A modal of possibility (or an adverb of frequency) before the verb 'freeze'." },
+    13: { answers: ["at"], explain: "Fixed phrase: 'at least' = not less than." },
+    14: { answers: ["This", "That"], explain: "'This' refers back to the whole idea of the previous sentence." },
+    15: { answers: ["which"], explain: "A non-defining relative clause about the towpath: 'which is the path…'." },
+    16: { answers: ["it"], explain: "'Regret' needs an object: 'it' refers back to 'this way of life'." }
+  }
+},
+/* ---------------- Set 13 ---------------- */
+{
+  type: "open-cloze",
+  textTitle: "A language you can whistle",
+  text: `On La Gomera, one of the Canary Islands, some people can have a whole conversation without saying a [0] word. They use Silbo, a language [9] consists entirely of whistles.
+
+The island is full [10] deep valleys, and a good whistle can be heard up to five kilometres away, much further [11] a shouting voice. For centuries, shepherds and farmers used Silbo to send messages across the valleys. But as roads and telephones arrived, fewer and fewer people learnt it, and by the 1990s only a few older people [12] still able to speak it.
+
+To prevent the language from dying [13], the local government made Silbo a compulsory subject in schools. Today, every child on the island learns it, [14] not all of them become fluent. In 2009, Silbo was added [15] UNESCO's list of the world's most important cultural traditions, which has helped to [16] it known all over the world.`,
+  gaps: {
+    0: { answers: ["single"] },
+    9: { answers: ["which", "that"], explain: "A defining relative pronoun for a thing: a language which/that consists of whistles." },
+    10: { answers: ["of"], explain: "'Full of something' = containing a lot of it." },
+    11: { answers: ["than"], explain: "A comparative ('further') is followed by 'than'." },
+    12: { answers: ["were"], explain: "'Be able to' in the past: a plural subject (people) needs 'were'." },
+    13: { answers: ["out"], explain: "Phrasal verb: 'die out' = disappear completely, used about languages, species and traditions." },
+    14: { answers: ["although", "though"], explain: "A linker of contrast: they all learn it, but not all become fluent." },
+    15: { answers: ["to"], explain: "'Add something to a list'." },
+    16: { answers: ["make"], explain: "'Make something known' = cause people to know about it." }
+  }
+},
+/* ---------------- Set 14 ---------------- */
+{
+  type: "open-cloze",
+  textTitle: "Sleeping in space",
+  text: `For astronauts on the International Space Station, getting a good night's sleep is not [0] easy as it sounds. Because there is no gravity, there is no up or down, and astronauts can sleep in [9] position they like. To stop [10] from floating around and bumping into things, they sleep in sleeping bags that are fixed to the wall of a tiny cabin [11] the size of a telephone box.
+
+Light is another problem. The station travels round the Earth once [12] ninety minutes, so astronauts see sixteen sunrises and sunsets a day. [13] help their bodies know when it is night, the station has special lights that change colour during the day.
+
+Many astronauts also find it hard to sleep because of the noise of the fans, [14] run day and night to keep the air moving. Some say they never really get used [15] it. Surprisingly, though, a few astronauts say [16] they sleep better in space than they do on Earth.`,
+  gaps: {
+    0: { answers: ["as"] },
+    9: { answers: ["any", "whatever", "whichever"], explain: "'Any' = it doesn't matter which: they can choose freely." },
+    10: { answers: ["themselves"], explain: "A reflexive pronoun: the astronauts stop themselves from floating around." },
+    11: { answers: ["about", "around", "roughly", "approximately"], explain: "A word meaning 'approximately' before a measurement." },
+    12: { answers: ["every"], explain: "'Once every ninety minutes' = one time in each period of ninety minutes." },
+    13: { answers: ["To"], explain: "A to-infinitive of purpose at the start of the sentence: in order to help." },
+    14: { answers: ["which"], explain: "A non-defining relative clause about the fans (after a comma, so not 'that')." },
+    15: { answers: ["to"], explain: "'Get used to something' = become familiar with it, so it no longer seems strange." },
+    16: { answers: ["that"], explain: "'Say that…' introduces reported speech." }
+  }
+},
+/* ---------------- Set 15 ---------------- */
+{
+  type: "open-cloze",
+  textTitle: "A second chance",
+  text: `When Laura retired from her job as a nurse, she was determined not to spend her days sitting [0] home. A friend suggested [9] she volunteer at the local animal shelter, and she has been going there twice a week [10] since.
+
+Her day starts with walking the dogs, [11] of which need at least an hour's exercise. She also helps to clean the kennels, [12] she admits is not the most pleasant part of the job.
+
+The best moments, she says, are when an animal finds a new home. 'Some of the dogs have been treated very badly, and it can take months [13] them to trust people again. When a family comes to take [14] of them home, it makes all the hard work worth it.'
+
+Laura is not the [15] volunteer at the shelter. In fact, it depends on a team of more than fifty people, without [16] it would have to close.`,
+  gaps: {
+    0: { answers: ["at"] },
+    9: { answers: ["that"], explain: "'Suggest that someone (should) do something'. 'That' introduces the suggestion." },
+    10: { answers: ["ever"], explain: "'Ever since' = continuously from that time until now." },
+    11: { answers: ["most", "many", "some", "all"], explain: "A quantifier + 'of which' refers back to the dogs: most of the dogs need an hour's exercise." },
+    12: { answers: ["which"], explain: "'Which' after a comma refers back to the cleaning of the kennels: she admits that it is not pleasant." },
+    13: { answers: ["for"], explain: "'It takes (time) for someone to do something'." },
+    14: { answers: ["one"], explain: "'One of them' = one of the dogs." },
+    15: { answers: ["only"], explain: "'The only volunteer' = the single one; there are others." },
+    16: { answers: ["whom", "which"], explain: "A relative pronoun after a preposition: 'without whom' (people) or 'without which' (the team)." }
+  }
+},
+/* ---------------- Set 16 ---------------- */
+{
+  type: "open-cloze",
+  textTitle: "The Danish secret",
+  text: `Every year, Denmark comes near the top of the list of the world's happiest countries, and many people believe the reason is a word that is almost impossible [0] translate. The word is hygge, and it describes a feeling of being warm, safe and comfortable, especially [9] you are with people you love.
+
+Danish winters are long and dark, so it is perhaps not surprising that hygge is [10] important part of Danish life. It might mean lighting candles, [11] Danes burn more of per person than anyone else in Europe, or sharing a simple meal with friends. Hygge is not about having expensive things. [12] anything, it is about slowing down and enjoying small pleasures.
+
+In recent years, the idea has become popular all [13] the world, and shops have filled with candles, blankets and woolly socks. Some Danes find this amusing. As one of them put [14], 'Hygge is something you do, [15] something you buy.' Even [16], sales of scented candles show no sign of slowing down.`,
+  gaps: {
+    0: { answers: ["to"] },
+    9: { answers: ["when", "if", "while"], explain: "A time conjunction: the feeling is strongest at the times when you are with people you love." },
+    10: { answers: ["an"], explain: "An article before 'important part' ('an' before a vowel sound)." },
+    11: { answers: ["which"], explain: "'Which' refers back to 'candles': Danes burn more candles than anyone else." },
+    12: { answers: ["If"], explain: "Fixed phrase: 'if anything' = if it is about something, it is more likely to be this." },
+    13: { answers: ["over"], explain: "Fixed phrase: 'all over the world' = everywhere in the world." },
+    14: { answers: ["it"], explain: "Fixed phrase: 'as someone put it' = as someone said." },
+    15: { answers: ["not"], explain: "'X, not Y' contrasts two things: it is something you do, and not something you buy." },
+    16: { answers: ["so"], explain: "'Even so' = despite what has just been said." }
+  }
+},
+/* ---------------- Set 17 ---------------- */
+{
+  type: "open-cloze",
+  textTitle: "The man who planted a forest",
+  text: `In 1979, a teenager called Jadav Payeng found hundreds of snakes lying dead on a sandbank in the Brahmaputra river, in north-east India. There were no trees to protect them [0] the heat. Shocked [9] what he had seen, he decided to do something about it.
+
+He began by planting bamboo on the island, and then trees, watering them by hand every day. [10] nobody helped him, he kept going. Over the next forty years, the bare sand slowly turned [11] a forest bigger than New York's Central Park. Today, the forest is home [12] elephants, deer and even tigers.
+
+For decades, few people outside his village knew [13] his work. It was only in 2007, when a journalist came across the forest by chance, that the rest of the world found [14] about it. Since then, he has received many awards, but he says that the only thing that matters to him is the forest. 'As [15] as I am alive,' he says, 'I will carry [16] planting trees.'`,
+  gaps: {
+    0: { answers: ["from"] },
+    9: { answers: ["by", "at"], explain: "'Shocked by/at something' = very surprised and upset by it." },
+    10: { answers: ["Although", "Though", "While", "Whilst"], explain: "A linker of contrast: he kept going despite having no help." },
+    11: { answers: ["into"], explain: "'Turn into something' = become something different." },
+    12: { answers: ["to"], explain: "'Be home to' = be the place where animals or people live." },
+    13: { answers: ["about", "of"], explain: "'Know about/of something' = be aware of it." },
+    14: { answers: ["out"], explain: "Phrasal verb: 'find out about something' = discover information about it." },
+    15: { answers: ["long"], explain: "'As long as' = for the whole time that." },
+    16: { answers: ["on"], explain: "Phrasal verb: 'carry on doing something' = continue doing it." }
+  }
+},
+/* ---------------- Set 18 ---------------- */
+{
+  type: "open-cloze",
+  textTitle: "What was your name again?",
+  text: `We have all been [0]: you meet someone at a party, they tell you their name, and thirty seconds later you have no idea what it was. Psychologists say this is [9] because we are rude or have bad memories, but because we are not really paying attention. When we are introduced to someone, we are usually too busy thinking about [10] we are going to say next to listen properly.
+
+Names are also harder to remember [11] most other information about people. If someone tells you they are a baker, you can picture them making bread. A name, [12] the other hand, does not create a picture in your mind.
+
+So what can you do? Experts suggest repeating the name as soon as you hear it, for example by saying 'Nice to meet you, Anna.' [13] also helps to link the name to someone you already know, such as a friend or a famous person [14] the same name.
+
+And if you still forget, don't worry. Most people would rather be asked [15] their name again than be called by the wrong [16].`,
+  gaps: {
+    0: { answers: ["there"] },
+    9: { answers: ["not"], explain: "'Not because… but because…' contrasts a wrong reason with the right one." },
+    10: { answers: ["what"], explain: "'What' introduces the thing we are going to say: thinking about what we will say." },
+    11: { answers: ["than"], explain: "A comparative ('harder') is followed by 'than'." },
+    12: { answers: ["on"], explain: "Fixed phrase: 'on the other hand' introduces a contrast." },
+    13: { answers: ["It"], explain: "'It helps to do something': 'it' is the subject, and the to-infinitive is the real subject." },
+    14: { answers: ["with"], explain: "'With' = having: a famous person with the same name." },
+    15: { answers: ["for"], explain: "'Ask (someone) for something' = request it." },
+    16: { answers: ["one"], explain: "'One' replaces a noun already mentioned: the wrong name." }
+  }
 }
 ];

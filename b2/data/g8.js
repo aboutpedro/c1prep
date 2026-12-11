@@ -13,7 +13,7 @@ window.SETS = [
       explain: "must has no past form. Use had to for past obligation." },
     { s: "All visitors ___ sign in at reception.", options: ["must", "need", "don't have to"], answer: 0,
       explain: "must for a rule (often written)." },
-    { s: "You ___ worry about me. I'll be fine.", options: ["needn't", "mustn't", "haven't"], answer: 0,
+    { s: "You ___ worry about me. I'll be fine.", options: ["needn't", "don't have", "haven't"], answer: 0,
       explain: "needn't = don't need to: it isn't necessary." },
     { s: "I'll ___ get up early tomorrow. My flight is at seven.", options: ["have to", "must", "need"], answer: 0,
       explain: "will + have to: must has no future form." },

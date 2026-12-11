@@ -210,5 +210,157 @@ Countless remedies have been proposed, most of which remain [22]. Chewing gum ap
     23: { stem: "INTUITION", answers: ["counterintuitive", "counter-intuitive"], explain: "An adjective after 'rather': counterintuitive = the opposite of what you would expect." },
     24: { stem: "FINISH", answers: ["unfinished"], explain: "An adjective after 'an': unfinished = not completed. Note 'an' before a vowel." }
   }
+},
+/* ---------------- Set 11 ---------------- */
+{
+  type: "word-form",
+  textTitle: "The art of forgetting",
+  text: `We tend to regard forgetting as a [0] of memory, something to be prevented wherever possible. A growing body of research suggests, however, that it is [17] to a healthy mind. The brain is not a [18] storage device, and if we held on to every detail of every day, we would soon be [19] by trivia. Forgetting allows us to [20] what really matters. Each time we forget something trivial, it becomes slightly easier to remember what is important.
+
+Tellingly, the handful of people with near-total recall of their own lives often describe the experience as [21] rather than a gift, as they are unable to let go of past embarrassments and [22]. Forgetting is also [23] linked to our ability to generalise, to see the pattern in a set of experiences rather than a bewildering [24] of unconnected details. Forgetting, in other words, is not the enemy of memory but one of its most valuable tools.`,
+  gaps: {
+    0: { stem: "FAIL", answers: ["failure"] },
+    17: { stem: "DISPENSE", answers: ["indispensable"], explain: "An adjective after 'is': indispensable to = absolutely necessary for (prefix in- + -able)." },
+    18: { stem: "LIMIT", answers: ["limitless"], explain: "An adjective before 'device'. The suffix -less = without limits; the brain is not." },
+    19: { stem: "WHELM", answers: ["overwhelmed"], explain: "A passive participle after 'be': overwhelmed by = given more than we can deal with." },
+    20: { stem: "PRIOR", answers: ["prioritise", "prioritize"], explain: "A verb after 'allows us to': prioritise = treat as most important." },
+    21: { stem: "EXHAUST", answers: ["exhausting"], explain: "An adjective after 'describe the experience as': exhausting (-ing for the effect on the person)." },
+    22: { stem: "GRIEVE", answers: ["grievances"], explain: "A plural noun in a list with 'embarrassments': grievances = complaints about unfair treatment." },
+    23: { stem: "EXTRICATE", answers: ["inextricably"], explain: "An adverb before 'linked': inextricably linked = so closely connected that they can't be separated." },
+    24: { stem: "MULTIPLE", answers: ["multiplicity"], explain: "A noun after 'a bewildering': a multiplicity of = a very large number of different things." }
+  }
+},
+/* ---------------- Set 12 ---------------- */
+{
+  type: "word-form",
+  textTitle: "Thinking in centuries",
+  text: `Medieval cathedrals often took more than a hundred years to build, so the people who laid the foundations knew they would never see them [0]. This kind of [17] thinking is [18] rare today, when politicians must stand for [19] every few years and companies are judged on their [20] profits.
+
+Some commentators argue that our [21] with the short term has left us [22] to deal with problems such as climate change, whose effects unfold over decades. Pensions, infrastructure and the protection of forests and oceans all suffer from the same problem: the costs come now, and the benefits come later. A number of [23] have proposed ways of giving future generations a voice in government, such as appointing an official to represent their interests, though how this would work in practice remains [24]. Wales has already created such a post, and other countries are watching closely to see what it achieves.`,
+  gaps: {
+    0: { stem: "FINISH", answers: ["finished", "completed"] },
+    17: { stem: "GENERATE", answers: ["intergenerational", "multigenerational"], explain: "An adjective before 'thinking', with the prefix inter- = between generations." },
+    18: { stem: "CONSPICUOUS", answers: ["conspicuously"], explain: "An adverb before 'rare': conspicuously = very noticeably." },
+    19: { stem: "ELECT", answers: ["re-election", "reelection"], explain: "A noun after 'stand for': re-election = being elected again." },
+    20: { stem: "QUARTER", answers: ["quarterly"], explain: "An adjective before 'profits': quarterly = every three months." },
+    21: { stem: "OCCUPY", answers: ["preoccupation"], explain: "A noun after 'our': preoccupation with = thinking about something so much that you ignore other things." },
+    22: { stem: "EQUIP", answers: ["ill-equipped", "unequipped"], explain: "An adjective after 'left us': ill-equipped = without the skills or tools needed." },
+    23: { stem: "REFORM", answers: ["reformers"], explain: "A plural noun for people after 'a number of'." },
+    24: { stem: "CLEAR", answers: ["unclear"], explain: "An adjective after 'remains', negative: nobody knows how it would work." }
+  }
+},
+/* ---------------- Set 13 ---------------- */
+{
+  type: "word-form",
+  textTitle: "Hidden in plain sight",
+  text: `Animals have evolved an [0] range of ways to avoid being eaten. Some are almost [17] from their surroundings, while others have bold patterns that break up their [18], making it [19] difficult for predators to pick them out. Some harmless species gain protection through [20] of dangerous ones, and a predator that has once been stung by a wasp will think twice about attacking a hoverfly, an insect which looks like a wasp but has no sting at all.
+
+The [21] of the zebra's stripes has long been debated. The [22] theory at present holds that they deter biting flies, which seem curiously [23] to land on striped surfaces. Many of these natural tricks were later borrowed by military [24], most famously in the 'dazzle' patterns painted on warships during the First World War. The patterns did not hide the ships, but they made it extremely hard for enemy submarines to judge their speed and direction.`,
+  gaps: {
+    0: { stem: "ASTONISH", answers: ["astonishing"] },
+    17: { stem: "DISTINGUISH", answers: ["indistinguishable"], explain: "An adjective after 'almost', negative: indistinguishable from = impossible to tell apart from." },
+    18: { stem: "LINE", answers: ["outline", "outlines"], explain: "A noun after 'their': outline = the shape of the edge of something." },
+    19: { stem: "EXCEED", answers: ["exceedingly"], explain: "An adverb before 'difficult': exceedingly = extremely." },
+    20: { stem: "IMITATE", answers: ["imitation"], explain: "A noun after 'through': imitation of = copying." },
+    21: { stem: "SIGNIFY", answers: ["significance"], explain: "A noun after 'the': significance = meaning or importance." },
+    22: { stem: "PREVAIL", answers: ["prevailing"], explain: "An adjective before 'theory': prevailing = most common or accepted at the moment." },
+    23: { stem: "WILL", answers: ["unwilling"], explain: "An adjective after 'seem', negative: unwilling to = not wanting to." },
+    24: { stem: "STRATEGY", answers: ["strategists"], explain: "A plural noun for people after 'military': strategists = people who plan military operations." }
+  }
+},
+/* ---------------- Set 14 ---------------- */
+{
+  type: "word-form",
+  textTitle: "The quiet ones",
+  text: `In a culture that prizes [0], introverts can feel at a disadvantage. They are often [17] as shy or aloof, yet introversion is not the same as shyness: it is a [18] for calmer, less stimulating environments rather than a fear of other people. Introverts often enjoy company, but find that it drains their energy, whereas extroverts tend to come away from a party feeling recharged.
+
+Many [19] successful people describe themselves as introverts, and their capacity for [20] reflection may well be one of the reasons for their [21]. Open-plan offices, designed to encourage [22], can prove [23] for those who need quiet in order to concentrate, and some companies are now [24] quiet zones into their workplaces, where talking and phone calls are not allowed.`,
+  gaps: {
+    0: { stem: "SOCIAL", answers: ["sociability"] },
+    17: { stem: "CHARACTER", answers: ["characterised", "characterized"], explain: "A passive participle after 'are often': characterise someone as = describe them as." },
+    18: { stem: "PREFER", answers: ["preference"], explain: "A noun after 'a': a preference for = liking one thing more than another." },
+    19: { stem: "HUGE", answers: ["hugely"], explain: "An adverb before the adjective 'successful': hugely = extremely." },
+    20: { stem: "SUSTAIN", answers: ["sustained"], explain: "An adjective before 'reflection': sustained = continuing for a long time." },
+    21: { stem: "ACHIEVE", answers: ["achievements", "achievement"], explain: "A noun after 'their': achievement(s)." },
+    22: { stem: "COLLABORATE", answers: ["collaboration"], explain: "A noun as the object of 'encourage': collaboration = working together." },
+    23: { stem: "PRODUCT", answers: ["counterproductive", "counter-productive"], explain: "An adjective after 'prove': counterproductive = having the opposite effect to the one intended." },
+    24: { stem: "CORPORATE", answers: ["incorporating"], explain: "An -ing form after 'are now': incorporate something into = include it as part of something larger." }
+  }
+},
+/* ---------------- Set 15 ---------------- */
+{
+  type: "word-form",
+  textTitle: "Seeds of the past",
+  text: `The vegetables on supermarket shelves represent a [0] small fraction of the varieties that once existed. Over the past century, [17] farming has come to depend on a handful of high-yielding crops, leading to a dramatic loss of genetic [18]. Of the thousands of varieties of apple once grown in Britain, only a few dozen are now widely available.
+
+Many older varieties, though less [19], are better [20] to local conditions and more [21] to pests and disease, qualities that may prove vital as the climate changes. Seed banks around the world now store samples for [22], and a network of [23] gardeners grows and exchanges heirloom seeds, helping to ensure that these varieties are not lost [24]. Some of these seeds have been passed down through the same families for generations.`,
+  gaps: {
+    0: { stem: "REMARK", answers: ["remarkably"] },
+    17: { stem: "INDUSTRY", answers: ["industrial", "industrialised", "industrialized"], explain: "An adjective before 'farming': industrial = done on a large scale with machines." },
+    18: { stem: "DIVERSE", answers: ["diversity"], explain: "A noun after 'genetic': diversity = variety." },
+    19: { stem: "PRODUCE", answers: ["productive"], explain: "An adjective after 'less': productive = producing a lot." },
+    20: { stem: "ADAPT", answers: ["adapted"], explain: "An adjective after 'better': adapted to = suited to." },
+    21: { stem: "RESIST", answers: ["resistant"], explain: "An adjective after 'more': resistant to = not harmed by." },
+    22: { stem: "SAFE", answers: ["safekeeping"], explain: "A noun after 'for': for safekeeping = so that they are protected." },
+    23: { stem: "ENTHUSIASM", answers: ["enthusiastic"], explain: "An adjective before 'gardeners': enthusiasm → enthusiastic." },
+    24: { stem: "RETRIEVE", answers: ["irretrievably"], explain: "An adverb after 'lost': irretrievably = so that they can never be got back." }
+  }
+},
+/* ---------------- Set 16 ---------------- */
+{
+  type: "word-form",
+  textTitle: "Ghost words",
+  text: `Dictionaries are generally treated as [0] authorities on language, yet they are far from [17]. In 1934, an editor working on a major American dictionary [18] took an abbreviation on a reference card to be a word. 'Dord', [19] meaning 'density', remained in print for five years before an [20] colleague noticed the mistake. By then, the word had been copied into several other reference books.
+
+Such errors are known as ghost words, and they are by no means [21]. Some dictionaries even include deliberate fakes, inserted to catch [22] who copy entries without [23]. If one of these invented words turns up in a [24] dictionary, it is clear proof that copying has taken place. Lawyers have occasionally used such traps as evidence in court.`,
+  gaps: {
+    0: { stem: "QUESTION", answers: ["unquestioned", "unquestionable"] },
+    17: { stem: "FALL", answers: ["infallible"], explain: "An adjective after 'far from': infallible = never wrong." },
+    18: { stem: "INTEND", answers: ["unintentionally"], explain: "An adverb before 'took': unintentionally = by mistake." },
+    19: { stem: "SUPPOSE", answers: ["supposedly"], explain: "An adverb before 'meaning': supposedly = according to what was believed (wrongly here)." },
+    20: { stem: "OBSERVE", answers: ["observant"], explain: "An adjective before 'colleague': observant = good at noticing things." },
+    21: { stem: "COMMON", answers: ["uncommon"], explain: "An adjective after 'by no means', negative: by no means uncommon = quite common." },
+    22: { stem: "PLAGIARISE", answers: ["plagiarists"], explain: "A plural noun for people after 'catch': plagiarists = people who copy others' work and present it as their own." },
+    23: { stem: "PERMIT", answers: ["permission"], explain: "A noun after 'without': permission." },
+    24: { stem: "COMPETE", answers: ["competing", "competitive"], explain: "An adjective before 'dictionary': competing = rival." }
+  }
+},
+/* ---------------- Set 17 ---------------- */
+{
+  type: "word-form",
+  textTitle: "Surgery by remote control",
+  text: `Robotic surgery, once the stuff of science fiction, is now [0] in many hospitals. Surgeons operate the robot's arms from a console a few metres from the patient, with a [17] three-dimensional view of the inside of the body, allowing movements of [18] precision. Because the incisions are smaller, [19] times are often shorter.
+
+Critics point out, however, that the machines are [20] expensive, and that the evidence of their [21] over traditional methods is mixed. There are also concerns that a growing [22] on technology could erode surgeons' manual skills, leaving them [23] if a machine fails in the middle of an operation. Supporters counter that such failures are [24] rare, and that robotic systems allow surgeons to carry out delicate procedures that would otherwise be impossible. In some hospitals, surgeons have even operated on patients in another city.`,
+  gaps: {
+    0: { stem: "COMMON", answers: ["commonplace"] },
+    17: { stem: "MAGNIFY", answers: ["magnified"], explain: "An adjective before 'view': magnified = made to look larger." },
+    18: { stem: "PARALLEL", answers: ["unparalleled"], explain: "An adjective before 'precision': unparalleled = better than anything else." },
+    19: { stem: "RECOVER", answers: ["recovery"], explain: "A noun used before 'times': recovery times." },
+    20: { stem: "PROHIBIT", answers: ["prohibitively"], explain: "An adverb before 'expensive': prohibitively expensive = so expensive that many can't afford them." },
+    21: { stem: "SUPERIOR", answers: ["superiority"], explain: "A noun after 'their': superiority over = being better than." },
+    22: { stem: "RELY", answers: ["reliance"], explain: "A noun after 'a growing': reliance on = depending on." },
+    23: { stem: "PREPARE", answers: ["unprepared"], explain: "An adjective after 'leaving them', negative: unprepared = not ready." },
+    24: { stem: "VANISH", answers: ["vanishingly"], explain: "An adverb before 'rare': vanishingly rare = so rare they almost never happen." }
+  }
+},
+/* ---------------- Set 18 ---------------- */
+{
+  type: "word-form",
+  textTitle: "The accidental colour",
+  text: `In 1856, an eighteen-year-old chemistry student named William Perkin made an [0] discovery. While trying to [17] quinine, a treatment for malaria, he produced a dark sludge which, when [18] in alcohol, gave a brilliant purple. Until then, purple dyes had been [19] expensive, as they were extracted from [20] quantities of shellfish. It took thousands of the creatures to dye a single garment, which is why purple had for centuries been the colour of emperors.
+
+Perkin's 'mauve' became an overnight [21] when Queen Victoria wore it, and its [22] success paved the way for the modern chemical industry, [23] the colours of everyday life. Perkin became a wealthy man, though he is [24] little known today. Yet the brightly coloured clothes we take for granted owe a great deal to his mistake.`,
+  gaps: {
+    0: { stem: "EXPECT", answers: ["unexpected"] },
+    17: { stem: "SYNTHESIS", answers: ["synthesise", "synthesize"], explain: "A verb after 'to': synthesise = produce a substance by chemical means." },
+    18: { stem: "SOLVE", answers: ["dissolved"], explain: "A past participle after 'when': dissolved in = mixed into a liquid until it becomes part of it." },
+    19: { stem: "EXTORT", answers: ["extortionately"], explain: "An adverb before 'expensive': extortionately = unreasonably." },
+    20: { stem: "COLOSSUS", answers: ["colossal"], explain: "An adjective before 'quantities': colossal = enormous." },
+    21: { stem: "SENSE", answers: ["sensation"], explain: "A noun after 'an overnight': a sensation = something that causes great excitement." },
+    22: { stem: "COMMERCE", answers: ["commercial"], explain: "An adjective before 'success': commercial = making money." },
+    23: { stem: "TRANSFORM", answers: ["transforming"], explain: "An -ing clause describing the result: transforming the colours of everyday life." },
+    24: { stem: "COMPARE", answers: ["comparatively"], explain: "An adverb before 'little known': comparatively = in comparison with his importance." }
+  }
 }
 ];

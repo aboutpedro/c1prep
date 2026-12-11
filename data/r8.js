@@ -347,8 +347,106 @@ window.SETS = [
       explain: "'One wrong number could distort the data.' Ravi says that a single mistake doesn't matter much." },
     { q: "took action after discovering a problem?", answer: "D",
       explain: "He 'photographed the outlet, sent everything to the environmental agency'." },
-    { q: "mentions that other people rely on the information they collect?", answer: "C",
+    { q: "mentions that people in their local area rely on the information they collect?", answer: "C",
       explain: "Farmers 'ring me after a big storm', and 'the local flood team uses my records'." }
+  ]
+},
+/* ---------------- Set 12 ---------------- */
+{
+  type: "matching", startAt: 47, pointsEach: 1,
+  intro: "You are going to read an article in which five people describe serving on a jury. For questions 47–56, choose from the people (A–E). The people may be chosen more than once.",
+  sections: [
+    { label: "A", title: "Diane, retired nurse", text: `When the letter arrived, my first reaction was dread: I'd heard stories of trials lasting months. In the end, ours took four days. It was a fairly minor case, a dispute over a stolen car, but what struck me was how seriously everyone on the jury took it. People who'd been chatting about football in the corridor became completely focused the moment we went into the jury room. I came away with much more faith in ordinary people's judgement than I'd had before.` },
+    { label: "B", title: "Marcus, software engineer", text: `I'm used to making decisions based on data, so I found the whole process quite frustrating. We had to rely on witnesses whose memories were obviously unreliable, and there was very little hard evidence. Several jurors seemed to have made up their minds on the first day, based on little more than how the defendant looked. I argued for hours, and I think I changed one or two minds, but I left feeling uneasy about whether we'd got it right.` },
+    { label: "C", title: "Priya, student", text: `I was nineteen, the youngest on the jury by about twenty years, and I was terrified that nobody would listen to me. In fact, the opposite happened. An older man who had been chosen to lead our discussions made a point of asking for my opinion, and the others followed his example. The case itself was distressing – it involved an assault – and I had nightmares for a while afterwards. The court offered a support service, which I used, and I'm glad I did.` },
+    { label: "D", title: "Owen, self-employed builder", text: `For me, the biggest problem was financial. I'm self-employed, and two weeks away from work meant two weeks without income, plus a couple of clients who went elsewhere. The compensation you get is nowhere near enough to cover that. I don't regret doing it, and I think it's an important duty, but the system really doesn't take people like me into account. I'd like to see it changed so that the self-employed aren't penalised for taking part.` },
+    { label: "E", title: "Ruth, teacher", text: `The thing nobody tells you is how much of jury service is waiting. On some days, we sat in a room for six hours and then were sent home without seeing the inside of a courtroom. When the trial did get going, it was fascinating – I'd never seen lawyers at work in real life, and it was very different from television. The hardest part was not being able to talk about it. For weeks afterwards, my family kept asking, and I had to keep saying I wasn't allowed to discuss it.` }
+  ],
+  questionsIntro: "Which person",
+  questions: [
+    { q: "was worried that they would not be taken seriously?", answer: "C", explain: "'I was terrified that nobody would listen to me.'" },
+    { q: "had doubts about the verdict?", answer: "B", explain: "'I left feeling uneasy about whether we'd got it right.'" },
+    { q: "lost money as a result of serving on a jury?", answer: "D", explain: "'Two weeks without income, plus a couple of clients who went elsewhere.'" },
+    { q: "found that the reality of a courtroom differed from how it is shown in the media?", answer: "E", explain: "'It was very different from television.'" },
+    { q: "was impressed by the attitude of the other jurors?", answer: "A", explain: "'What struck me was how seriously everyone on the jury took it.'" },
+    { q: "felt some jurors had reached a decision too quickly?", answer: "B", explain: "'Several jurors seemed to have made up their minds on the first day.'" },
+    { q: "received help to deal with the emotional effects of the case?", answer: "C", explain: "'The court offered a support service, which I used.'" },
+    { q: "found that much of their time was not used productively?", answer: "E", explain: "'On some days, we sat in a room for six hours and then were sent home.'" },
+    { q: "would like the rules to be reformed?", answer: "D", explain: "'I'd like to see it changed so that the self-employed aren't penalised.'" },
+    { q: "had expected the experience to last longer than it did?", answer: "A", explain: "She had 'heard stories of trials lasting months. In the end, ours took four days.'" }
+  ]
+},
+/* ---------------- Set 13 ---------------- */
+{
+  type: "matching", startAt: 47, pointsEach: 1,
+  intro: "You are going to read an article in which four people talk about being a twin. For questions 47–56, choose from the people (A–D). The people may be chosen more than once.",
+  sections: [
+    { label: "A", title: "Lena", text: `My sister and I are identical, and as children we were dressed in matching clothes until we were about ten. People constantly mixed us up, even our teachers, and we exploited it shamelessly – we once swapped places for a whole day at school and nobody noticed. As adults, though, we've gone in completely different directions. She's a surgeon in Edinburgh and I'm a musician in Berlin, and we see each other perhaps twice a year. People are always surprised that we're not closer, but I think we both needed to find out who we were on our own.` },
+    { label: "B", title: "Tariq", text: `My twin brother and I aren't identical, and we've never looked much alike. He's tall and athletic; I'm neither. Growing up, I found it hard to be constantly compared with him, especially at sport, where he always won. It wasn't until we went to different universities that I started to feel like a person in my own right. Now, in our thirties, we're best friends. We run a small business together, and we're able to be honest with each other in a way I can't be with anyone else.` },
+    { label: "C", title: "Grace", text: `People always ask whether twins have some kind of telepathic connection, and I usually laugh it off. But there have been some strange moments. When my brother broke his leg skiing in France, I woke up in the middle of the night with a terrible pain in my own leg, hours before anyone told me what had happened. I don't know how to explain it, and I'm sceptical by nature. Mostly, though, being a twin just means having someone who has always been there. I've literally never known life without him.` },
+    { label: "D", title: "Sebastian", text: `My twin sister died when we were twenty-five, and I've spent the years since trying to work out who I am without her. Twins are often described as two halves of a whole, which always irritated me when she was alive, because we were very different. But after she'd gone, I understood it better. I've since joined a support group for bereaved twins, which has helped enormously. It's the only place where people really understand what it's like.` }
+  ],
+  questionsIntro: "Which person",
+  questions: [
+    { q: "used their similarity to deceive people?", answer: "A", explain: "'We once swapped places for a whole day at school and nobody noticed.'" },
+    { q: "now works with their twin?", answer: "B", explain: "'We run a small business together.'" },
+    { q: "describes an experience they cannot account for?", answer: "C", explain: "The pain in her own leg: 'I don't know how to explain it.'" },
+    { q: "felt overshadowed by their twin when they were younger?", answer: "B", explain: "'I found it hard to be constantly compared with him… where he always won.'" },
+    { q: "has found comfort in meeting people with similar experiences?", answer: "D", explain: "'A support group for bereaved twins… the only place where people really understand.'" },
+    { q: "says other people expect them to have a closer relationship with their twin?", answer: "A", explain: "'People are always surprised that we're not closer.'" },
+    { q: "came to understand a common description of twins differently?", answer: "D", explain: "'Two halves of a whole'… 'irritated me when she was alive… after she'd gone, I understood it better.'" },
+    { q: "says living apart helped them to develop their own identity?", answer: "B", explain: "'It wasn't until we went to different universities that I started to feel like a person in my own right.'" },
+    { q: "admits to being doubtful about something they experienced?", answer: "C", explain: "'I'm sceptical by nature.'" },
+    { q: "chose a very different career from their twin?", answer: "A", explain: "'She's a surgeon in Edinburgh and I'm a musician in Berlin.'" }
+  ]
+},
+/* ---------------- Set 14 ---------------- */
+{
+  type: "matching", startAt: 47, pointsEach: 1,
+  intro: "You are going to read an article in which five adults describe learning to cook. For questions 47–56, choose from the people (A–E). The people may be chosen more than once.",
+  sections: [
+    { label: "A", title: "Jack", text: `I lived on takeaways and ready meals until I was thirty-two, when my doctor told me my cholesterol was dangerously high. That was the push I needed. I started with very simple things – soups, stir-fries, roast vegetables – and I was amazed at how quickly I improved. Within six months, my cholesterol was back to normal, and I'd lost eight kilos. I still wouldn't call myself a good cook, but I enjoy it, which I never expected.` },
+    { label: "B", title: "Fatima", text: `My mother was a wonderful cook, but she never wrote anything down, and when she died, I realised that all her recipes had gone with her. I spent the next two years trying to recreate them from memory, with the help of my aunts. Some dishes took dozens of attempts. It was an emotional process, but also a way of staying close to her. I've now written everything down in a notebook for my own children.` },
+    { label: "C", title: "Dominic", text: `I took a twelve-week course at a professional cookery school, which was expensive but worth every penny. The teachers were strict – one of them made me cut onions for an entire afternoon until my technique was right – but I learnt things I would never have picked up from books or videos. The most useful lesson was about organisation: preparing everything before you start cooking, so that you're never panicking at the last minute.` },
+    { label: "D", title: "Yuki", text: `I moved to London from Tokyo and couldn't find the food I missed, so I had to learn to make it myself. Some ingredients were impossible to get, and I had to improvise with substitutes. The results weren't always authentic, but some of my improvised versions are now dishes in their own right. My British friends prefer them to the originals, which I find rather funny.` },
+    { label: "E", title: "Rob", text: `Learning to cook saved my marriage – or at least, that's what my wife says. For fifteen years, she did all the cooking, and I'm ashamed to say I never thought about it. When she went back to work full-time, I had no choice. I followed recipes from the internet very carefully at first, too nervous to change anything. Now I cook most evenings, and I've started to experiment. My teenage children are my harshest critics, but they're also the best motivation.` }
+  ],
+  questionsIntro: "Which person",
+  questions: [
+    { q: "started cooking for health reasons?", answer: "A", explain: "'My doctor told me my cholesterol was dangerously high. That was the push I needed.'" },
+    { q: "wanted to preserve a family tradition?", answer: "B", explain: "She recreated her mother's recipes and wrote them down 'for my own children'." },
+    { q: "was surprised to find cooking enjoyable?", answer: "A", explain: "'I enjoy it, which I never expected.'" },
+    { q: "admits to having taken someone else's work for granted?", answer: "E", explain: "'She did all the cooking, and I'm ashamed to say I never thought about it.'" },
+    { q: "was taught by demanding instructors?", answer: "C", explain: "'The teachers were strict – one of them made me cut onions for an entire afternoon.'" },
+    { q: "had to adapt recipes because of a lack of ingredients?", answer: "D", explain: "'Some ingredients were impossible to get, and I had to improvise with substitutes.'" },
+    { q: "needed a lot of attempts to get some dishes right?", answer: "B", explain: "'Some dishes took dozens of attempts.'" },
+    { q: "says planning ahead was the most valuable thing they learnt?", answer: "C", explain: "'The most useful lesson was about organisation: preparing everything before you start cooking.'" },
+    { q: "was initially reluctant to depart from instructions?", answer: "E", explain: "'I followed recipes… very carefully at first, too nervous to change anything.'" },
+    { q: "is amused by other people's reactions to their cooking?", answer: "D", explain: "'My British friends prefer them to the originals, which I find rather funny.'" }
+  ]
+},
+/* ---------------- Set 15 ---------------- */
+{
+  type: "matching", startAt: 47, pointsEach: 1,
+  intro: "You are going to read an article in which four people describe a year without social media. For questions 47–56, choose from the people (A–D). The people may be chosen more than once.",
+  sections: [
+    { label: "A", title: "Chloe, 24", text: `I deleted everything after a friend pointed out that I'd checked my phone forty times during a two-hour dinner. The first month was genuinely difficult – I kept reaching for my phone without thinking, and I felt anxious about what I might be missing. But by the spring, I'd stopped thinking about it. The biggest change was in my mood. I hadn't realised how much comparing myself with other people online had been dragging me down. I've gone back to one platform now, but I use it for about ten minutes a day, on my laptop rather than my phone.` },
+    { label: "B", title: "Daniel, 38", text: `I'm a freelance photographer, so giving up social media was a real risk: it's where most of my clients used to find me. My income dropped noticeably in the first few months. I had to work much harder at keeping in touch with clients directly, by email and phone, which felt old-fashioned. But the relationships I built that way turned out to be stronger, and by the end of the year I was earning more than before. I've no intention of going back.` },
+    { label: "C", title: "Amira, 17", text: `My parents suggested it, and I agreed mainly to prove that I could. It was harder than I expected, mostly because all my friends organise their social lives online, and I kept finding out about things after they'd happened. Some friendships faded, which hurt at the time. But the ones that survived became much closer, because we had to make an effort to actually see each other. I also started reading again, which I hadn't done since I was a child.` },
+    { label: "D", title: "Martin, 61", text: `I only joined social media in my fifties, to keep in touch with my grandchildren, and I found myself spending hours a day on it, mostly getting angry about politics. My wife eventually staged what she called an intervention. Without it, I was calmer, and I slept better. I did miss seeing photos of the grandchildren, so my daughter now emails them to me every week. Honestly, I prefer it: I actually look at them properly now, instead of scrolling past.` }
+  ],
+  questionsIntro: "Which person",
+  questions: [
+    { q: "was persuaded to give up social media by a family member?", answer: "D", explain: "'My wife eventually staged what she called an intervention.'" },
+    { q: "says giving up social media had financial consequences?", answer: "B", explain: "'My income dropped noticeably in the first few months.'" },
+    { q: "realised they had been affected by comparing themselves with others?", answer: "A", explain: "'I hadn't realised how much comparing myself with other people online had been dragging me down.'" },
+    { q: "felt left out of social plans?", answer: "C", explain: "'I kept finding out about things after they'd happened.'" },
+    { q: "has returned to using social media in a limited way?", answer: "A", explain: "'I've gone back to one platform now, but I use it for about ten minutes a day.'" },
+    { q: "found an alternative way of receiving something they missed?", answer: "D", explain: "'My daughter now emails them to me every week.'" },
+    { q: "says that some relationships improved?", answer: "C", explain: "'The ones that survived became much closer.'" },
+    { q: "used social media in a way that made them feel angry?", answer: "D", explain: "'Mostly getting angry about politics.'" },
+    { q: "took on the challenge partly to show they were capable of it?", answer: "C", explain: "'I agreed mainly to prove that I could.'" },
+    { q: "ended up better off than before?", answer: "B", explain: "'By the end of the year I was earning more than before.'" }
   ]
 }
 ];

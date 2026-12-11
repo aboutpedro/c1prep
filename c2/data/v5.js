@@ -5,7 +5,7 @@ window.SETS = [
   textTitle: "Phrasal verbs for people and behaviour",
   intro: "Choose the correct phrasal verb.",
   items: [
-    { s: "He tried to ___ with a cheap excuse.", options: ["fob me off", "put me off", "turn me off", "see me off"], answer: 0,
+    { s: "He tried to ___ with a cheap excuse.", options: ["fob me off", "take me off", "turn me off", "see me off"], answer: 0,
       explain: "fob someone off = give them a poor excuse to make them go away." },
     { s: "She ___ her boss about a pay rise.", options: ["sounded out", "sounded off", "sounded up", "sounded through"], answer: 0,
       explain: "sound someone out = find out what they think, carefully." },
@@ -37,7 +37,7 @@ window.SETS = [
       explain: "iron out = solve small problems." },
     { s: "The scandal finally ___ after a few weeks.", options: ["blew over", "blew up", "blew out", "blew off"], answer: 0,
       explain: "blow over = pass without lasting effect." },
-    { s: "The talks ___ when neither side would compromise.", options: ["broke down", "broke up", "broke off with", "broke in"], answer: 0,
+    { s: "The talks ___ when neither side would compromise.", options: ["broke down", "broke out", "broke off with", "broke in"], answer: 0,
       explain: "break down = fail." },
     { s: "Problems kept ___ during the project.", options: ["cropping up", "cropping out", "cropping off", "cropping in"], answer: 0,
       explain: "crop up = appear unexpectedly." },

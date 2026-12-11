@@ -404,5 +404,24 @@ The Games were also accompanied by a sacred truce, intended to guarantee the [22
     23: { stem: "EFFECT", answers: ["effective"], explain: "An adjective after 'how': how well it worked." },
     24: { stem: "ENDURE", answers: ["enduring"], explain: "An adjective after 'proved remarkably': long-lasting." }
   }
+},
+/* ---------------- Set 20 ---------------- */
+{
+  type: "word-form",
+  textTitle: "The office that never went paperless",
+  text: `For decades, technology experts [0] predicted the arrival of the paperless office. Yet paper [17] actually rose for years after computers arrived on every desk. One likely [18] is that computers made it far easier to produce documents, and cheap printers made printing them almost [19]. Instead of reading a report on screen, office workers simply printed it out, often several times over.
+
+Many people also find reading on a screen less [20] than reading on paper, and several studies suggest that our [21] of a long or complex text may genuinely be better on the page. Office paper use has finally begun to fall, but the [22] of paper continues to surprise. Paper diaries and notebooks remain [23] popular, even among the most [24] users of technology. Many say that writing by hand helps them to think, and that crossing things off a paper list is far more rewarding than ticking a box in an app.`,
+  gaps: {
+    0: { stem: "CONFIDENT", answers: ["confidently"] },
+    17: { stem: "CONSUME", answers: ["consumption"], explain: "A noun after 'paper': paper consumption = the amount used." },
+    18: { stem: "EXPLAIN", answers: ["explanation"], explain: "A noun after 'one likely': explain → explanation." },
+    19: { stem: "EFFORT", answers: ["effortless"], explain: "An adjective after 'almost': effortless = needing no effort." },
+    20: { stem: "SATISFY", answers: ["satisfying"], explain: "An adjective after 'less': satisfying (-ing for the effect on the reader)." },
+    21: { stem: "COMPREHEND", answers: ["comprehension"], explain: "A noun after 'our': comprehension = understanding." },
+    22: { stem: "RESILIENT", answers: ["resilience"], explain: "A noun after 'the': resilience = the ability to survive difficulties." },
+    23: { stem: "SURPRISE", answers: ["surprisingly"], explain: "An adverb before 'popular': surprisingly." },
+    24: { stem: "DEVOTE", answers: ["devoted"], explain: "An adjective before 'users': devoted = very enthusiastic and loyal." }
+  }
 }
 ];

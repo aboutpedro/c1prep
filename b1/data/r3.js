@@ -308,7 +308,7 @@ Her advice to other people her age is simple: 'Don't listen to people who say yo
   {
    "q": "What does the writer say about Luca's restaurant?",
    "options": [
-    "It opened before Luca finished school.",
+    "It was his grandmother's restaurant first.",
     "It is very popular.",
     "It was his grandmother's idea.",
     "It only serves Italian food."

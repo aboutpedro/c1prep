@@ -90,7 +90,7 @@ window.SETS = [
   textTitle: "Collocations and idioms",
   intro: "Choose the correct word.",
   items: [
-    { s: "I'm up to my ___ in work this week.", options: ["eyes", "ears", "knees", "head"], answer: 0,
+    { s: "I'm up to my ___ in work this week.", options: ["eyes", "ankles", "knees", "head"], answer: 0,
       explain: "be up to your eyes (in work) = be very busy." },
     { s: "They're paid peanuts, so many are looking for other jobs. \"Peanuts\" means a ___ amount.", options: ["very small", "very large", "fair", "fixed"], answer: 0,
       explain: "be paid peanuts = earn very little." },
@@ -118,7 +118,7 @@ window.SETS = [
   textTitle: "Word formation",
   intro: "Use the word in capitals to form a word that fits the gap, as in Part 3 of the exam.",
   items: [
-    { s: "Youth ___ (EMPLOY) has fallen this year.", answers: ["unemployment"],
+    { s: "Youth ___ (EMPLOY) has fallen this year, as more young people are finding jobs.", answers: ["unemployment"],
       explain: "employ → employment → unemployment." },
     { s: "She is a highly ___ (QUALIFY) engineer.", answers: ["qualified"],
       explain: "qualify → qualified." },

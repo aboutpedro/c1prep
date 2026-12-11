@@ -374,5 +374,47 @@ Whatever the explanation, life for left-handers has improved considerably. Sciss
     15: { answers: ["for"], explain: "'Designed for someone'." },
     16: { answers: ["though", "although", "but", "yet", "while", "whilst"], explain: "A contrast linker joining two clauses." }
   }
+},
+/* ---------------- Set 19 ---------------- */
+{
+  type: "open-cloze",
+  textTitle: "Struck with awe",
+  text: `Most of us can remember a moment of awe: standing at the edge of a cliff, perhaps, or looking up at a night sky [0] of stars. Psychologists have only recently begun to study the emotion seriously, but [9] they have found so far suggests that it is remarkably good for us.
+
+People who experience awe tend to feel [10] self-centred and more connected to others, [11] if their own concerns had suddenly shrunk. In one study, participants who had spent just a minute gazing up at a grove of tall trees were more likely to help a stranger [12] had dropped a handful of pens than those who had spent the same minute looking at a large building.
+
+Nor does awe have [13] be dramatic. Many people report feeling it when listening to music, or [14] watching a child take its first steps. Researchers suggest seeking out such moments on [15] regular basis. Fortunately, [16] of them cost nothing at all.`,
+  gaps: {
+    0: { answers: ["full"] },
+    9: { answers: ["what"], explain: "'What they have found' = the thing(s) that they have found; it is the subject of 'suggests'." },
+    10: { answers: ["less"], explain: "A comparative: awe makes people less self-centred and more connected." },
+    11: { answers: ["as"], explain: "'As if' = in a way that suggests." },
+    12: { answers: ["who", "that"], explain: "A relative pronoun for a person: a stranger who had dropped some pens." },
+    13: { answers: ["to"], explain: "'Have to' = must: awe doesn't need to be dramatic." },
+    14: { answers: ["when", "while", "simply", "just"], explain: "'When/while watching' = at the time of watching; it parallels 'when listening'." },
+    15: { answers: ["a"], explain: "Fixed phrase: 'on a regular basis' = regularly." },
+    16: { answers: ["most", "many", "all"], explain: "A quantifier + 'of them': most of these moments are free." }
+  }
+},
+/* ---------------- Set 20 ---------------- */
+{
+  type: "open-cloze",
+  textTitle: "Why can't we tickle ourselves?",
+  text: `Try as you [0], you cannot tickle yourself. The reason has [9] do with the way the brain anticipates the consequences of our own movements. Whenever you move, your brain sends a copy of the instructions to an area at the back of the head [10] the cerebellum, which predicts what the movement will feel [11]. Because the sensation is expected, the brain dampens it, [12] is why your own fingers feel so different from someone else's.
+
+Scientists tested this idea [13] building a robot arm that could tickle people's hands. When volunteers controlled the robot themselves, they barely felt [14] at all. But when the researchers introduced a slight delay between the volunteer's movement and the robot's, the sensation grew stronger, [15] though the volunteers were still in control.
+
+Not [16] people enjoy being tickled, of course, and those who hate it may be pleased to know that their own brains, at least, will never do it to them.`,
+  gaps: {
+    0: { answers: ["may", "might"] },
+    9: { answers: ["to"], explain: "Fixed phrase: 'have to do with' = be connected with." },
+    10: { answers: ["called", "named", "known"], explain: "A past participle introducing the name: an area called the cerebellum." },
+    11: { answers: ["like"], explain: "'What something feels like' = how it feels." },
+    12: { answers: ["which"], explain: "'Which' after a comma refers back to the whole previous clause: this dampening explains the difference." },
+    13: { answers: ["by"], explain: "'By + -ing' describes the method: they tested it by building a robot." },
+    14: { answers: ["anything"], explain: "'Anything' after the negative 'barely': they felt almost nothing." },
+    15: { answers: ["even"], explain: "'Even though' = despite the fact that." },
+    16: { answers: ["all", "many", "everybody", "everyone"], explain: "'Not all people' = some people don't." }
+  }
 }
 ];

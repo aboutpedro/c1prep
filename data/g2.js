@@ -145,7 +145,7 @@ window.SETS = [
       explain: "Future in the past: would." },
     { s: "She ___ become the first woman to run the company.", options: ["is to", "will", "was to"], answer: 2,
       explain: "Destiny seen from later: was to." },
-    { s: "I was just ___ to call you when you rang.", options: ["about", "going", "due"], answer: 0,
+    { s: "I was just ___ to call you when you rang.", options: ["about", "on the point", "due"], answer: 0,
       explain: "be about to in the past." },
     { s: "He said he ___ be home by ten, but he didn't arrive until midnight.", options: ["will", "would", "is going to"], answer: 1,
       explain: "Reported future: would." }

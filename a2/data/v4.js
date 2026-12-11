@@ -51,7 +51,7 @@ window.SETS = [
       explain: "turn down = make quieter. (Turn up = make louder.)" },
     { s: "I want to find ___ more about the course.", options: ["out", "up", "off"], answer: 0,
       explain: "find out = get information." },
-    { s: "We waited ___ the bus for twenty minutes.", options: ["for", "on", "at"], answer: 0,
+    { s: "We waited ___ the bus for twenty minutes.", options: ["for", "to", "at"], answer: 0,
       explain: "wait for someone/something." }
   ]
 },

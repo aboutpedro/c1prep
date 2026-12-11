@@ -20,7 +20,7 @@ window.SETS = [
       explain: "A chemist's (pharmacy) sells medicine." },
     { s: "Doctors and nurses work at the ___.", answers: ["hospital"],
       explain: "Doctors and nurses work in a hospital." },
-    { s: "We have a coffee and a cake at the ___.", answers: ["café"],
+    { s: "We have a coffee and a cake at the ___.", answers: ["café", "cafe"],
       explain: "A café sells drinks and snacks." },
     { s: "The children play football in the ___.", answers: ["park"],
       explain: "A park has grass and trees. You can play there." },
@@ -92,7 +92,7 @@ window.SETS = [
   items: [
     { s: "Go ___ on. The station is at the end of this street.", options: ["straight", "right", "turn"], answer: 0,
       explain: "Go straight on = don't turn." },
-    { s: "___ left at the traffic lights.", options: ["Turn", "Go", "Take"], answer: 0,
+    { s: "___ left at the traffic lights.", options: ["Turn", "Do", "Take"], answer: 0,
       explain: "Turn left / turn right." },
     { s: "The bank is ___ the left.", options: ["on", "at", "in"], answer: 0,
       explain: "on the left / on the right." },

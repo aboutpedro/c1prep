@@ -522,5 +522,61 @@ Why, then, does the belief [6] so stubbornly? Part of the answer may be that it 
     8: { options: ["off","out","away","down"], answer: 0,
       explain: "'Shake off' = get rid of something unwanted." }
   }
+},
+/* ---------------- Set 19 ---------------- */
+{
+  type: "mc-cloze",
+  textTitle: "Lessons in the woods",
+  text: `Forest schools, where children spend much of the day outdoors whatever the weather, have [0] steadily in popularity over the past two decades. Their advocates [1] that time in nature improves children's concentration and wellbeing, and that, by climbing trees, building fires and using real tools, children learn to [2] risks for themselves rather than simply being protected from them. Teachers are trained to resist the [3] to intervene unless it is genuinely necessary.
+
+Critics argue that such schools [4] mainly to middle-class families who can afford to buy waterproof clothing and take time off work for the extra appointments, and that the evidence for their benefits is still far from [5]. Nevertheless, many ordinary primary schools now set [6] at least one afternoon a week for outdoor learning, and parents frequently report a [7] improvement in their children's mood and sleep. Whether this will [8] up in exam results remains to be seen.`,
+  gaps: {
+    0: { options: ["grown", "raised", "lifted", "built"], answer: 0 },
+    1: { options: ["demand", "claim", "request", "require"], answer: 1,
+         explain: "'Claim that…' = say something is true without proof. 'Demand', 'request' and 'require' are about asking for things." },
+    2: { options: ["value", "price", "rate", "assess"], answer: 3,
+         explain: "'Assess a risk' = judge how dangerous something is." },
+    3: { options: ["urge", "push", "rush", "drive"], answer: 0,
+         explain: "'Resist the urge to do something' = stop yourself from doing something you want to do." },
+    4: { options: ["supply", "serve", "cater", "provide"], answer: 2,
+         explain: "'Cater to/for a group' = provide what a particular group of people wants. 'Supply', 'serve' and 'provide' don't take 'to' in this way." },
+    5: { options: ["concluded", "inclusive", "concluding", "conclusive"], answer: 3,
+         explain: "'Conclusive evidence' = evidence that proves something beyond doubt." },
+    6: { options: ["aside", "off", "apart", "out"], answer: 0,
+         explain: "'Set aside time' = keep it for a particular purpose." },
+    7: { options: ["signed", "marked", "stated", "remarked"], answer: 1,
+         explain: "'A marked improvement' = one that is clear and noticeable." },
+    8: { options: ["turn", "come", "show", "pick"], answer: 2,
+         explain: "Phrasal verb: 'show up in' = be visible or measurable in results or data." }
+  }
+},
+/* ---------------- Set 20 ---------------- */
+{
+  type: "mc-cloze",
+  textTitle: "Dancing in silence",
+  text: `At a silent disco, everyone dances to music [0] through wireless headphones. To an outsider, the [1] of several hundred people singing and dancing to apparently nothing at all is faintly absurd. The idea first [2] on at music festivals, where it allowed events to carry on into the early hours long after noise [3] would otherwise have forced them to stop.
+
+Most headphones have three channels, each with its own DJ, so dancers can choose their own music at the [4] of a switch, and a coloured light on each set shows which channel the wearer is listening to. Museums, libraries and even churches have since jumped on the [5], holding after-hours events among the exhibits or the bookshelves.
+
+Surprisingly, many participants say the experience feels more [6] than an ordinary disco, since people [7] their headphones off to chat and then simply put them back on again. For the neighbours, [8] any rate, the main attraction is obvious.`,
+  gaps: {
+    0: { options: ["transmitted", "translated", "transferred", "transported"], answer: 0 },
+    1: { options: ["view", "look", "vision", "sight"], answer: 3,
+         explain: "'The sight of something' = what you see. 'View' is a wide scene, and 'vision' is the ability to see or an imagined picture." },
+    2: { options: ["caught", "picked", "took", "got"], answer: 0,
+         explain: "Phrasal verb: 'catch on' = become popular." },
+    3: { options: ["reservations", "resolutions", "restrictions", "retractions"], answer: 2,
+         explain: "'Noise restrictions' = rules that limit how much noise is allowed." },
+    4: { options: ["twist", "flick", "snap", "tap"], answer: 1,
+         explain: "Fixed phrase: 'at the flick of a switch' = very quickly and easily." },
+    5: { options: ["bandwagon", "wagon", "coach", "carriage"], answer: 0,
+         explain: "Idiom: 'jump on the bandwagon' = start doing something because it has become fashionable." },
+    6: { options: ["social", "socialised", "sociable", "socialist"], answer: 2,
+         explain: "'Sociable' = friendly, encouraging people to talk to each other. 'Social' describes society or activities in general." },
+    7: { options: ["set", "fall", "put", "slip"], answer: 3,
+         explain: "'Slip something off' = take it off quickly and easily." },
+    8: { options: ["in", "at", "on", "by"], answer: 1,
+         explain: "Fixed phrase: 'at any rate' = in any case, at least." }
+  }
 }
 ];

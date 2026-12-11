@@ -1,14 +1,18 @@
 /* Teachers' own sets: questions they write, questions copied from the site's exercises, an image and a YouTube video.
    Anyone with a set's link can open it (set.html#<id>; the id can't be guessed), so students need no account; only
-   its teacher can change it. Images are kept in the database (table media), resized in the teacher's browser first.
-   They are stored as base64 text, not as a BLOB: D1 hands a BLOB back as a plain array of numbers, and turning a large
-   one back into bytes costs more processor time than the free plan's 10 ms per request; a string is cheap to read.
-   Served images are also kept in Cloudflare's cache, so most requests never reach the database. */
+   its teacher can change it. Pictures are made smaller in the teacher's browser first (about 800 px, WebP, at most
+   150 KB). Since Dec 2026 their bytes go to R2 (binding MEDIA, key media/<id>) and table media keeps only the list
+   (b64 empty); D1's free plan caps a database at 500 MB, so pictures must not fill it. Pictures uploaded before that,
+   or with no MEDIA binding, are kept in the database as base64 text, not as a BLOB: D1 hands a BLOB back as a plain
+   array of numbers, and turning a large one back into bytes costs more processor time than the free plan's 10 ms per
+   request; a string is cheap to read. Served images are also kept in Cloudflare's cache, so most requests never
+   reach the database or R2. Limits (Dec 2026, to be raised once the site has traction): 20 pictures per set, 100 per
+   teacher. */
 import { json, newId, isId, cleanText, fromThisSite, readJson, now } from "./lib.js";
 import { currentTeacher } from "./auth.js";
 
 const MAX_SETS = 300, MAX_ITEMS = 60;
-const MAX_IMAGE = 450 * 1024, MAX_MEDIA = 400;          // bytes per image (after resizing), images per teacher
+const MAX_IMAGE = 150 * 1024, MAX_MEDIA = 100, MAX_SET_PICS = 20;   // bytes per image (after resizing), images per teacher, per set
 const LEVELS = ["", "A1", "A2", "B1", "B2", "C1", "C2", "Kids"];
 const PAGE_RX = /^\/(?:[a-z0-9]+\/)?[a-z0-9-]+\.html$/;
 
@@ -42,6 +46,7 @@ export function cleanItem(it) {
   if (!it || typeof it !== "object") return null;
   const out = { kind: it.kind };
   if (it.kind === "mc" || it.kind === "gap") {
+    if (isId(it.image)) out.image = it.image;                      // a picture with the question (Dec 2026)
     out.s = str(it.s, 400);
     if (out.s.split(/_{3,}/).length !== 2) return null;        // exactly one gap (quiz.js)
     if (it.kind === "mc") {
@@ -229,8 +234,10 @@ export async function get(request, env, p) {
   const me = await currentTeacher(request, env);
   let items = [];
   try { items = JSON.parse(r.items); } catch (e) {}
+  const mine = !!me && me.id === r.teacher_id;
   return json({ set: { id: r.id, title: r.title, level: r.level, intro: r.intro, youtube: r.youtube || null, image: r.image || null,
-                       items, teacher: r.teacher, updated_at: r.updated_at }, mine: !!me && me.id === r.teacher_id });
+                       items, teacher: r.teacher, updated_at: r.updated_at }, mine,
+                ...(mine ? { pictures: { used: await mediaCount(env, me.id), max: MAX_MEDIA, perSet: MAX_SET_PICS } } : {}) });
 }
 
 /* POST /api/sets/:id  {title, level, intro, youtube, image, items} — the whole set, saved at once */
@@ -256,7 +263,11 @@ export async function save(request, env, p) {
   if (items.some((x) => ["reading", "matching", "gapped"].includes(x.kind)) && items.length > 1) return json({ error: "text_alone" }, 400);
   if (items.some((x) => x.kind === "notice") && items.some((x) => x.kind !== "notice")) return json({ error: "notices_alone" }, 400);
   const pics = itemImages(items);
-  if (pics.length > 40) return json({ error: "images" }, 400);
+  let before = [];
+  try { before = itemImages(JSON.parse(r.items)); } catch (e) {}
+  // at most 20 pictures in a set (its own picture included); a set saved before this limit may keep what it has
+  const nPics = new Set([body.image, ...pics].filter(Boolean)).size, nBefore = new Set([r.image, ...before].filter(Boolean)).size;
+  if (nPics > MAX_SET_PICS && nPics > nBefore) return json({ error: "images", max: MAX_SET_PICS }, 400);
   if (pics.length) {
     const own = (await env.DB.prepare(`SELECT id FROM media WHERE teacher_id = ? AND id IN (${pics.map(() => "?").join(",")})`).bind(a.t.id, ...pics).all()).results;
     if (own.length !== pics.length) return json({ error: "image" }, 400);
@@ -272,12 +283,11 @@ export async function save(request, env, p) {
   }
   const st = [env.DB.prepare(`UPDATE sets SET title = ?, level = ?, intro = ?, youtube = ?, image = ?, items = ?, updated_at = ? WHERE id = ?`)
     .bind(title, LEVELS.includes(body.level) ? body.level : "", str(body.intro, 1500), yt, image, JSON.stringify(items), now(), r.id)];
-  let before = [];
-  try { before = itemImages(JSON.parse(r.items)); } catch (e) {}
   const keep = new Set([image, ...pics].filter(Boolean));
-  for (const id of new Set([r.image, ...before].filter(Boolean))) if (!keep.has(id)) st.push(dropUnused(env, id, r.id));
-  await env.DB.batch(st);
-  return json({ saved: true, items: items.length });
+  const gone = await unusedMedia(env, [...new Set([r.image, ...before].filter(Boolean))].filter((id) => !keep.has(id)), r.id);
+  await env.DB.batch(st.concat(dropStatements(env, gone)));
+  await dropFiles(env, gone);
+  return json({ saved: true, items: items.length, pictures: await mediaCount(env, a.t.id) });
 }
 
 /* The pictures used inside a set's questions (short texts, matching texts), each once. */
@@ -289,9 +299,26 @@ export function itemImages(items) {
   }
   return [...ids];
 }
-/* A picture no other set of the teacher uses any more (as its picture or inside its questions) is deleted. */
-const dropUnused = (env, id, setId) => env.DB.prepare(
-  "DELETE FROM media WHERE id = ? AND NOT EXISTS (SELECT 1 FROM sets WHERE id != ? AND (image = ? OR items LIKE ?))").bind(id, setId, id, '%"' + id + '"%');
+/* The pictures that no other set uses (as its picture or inside its questions) once set setId stops using them:
+   they are deleted, from the list and from R2. */
+async function unusedMedia(env, ids, setId) {
+  const out = [];
+  for (const id of ids) {
+    const used = await env.DB.prepare("SELECT 1 FROM sets WHERE id != ? AND (image = ? OR items LIKE ?) LIMIT 1").bind(setId, id, '%"' + id + '"%').first();
+    if (!used) out.push(id);
+  }
+  return out;
+}
+const dropStatements = (env, ids) => ids.map((id) => env.DB.prepare("DELETE FROM media WHERE id = ?").bind(id));
+const r2Key = (id) => "media/" + id;
+async function dropFiles(env, ids) {
+  if (!env.MEDIA || !ids.length) return;
+  try { await env.MEDIA.delete(ids.map(r2Key)); } catch (e) { console.log("r2 delete failed", ids.length); }
+}
+/* How many pictures a teacher has, and the limits (the set editor shows "3 of 20 pictures in this set"). */
+export async function mediaCount(env, teacherId) {
+  return (await env.DB.prepare("SELECT COUNT(*) AS n FROM media WHERE teacher_id = ?").bind(teacherId).first()).n;
+}
 
 /* POST /api/sets/:id/delete */
 export async function remove(request, env, p) {
@@ -302,9 +329,9 @@ export async function remove(request, env, p) {
   const full = await env.DB.prepare("SELECT items FROM sets WHERE id = ?").bind(r.id).first();
   let old = [];
   try { old = itemImages(JSON.parse(full.items)); } catch (e) {}
-  const st = [env.DB.prepare("DELETE FROM sets WHERE id = ?").bind(r.id)];
-  for (const id of new Set([r.image, ...old].filter(Boolean))) st.push(dropUnused(env, id, r.id));
-  await env.DB.batch(st);
+  const gone = await unusedMedia(env, [...new Set([r.image, ...old].filter(Boolean))], r.id);
+  await env.DB.batch([env.DB.prepare("DELETE FROM sets WHERE id = ?").bind(r.id)].concat(dropStatements(env, gone)));
+  await dropFiles(env, gone);
   return json({ deleted: true });
 }
 
@@ -322,7 +349,7 @@ function fromBase64(b64) {
   return out;
 }
 
-/* POST /api/media — an image (the request body is the file: JPEG, PNG or WebP, at most 450 KB) */
+/* POST /api/media — an image (the request body is the file: JPEG, PNG or WebP, at most 150 KB) → {id, used, max} */
 const SNIFF = [["image/jpeg", [0xff, 0xd8, 0xff]], ["image/png", [0x89, 0x50, 0x4e, 0x47]], ["image/webp", null]];
 export async function upload(request, env) {
   const a = await teacherOr(request, env);
@@ -334,19 +361,20 @@ export async function upload(request, env) {
   const isWebp = buf.length > 12 && String.fromCharCode(...buf.slice(0, 4)) === "RIFF" && String.fromCharCode(...buf.slice(8, 12)) === "WEBP";
   const type = isWebp ? "image/webp" : (SNIFF.find(([, sig]) => sig && sig.every((b, i) => buf[i] === b)) || [])[0];
   if (!type) return json({ error: "type" }, 415);
-  const count = async () => (await env.DB.prepare("SELECT COUNT(*) AS n FROM media WHERE teacher_id = ?").bind(a.t.id).first()).n;
-  let n = await count();
+  let n = await mediaCount(env, a.t.id);
   if (n >= MAX_MEDIA) {
-    // pictures uploaded more than a day ago and never used in a set (a form closed without saving) are deleted first
-    await env.DB.prepare(`DELETE FROM media WHERE teacher_id = ? AND created_at < ? AND NOT EXISTS
-      (SELECT 1 FROM sets WHERE sets.teacher_id = media.teacher_id AND (sets.image = media.id OR sets.items LIKE '%"' || media.id || '"%'))`).bind(a.t.id, now() - 86400).run();
-    n = await count();
+    // pictures uploaded more than an hour ago and never used in a set (a form closed without saving) are deleted first
+    const stale = (await env.DB.prepare(`SELECT id FROM media WHERE teacher_id = ? AND created_at < ? AND NOT EXISTS
+      (SELECT 1 FROM sets WHERE sets.teacher_id = media.teacher_id AND (sets.image = media.id OR sets.items LIKE '%"' || media.id || '"%'))`).bind(a.t.id, now() - 3600).all()).results.map((x) => x.id);
+    if (stale.length) { await env.DB.batch(dropStatements(env, stale)); await dropFiles(env, stale); }
+    n = await mediaCount(env, a.t.id);
   }
-  if (n >= MAX_MEDIA) return json({ error: "too_many" }, 400);
+  if (n >= MAX_MEDIA) return json({ error: "too_many", max: MAX_MEDIA }, 400);
   const id = newId();
+  if (env.MEDIA) await env.MEDIA.put(r2Key(id), buf, { httpMetadata: { contentType: type } });
   await env.DB.prepare("INSERT INTO media (id, teacher_id, type, b64, size, created_at) VALUES (?, ?, ?, ?, ?, ?)")
-    .bind(id, a.t.id, type, toBase64(buf), buf.length, now()).run();
-  return json({ id, type, size: buf.length });
+    .bind(id, a.t.id, type, env.MEDIA ? "" : toBase64(buf), buf.length, now()).run();
+  return json({ id, type, size: buf.length, used: n + 1, max: MAX_MEDIA, perSet: MAX_SET_PICS });
 }
 
 /* GET /api/media/:id — the image, cached by browsers for a year (an image never changes: a new one gets a new id) and
@@ -357,14 +385,27 @@ export async function media(request, env, p, ctx) {
   if (cache) { const hit = await cache.match(request); if (hit) return hit; }
   const m = await env.DB.prepare("SELECT type, b64 FROM media WHERE id = ?").bind(p.id).first();
   if (!m) return json({ error: "not_found" }, 404);
-  const res = new Response(fromBase64(m.b64), { headers: {
+  let bytes;
+  if (m.b64) bytes = fromBase64(m.b64);
+  else {
+    const o = env.MEDIA ? await env.MEDIA.get(r2Key(p.id)) : null;
+    if (!o) return json({ error: "not_found" }, 404);
+    bytes = new Uint8Array(await o.arrayBuffer());
+  }
+  const res = new Response(bytes, { headers: {
     "content-type": m.type, "cache-control": "public, max-age=31536000, immutable", "x-content-type-options": "nosniff",
     "content-security-policy": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'", "cross-origin-resource-policy": "same-origin" } });
   if (cache) { const put = cache.put(request, res.clone()); if (ctx && ctx.waitUntil) ctx.waitUntil(put); else await put; }
   return res;
 }
 
-/* When a teacher deletes their account. */
+/* When a teacher deletes their account: the list of their pictures' files in R2 (read before the account goes), then the files. */
+export async function teacherFiles(env, teacherId) {
+  return env.MEDIA ? (await env.DB.prepare("SELECT id FROM media WHERE teacher_id = ? AND b64 = ''").bind(teacherId).all()).results.map((x) => x.id) : [];
+}
+export async function deleteTeacherFiles(env, ids) {
+  for (let i = 0; i < ids.length; i += 500) await dropFiles(env, ids.slice(i, i + 500));
+}
 export function deleteTeacherSetStatements(env, teacherId) {
   return [env.DB.prepare("DELETE FROM sets WHERE teacher_id = ?").bind(teacherId), env.DB.prepare("DELETE FROM media WHERE teacher_id = ?").bind(teacherId)];
 }
