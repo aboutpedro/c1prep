@@ -146,6 +146,31 @@
   .mc-opt { display: flex; gap: 8px; align-items: center; }
   .mc-opt input[type=radio] { flex: none; width: 20px; height: 20px; }
   .add-q { margin-top: var(--s3); }
+  /* The teacher home (Dec 2026): a greeting, four jobs, My classes, Continue */
+  .home-hello { margin: var(--s2) 0 var(--s4); font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
+  .jobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--s3); margin: 0 0 var(--s5); }
+  .job { display: flex; flex-direction: column; gap: 8px; min-height: 170px; padding: 20px; border-radius: var(--r-lg); background: var(--surface);
+    border: 1px solid var(--border); color: var(--text); text-decoration: none; transition: border-color .15s, transform .15s; }
+  .job:hover { border-color: var(--primary); color: var(--text); transform: translateY(-2px); }
+  .job:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .job svg { width: 30px; height: 30px; fill: none; stroke: var(--primary); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .job-t { font-size: 19px; font-weight: 700; } .job-l { font-size: 14.5px; color: var(--muted); }
+  .job.main { background: var(--primary); border-color: var(--primary); color: var(--on-primary, #fff); }
+  .job.main:hover { color: var(--on-primary, #fff); filter: brightness(1.06); }
+  .job.main svg { stroke: currentColor; } .job.main .job-l { color: inherit; opacity: .92; }
+  .home-h { margin-top: var(--s4); } #my-classes:focus { outline: none; }
+  .ct-todo { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--bad); }
+  .conts { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--s3); margin: 0 0 var(--s5); }
+  .cont { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); color: var(--text); text-decoration: none; }
+  .cont:hover { border-color: var(--primary); color: var(--text); }
+  .cont-k { font-size: 13px; color: var(--muted); } .cont b { overflow-wrap: anywhere; }
+  .cont-go { font-size: 14px; font-weight: 600; color: var(--primary); } .cont-go.todo { color: var(--bad); }
+  @media (prefers-reduced-motion: reduce) { .job { transition: none; } .job:hover { transform: none; } }
+  @media (max-width: 599px) {
+    .jobs { gap: 10px; margin-bottom: var(--s4); }
+    .job { display: grid; grid-template-columns: 28px 1fr; column-gap: 12px; row-gap: 2px; min-height: 0; padding: 14px 16px; }
+    .job svg { grid-row: span 2; width: 26px; height: 26px; } .job-t { font-size: 17px; } .job-l { font-size: 14px; }
+  }
   /* The builder (Dec 2026): four ways into a new set, a word list made into questions, a question's picture and what students see */
   .set-start { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: var(--s3); margin: var(--s3) 0; }
   .start-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 150px; padding: 16px; text-align: left; white-space: normal;
@@ -269,8 +294,8 @@
 <script src="qr.js?v=1"></script>
 <script src="setcopy.js?v=3"></script>
 <script src="../write.js?v=2"></script>
-<script src="launcher.js?v=1"></script>
-<script src="../teach.js?v=21"></script>
+<script src="launcher.js?v=2"></script>
+<script src="../teach.js?v=22"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e8b9cb7a7af74dd491214899812fb2fe"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

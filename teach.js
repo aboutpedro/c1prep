@@ -109,7 +109,8 @@
     let seen = false;
     try { seen = localStorage.getItem(NOTICE_KEY) === "1"; } catch (e) {}
     // The intro and the free-until notice belong to the home; inside a class or a set the class's own name is the title.
-    if (head) head.hidden = view !== "home" && view !== "out";
+    // signed in, the home's greeting takes the place of the page's intro (Dec 2026)
+    if (head) head.hidden = view !== "out";
     if (n) {
       n.hidden = !(view === "out" || (view === "home" && !seen));
       const x = n.querySelector(".tn-hide");
@@ -192,6 +193,47 @@
       drawHome();
     }, offline);
   }
+  /* ---------- the teacher home (Dec 2026): a greeting, four jobs, the classes, then what to continue ---------- */
+  const JOB_ICONS = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>',
+    make: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>',
+    hw: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+    classes: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M16 6a3 3 0 0 1 0 6M21 19c0-2-1-4-3-5"/></svg>'
+  };
+  function homeJobs(t, active) {
+    const h = new Date().getHours(), part = h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+    const name = String(t.name || "").trim().split(/\s+/)[0];
+    const jobs = [
+      ["play", "#games", "Play a game now", "Pick an exercise, pick a game, play it on the board. Team battle, Spin the wheel and Bingo work with any set."],
+      ["make", "#sets", "Make an exercise", "Copy questions from the site, paste a word list, use a template or start blank."],
+      ["hw", "#my-classes", "Set homework", "Any exercise or your own set, with a due date. Results arrive by themselves."],
+      ["classes", "#my-classes", "My classes", active.length ? active.length + " class" + (active.length === 1 ? "" : "es") + ": students and their links, homework, results and writing to mark." : "Make your first class: students join with a link, a QR code or the class code."]
+    ];
+    return '<h1 class="home-hello">' + esc(part + (name ? ", " + name : "")) + ". What are we doing today?</h1>" +
+      '<div class="jobs">' + jobs.map(([k, href, title, line], i) => '<a class="job' + (i ? "" : " main") + '" data-job="' + k + '" href="' + href + '">' + JOB_ICONS[k] +
+        '<span class="job-t">' + title + '</span><span class="job-l">' + esc(line) + "</span></a>").join("") + "</div>";
+  }
+  /* The last game opened (the launcher, teach/launcher.js, and the set editor's Play it in class keep it in this browser) */
+  const LAST_GAME = "fpe-last-game";
+  function rememberGame(a, what) {
+    const u = new URL(a.getAttribute("href"), location.href);
+    try { localStorage.setItem(LAST_GAME, JSON.stringify({ name: a.textContent.trim(), what, href: u.pathname + u.hash, at: Date.now() })); } catch (e) {}
+  }
+  function homeContinue(active) {
+    const out = [];
+    let g = null;
+    try { g = JSON.parse(localStorage.getItem(LAST_GAME) || "null"); } catch (e) {}
+    if (g && g.href && /^\/teach\/[a-z]+\.html/.test(g.href)) out.push('<a class="cont" href="' + esc(g.href) + '" target="_blank" rel="noopener"><span class="cont-k">Last game · ' + esc(fmt(DAY, Math.floor(g.at / 1000))) + "</span><b>" + esc(g.name + (g.what ? ": " + g.what : "")) + '</b><span class="cont-go">Play again</span></a>');
+    const last = (S.sets || []).slice().sort((a, b) => (b.updated_at || 0) - (a.updated_at || 0))[0];
+    if (last) out.push('<a class="cont" href="#set/' + esc(last.id) + '"><span class="cont-k">Last edited</span><b>' + esc(last.title) + (last.level ? " (" + esc(last.level) + ")" : "") + " · " + last.items + " question" + (last.items === 1 ? "" : "s") + '</b><span class="cont-go">Keep editing</span></a>');
+    active.forEach((c) => {
+      if (!c.next_hw && !c.tomark) return;
+      out.push('<a class="cont" href="#class/' + esc(c.id) + "/" + (c.tomark ? "writing" : "homework") + '"><span class="cont-k">' + esc(c.name) + (c.next_hw ? " · due " + esc(fmt(DAY, c.next_hw.due_at)) : "") + "</span>" +
+        "<b>" + (c.next_hw ? esc(c.next_hw.title) : "Writing from your students") + "</b>" +
+        (c.tomark ? '<span class="cont-go todo">' + c.tomark + " text" + (c.tomark === 1 ? "" : "s") + " to mark</span>" : '<span class="cont-go">See the results</span>') + "</a>");
+    });
+    return out.length ? '<h2 class="ch home-h">Continue</h2><div class="conts">' + out.slice(0, 6).join("") + "</div>" : "";
+  }
   function drawHome() {
     box.onclick = null;
     const t = S.teacher, list = S.classes || [];
@@ -199,8 +241,9 @@
     const card = (c) => '<a class="class-tile" href="#class/' + esc(c.id) + '">' +
       '<span class="ct-name">' + esc(c.name) + "</span>" +
       '<span class="ct-meta">' + (c.level ? esc(c.level) + " · " : "") + c.students + " student" + (c.students === 1 ? "" : "s") +
-      (c.students ? " · " + c.joined + " joined" : "") + (c.role === "co" ? " · co-teacher" : "") + "</span></a>";
-    const HT = [["classes", "Classes", active.length], ["sets", "My sets", (S.sets || []).length], ["worksheets", "Worksheets"], ["screen", "Games"], ["account", "Account"]];
+      (c.students ? " · " + c.joined + " joined" : "") + (c.role === "co" ? " · co-teacher" : "") + "</span>" +
+      (c.tomark ? '<span class="ct-todo">' + c.tomark + " text" + (c.tomark === 1 ? "" : "s") + " to mark</span>" : "") + "</a>";
+    const HT = [["classes", "Home", active.length], ["sets", "My sets", (S.sets || []).length], ["worksheets", "Worksheets"], ["screen", "Games"], ["account", "Account"]];
     const tab = HT.some((x) => x[0] === S.htab) ? S.htab : "classes";
     const panel = (k, html) => '<section class="home-panel" id="hp-' + k + '" role="tabpanel" aria-labelledby="ht-' + k + '"' + (k === tab ? "" : " hidden") + ">" + html + "</section>";
     const newClass = '<form class="card teach-card" id="new-class"><h2 class="ch">' + (active.length ? "New class" : "Make your first class") + "</h2>" +
@@ -213,9 +256,12 @@
         '<a role="tab" id="ht-' + k + '" href="#' + k + '" aria-controls="hp-' + k + '" aria-selected="' + (k === tab) + '"' + (k === tab ? "" : ' tabindex="-1"') + ">" + l +
         (n ? ' <span class="tab-n">' + n + "</span>" : "") + "</a>").join("") + "</div>" +
       panel("classes",
+        homeJobs(t, active) +
+        '<h2 class="ch home-h" id="my-classes" tabindex="-1">My classes</h2>' +
         (active.length ? '<div class="class-tiles">' + active.map(card).join("") + "</div>" : '<p class="teach-empty">No classes yet. Make one: type a name, then add your students’ names and send each one their link.</p>') +
         newClass +
-        (old.length ? '<details class="teach-old"><summary>Archived classes (' + old.length + ")</summary>" + '<div class="class-tiles">' + old.map(card).join("") + "</div></details>" : "")) +
+        (old.length ? '<details class="teach-old"><summary>Archived classes (' + old.length + ")</summary>" + '<div class="class-tiles">' + old.map(card).join("") + "</div></details>" : "") +
+        homeContinue(active)) +
       panel("sets",
         '<p class="small-note panel-intro">Write your own questions, or copy any set from the site and change it, and add a picture or a YouTube video. Then set it as homework, or send the link.</p>' +
         ((S.sets || []).length ? '<div class="class-tiles">' + S.sets.map((x) => '<a class="class-tile" href="#set/' + esc(x.id) + '"><span class="ct-name">' + esc(x.title) + "</span>" +
@@ -262,6 +308,22 @@
         const go = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
         if (go) { e.preventDefault(); show(tabs[(i + go + tabs.length) % tabs.length].id.slice(3), true); }
       });
+    });
+    // the home's four jobs (Dec 2026): a game, a new exercise, homework, the classes
+    $("#hp-classes").addEventListener("click", (e) => {
+      const j = e.target.closest("[data-job]");
+      if (!j) return;
+      e.preventDefault();
+      const job = j.dataset.job;
+      if (job === "play") { show("screen", true); window.scrollTo(0, 0); }
+      else if (job === "make") { show("sets"); const ti = $("#new-set input[name=title]"); if (ti) { ti.scrollIntoView({ block: "center" }); ti.focus(); } }
+      else if (job === "hw") {
+        const act = (S.classes || []).filter((c) => !c.archived);
+        if (act.length === 1) { S.tab = "homework"; S.hwOpen = {}; location.hash = "#class/" + act[0].id + "/homework"; }
+        else if (!act.length) { const n = $("#new-class input[name=name]"); n.scrollIntoView({ block: "center" }); n.focus(); toast("Make a class first: then set its homework."); }
+        else { const h = $("#my-classes"); h.scrollIntoView({ block: "start" }); h.focus(); toast("Choose the class: its Homework tab has Set homework."); }
+      }
+      else if (job === "classes") { const h = $("#my-classes"); h.scrollIntoView({ block: "start" }); h.focus(); }
     });
     presentPicker();
     copyPicker();
@@ -1630,6 +1692,8 @@
       drawSet();
     }));
     box.onclick = (e) => {
+      const pl = e.target.closest(".set-play a");
+      if (pl) { rememberGame(pl, E.title); return; }
       const nb = e.target.closest("[data-new]");
       if (nb) { (nb.dataset.new === "notice" ? noticeForm : questionForm)($("#q-new"), { kind: nb.dataset.new }, -1); return; }
       const b = e.target.closest("[data-act]");

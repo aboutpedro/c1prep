@@ -98,10 +98,14 @@ export async function list(request, env) {
   const rows = (await env.DB.prepare(
     `SELECT c.*, ct.role,
        (SELECT COUNT(*) FROM students s WHERE s.class_id = c.id) AS students,
-       (SELECT COUNT(*) FROM students s WHERE s.class_id = c.id AND s.joined_at IS NOT NULL) AS joined
+       (SELECT COUNT(*) FROM students s WHERE s.class_id = c.id AND s.joined_at IS NOT NULL) AS joined,
+       (SELECT COUNT(*) FROM writings w WHERE w.class_id = c.id AND w.returned_at IS NULL) AS tomark,
+       (SELECT a.due_at || '|' || a.title FROM assignments a WHERE a.class_id = c.id AND a.due_at >= ? ORDER BY a.due_at LIMIT 1) AS next_hw
      FROM class_teachers ct JOIN classes c ON c.id = ct.class_id
-     WHERE ct.teacher_id = ? ORDER BY c.archived, c.created_at DESC`).bind(a.t.id).all()).results;
-  return json({ classes: rows.map((c) => ({ ...publicClass(c), role: c.role, students: c.students, joined: c.joined })) });
+     WHERE ct.teacher_id = ? ORDER BY c.archived, c.created_at DESC`).bind(now() - 86400, a.t.id).all()).results;
+  // for the teacher home's Continue (Dec 2026): texts waiting to be marked, and the next homework due (from yesterday on)
+  const next = (v) => { if (!v) return null; const i = String(v).indexOf("|"); return { due_at: Number(String(v).slice(0, i)), title: String(v).slice(i + 1) }; };
+  return json({ classes: rows.map((c) => ({ ...publicClass(c), role: c.role, students: c.students, joined: c.joined, tomark: c.tomark, next_hw: next(c.next_hw) })) });
 }
 
 /* POST /api/classes  {name, level} */

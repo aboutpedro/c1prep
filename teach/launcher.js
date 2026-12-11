@@ -66,6 +66,15 @@
       $("#pr-auction").href = "auction.html#" + (lc ? "l=" + lc + "&" : "") + q;
     };
     lv.addEventListener("change", pages); pg.addEventListener("change", sets); st.addEventListener("change", link);
+    // the last game opened, for the teacher home's Continue (teach.js, "fpe-last-game")
+    host.addEventListener("click", (ev) => {
+      const a = ev.target.closest(".game-card");
+      if (!a) return;
+      const e = cat[+pg.value], name = a.querySelector(".gc-name").childNodes[0].textContent.trim();
+      const what = a.id === "pr-taboo" ? lv.value + " vocabulary" : e ? (e.mine ? e.t : lv.value + " · " + e.t + (st.hidden ? "" : ", Set " + st.value)) : "";
+      const u = new URL(a.getAttribute("href"), location.href);
+      try { localStorage.setItem("fpe-last-game", JSON.stringify({ name, what, href: u.pathname + u.hash, at: Date.now() })); } catch (x) {}
+    });
     // Opened from an exercise page ("Use in class"): that page and set are already chosen.
     const k = o.pre && o.pre.p ? cat.findIndex((e) => e.f === o.pre.p) : -1;
     if (k >= 0) {
