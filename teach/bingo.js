@@ -4,10 +4,12 @@
    the list on the screen into their own grid. "Check a card" shows which of a printed card's words have been called.
    What it plays with: #p=<page>&s=<set> (or #p=/custom/<id>): the answers of a set (teach/gameqs.js); #pic=<a1|a2>:
    the picture words of a level (<level>/data/pictures.js, OpenMoji pictures); #kids=<unit>: a kids' unit
-   (kids/data/<unit>.js); or the teacher's own words ("word: clue", or just the word, which is then called out as it is).
+   (kids/data/<unit>.js); a topic deck of a level (teach/bingo-words.js, a sentence with a gap for each word); or the
+   teacher's own words ("word: clue", or just the word, which is then called out as it is).
    A game has a number (printed on its cards); the same number gives the same cards again, so cards printed earlier
    still work: the games are kept in this browser (localStorage fpe-bingo-games) and #g=<number> opens one. The calling
-   is kept in this tab (sessionStorage fpe-bingo). */
+   is kept in this tab (sessionStorage fpe-bingo). With "riddles", the picture and kids' games give a riddle on the
+   screen (bingo-words.js) instead of the picture or the word. */
 (function () {
   "use strict";
   const $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
@@ -19,7 +21,8 @@
   const KIDS = [["animals", "Animals"], ["food", "Food"]];
   const SIZES = { 3: 9, 4: 16, 5: 24 };                 // squares to fill (5 × 5 has a free square in the middle)
   let G = null, POOL = [], QS = [], setTitle = "", QSM = {};
-  /* opts (a game; the same opts give the same cards): {code, src: set | pic | kids | own, page, set, pic, topic, kids, own, size, cards, show: words | pictures}
+  /* opts (a game; the same opts give the same cards): {code, src: set | pic | kids | topic | own, page, set, pic, topic, kids, tl (topic deck's level),
+     deck ("" for all the level's decks), riddles, own, size, cards, show: words | pictures}
      POOL: [{word, clue (HTML) | "", pic?}]  ·  G (the calling): {code, order: [pool places], at: how many called, shown: the word is shown} */
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(G)); } catch (e) {} };
   function setMain(label, fn) { mainBtn.hidden = !label; mainBtn.textContent = label || ""; mainBtn.onclick = fn || null; }
@@ -47,6 +50,11 @@
       return (P.topics || []).map((t) => ({ t: t.t, items: t.w.map(([word, file]) => ({ word, pic: dir + file })) }));
     });
   }
+  let WORDS = null;   // teach/bingo-words.js: {decks: {level: [[title, [[word, clue]]]]}, riddles: {word: riddle}}
+  const bingoWords = () => (WORDS ? Promise.resolve(WORDS) : evalData(new URL("teach/bingo-words.js", ROOT).href, "FP_BINGO").then((B) => (WORDS = B || { decks: {}, riddles: {} })));
+  const gap = (c) => esc(c).replace("___", '<span class="bg-gap">_____</span>');
+  // riddles on the screen for picture / kids' words (the words without one keep their picture)
+  const withRiddles = (o, list) => (!o.riddles ? Promise.resolve(list) : bingoWords().then((B) => list.map((x) => (B.riddles[x.word] ? Object.assign({}, x, { clue: esc(B.riddles[x.word]) }) : x))));
   function kidsWords(unit) {
     return evalData(new URL("kids/data/" + unit + ".js", ROOT).href, "KIDS").then((K) => (K.words || []).map((w) => ({ word: w, pic: new URL("kids/" + K.img(w), ROOT).href })));
   }
@@ -72,10 +80,16 @@
     else if (o.src === "pic") got = picTopics(o.pic).then((t) => [(o.topic === "" || o.topic == null ? t.flatMap((x) => x.items) : (t[+o.topic] || { items: [] }).items),
       "Picture words · " + o.pic.toUpperCase() + (o.topic === "" || o.topic == null || !t[+o.topic] ? "" : " · " + t[+o.topic].t)]);
     else if (o.src === "kids") got = kidsWords(o.kids).then((w) => [w, "Kids · " + (KIDS.find((k) => k[0] === o.kids) || ["", o.kids])[1]]);
+    else if (o.src === "topic") got = bingoWords().then((B) => {
+      const ds = B.decks[o.tl] || [], one = o.deck === "" || o.deck == null ? null : ds[+o.deck];
+      return [(one ? [one] : ds).flatMap(([, w]) => w.map(([word, clue]) => ({ word, clue: gap(clue) }))),
+        "Topic words · " + String(o.tl || "").toUpperCase() + (one ? " · " + one[0] : "")];
+    });
     else got = Promise.resolve([String(o.own || "").split(/\n+/).map((l) => l.trim()).filter(Boolean).map((l) => {
       const m = l.match(/^([^:]{1,40}):\s*(.+)$/);
       return m ? { word: m[1].trim(), clue: esc(m[2].trim().slice(0, 300)) } : { word: l.slice(0, 40), clue: "" };
     }), "My words"]);
+    if (o.src === "pic" || o.src === "kids") got = got.then(([list, title]) => withRiddles(o, list).then((l) => [l, title + (o.riddles ? " · riddles" : "")]));
     return got.then(([list, title]) => {
       const seen = new Set(), pool = [];
       list.forEach((x) => { const k = x.word.toLowerCase(); if (x.word && !seen.has(k)) { seen.add(k); pool.push(x); } });
@@ -91,20 +105,24 @@
     let po = {};
     try { po = JSON.parse(localStorage.getItem("fpe-bingo-opts") || "{}"); } catch (e) {}
     const page = H.get("p") || "", setNo = Math.max(1, parseInt(H.get("s"), 10) || 1);
-    const want = page && QS.length ? "set" : H.get("kids") ? "kids" : H.get("pic") ? "pic" : po.src && po.src !== "set" ? po.src : "pic";
+    const want = page && QS.length ? "set" : H.get("kids") ? "kids" : H.get("pic") ? "pic" : H.get("tl") ? "topic" : po.src && po.src !== "set" ? po.src : "pic";
+    const LVS = ["a1", "a2", "b1", "b2", "c1", "c2"], tl0 = LVS.indexOf(H.get("tl")) >= 0 ? H.get("tl") : LVS.indexOf(po.tl) >= 0 ? po.tl : "b1";
     const old = games(), recent = Object.keys(old).sort((a, b) => old[b].at - old[a].at).slice(0, 5);
-    stage.innerHTML = '<form class="lv-setup card" id="bg-form"><h2>Bingo</h2><p class="small-note">Every student has a card of words. The screen gives a clue (a sentence with a gap, a picture, or your own clue) and the students cross out the word that fits. The first to cross out a line, or the whole card, shouts “Bingo!”.</p>' +
+    stage.innerHTML = '<form class="lv-setup card" id="bg-form"><h2>Bingo</h2><p class="small-note">Every student has a card of words. The screen gives a clue (a sentence with a gap, a picture, a riddle, or your own clue) and the students cross out the word that fits. The first to cross out a line, or the whole card, shouts “Bingo!”.</p>' +
       '<fieldset class="ga-src"><legend class="field-label">The words</legend>' +
       (page && QS.length ? '<label class="lv-check"><input type="radio" name="src" value="set"' + (want === "set" ? " checked" : "") + "> The answers of the set: " + esc(setTitle) + "</label>" +
         (page.indexOf("/custom/") === 0 ? "" : '<label class="lv-check bg-sub"><input type="checkbox" id="bg-all"' + (po.all === false ? "" : " checked") + "> and of the other sets of this exercise (more words)</label>") : "") +
       '<label class="lv-check"><input type="radio" name="src" value="pic"' + (want === "pic" ? " checked" : "") + '> Picture words: <select id="bg-pic" aria-label="Level"><option value="a1">A1</option><option value="a2">A2</option></select> <select id="bg-pict" aria-label="Topic"></select></label>' +
       '<label class="lv-check"><input type="radio" name="src" value="kids"' + (want === "kids" ? " checked" : "") + '> Kids: <select id="bg-kids" aria-label="Unit">' + KIDS.map(([v, t]) => '<option value="' + v + '">' + t + "</option>").join("") + "</select></label>" +
+      '<label class="lv-check"><input type="radio" name="src" value="topic"' + (want === "topic" ? " checked" : "") + '> Topic words: <select id="bg-tl" aria-label="Level">' +
+        LVS.map((l) => '<option value="' + l + '"' + (l === tl0 ? " selected" : "") + ">" + l.toUpperCase() + "</option>").join("") + '</select> <select id="bg-deck" aria-label="Topic"></select></label>' +
       '<label class="lv-check"><input type="radio" name="src" value="own"' + (want === "own" ? " checked" : "") + "> My own words, one per line: “word: clue” (or just the word, to call it out as it is)</label></fieldset>" +
       '<textarea class="text-in" id="bg-own" rows="5" placeholder="umbrella: You open it when it rains.&#10;kettle: You boil water in it.&#10;lighthouse">' + esc(po.own || "") + "</textarea>" +
       '<div class="ga-row"><label><span class="field-label">Card</span><select id="bg-size">' + [[3, "3 × 3 (9 words)"], [4, "4 × 4 (16 words)"], [5, "5 × 5 (24 words and a free square)"]].map(([v, t]) =>
         '<option value="' + v + '"' + (v === (po.size || 4) ? " selected" : "") + ">" + t + "</option>").join("") + "</select></label>" +
       '<label><span class="field-label">Cards to print</span><input class="text-in" type="number" id="bg-cards" min="1" max="60" value="' + (po.cards || 30) + '"></label></div>' +
-      '<label class="lv-check" id="bg-showbox"><input type="checkbox" id="bg-pics"' + (po.show === "pictures" ? " checked" : "") + "> Pictures on the cards, the word on the screen (for young learners)</label>" +
+      '<div id="bg-showbox"><label class="lv-check"><input type="checkbox" id="bg-pics"' + (po.show === "pictures" ? " checked" : "") + "> Pictures on the cards, the word on the screen (for young learners)</label>" +
+      '<label class="lv-check"><input type="checkbox" id="bg-riddles"' + (po.riddles ? " checked" : "") + "> Riddles on the screen (“It says moo.”) instead of the picture or the word</label></div>" +
       '<div class="move-actions"><button type="submit">Make the game</button></div><p class="move-msg" id="bg-msg" aria-live="polite">' + esc(msgText || "") + "</p></form>" +
       '<form class="lv-setup card bg-open" id="bg-openform"><h2>Cards printed already?</h2><p class="small-note">Type the game number on the cards to play that game again.</p>' +
       '<div class="teach-row"><input class="text-in" id="bg-code" inputmode="numeric" maxlength="4" aria-label="Game number" placeholder="Game number">' +
@@ -119,20 +137,27 @@
       $("#bg-pict").innerHTML = '<option value="">All topics</option>' + t.map((x, k) => '<option value="' + k + '">' + esc(x.t) + "</option>").join("");
     }, () => { $("#bg-pict").innerHTML = ""; });
     loadTopics();
+    const loadDecks = () => bingoWords().then((B) => {
+      const ds = B.decks[$("#bg-tl").value] || [], had = $("#bg-deck").value || (po.tl === $("#bg-tl").value && po.deck != null ? String(po.deck) : "");
+      $("#bg-deck").innerHTML = '<option value="">All topics</option>' + ds.map((d, k) => '<option value="' + k + '">' + esc(d[0]) + " (" + d[1].length + ")</option>").join("");
+      if (had && ds[+had]) $("#bg-deck").value = had;
+    }, () => { $("#bg-deck").innerHTML = ""; });
+    loadDecks();
     const pickSrc = (v) => { $$("input[name=src]").forEach((r) => { r.checked = r.value === v; }); showBox(); };
     const showBox = () => { const v = ($$("input[name=src]").find((r) => r.checked) || {}).value; $("#bg-showbox").hidden = !(v === "pic" || v === "kids"); };
     $$("input[name=src]").forEach((r) => r.addEventListener("change", showBox)); showBox();
     $("#bg-pic").addEventListener("change", () => { loadTopics(); pickSrc("pic"); }); $("#bg-pict").addEventListener("change", () => pickSrc("pic"));
-    $("#bg-kids").addEventListener("change", () => pickSrc("kids")); $("#bg-own").addEventListener("input", () => pickSrc("own"));
+    $("#bg-kids").addEventListener("change", () => pickSrc("kids"));
+    $("#bg-tl").addEventListener("change", () => { $("#bg-deck").value = ""; loadDecks(); pickSrc("topic"); }); $("#bg-deck").addEventListener("change", () => pickSrc("topic")); $("#bg-own").addEventListener("input", () => pickSrc("own"));
     setMain("");
     $("#bg-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const src = ($$("input[name=src]").find((r) => r.checked) || {}).value || "pic", msg = $("#bg-msg");
       const o = { code: String(1000 + Math.floor(Math.random() * 9000)), src, page, set: setNo, pic: $("#bg-pic").value, topic: $("#bg-pict").value, kids: $("#bg-kids").value,
-                  own: $("#bg-own").value, all: !!($("#bg-all") && $("#bg-all").checked), size: +$("#bg-size").value, cards: Math.max(1, Math.min(60, parseInt($("#bg-cards").value, 10) || 30)),
+                  tl: $("#bg-tl").value, deck: $("#bg-deck").value, riddles: (src === "pic" || src === "kids") && $("#bg-riddles").checked, own: $("#bg-own").value, all: !!($("#bg-all") && $("#bg-all").checked), size: +$("#bg-size").value, cards: Math.max(1, Math.min(60, parseInt($("#bg-cards").value, 10) || 30)),
                   show: (src === "pic" || src === "kids") && $("#bg-pics").checked ? "pictures" : "words" };
       const all = games(); while (all[o.code]) o.code = String(1000 + Math.floor(Math.random() * 9000));
-      try { localStorage.setItem("fpe-bingo-opts", JSON.stringify({ src, all: o.all, pic: o.pic, kids: o.kids, own: o.own, size: o.size, cards: o.cards, show: o.show })); } catch (err) {}
+      try { localStorage.setItem("fpe-bingo-opts", JSON.stringify({ src, all: o.all, pic: o.pic, kids: o.kids, tl: o.tl, deck: o.deck, riddles: o.riddles, own: o.own, size: o.size, cards: o.cards, show: o.show })); } catch (err) {}
       makePool(o).then(([pool, title]) => {
         const need = SIZES[o.size] + 2;
         if (pool.length < need) {
@@ -211,9 +236,10 @@
   }
   function next() {
     if (G.at >= POOL.length) { G.view = "call"; save(); draw(); return; }
-    G.at++; const w = POOL[G.order[G.at - 1]]; G.shown = G.o.show === "pictures" || !(w.clue || w.pic || w.qk); G.view = "call"; save(); draw();
+    G.at++; const w = POOL[G.order[G.at - 1]]; G.shown = !(G.o.riddles && w.clue) && (G.o.show === "pictures" || !(w.clue || w.pic || w.qk)); G.view = "call"; save(); draw();
   }
   function clueHTML(w, show) {
+    if (G.o.riddles && w.clue) return '<p class="bg-clue">' + w.clue + "</p>" + (show ? '<p class="bg-callword">' + esc(w.word) + "</p>" : "");
     if (G.o.show === "pictures") return '<p class="bg-callword">' + esc(w.word) + "</p>";
     if (w.pic) return '<div class="sw-pic"><img src="' + esc(w.pic) + '" alt="' + (show ? esc(w.word) : "Which word is it?") + '"></div>' + (show ? '<p class="bg-callword">' + esc(w.word) + "</p>" : "");
     if (w.qk && QSM[w.qk] && QSM[w.qk][w.qi]) return QSM[w.qk][w.qi].top(show);
@@ -223,7 +249,7 @@
   function drawCall() {
     const done = G.at >= POOL.length, w = POOL[G.order[G.at - 1]];
     const called = G.order.slice(0, G.at - (G.shown ? 0 : 1)).map((k) => POOL[k].word);
-    stage.innerHTML = '<p class="lv-kicker">' + (G.o.show === "pictures" ? "Find the picture" : w.clue || w.pic || w.qk ? "Which word is it?" : "Find the word") + " · " + G.at + "</p>" +
+    stage.innerHTML = '<p class="lv-kicker">' + (G.o.show === "pictures" ? (G.o.riddles && w.clue ? "Which picture is it?" : "Find the picture") : w.clue || w.pic || w.qk ? "Which word is it?" : "Find the word") + " · " + G.at + "</p>" +
       '<div class="lv-q bg-q">' + clueHTML(w, G.shown) + "</div>" +
       '<div class="bg-tools"><button type="button" class="secondary" id="bg-checkbtn">Check a card</button><button type="button" class="secondary" id="bg-listbtn">The words</button></div>' +
       '<details class="bg-called"' + (called.length ? "" : " hidden") + "><summary>Called so far (" + called.length + ")</summary><p>" + called.map(esc).join(" · ") + "</p></details>";

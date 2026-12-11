@@ -279,7 +279,7 @@ header.site nav > a { display: none; }
   header.site nav { gap: 2px; }
 }
 /* Phones: the brand name makes room for the level menu and the search, class and themes buttons; the logo stays. */
-@media (max-width: 519px) { header.site a.brand, :root[data-skin] header.site a.brand { font-size: 0; gap: 0; } }
+@media (max-width: 559px) { header.site a.brand, :root[data-skin] header.site a.brand { font-size: 0; gap: 0; } }
 /* A student in a class has a name chip in the header (log.js). It links to the class page, so the class button goes,
    and the brand name gives way to the logo at every width: the level buttons and the chip then fit side by side. */
 header.site:has(.name-chip) .class-btn { display: none; }
@@ -321,6 +321,20 @@ header.site nav > a.search-btn { display: inline-grid; }
 .card.instructions.generic { display: none; }
 .card.instructions.folded p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .card.instructions .fold-btn { display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 -10px; font-size: 14px; }
+
+/* "For teachers" button (theme.js, Dec 2026): an outlined button with words, before the class button. The words shorten
+   to "Teach" on smaller screens and go on the narrowest phones, where the icon stays. Hidden for a student in a class. */
+header.site nav > a.teach-btn {
+  display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 12px; flex: none;
+  border: 1.5px solid var(--primary); border-radius: var(--r-md); background: var(--surface);
+  color: var(--primary); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.teach-btn svg { width: 18px; height: 18px; display: block; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.teach-btn:hover, .teach-btn[aria-current="page"] { background: var(--primary-soft); color: var(--primary-hover); }
+.teach-btn .tb-short { display: none; }
+@media (max-width: 1099px) { .teach-btn .tb-long { display: none; } .teach-btn .tb-short { display: inline; } header.site nav > a.teach-btn svg { display: none; } }
+@media (max-width: 369px) { header.site nav > a.teach-btn { width: 40px; height: 40px; padding: 0; justify-content: center; } .teach-btn .tb-short { display: none; } header.site nav > a.teach-btn svg { display: block; } }
+header.site:has(.name-chip) .teach-btn { display: none !important; }
 
 /* Class mode button (theme.js), next to the themes: a dot while this browser is in a class. */
 header.site nav > a.class-btn { display: inline-grid; position: relative; }

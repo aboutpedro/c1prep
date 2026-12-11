@@ -77,6 +77,12 @@
   const CONTR = [[/\bcan't\b/g, "cannot"], [/\bcan not\b/g, "cannot"], [/\bwon't\b/g, "will not"], [/\bshan't\b/g, "shall not"],
     [/n't\b/g, " not"], [/'m\b/g, " am"], [/'re\b/g, " are"], [/'ve\b/g, " have"], [/'ll\b/g, " will"]];
   const loose = (s) => { let t = norm(s); CONTR.forEach(([re, to]) => { t = t.replace(re, to); }); return t.replace(/\s+/g, " ").trim(); };
+  /* Comparing typed answers (Dec 2026): commas inside an answer don't count, -ise/-ize (and -yse/-yze) spellings are equal,
+     and 'd counts as would or had. `lax` = also expand contractions (typed sentences and key word transformations). */
+  const fold = (s) => s.replace(/,/g, " ").replace(/\s+/g, " ").trim()
+    .replace(/([a-z]{2,})i[sz](e|es|ed|ing|ation|ations|er|ers)\b/g, "$1is$2").replace(/([a-z])y[sz](e|es|ed|ing)\b/g, "$1ys$2");
+  const forms = (s, lax) => { const t = fold(lax ? loose(s) : norm(s)); return /'d\b/.test(t) ? [t, t.replace(/'d\b/g, " would"), t.replace(/'d\b/g, " had")] : [t]; };
+  const same = (answers, given, lax) => { const g = forms(given, lax); return answers.some((a) => forms(a, lax).some((x) => g.includes(x))); };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const el = (tag, attrs, html) => {
     const e = document.createElement(tag);
@@ -373,7 +379,7 @@
             check() {
               const ok = EX.type === "mc-cloze"
                 ? input.value === String(g.answer)
-                : g.answers.some((a) => norm(a) === norm(input.value));
+                : same(g.answers, input.value, false);
               input.classList.remove("ok", "bad"); void input.offsetWidth;
               input.classList.add(ok ? "ok" : "bad");
               note.ok = ok;
@@ -412,8 +418,7 @@
           info() { return { n, given: input.value.trim(), correct: it.answers[0] }; },
           check() {
             // contractions count as the full form: didn't = did not (both are two words in the exam)
-            const v = loose(input.value);
-            const ok = it.answers.some((a) => loose(a) === v);
+            const ok = same(it.answers, input.value, true);
             input.classList.toggle("ok", ok);
             input.classList.toggle("bad", !ok);
             ex.innerHTML = html;
@@ -616,6 +621,8 @@
         line.appendChild(document.createTextNode(parts[1]));
         prompt.appendChild(line);
         q.appendChild(prompt);
+        // a picture with the question (a teacher's own set, Dec 2026)
+        if (/^[0-9A-Za-z]{12}$/.test(it.image || "")) q.insertBefore(el("img", { class: "item-pic q-pic", src: "/api/media/" + it.image, alt: "", loading: "lazy" }), prompt);
         let labels = [];
         if (choice) {
           const chips = el("div", { class: "chips", role: "radiogroup", "aria-label": "Options for " + n });
@@ -663,8 +670,7 @@
               labels.forEach((l, k) => { l.classList.remove("ok", "bad"); if (k === it.answer) l.classList.add("ok"); else if (k === v) l.classList.add("bad"); });
               blank.classList.toggle("ok", ok); blank.classList.toggle("bad", !ok);
             } else {
-              const v = loose(input.value);
-              ok = it.answers.some((a) => loose(a) === v);
+              ok = same(it.answers, input.value, true);
               input.classList.toggle("ok", ok); input.classList.toggle("bad", !ok);
             }
             ex.innerHTML = html;
@@ -859,8 +865,7 @@
         el: q,
         info() { return { n, given: input.value.trim(), correct: it.answers[0] }; },
         check() {
-          const v = norm(input.value);
-          const ok = it.answers.some((a) => norm(a) === v);
+          const ok = same(it.answers, input.value, false);
           input.classList.toggle("ok", ok); input.classList.toggle("bad", !ok);
           ex.innerHTML = html;
           q.classList.add("checked");
@@ -1251,6 +1256,12 @@
       const pr = el("a", { class: "print-btn", target: "_blank", rel: "noopener",
         href: new URL("worksheet.html", SITE).href + "#w=" + encodeURIComponent(wsPage + ":" + (wsPage.indexOf("/custom/") === 0 ? 1 : setIndex + 1)) }, "Print a worksheet");
       line.appendChild(pr);
+      /* Use in class (Dec 2026): this set on the class screen as a game (teach/games.html, no account needed). */
+      if (wsPage.indexOf("/custom/") !== 0 && ["sentences", "kwt", "mc-texts", "mc-cloze", "open-cloze", "word-form"].includes(EX.type)) {
+        line.appendChild(document.createTextNode(" · "));
+        line.appendChild(el("a", { class: "use-class", target: "_blank", rel: "noopener", title: "For teachers: play this set on the class screen",
+          href: new URL("teach/games.html", SITE).href + "#p=" + encodeURIComponent(wsPage) + "&s=" + (setIndex + 1) }, "Use in class"));
+      }
     }
 
     const pageKey = opt.pageKey || "";
