@@ -120,7 +120,7 @@ window.SETS = [
   type: "sentences",
   textTitle: "Entertainment and media",
   intro: "Complete the sentences with words from the box. There are two words you don't need.",
-  bank: ["audience", "celebrity", "channel", "character", "documentary", "episode", "headline", "live", "plot", "review", "series", "subtitles"],
+  bank: ["audience", "celebrity", "channel", "character", "documentary", "episode", "headline", "live", "plot", "review", "studio", "subtitles"],
   items: [
     { s: "I watched a fascinating ___ about life in the deep ocean.", answers: ["documentary"],
       explain: "documentary = a film or programme about real facts." },
@@ -221,7 +221,7 @@ window.SETS = [
       explain: "An update = a new version of software with improvements." },
     { s: "You can ___ the app for free and use it straight away.", answers: ["download"],
       explain: "Download = copy a file or app from the internet onto your device." },
-    { s: "Is there free ___ in the hotel? I need to check my email.", answers: ["wi-fi"],
+    { s: "Is there free ___ in the hotel? I need to check my email.", answers: ["wi-fi", "wifi", "wi fi"],
       explain: "Wi-fi = a way of connecting to the internet without wires." },
     { s: "I'm going to ___ that photo. I look terrible in it!", answers: ["delete"],
       explain: "Delete = remove something from a computer or phone." },

@@ -130,7 +130,7 @@ window.SETS = [
       explain: "infect → infected." },
     { s: "Regular exercise reduces ___ (ANXIOUS).", answers: ["anxiety"],
       explain: "anxious → anxiety." },
-    { s: "The drug is ___ (EFFECT) against most infections.", answers: ["effective"],
+    { s: "The drug is ___ (EFFECT) against most infections.", answers: ["effective", "ineffective"],
       explain: "effect → effective." },
     { s: "She was ___ (CONSCIOUS) for several minutes after the fall.", answers: ["unconscious"],
       explain: "conscious → unconscious." },

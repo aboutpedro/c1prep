@@ -31,7 +31,7 @@ window.SETS = [
       explain: "The children = they → were." },
     { s: "I ___ at the doctor's this morning.", answers: ["was"],
       explain: "I → was." },
-    { s: "Where ___ your keys? – In the car.", answers: ["were"],
+    { s: "Where ___ your keys yesterday? – In the car.", answers: ["were"],
       explain: "Your keys = they → were." },
     { s: "Mr Silva ___ my teacher last year.", answers: ["was"],
       explain: "He → was." }

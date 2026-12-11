@@ -87,7 +87,7 @@ window.SETS = [
       explain: "Question: any." },
     { s: "I haven't got ___ money.", options: ["any", "some", "a"], answer: 0,
       explain: "Negative: any." },
-    { s: "I'd like ___ water, please.", options: ["some", "any", "a"], answer: 0,
+    { s: "I'd like ___ water, please.", options: ["some", "any", "an"], answer: 0,
       explain: "Positive (and a request): some." },
     { s: "Is there ___ coffee?", options: ["any", "some", "a"], answer: 0,
       explain: "Question: any." },

@@ -13,7 +13,7 @@
   if (window.FPSearch) return;
   const ME = document.currentScript ? document.currentScript.src : location.href;
   const SITE = new URL(".", ME);
-  const INDEX = "quick-index.js?v=37f48db1";
+  const INDEX = "quick-index.js?v=1550a5fe";
   // its styles (search.html has them in its head already)
   const cssReady = new Promise((ok) => {
     if (document.querySelector('link[href*="qs.css"]')) return ok();

@@ -67,7 +67,7 @@ window.SETS = [
       explain: "demand for." },
     { s: "The book gives a fascinating insight ___ life in prison.", answers: ["into"],
       explain: "an insight into." },
-    { s: "We still haven't found a solution ___ the problem.", answers: ["to"],
+    { s: "We still haven't found a solution ___ the problem.", answers: ["to", "for"],
       explain: "a solution / an answer / a key to." },
     { s: "The government has introduced a ban ___ smoking in parks.", answers: ["on"],
       explain: "a ban on." },

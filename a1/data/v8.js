@@ -96,7 +96,7 @@ window.SETS = [
       explain: "boring ↔ interesting (or exciting)." },
     { s: "My room isn't clean. It's ___. (clean)", answers: ["dirty"],
       explain: "clean ↔ dirty." },
-    { s: "The shop isn't open. It's ___. (open)", answers: ["closed"],
+    { s: "The shop isn't open. It's ___. (open)", answers: ["closed", "shut"],
       explain: "open ↔ closed." },
     { s: "My grandmother isn't young. She's ___. (young)", answers: ["old"],
       explain: "young ↔ old." },

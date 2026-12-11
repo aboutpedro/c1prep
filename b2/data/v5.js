@@ -131,7 +131,7 @@ window.SETS = [
       explain: "play it by ear = decide what to do as things happen." },
     { s: "He finally passed his driving test, at long ___.", answers: ["last"],
       explain: "at long last = finally, after a long time." },
-    { s: "Let's keep in ___ after the course.", answers: ["touch"],
+    { s: "Let's keep in ___ after the course.", answers: ["touch", "contact"],
       explain: "keep / stay in touch = keep contacting each other." },
     { s: "I'll give you a ___ when I get home.", answers: ["ring", "call", "buzz"],
       explain: "give somebody a ring / call = phone them." },

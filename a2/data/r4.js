@@ -43,7 +43,7 @@ Now jeans are [23] in thousands of different styles and colours, and many people
           explain: "because gives the reason: they became popular because young people saw film stars wearing them." },
     22: { options: ["allow", "let", "make"], answer: 1,
           explain: "let someone do something (no to). Allow needs to: allow students to wear." },
-    23: { options: ["sold", "bought", "paid"], answer: 0,
+    23: { options: ["sold", "spent", "paid"], answer: 0,
           explain: "Jeans are sold (by shops) in many styles." },
     24: { options: ["belong", "hold", "own"], answer: 2,
           explain: "own = have something that belongs to you. Belong needs to: it belongs to me." }
@@ -95,7 +95,7 @@ Today, balloon flights are popular with tourists who want to [24] amazing views 
           explain: "find out = discover information." },
     21: { options: ["landed", "fell", "dropped"], answer: 0,
           explain: "land = come down to the ground safely (for planes, birds, balloons)." },
-    22: { options: ["with", "including", "also"], answer: 1,
+    22: { options: ["between", "including", "also"], answer: 1,
           explain: "including = and this group was part of it." },
     23: { options: ["later", "after", "next"], answer: 0,
           explain: "time + later = after that time: two months later." },

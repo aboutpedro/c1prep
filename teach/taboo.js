@@ -3,9 +3,9 @@
    word on the screen and describes it without saying it (in Taboo, without the forbidden words either) until the player
    guesses. One point for each word guessed before the time runs out; a forbidden word said loses a point; skipping is
    free (or loses a point, if chosen). Then the next team.
-   The words: Taboo cards (word + four forbidden words) written for the vocabulary topics, the words of the site's
-   vocabulary sets on the topic at the level chosen (Describe it), or the teacher's own list. teach/taboo-cards.js
-   (written by teachpages.py from generator/taboo.json and the vocabulary sets): window.FP_TABOO = {topics: [[slug, name]],
+   The words: Taboo cards (word + four forbidden words) written for the vocabulary topics, the words chosen
+   for the topic at the level chosen (Describe it), or the teacher's own list. teach/taboo-cards.js
+   (written by teachpages.py from generator/taboo.json): window.FP_TABOO = {topics: [[slug, name]],
    cards: {slug: [[level, word, [forbidden]]]}, words: {slug: {level: [word]}}}. Kept in this tab (sessionStorage). */
 (function () {
   "use strict";
@@ -44,7 +44,7 @@
       w = String(w || "").trim();
       const k = w.toLowerCase();
       if (!w || w.length < 3 || SMALL.has(k) || SMALL.has(k.split(" ")[0]) || seen.has(k)) return;
-      seen.add(k); out.push({ w: /^[A-Z][a-z]/.test(w) && !/^(I|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Christmas|English|TV|CV)\b/.test(w) ? w.toLowerCase() : w, t: [] });
+      seen.add(k); out.push({ w, t: [] });   // as spelt in taboo.json: months, nationalities and languages keep their capital
     };
     slugs.forEach((s) => {
       ((D.words[s] || {})[level] || []).forEach(add);

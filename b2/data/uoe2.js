@@ -31,7 +31,7 @@ The idea is simple. Instead of buying expensive items that you will rarely need,
 Supporters say that sharing in this way saves money as [13] as reducing waste. [14] is more, it brings neighbours together. 'People come in to borrow a ladder and end [15] chatting for half an hour,' says the founder of one such library. 'Some of them have lived on the same street for years without ever speaking to [16] other.'`,
   gaps: {
     0: { answers: ["to"] },
-    9: { answers: ["only", "just", "merely", "perhaps"], explain: "'Only/just a few minutes' emphasises how short the time is." },
+    9: { answers: ["only", "just", "merely", "perhaps", "maybe", "barely"], explain: "'Only/just a few minutes' emphasises how short the time is." },
     10: { answers: ["why", "that"], explain: "'The reason why/that + clause' explains the cause of something." },
     11: { answers: ["for"], explain: "'For + a period of time' says how long something lasts." },
     12: { answers: ["which"], explain: "After a preposition ('in'), the relative pronoun for things is 'which' ('that' can't follow a preposition)." },
@@ -56,7 +56,7 @@ Progress can be slow at first, and some learners give [14] after a few lessons. 
     10: { answers: ["who", "that"], explain: "A defining relative pronoun for people, as the subject of 'were'." },
     11: { answers: ["but"], explain: "'Not X but Y' corrects an idea: the problem isn't ability, it's fear." },
     12: { answers: ["as"], explain: "'As children' = when they were children." },
-    13: { answers: ["until", "till", "unless"], explain: "'Not… until' = not before that moment. 'Unless' (= except if) also makes sense here." },
+    13: { answers: ["until", "till", "unless", "before"], explain: "'Not… until' = not before that moment. 'Unless' (= except if) and 'before' also make sense here." },
     14: { answers: ["up"], explain: "'Give up' = stop trying to do something." },
     15: { answers: ["for"], explain: "Fixed phrase: 'for the first time'." },
     16: { answers: ["that"], explain: "'So + adjective + that…' introduces a result." }
@@ -163,7 +163,7 @@ Surprisingly, superstitions may actually help. In one experiment, people who wer
     12: { answers: ["while", "whereas", "whilst", "but"], explain: "A linker of contrast joining two clauses." },
     13: { answers: ["where", "when"], explain: "A relative word after 'situations': where/when the outcome is uncertain. ('In which' would also be possible, but that is two words.)" },
     14: { answers: ["why"], explain: "'This explains why + clause' gives the reason." },
-    15: { answers: ["before"], explain: "'Before + -ing' = earlier than doing something." },
+    15: { answers: ["before", "when"], explain: "'Before + -ing' = earlier than doing something. ('When serving' is also possible.)" },
     16: { answers: ["who", "that"], explain: "A defining relative pronoun for people, as the subject of 'were not'." }
   }
 },

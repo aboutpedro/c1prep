@@ -15,7 +15,7 @@ window.SETS = [
       explain: "be set in = take place in (a story)." },
     { s: "The film ___ place in a small village.", options: ["takes", "sets", "gets", "comes"], answer: 0,
       explain: "take place = happen." },
-    { s: "They ___ off at dawn to reach the summit.", options: ["set", "took", "went", "came"], answer: 0,
+    { s: "They ___ off at dawn to reach the summit.", options: ["set", "put", "kept", "came"], answer: 0,
       explain: "set off = start a journey." },
     { s: "I ___ my hat off to her: she did a brilliant job.", options: ["take", "set", "put", "give"], answer: 0,
       explain: "take your hat off to someone = admire them." },
@@ -117,7 +117,7 @@ window.SETS = [
   textTitle: "Rewrite the sentence",
   intro: "Complete the second sentence so that it means the same as the first. Use the word in brackets and between three and eight words.",
   items: [
-    { s: "The festival happens every August. → The festival ___ August. (PLACE)", answers: ["takes place every"],
+    { s: "The festival happens every August. → The festival ___ August. (PLACE)", answers: ["takes place every", "takes place each"],
       explain: "take place = happen." },
     { s: "I assumed you knew. → I took ___ you knew. (GRANTED)", answers: ["it for granted that", "it for granted"],
       explain: "take it for granted (that)." },
@@ -133,7 +133,7 @@ window.SETS = [
       explain: "be set in." },
     { s: "The situation got worse. → The situation took ___ the worse. (TURN)", answers: ["a turn for"],
       explain: "take a turn for the worse." },
-    { s: "I admire her for what she did. → I ___ to her for what she did. (HAT)", answers: ["take my hat off"],
+    { s: "I admire her for what she did. → I ___ to her for what she did. (HAT)", answers: ["take my hat off", "take off my hat"],
       explain: "take your hat off to someone." },
     { s: "He seems arrogant, but he's actually shy. → He ___ arrogant, but he's actually shy. (ACROSS)", answers: ["comes across as"],
       explain: "come across as = seem." }

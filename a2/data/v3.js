@@ -134,7 +134,7 @@ window.SETS = [
     { s: "Where are the ___ students?", options: ["another", "other"], answer: 1,
       explain: "the other + plural noun = the rest of the group." },
     { s: "I ___ my keys at home, so I couldn't open the door.", options: ["forgot", "left"], answer: 1,
-      explain: "leave something + place: I left my keys at home. Without a place we say forget: I forgot my keys." },
+      explain: "leave something + place: I left my keys at home. In British English we don't usually use forget with a place; without a place we say forget: I forgot my keys." },
     { s: "Oh no! I ___ to bring my homework!", options: ["forgot", "left"], answer: 0,
       explain: "forget to do something = not remember to do it." }
   ]

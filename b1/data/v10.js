@@ -39,7 +39,7 @@ window.SETS = [
       explain: "The audience = the people watching a show or listening to a concert." },
     { s: "Her first ___ sold over a million copies.", answers: ["novel"],
       explain: "A novel = a long story in a book." },
-    { s: "The book became a ___ and was later made into a film.", answers: ["best-seller"],
+    { s: "The book became a ___ and was later made into a film.", answers: ["best-seller", "bestseller", "best seller"],
       explain: "A best-seller = a book that sells a very large number of copies." },
     { s: "I couldn't stop reading: I finished the last ___ at two in the morning.", answers: ["chapter"],
       explain: "A chapter = one of the parts that a book is divided into." },

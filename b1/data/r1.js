@@ -188,8 +188,8 @@ window.SETS = [
    "title": "HOSPITAL CAR PARK",
    "text": "Visitors: first 30 minutes free.\nPatients with appointments can collect a free parking ticket from reception.",
    "options": [
-    "Everyone parks free for half an hour.",
-    "Patients don't have to pay for parking.",
+    "Visitors can park free for as long as they like.",
+    "Patients with an appointment can park for free.",
     "Visitors must collect a ticket from reception."
    ],
    "answer": 1,

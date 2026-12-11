@@ -5,7 +5,7 @@ window.SETS = [
   textTitle: "People and relationships",
   intro: "Choose the word that completes the idiom.",
   items: [
-    { s: "She's the ___ of the party: everyone loves her.", options: ["life and soul", "heart and soul", "body and soul", "life and heart"], answer: 0,
+    { s: "She's the ___ of the party: everyone loves her.", options: ["life and soul", "spirit and soul", "body and soul", "life and heart"], answer: 0,
       explain: "the life and soul of the party = the liveliest person there." },
     { s: "He's a bit of a ___ horse: nobody knows much about him.", options: ["dark", "black", "grey", "wild"], answer: 0,
       explain: "a dark horse = someone with hidden talents." },
@@ -76,7 +76,7 @@ window.SETS = [
       explain: "a bitter pill to swallow = something unpleasant you must accept." },
     { s: "Their plans went up in ___.", options: ["smoke", "flames", "fire", "air"], answer: 0,
       explain: "go up in smoke = fail completely." },
-    { s: "She's had a ___ time of it lately.", options: ["rough", "hard-hit", "rocky", "sore"], answer: 0,
+    { s: "She's had a ___ time of it lately.", options: ["rough", "hard-hit", "stony", "sore"], answer: 0,
       explain: "have a rough time (of it) = have a difficult period." },
     { s: "It's an uphill ___ to change people's minds.", options: ["struggle", "track", "road", "path"], answer: 0,
       explain: "an uphill struggle = a very difficult task." },

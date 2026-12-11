@@ -87,7 +87,7 @@ window.SETS = [
       explain: "can't = I'm sure it isn't true." },
     { s: "I'm not sure where he is. He ___ (be) in the library.", answers: ["might be", "may be", "could be"],
       explain: "might / may / could = perhaps." },
-    { s: "The ground is wet. It ___ (rain) last night.", answers: ["must have rained"],
+    { s: "The ground is wet. It ___ (rain) last night.", answers: ["must have rained", "must have been raining"],
       explain: "must have + past participle: I'm sure it happened." },
     { s: "He ___ (see) us. He walked straight past without saying hello.", answers: ["can't have seen", "cannot have seen", "couldn't have seen"],
       explain: "can't / couldn't have + past participle: I'm sure it didn't happen." },

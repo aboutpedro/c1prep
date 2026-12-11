@@ -12,7 +12,7 @@ One technique that many find useful is to commit to working on a task for just f
     0: { answers: ["at"] },
     9: { answers: ["as"], explain: "'See something as…' = regard it as." },
     10: { answers: ["According"], explain: "'According to (research/experts)' introduces the source of information." },
-    11: { answers: ["but", "yet", "although", "though"], explain: "A linker of contrast: the relief is real, but it doesn't last." },
+    11: { answers: ["but", "yet", "although", "though", "while", "whilst"], explain: "A linker of contrast: the relief is real, but it doesn't last." },
     12: { answers: ["anything"], explain: "'If anything' = if there is any change at all, it is this (the opposite of what you might expect)." },
     13: { answers: ["why"], explain: "'This explains why + clause' gives the reason." },
     14: { answers: ["on"], explain: "'Carry on' = continue." },
@@ -138,7 +138,7 @@ Experts recommend avoiding screens late at night, [14] the light they give off c
     12: { answers: ["until", "till"], explain: "'Not… until' = only at that time (and not before)." },
     13: { answers: ["better"], explain: "'No better than' = just as badly as. The comparative is needed because of 'than'." },
     14: { answers: ["as", "since", "because"], explain: "A linker giving the reason." },
-    15: { answers: ["even"], explain: "'Even at weekends' = including weekends, which is surprising." },
+    15: { answers: ["even", "including"], explain: "'Even at weekends' = including weekends, which is surprising." },
     16: { answers: ["up"], explain: "'Make up for something' = compensate for it. Here it is passive: 'be made up for'." }
   }
 },
@@ -284,7 +284,7 @@ Designers have played their part too. Whereas traditional games often relied hea
     11: { answers: ["another"], explain: "'Yet another' = one more, often with a sense of annoyance." },
     12: { answers: ["offer"], explain: "'On offer' = available." },
     13: { answers: ["as"], explain: "'As much as + amount' emphasises how large the amount is." },
-    14: { answers: ["on"], explain: "'Rely on something'." },
+    14: { answers: ["on", "upon"], explain: "'Rely on / upon something'." },
     15: { answers: ["which"], explain: "After a comma, 'which' refers back to the whole previous idea." },
     16: { answers: ["then", "therefore", "thus"], explain: "A linker showing a conclusion: given all this, it is no surprise." }
   }
@@ -321,7 +321,7 @@ Attitudes changed slowly. The fork gradually caught [10] in Italy, but elsewhere
 [15] the eighteenth century, however, the fork had become standard across much of Europe. Today it is so familiar that few of us stop to wonder how [16] earth people ever coped without one.`,
   gaps: {
     0: { answers: ["without"] },
-    9: { answers: ["but"], explain: "'Nothing but' = only." },
+    9: { answers: ["but", "except"], explain: "'Nothing but' = only." },
     10: { answers: ["on"], explain: "'Catch on' = become popular." },
     11: { answers: ["into"], explain: "'Well into the sixteenth century' = until a time quite late in that century." },
     12: { answers: ["who","that"], explain: "A defining relative pronoun for a person." },

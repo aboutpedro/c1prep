@@ -90,7 +90,7 @@ window.SETS = [
   textTitle: "Collocations and idioms",
   intro: "Choose the correct word.",
   items: [
-    { s: "I racked my ___, but I couldn't remember her name.", options: ["brains", "mind", "head", "memory"], answer: 0,
+    { s: "I racked my ___, but I couldn't remember her name.", options: ["brains", "thoughts", "head", "skull"], answer: 0,
       explain: "rack your brains = think very hard." },
     { s: "The idea suddenly ___ me while I was in the shower.", options: ["struck", "hit on", "dawned", "crossed"], answer: 0,
       explain: "an idea strikes you; it dawned on me / it crossed my mind are also used." },

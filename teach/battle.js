@@ -208,6 +208,6 @@
     const m = e && e.message;
     say(m === "signin" ? "Please sign in to the teacher area first: this is one of your own sets." : m === "gone" ? "This set can’t be found." : m === "kind" ?
       "This kind of exercise can’t be played as a team battle. Choose a set of sentences, key word transformations, short texts or a text with gaps." :
-      m === "none" ? "Choose a set in the teacher area (Class screen → Team battle)." : "The set can’t be loaded (no connection?).");
+      m === "none" ? "Choose a set in the teacher area (Games → Team battle)." : "The set can’t be loaded (no connection?).");
   });
 })();

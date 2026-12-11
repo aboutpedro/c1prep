@@ -157,7 +157,7 @@ window.SETS = [
   textTitle: "Rewrite the sentence",
   intro: "Complete the second sentence so that it means the same as the first. Use the word in brackets and between three and six words.",
   items: [
-    { s: "I didn't know you were ill, so I didn't visit you. → Had ___ were ill, I would have visited you. (KNOWN)", answers: ["I known you"],
+    { s: "I didn't know you were ill, so I didn't visit you. → Had ___ were ill, I would have visited you. (KNOWN)", answers: ["I known you", "I known that you"],
       explain: "Had + subject + past participle = If I had known…" },
     { s: "Without your advice, I would have made a terrible mistake. → If it ___ advice, I would have made a terrible mistake. (BEEN)", answers: ["had not been for your", "hadn't been for your"],
       explain: "If it hadn't been for + noun = without (past)." },
@@ -183,9 +183,9 @@ window.SETS = [
       explain: "If it hadn't been for = but for." },
     { s: "We'll only go if it stops raining. → We won't go ___ raining. (UNLESS)", answers: ["unless it stops"],
       explain: "unless = if … not." },
-    { s: "I didn't take the job, so I'm not living in Rome now. → If I ___ the job, I would be living in Rome now. (TAKEN)", answers: ["had taken", "'d taken"],
+    { s: "I didn't take the job, so I'm not living in Rome now. → If I ___, I would be living in Rome now. (TAKEN)", answers: ["had taken the job", "'d taken the job"],
       explain: "Mixed conditional: past condition." },
-    { s: "Things haven't improved – maybe they're worse. → The situation hasn't improved; ___, it has got worse. (ANYTHING)", answers: ["if anything"],
+    { s: "Things haven't improved – maybe they're worse. → The situation hasn't improved; ___ worse. (ANYTHING)", answers: ["if anything, it has got", "if anything, it's got", "if anything, it has become", "if anything, it's become", "if anything, it has gotten", "if anything, it's gotten"],
       explain: "if anything = possibly the opposite is true." }
   ]
 }

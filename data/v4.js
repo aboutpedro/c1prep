@@ -51,7 +51,7 @@ window.SETS = [
       explain: "persuade → persuasive." },
     { s: "The film contains violent scenes, so it's ___ (SUIT) for young children.", answers: ["unsuitable"],
       explain: "suit → suitable → unsuitable." },
-    { s: "The campaign received ___ (NATION) coverage.", answers: ["national", "nationwide"],
+    { s: "The campaign received ___ (NATION) coverage.", answers: ["national", "nationwide", "international"],
       explain: "nation → national / nationwide." }
   ]
 },
@@ -127,7 +127,7 @@ window.SETS = [
       explain: "specify → specification → specifications." },
     { s: "He made a brief ___ (APPEAR) on TV last night.", answers: ["appearance"],
       explain: "appear → appearance." },
-    { s: "They are ___ (DOUBT) the best team in Europe.", answers: ["undoubtedly"],
+    { s: "They are ___ (DOUBT) the best team in Europe.", answers: ["undoubtedly", "doubtless"],
       explain: "un- + doubted + -ly." },
     { s: "We had ___ (ESTIMATE) the cost – it was much higher than we thought.", answers: ["underestimated"],
       explain: "under- = too little: underestimated." },

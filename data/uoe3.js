@@ -72,7 +72,7 @@ Many companies have now settled on a hybrid model, which offers greater [23] whi
   gaps: {
     0: { stem: "SURPRISE", answers: ["surprisingly"] },
     17: { stem: "NOTICE", answers: ["noticeable"], explain: "An adjective before 'improvement': notice → noticeable = easy to see." },
-    18: { stem: "PRODUCE", answers: ["productivity"], explain: "A noun as the subject of 'did not fall': produce → productive → productivity." },
+    18: { stem: "PRODUCE", answers: ["productivity", "production"], explain: "A noun as the subject of 'did not fall': produce → productive → productivity (production also fits)." },
     19: { stem: "ADVANTAGE", answers: ["disadvantages"], explain: "'Yet' signals a contrast, so the meaning is negative. A plural noun after 'its': dis- + advantage + -s." },
     20: { stem: "LONELY", answers: ["loneliness"], explain: "A noun after 'feelings of': lonely → loneliness." },
     21: { stem: "FORMAL", answers: ["informal"], explain: "An adjective before 'conversations'. The chats people miss are casual ones: in- + formal." },
@@ -286,7 +286,7 @@ There may even be health benefits. Laughing releases endorphins, which can incre
   gaps: {
     0: { stem: "NATURE", answers: ["natural"] },
     17: { stem: "REMOTE", answers: ["remotely"], explain: "An adverb modifying 'resembling': 'anything remotely like…' = anything even slightly like." },
-    18: { stem: "FRIEND", answers: ["friendliness"], explain: "A noun as the object of 'showing': friend → friendly → friendliness (y changes to i)." },
+    18: { stem: "FRIEND", answers: ["friendliness", "friendship"], explain: "A noun as the object of 'showing': friend → friendly → friendliness (y changes to i). friendship also fits." },
     19: { stem: "HURT", answers: ["hurtful"], explain: "An adjective before 'remark' = unkind, likely to upset someone: hurt + -ful." },
     20: { stem: "CONNECT", answers: ["connection", "connecting"], explain: "A noun after 'about': connect → connection = a relationship with other people." },
     21: { stem: "CONTAGION", answers: ["contagious"], explain: "An adjective after 'highly' = easily spread from person to person: contagion → contagious." },
@@ -308,7 +308,7 @@ There are other hurdles, too. Growing cells requires a [21] supply of nutrients,
 Nevertheless, a handful of countries have already granted [24] for cultivated chicken to be sold, and investors continue to pour money into the sector.`,
   gaps: {
     0: { stem: "HAIL", answers: ["hailed"] },
-    17: { stem: "INDUSTRY", answers: ["industrial"], explain: "An adjective before 'farming': industry → industrial = done by large businesses using factory methods." },
+    17: { stem: "INDUSTRY", answers: ["industrial", "industrialised"], explain: "An adjective before 'farming': industry → industrial = done by large businesses using factory methods." },
     18: { stem: "NOTORIOUS", answers: ["notoriously"], explain: "An adverb modifying 'difficult' = well known for being difficult." },
     19: { stem: "SUBSTANCE", answers: ["substantially"], explain: "An adverb modifying 'fallen' = by a large amount: substance → substantial → substantially." },
     20: { stem: "COUNTER", answers: ["counterpart", "counterparts"], explain: "A noun after 'its conventional' = the equivalent thing of a different kind: counter + part." },
@@ -336,7 +336,7 @@ There are signs that this is beginning to happen. Buying second-hand clothes has
     18: { stem: "IMPLICATE", answers: ["implications"], explain: "A plural noun (the verb is 'are'): implicate → implication → implications = possible effects." },
     19: { stem: "EXPLOIT", answers: ["exploitative"], explain: "An adjective before 'working conditions' = treating workers unfairly for profit: exploit → exploitative." },
     20: { stem: "ETHIC", answers: ["ethical"], explain: "An adjective before 'collections' = produced in a morally acceptable way: ethic → ethical." },
-    21: { stem: "TOKEN", answers: ["tokenism"], explain: "A noun after 'dismiss as' = doing something small only to appear to be doing the right thing: token + -ism." },
+    21: { stem: "TOKEN", answers: ["tokenism", "tokenistic"], explain: "A noun after 'dismiss as' = doing something small only to appear to be doing the right thing: token + -ism. (The adjective tokenistic is also possible.)" },
     22: { stem: "ABUNDANT", answers: ["abundance"], explain: "A noun after 'the sheer': abundant → abundance = a very large quantity." },
     23: { stem: "SOCIAL", answers: ["socially"], explain: "An adverb modifying 'acceptable': social → socially." },
     24: { stem: "SPECTACLE", answers: ["spectacularly"], explain: "An adverb modifying 'grown' = very greatly: spectacle → spectacular → spectacularly." }
@@ -374,7 +374,7 @@ It is not, however, without risk. Eruptions remain [18] difficult to forecast, a
 Tour operators insist that safety is their highest priority, and most now require visitors to wear helmets and follow strict [21]. Critics, however, argue that commercial pressures make operators [22] to cancel trips at short notice. Local authorities face a difficult balancing act: tourism brings much-needed income to often [23] regions, but no amount of money can make up for the loss of life. Finding the right balance will require both caution and [24].`,
   gaps: {
     0: { stem: "BOOM", answers: ["booming"] },
-    17: { stem: "AWE", answers: ["awe-inspiring","awesome"], explain: "An adjective: so impressive that it fills you with wonder." },
+    17: { stem: "AWE", answers: ["awe-inspiring","awesome","awe inspiring"], explain: "An adjective: so impressive that it fills you with wonder." },
     18: { stem: "EXCEPTION", answers: ["exceptionally"], explain: "An adverb modifying the adjective 'difficult'." },
     19: { stem: "DEATH", answers: ["deadly"], explain: "An adjective after 'can be': able to kill. 'Deathly' means 'like death' (a deathly silence), so it doesn't fit." },
     20: { stem: "WISE", answers: ["wisdom"], explain: "A noun after 'the': whether something is sensible." },

@@ -13,7 +13,12 @@ window.SETS = [
      {
       "s": "Out in the field, the microphones mostly record wind and ___.",
       "answers": [
-       "engine noise"
+       "engine noise",
+       "engine noises",
+       "engine noise from the crew's vehicles",
+       "engine noise from the crew's own vehicles",
+       "engine noise from vehicles",
+       "vehicle noise"
       ],
       "explain": "The microphones “pick up very little apart from the wind and engine noise from the crew's own vehicles”."
      },
@@ -42,7 +47,10 @@ window.SETS = [
      {
       "s": "Owen avoids using ___ because viewers may recognise the sounds.",
       "answers": [
-       "sound libraries"
+       "sound libraries",
+       "sound library",
+       "ready-made effects",
+       "ready made effects"
       ],
       "explain": "“I try to avoid sound libraries wherever I can”: use the same thunderclap three times and someone will complain."
      },

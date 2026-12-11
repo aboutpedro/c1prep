@@ -122,7 +122,7 @@ window.SETS = [
       explain: "an acquaintance = someone you know a little." },
     { s: "My ___ and I share a kitchen and a bathroom.", answers: ["flatmate"],
       explain: "a flatmate = someone you share a flat with." },
-    { s: "She lives with her ___ and their two children.", answers: ["partner"],
+    { s: "She lives with her ___ and their two children.", answers: ["partner", "fiancé", "fiance"],
       explain: "a partner = the person you live with in a relationship." },
     { s: "Our ___ have a dog that barks all night.", answers: ["neighbours"],
       explain: "neighbours = people who live next to you." },

@@ -27,7 +27,7 @@ window.SETS = [
       explain: "My parents = they, so we use don't (not doesn't)." },
     { s: "My cousin ___ in a restaurant.", options: ["works", "work", "working"], answer: 0,
       explain: "He/she → works." },
-    { s: "We ___ much money, so we cook at home.", options: ["doesn't have", "don't have", "haven't"], answer: 1,
+    { s: "We ___ much money, so we cook at home.", options: ["doesn't have", "don't have", "aren't having"], answer: 1,
       explain: "We → don't have." },
     { s: "The sun always ___ in the east.", options: ["rise", "rises", "is rising"], answer: 1,
       explain: "A fact that is always true: present simple." },

@@ -36,7 +36,7 @@ Which brings me back to the woman at the festival. Was I a forger? Not in the se
       answer: 3, explain: "'Every translation is the product of thousands of decisions… a different translator would have made many of them differently. To pretend otherwise… is to conceal the very work that made it possible.' She would actually rather readers were absorbed in the story (A)." },
     { q: "In the final paragraph, the writer concludes that",
       options: ["the woman's question was more perceptive than she had first realised.", "translators have more in common with forgers than is usually assumed.", "some trace of the translator in a text is unavoidable and should be acknowledged.", "readers should be more tolerant of translations that sound awkward."],
-      answer: 2, explain: "Sounding like the translator is 'an occupational hazard. The real failure would be to pretend it could ever be otherwise.' She decides she is not a forger 'in the sense she meant' (B, C), and doesn't ask readers to accept awkwardness (D)." }
+      answer: 2, explain: "Sounding like the translator is 'an occupational hazard. The real failure would be to pretend it could ever be otherwise.' She decides she is not a forger 'in the sense she meant' (A, B), and doesn't ask readers to accept awkwardness (D)." }
   ]
 },
 /* ---------------- Set 2 ---------------- */

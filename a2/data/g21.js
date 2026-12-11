@@ -107,8 +107,8 @@ window.SETS = [
       explain: "sorry for / about." },
     { s: "He's keen ___ football.", answers: ["on"],
       explain: "keen on." },
-    { s: "We're very pleased ___ our new flat.", answers: ["with"],
-      explain: "pleased with." },
+    { s: "We're very pleased ___ our new flat.", answers: ["with", "about"],
+      explain: "pleased with (or about)." },
     { s: "Are you ready ___ the test?", answers: ["for"],
       explain: "ready for." }
   ]
@@ -125,8 +125,8 @@ window.SETS = [
       explain: "proud of." },
     { s: "Are you angry ___ me?", answers: ["with", "at"],
       explain: "angry with (a person)." },
-    { s: "I'm excited ___ the holiday!", answers: ["about"],
-      explain: "excited about." },
+    { s: "I'm excited ___ the holiday!", answers: ["about", "for"],
+      explain: "excited about (excited for is also common, especially in American English)." },
     { s: "He's bad ___ remembering names.", answers: ["at"],
       explain: "bad at." },
     { s: "The room was full ___ people.", answers: ["of"],

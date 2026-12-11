@@ -173,7 +173,7 @@ window.SETS = [
       explain: "All I need is… for emphasis." },
     { s: "Her honesty impressed me most. → What ___ her honesty. (WAS)", answers: ["impressed me most was"],
       explain: "What + clause + was…" },
-    { s: "They didn't know they were being watched. → Little ___ being watched. (DID)", answers: ["did they know they were", "did they realise they were", "did they suspect they were"],
+    { s: "They didn't know they were being watched. → Little ___ being watched. (DID)", answers: ["did they know they were", "did they realise they were", "did they suspect they were", "did they know that they were", "did they realise that they were"],
       explain: "Little did they know…" },
     { s: "The heat was so intense that we stayed indoors. → Such ___ we stayed indoors. (THAT)", answers: ["was the heat that"],
       explain: "Such + was + subject + that…" },

@@ -146,7 +146,7 @@ window.SETS = [
   textTitle: "Sport and competition",
   intro: "Choose the word that best fits the gap.",
   items: [
-    { s: "The two teams are evenly ___, so it should be a close game.", options: ["matched", "equal", "balanced", "paired"], answer: 0,
+    { s: "The two teams are evenly ___, so it should be a close game.", options: ["matched", "equal", "levelled", "paired"], answer: 0,
       explain: "evenly matched = equally good." },
     { s: "She ___ the gold medal at her first Olympics.", options: ["won", "gained", "beat", "achieved"], answer: 0,
       explain: "win a medal." },

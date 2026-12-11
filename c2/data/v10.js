@@ -48,7 +48,7 @@ window.SETS = [
       explain: "Compete with = try to be more successful than. Rival takes a direct object (rival them)." },
     { s: "The government hopes the new factory will ___ the local economy.", options: ["boost", "heighten", "lift off", "rise"], answer: 0,
       explain: "Boost = increase or improve. Rise is intransitive (prices rise)." },
-    { s: "Profits have ___ off after years of rapid growth.", options: ["levelled", "flattened", "straightened", "evened"], answer: 0,
+    { s: "Profits have ___ off after years of rapid growth.", options: ["levelled", "smoothed", "straightened", "evened"], answer: 0,
       explain: "Level off = stop rising or falling and stay at the same level." },
     { s: "Investors were ___ by the company's sudden collapse.", options: ["blindsided", "sidelined", "sidetracked", "backtracked"], answer: 0,
       explain: "Be blindsided = be surprised by something bad that you did not expect." },
@@ -89,7 +89,7 @@ window.SETS = [
   type: "sentences",
   textTitle: "Politics and power",
   intro: "Complete the sentences with words from the box. There are two words you don't need.",
-  bank: ["abstain", "backbench", "ballot", "coalition", "constituents", "filibuster", "landslide", "lobby", "mandate", "referendum", "rhetoric", "turnout"],
+  bank: ["abstain", "backbench", "coalition", "constituents", "filibuster", "landslide", "lobby", "mandate", "referendum", "rhetoric", "turnout", "whip"],
   items: [
     { s: "The party won by a ___, taking nearly three-quarters of the seats.", answers: ["landslide"],
       explain: "A landslide = a victory by a very large majority." },

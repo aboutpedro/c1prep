@@ -185,7 +185,7 @@ window.SETS = [
       explain: "get + object + past participle." },
     { s: "She ___ her car stolen last week.", options: ["has", "was", "had"], answer: 2,
       explain: "Past: had + object + past participle." },
-    { s: "Did you have the pizza ___?", options: ["deliver", "delivering", "delivered"], answer: 2,
+    { s: "Did you have the carpets ___?", options: ["clean", "cleaning", "cleaned"], answer: 2,
       explain: "have + object + past participle." }
   ]
 }

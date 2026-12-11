@@ -123,7 +123,7 @@ window.SETS = [
       explain: "sleep late = stay in bed late." },
     { s: "I ___ my friends at the shopping centre.", options: ["meet", "go", "play"], answer: 0,
       explain: "We meet friends." },
-    { s: "On Sunday we ___ lunch with my grandparents.", options: ["have", "make", "eat to"], answer: 0,
+    { s: "On Sunday we ___ lunch with my grandparents.", options: ["have", "do", "eat to"], answer: 0,
       explain: "We have lunch." },
     { s: "We ___ for a walk in the park.", options: ["go", "do", "make"], answer: 0,
       explain: "We go for a walk." },

@@ -137,7 +137,7 @@ window.SETS = [
       explain: "every other day = one day yes, one day no." },
     { s: "The magazine comes out once a ___.", answers: ["month", "week", "year"],
       explain: "once a month (or a week, a year)." },
-    { s: "I have English classes ___ a week. (3 times)", answers: ["three times"],
+    { s: "I have English classes ___ a week. (3 times)", answers: ["three times", "3 times"],
       explain: "3 times a week. After two, we say three times, four times…" },
     { s: "I see my grandparents ___ a month.", options: ["once", "one", "one time every"], answer: 0,
       explain: "one time → once." },

@@ -1,6 +1,6 @@
 # Future Perfect English
 
-> Free English practice for every level from A1 to C2: grammar, vocabulary, reading, writing and speaking tasks that mark themselves and explain every answer, with exam-style practice for the Cambridge exams A2 Key (KET), B1 Preliminary (PET), B2 First (FCE), C1 Advanced (CAE) and C2 Proficiency (CPE). No sign-up and no ads for learners.
+> Free English practice for every level from A1 to C2: grammar, vocabulary and reading exercises that mark themselves and explain every answer, writing tasks with model answers and checklists, speaking tests with a timer and a self-check, and exam-style practice for the Cambridge exams A2 Key (KET), B1 Preliminary (PET), B2 First (FCE), C1 Advanced (CAE) and C2 Proficiency (CPE). No sign-up and no ads for learners.
 
 Made by Pedro Souza, an English teacher in Curitiba, Brazil, who prepares students for Cambridge English exams. All texts, tasks and explanations are original; no questions are copied from real exam papers. Learners' progress is saved in their own browser. Teachers can make classes, set homework, follow results and mark writing in the teacher area (free until 31 January 2027, then part of a paid teacher plan). Not affiliated with or endorsed by Cambridge University Press & Assessment.
 
@@ -36,7 +36,7 @@ Made by Pedro Souza, an English teacher in Curitiba, Brazil, who prepares studen
 
 ## Teachers
 
-- [The teacher plan](https://futureperfectenglish.com/teacher-plan.html): what stays free for learners and what the teacher plan adds (classes, homework, results, writing marking, own sets, worksheets, class screen)
+- [The teacher plan](https://futureperfectenglish.com/teacher-plan.html): what stays free for learners and what the teacher plan adds (classes, homework, results, writing marking, own sets, class screen; printable worksheets of the site's sets are free for everyone)
 - [Teacher area](https://futureperfectenglish.com/teach/)
 
 ## Other

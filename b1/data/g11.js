@@ -147,7 +147,7 @@ window.SETS = [
       explain: "No does: she thinks." },
     { s: "Can you tell me when ___? (the shop / close)", answers: ["the shop closes"],
       explain: "No does: the shop closes." },
-    { s: "Do you know ___ a parking space here? (there / be)", answers: ["if there is", "whether there is"],
+    { s: "Do you know ___ a parking space here? (there / be)", answers: ["if there is", "whether there is", "if there's", "whether there's"],
       explain: "Yes/no question: if + normal word order." }
   ]
 },

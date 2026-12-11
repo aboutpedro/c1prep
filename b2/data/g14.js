@@ -5,7 +5,7 @@ window.SETS = [
   textTitle: "some, any, no, none",
   intro: "Choose the correct option or write the missing words.",
   items: [
-    { s: "Would you like ___ more coffee?", options: ["some", "any", "no"], answer: 0,
+    { s: "Would you like ___ more coffee?", options: ["some", "none", "no"], answer: 0,
       explain: "some in offers and requests." },
     { s: "There isn't ___ milk left.", options: ["any", "some", "no"], answer: 0,
       explain: "any after a negative verb (not any)." },

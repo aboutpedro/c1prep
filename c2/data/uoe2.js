@@ -13,7 +13,7 @@ Some studies do suggest that the way a language divides up the colour spectrum h
     9: { answers: ["as"], explain: "'Verb-ing + as + subject + do' gives a reason: 'flattering, as they do, our suspicion' = because they flatter our suspicion." },
     10: { answers: ["with", "for"], explain: "Fixed phrase: 'and with (for) good reason' = and they are right to be." },
     11: { answers: ["from"], explain: "Idiom: 'a far cry from something' = very different from it. 'From' is followed by the -ing form 'being'." },
-    12: { answers: ["albeit", "though", "although", "if"], explain: "A concessive word before a phrase with no verb: 'albeit / (al)though / if at greater length' = even if it takes longer." },
+    12: { answers: ["albeit", "though", "although", "if", "but"], explain: "A concessive word before a phrase with no verb: 'albeit / (al)though / if at greater length' = even if it takes longer." },
     13: { answers: ["got"], explain: "Phrasal verb: 'get round to doing something' = finally find the time to do it. The past simple is needed after 'long before anyone'." },
     14: { answers: ["apart"], explain: "'Tell two things apart' = see the difference between them." },
     15: { answers: ["However"], explain: "'However + adjective + subject + may be' = no matter how intriguing they are. The concessive clause comes first, so no other linker is needed in the main clause." },
@@ -148,7 +148,7 @@ Although the phenomenon was first observed in women, later research has shown th
     12: { answers: ["Rather", "Far"], explain: "'Rather than + -ing' = instead of. 'Far from + -ing' (= not at all) is also possible." },
     13: { answers: ["the"], explain: "The double comparative 'the + comparative…, the + comparative…' = as one thing increases, so does the other." },
     14: { answers: ["anything"], explain: "'Anything but' = not at all: 'anything but harmless' = very harmful." },
-    15: { answers: ["to"], explain: "Dependent preposition: 'immune to something' = not affected by it." },
+    15: { answers: ["to", "from"], explain: "Dependent preposition: 'immune to (or from) something' = not affected by it." },
     16: { answers: ["comfort", "solace", "consolation"], explain: "'Take comfort (solace / consolation) from something' = feel less worried because of it." }
   }
 },

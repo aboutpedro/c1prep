@@ -293,7 +293,7 @@ Not everyone is a [6], however. Fireworks can be extremely frightening for pets 
          explain: "'Get something right' = do or make it correctly. 'Get it correct' isn't idiomatic." },
     4: { options: ["timed", "counted", "measured", "clocked"], answer: 0,
          explain: "'Be timed (to the second)' = be arranged to happen at an exact moment." },
-    5: { options: ["put", "took", "gave", "set"], answer: 3,
+    5: { options: ["put", "taken", "given", "set"], answer: 3,
          explain: "'Set off fireworks' = make them explode. 'Put off' = postpone, 'take off' = remove, and 'give off' = produce a smell, heat or light." },
     6: { options: ["lover", "fan", "admirer", "follower"], answer: 1,
          explain: "'Not be a fan (of something)' = not like it. 'Lover' and 'admirer' would need 'of', and 'follower' doesn't fit." },

@@ -177,7 +177,7 @@ window.SETS = [
       explain: "worth + -ing." },
     { s: "Why don't you take an aspirin? It might help. → You could ___ an aspirin. (TRY)", answers: ["try taking"],
       explain: "try doing: an experiment to see if it helps." },
-    { s: "I'm sorry I said that to her. → I regret ___ that to her. (SAYING)", answers: ["saying", "having said"],
+    { s: "I'm sorry I said that to her. → I regret ___ her. (SAYING)", answers: ["saying that to"],
       explain: "regret + -ing." },
     { s: "They made us leave the building. → We ___ leave the building. (MADE)", answers: ["were made to"],
       explain: "Passive: be made to + verb." },

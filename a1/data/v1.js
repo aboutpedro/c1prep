@@ -164,8 +164,8 @@ window.SETS = [
       explain: "cold = the opposite of hot." },
     { s: "I'm ___ of big dogs.", answers: ["scared"],
       explain: "scared of = afraid of." },
-    { s: "He's ___ because his brother broke his phone.", answers: ["angry"],
-      explain: "angry = very unhappy with someone." },
+    { s: "He's ___ with his brother. His brother broke his phone!", answers: ["angry"],
+      explain: "angry with someone = very unhappy with them." },
     { s: "Open the window, please. I'm ___.", answers: ["hot"],
       explain: "hot = the opposite of cold." }
   ]
@@ -186,7 +186,7 @@ window.SETS = [
       explain: "a temperature = your body is hotter than normal." },
     { s: "Atishoo! I think I've got a ___.", options: ["cold", "toothache", "temperature"], answer: 0,
       explain: "a cold = you sneeze and your nose runs." },
-    { s: "My throat hurts. I've got a ___ throat.", options: ["sore", "bad", "ill"], answer: 0,
+    { s: "My throat hurts. I've got a ___ throat.", options: ["sore", "hurt", "ill"], answer: 0,
       explain: "a sore throat = it hurts when you swallow." },
     { s: "Take this ___ three times a day.", options: ["medicine", "doctor", "hospital"], answer: 0,
       explain: "medicine = what you take when you're ill." },

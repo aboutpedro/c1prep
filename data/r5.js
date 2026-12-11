@@ -191,7 +191,7 @@ Recognition, when it came, was slow and partial. Leavitt died in 1921, largely u
 
 It would be easy to tell this story purely as one of injustice, and injustice there certainly was. But historians have increasingly drawn attention to a more complicated picture. For many of these women, the observatory offered something that was otherwise almost impossible to find: a place where they could do serious scientific work, surrounded by others who shared their interests. Several left accounts that speak of friendship, intellectual excitement and pride in what they were achieving, alongside frustration at how little credit they received.
 
-Their story has attracted renewed interest in recent years, through books, plays and exhibitions. Some astronomers argue that this attention is long overdue and should prompt a wider reflection on whose work goes unacknowledged in science today. Others worry that the women risk being turned into symbols, their individual achievements flattened into a single, convenient narrative. Both concerns seem justified. The best tribute may simply be to look closely at what each of them actually did.`,
+Their story has attracted renewed interest in recent years, through books, plays and exhibitions. Some astronomers argue that this attention is long overdue and should prompt a wider reflection on whose work goes unacknowledged in science today. Others worry that the women risk being turned into symbols, their individual achievements flattened into a single, convenient narrative. Both points seem justified. The best tribute may simply be to look closely at what each of them actually did.`,
   questions: [
     { q: "According to the first paragraph, why did Pickering need extra staff?",
       options: ["New equipment had made existing methods of observation obsolete.","The observatory was producing more information than it could process.","The observatory wanted to compete with other institutions.","Glass plates were difficult to store safely."],
@@ -214,9 +214,9 @@ Their story has attracted renewed interest in recent years, through books, plays
       answer: 0,
       explain: "Historians describe 'a more complicated picture': friendship and pride 'alongside frustration'. D goes too far, since 'injustice there certainly was'." },
     { q: "What is the writer's view of the recent interest in the 'computers'?",
-      options: ["It has distorted public understanding of how science works.","It has come too late to make a real difference.","It is welcome but should focus on each woman's specific contribution.","It should change how scientists are credited today."],
+      options: ["It has distorted public understanding of how science works.","It has come too late to make a real difference.","It is welcome but should focus on each woman's specific contribution.","It has exaggerated the women's scientific achievements."],
       answer: 2,
-      explain: "The writer finds both concerns justified and says the best tribute is 'to look closely at what each of them actually did'. D is one group's view, not the writer's." }
+      explain: "The writer accepts both views but concludes that the best tribute is 'to look closely at what each of them actually did'. Nothing suggests the women's achievements have been exaggerated (D)." }
   ]
 },
 /* ---------------- Set 6 ---------------- */
@@ -292,9 +292,9 @@ In my own classroom, the compromise is modest. Notes are taken by hand; essays a
       answer: 3,
       explain: "She was 'inclined to dismiss this as the kind of thing teenagers say to excuse a poor test result'. She only turned to the research 'eventually' (not A)." },
     { q: "What point does the writer make about the research in the third paragraph?",
-      options: ["It has been misrepresented by people who oppose handwriting.","It suggests that how actively students process information may matter more than the tool they use.","It has been largely discredited by more recent studies.","It proves that laptops prevent students from understanding lectures."],
+      options: ["It has mostly been carried out on young children.","It suggests that how actively students process information may matter more than the tool they use.","It has been largely discredited by more recent studies.","It proves that laptops prevent students from understanding lectures."],
       answer: 1,
-      explain: "Some researchers argue 'what matters is not the tool but the habit of processing information rather than copying it'. C is too strong ('less clear-cut' is not 'discredited'), and it is advocates of handwriting, not opponents, who have been selective (A)." },
+      explain: "Some researchers argue 'what matters is not the tool but the habit of processing information rather than copying it'. C is too strong ('less clear-cut' is not 'discredited'), and the study described involved students taking lecture notes, not young children (A)." },
     { q: "In the fourth paragraph, the writer compares handwriting with walking to suggest that",
       options: ["a slower process can help people take in what they are learning.","handwriting is a more natural activity than typing.","some skills are best learned through physical activity.","students need more time to complete written tasks."],
       answer: 0,

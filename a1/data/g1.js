@@ -124,7 +124,7 @@ window.SETS = [
     { s: "___ she your sister? – No, she isn't.", options: ["Is", "Are", "Am"], answer: 0,
       explain: "With she: Is she…?" },
     { s: "Are they from Italy? – Yes, ___.", options: ["they are", "they're", "are they"], answer: 0,
-      explain: "In short answers we don't use the short form: Yes, they are." },
+      explain: "In positive short answers we don't use the short form: Yes, they are (not Yes, they're)." },
     { s: "Is it cold? – No, ___.", options: ["it isn't", "it not", "isn't it"], answer: 0,
       explain: "Short answer: No, it isn't." },
     { s: "Am I late? – No, ___.", options: ["you aren't", "I'm not", "you not"], answer: 0,

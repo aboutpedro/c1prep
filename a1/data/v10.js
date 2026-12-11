@@ -75,7 +75,7 @@ window.SETS = [
       explain: "Click = press the mouse button." },
     { s: "This ___ helps me learn English on my phone.", answers: ["app"],
       explain: "An app is a program on a phone." },
-    { s: "Write your name and ___ to open the computer.", answers: ["password"],
+    { s: "Type your username and ___ to log in.", answers: ["password"],
       explain: "A password is a secret word." },
     { s: "Is the ___ working? I can't open any websites.", answers: ["internet"],
       explain: "The internet gives us websites, email and more." },
@@ -119,7 +119,7 @@ window.SETS = [
   textTitle: "Our planet",
   intro: "Choose the right word.",
   items: [
-    { s: "Put the bottles in the ___ bin, please.", options: ["recycling", "rubbish", "kitchen", "water"], answer: 0,
+    { s: "Put the bottles in the ___ bin, please. We can use the glass again.", options: ["recycling", "rubbish", "kitchen", "water"], answer: 0,
       explain: "We recycle bottles, paper and cans." },
     { s: "Please turn ___ the lights when you leave the room.", options: ["off", "on", "in", "up"], answer: 0,
       explain: "Turn off = stop the light or machine." },

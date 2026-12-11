@@ -61,7 +61,7 @@ window.SETS = [
   textTitle: "Phrasal verbs for technology",
   intro: "Choose the correct word.",
   items: [
-    { s: "I can't ___ in to my email.", options: ["log", "put", "get"], answer: 0,
+    { s: "I can't ___ in to my email.", options: ["log", "put", "come"], answer: 0,
       explain: "log in (or log on) = enter your username and password." },
     { s: "Please ___ up for our newsletter.", options: ["sign", "write", "join"], answer: 0,
       explain: "sign up = register for something." },

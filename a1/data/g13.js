@@ -5,7 +5,7 @@ window.SETS = [
   textTitle: "Where is the cat?",
   intro: "Choose or write the correct preposition.",
   items: [
-    { s: "The cat is ___ the box. You can't see it.", options: ["in", "on", "under"], answer: 0,
+    { s: "The cat is ___ the box. You can't see it.", options: ["in", "on", "next to"], answer: 0,
       explain: "Inside the box: in." },
     { s: "The cat is ___ the table. It's eating my sandwich!", options: ["on", "in", "under"], answer: 0,
       explain: "On top of the table: on." },
@@ -135,7 +135,7 @@ window.SETS = [
       explain: "I'm free when three o'clock is finished: after." },
     { s: "The shop is closed ___ 1 and 2 p.m.", options: ["between", "from", "at"], answer: 0,
       explain: "between 1 and 2 p.m." },
-    { s: "I have a coffee ___ I get up.", options: ["after", "before", "between"], answer: 0,
+    { s: "I have a coffee in the kitchen ___ I get up.", options: ["after", "before", "between"], answer: 0,
       explain: "First I get up, then I have coffee: after." },
     { s: "We have classes ___ 8 a.m. to 1 p.m.", options: ["from", "between", "at"], answer: 0,
       explain: "from … to …" },

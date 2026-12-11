@@ -120,8 +120,8 @@ window.SETS = [
   ],
   questionsIntro: "Which person",
   questions: [
-    { q: "has never owned a car?", answer: "D",
-      explain: "'I've never had a driving licence, let alone a car.' Rosa doesn't drive either, but she doesn't say she has never owned a car." },
+    { q: "has never felt the need to learn to drive?", answer: "D",
+      explain: "'I grew up in a big city where nobody needed one, and somehow I never got round to learning… I just don't need one.' Rosa did try to learn: she failed her driving test three times." },
     { q: "reports an improvement in their physical health?", answer: "C",
       explain: "'I've lost nearly ten kilos, my blood pressure is back to normal.'" },
     { q: "misses the ability to travel spontaneously?", answer: "B",
@@ -156,8 +156,8 @@ window.SETS = [
   questions: [
     { q: "was surprised to find others turning to them for support?", answer: "A",
       explain: "She feared being left behind, but 'the younger students kept coming to me for advice'. Laura's fellow apprentices had to get used to her, but she doesn't say they came to her for help." },
-    { q: "is studying purely for personal fulfilment?", answer: "B",
-      explain: "'It won't change my career one bit… I'm doing it simply because I've loved the subject.' Sam also chose something he had always wanted to do, but he doesn't say whether it is connected to his working life; Kofi makes it clear that his course has nothing to do with his career." },
+    { q: "says their studies will make no difference to their career?", answer: "B",
+      explain: "'My master's in history won't change my career one bit – I'm an accountant and I'll stay one.' Grace and Laura are training for new careers, and Sam doesn't say how his degree relates to work." },
     { q: "used to underestimate their own abilities?", answer: "C",
       explain: "She left school 'convinced I wasn't clever' and told herself low-paid jobs were 'all I was capable of'." },
     { q: "experienced some initial awkwardness because they were different from the others?", answer: "C",

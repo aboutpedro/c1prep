@@ -6,7 +6,7 @@ window.SETS = [
   intro: "Complete the sentences with words from the box. There are two words you don't need.",
   bank: ["belt", "boots", "coat", "dress", "gloves", "hat", "jeans", "pyjamas", "shorts", "socks", "swimsuit", "tie"],
   items: [
-    { s: "It's cold. Wear a warm ___.", answers: ["coat"],
+    { s: "It's cold. Wear a warm ___ over your jumper.", answers: ["coat"],
       explain: "A coat keeps you warm outside." },
     { s: "I wear ___ on my hands in winter.", answers: ["gloves"],
       explain: "Gloves are for your hands." },
@@ -24,7 +24,7 @@ window.SETS = [
       explain: "Jeans are blue trousers made of denim." },
     { s: "Wear a ___. The sun is very strong.", answers: ["hat"],
       explain: "A hat goes on your head." },
-    { s: "It's snowing. Wear your ___.", answers: ["boots"],
+    { s: "It's snowing. Wear your ___, not your trainers.", answers: ["boots"],
       explain: "Boots are big shoes for rain and snow." }
   ]
 },
@@ -62,7 +62,7 @@ window.SETS = [
   textTitle: "Shopping for clothes",
   intro: "Choose the correct phrase.",
   items: [
-    { s: "Can I ___ these jeans on?", options: ["try", "put", "wear"], answer: 0,
+    { s: "Can I ___ these jeans on?", options: ["try", "take", "wear"], answer: 0,
       explain: "In a shop: try on = put on to see if it's OK." },
     { s: "What ___ are you? – Medium.", options: ["size", "number", "big"], answer: 0,
       explain: "Clothes have sizes: small, medium, large." },
@@ -93,7 +93,7 @@ window.SETS = [
   items: [
     { s: "Take your umbrella. It's ___.", answers: ["raining"],
       explain: "Water is falling from the sky: it's raining." },
-    { s: "It's ___. Let's go to the beach!", answers: ["sunny"],
+    { s: "It's ___. There are no clouds. Let's go to the beach!", answers: ["sunny"],
       explain: "The sun is shining: it's sunny." },
     { s: "It's ___. Everything is white. Let's make a snowman!", answers: ["snowing"],
       explain: "Snow is falling: it's snowing." },
@@ -101,7 +101,7 @@ window.SETS = [
       explain: "38°C is very hot." },
     { s: "It's ___: -5°C. Wear a coat and gloves.", answers: ["cold"],
       explain: "-5°C is cold." },
-    { s: "It's ___. I can't see the sun.", answers: ["cloudy"],
+    { s: "It's ___. There are a lot of grey clouds in the sky.", answers: ["cloudy"],
       explain: "A lot of clouds: cloudy." },
     { s: "It's ___. My hat flew away!", answers: ["windy"],
       explain: "A lot of wind: windy." },

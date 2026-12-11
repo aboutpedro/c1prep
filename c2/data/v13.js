@@ -8,7 +8,7 @@ window.SETS = [
   items: [
     { s: "After the children left home, they decided to ___ to a two-bedroom flat by the sea.", answers: ["downsize"],
       explain: "Downsize = move to a smaller home (or make a company smaller)." },
-    { s: "The cottage is charming but terribly ___ in winter: you can feel the wind coming under the doors.", answers: ["draughty"],
+    { s: "The cottage is charming but terribly ___ in winter: you can feel the wind coming under the doors.", answers: ["draughty", "drafty"],
       explain: "Draughty = letting in currents of cold air." },
     { s: "She's so ___ that she vacuums the carpets twice a day and won't let anyone in with shoes on.", answers: ["house-proud"],
       explain: "House-proud = very concerned with keeping your home clean, tidy and attractive." },

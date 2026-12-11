@@ -17,7 +17,7 @@ window.SETS = [
       explain: "think about." },
     { s: "Who does this bag belong ___?", options: ["to", "at", "for"], answer: 0,
       explain: "belong to." },
-    { s: "I asked ___ the bill.", options: ["for", "to", "about"], answer: 0,
+    { s: "I asked ___ the bill.", options: ["for", "to", "at"], answer: 0,
       explain: "ask for = say you want something." },
     { s: "Do you agree ___ me?", options: ["with", "to", "on"], answer: 0,
       explain: "agree with (a person)." },
@@ -91,7 +91,7 @@ window.SETS = [
   items: [
     { s: "We talked ___ the film for hours.", options: ["about", "of", "on"], answer: 0,
       explain: "talk about." },
-    { s: "I've never heard ___ that singer. Who is she?", options: ["of", "about from", "at"], answer: 0,
+    { s: "I've never heard ___ that singer. Who is she?", options: ["of", "to", "at"], answer: 0,
       explain: "hear of = know that somebody or something exists." },
     { s: "Have you heard ___ Maria? She called me yesterday.", options: ["from", "of", "at"], answer: 0,
       explain: "hear from = get a message or call from." },

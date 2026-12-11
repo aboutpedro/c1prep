@@ -108,7 +108,7 @@ window.SETS = [
       explain: "cost an arm and a leg = be very expensive." },
     { s: "He's been working round the ___ to finish the project.", options: ["clock", "day", "hour", "watch"], answer: 0,
       explain: "round the clock = all day and all night." },
-    { s: "I'm self-employed, so I'm my own ___.", options: ["boss", "master", "chief", "head"], answer: 0,
+    { s: "I'm self-employed, so I'm my own ___.", options: ["boss", "owner", "chief", "head"], answer: 0,
       explain: "be your own boss." }
   ]
 },

@@ -21,8 +21,8 @@ window.SETS = [
       explain: "The reason happened earlier than the tiredness: past perfect." },
     { s: "What ___ (you / do) at ten o'clock last night? I called but you didn't answer.", answers: ["were you doing"],
       explain: "An action in progress at a specific past time: past continuous." },
-    { s: "As soon as she ___ (hear) the news, she called her parents.", answers: ["heard"],
-      explain: "One action immediately after another: past simple for both." },
+    { s: "As soon as she ___ (hear) the news, she called her parents.", answers: ["heard", "had heard"],
+      explain: "One action immediately after another: past simple for both. (had heard is also correct, but not necessary.)" },
     { s: "It was the first time I ___ (ever / see) snow.", answers: ["had ever seen", "'d ever seen"],
       explain: "It was the first time + past perfect (compare It's the first time + present perfect)." },
     { s: "I ___ my keys, so I had to wait outside.", options: ["had lost", "was losing", "have lost"], answer: 0,
@@ -63,7 +63,7 @@ window.SETS = [
       explain: "How long + past perfect continuous: the length of an activity up to a past moment." },
     { s: "When I got home, I realised I ___ (leave) my wallet at work.", answers: ["had left", "'d left"],
       explain: "A single completed action before another past action: past perfect simple." },
-    { s: "They were exhausted because they ___ all day.", options: ["had travelled", "travelled", "had been travelling"], answer: 2,
+    { s: "They were exhausted because they ___ all day.", options: ["have travelled", "travelled", "had been travelling"], answer: 2,
       explain: "A long activity before a past moment: past perfect continuous." },
     { s: "I ___ the book by the time the film came out.", options: ["had been reading", "was reading", "had read"], answer: 2,
       explain: "A finished action before a past time: past perfect simple." },
@@ -109,8 +109,8 @@ window.SETS = [
       explain: "A past state: used to (not would)." },
     { s: "My grandmother ___ us stories every night. (tell)", answers: ["used to tell", "would tell"],
       explain: "A past habit: used to or would." },
-    { s: "I ___ a vegetarian for five years, but now I eat meat. (be)", answers: ["was", "used to be"],
-      explain: "A finished period: past simple (or used to be)." }
+    { s: "I ___ a vegetarian for five years, but now I eat meat. (be)", answers: ["was"],
+      explain: "A finished period with a length (for five years): past simple. used to is not used with for + a length of time." }
   ]
 },
 /* ---------------- Set 4 ---------------- */
@@ -121,7 +121,7 @@ window.SETS = [
   items: [
     { s: "I ___ (live) in London, but I moved back home last year.", answers: ["used to live"],
       explain: "used to + verb: a past situation that is no longer true." },
-    { s: "I've lived here for years, so I ___ (hear) the traffic at night. It doesn't bother me.", answers: ["am used to hearing", "'m used to hearing"],
+    { s: "I've lived here for years, so I ___ (hear) the traffic at night. It doesn't bother me.", answers: ["am used to hearing", "'m used to hearing", "have got used to hearing", "have gotten used to hearing"],
       explain: "be used to + -ing = it's normal for me, I'm accustomed to it." },
     { s: "At first the cold was terrible, but slowly I ___ (live) in Norway.", answers: ["got used to living"],
       explain: "get used to + -ing = become accustomed to something over time." },
@@ -177,8 +177,8 @@ window.SETS = [
       explain: "Experience up to a past moment: past perfect with never." },
     { s: "A week later, a card arrived. The woman ___ to thank me.", options: ["had written", "has written", "was writing"], answer: 0,
       explain: "She wrote the card before it arrived: past perfect." },
-    { s: "Inside the card there was a photo she ___ of the ring. (take)", answers: ["had taken", "'d taken"],
-      explain: "Before she sent the card: past perfect." },
+    { s: "Inside the card there was a photo she ___ of the ring. (take)", answers: ["had taken", "'d taken", "took"],
+      explain: "Before she sent the card: past perfect (or past simple)." },
     { s: "She explained that the ring ___ to her grandmother. (belong)", answers: ["had belonged", "belonged", "'d belonged"],
       explain: "Earlier: past perfect (or past simple)." },
     { s: "While I ___ the card, my phone rang. (read)", answers: ["was reading"],

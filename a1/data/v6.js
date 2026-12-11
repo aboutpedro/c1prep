@@ -16,7 +16,7 @@ window.SETS = [
       explain: "Trains stop at the station." },
     { s: "I send letters at the ___.", answers: ["post office"],
       explain: "We send letters and parcels at the post office." },
-    { s: "I buy medicine at the ___.", answers: ["chemist's"],
+    { s: "I buy medicine at the ___.", answers: ["chemist's", "chemist"],
       explain: "A chemist's (pharmacy) sells medicine." },
     { s: "Doctors and nurses work at the ___.", answers: ["hospital"],
       explain: "Doctors and nurses work in a hospital." },

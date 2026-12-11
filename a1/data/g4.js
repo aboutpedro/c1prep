@@ -143,7 +143,7 @@ window.SETS = [
       explain: "by + transport, no article: by car." },
     { s: "My children go ___ at 8 a.m. (school)", answers: ["to school"],
       explain: "go to school, no article." },
-    { s: "Is your dad ___? (home)", answers: ["at home"],
+    { s: "Is your dad ___? (home)", answers: ["at home", "home"],
       explain: "at home, no article." },
     { s: "I'm tired. I go ___ at ten o'clock. (bed)", answers: ["to bed"],
       explain: "go to bed, no article." },

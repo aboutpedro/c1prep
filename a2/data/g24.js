@@ -29,7 +29,7 @@ window.SETS = [
       explain: "From outside to inside → into." },
     { s: "She swam ___ the river to the other side.", answers: ["across"],
       explain: "From one side to the other → across." },
-    { s: "We drove ___ the tunnel.", answers: ["through"],
+    { s: "We drove ___ the tunnel and out the other side.", answers: ["through"],
       explain: "In one end and out of the other → through." },
     { s: "He walked ___ the stairs to the second floor.", answers: ["up"],
       explain: "To a higher place → up." },

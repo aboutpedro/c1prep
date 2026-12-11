@@ -31,7 +31,7 @@ window.SETS = [
       explain: "A decision now: will." },
     { s: "We ___ to Lisbon on Monday. The tickets are booked. (fly)", answers: ["are flying", "are going to fly"],
       explain: "An arrangement: present continuous." },
-    { s: "I think you ___ this book. (like)", answers: ["will like"],
+    { s: "I think you ___ this book. (like)", answers: ["will like", "are going to like"],
       explain: "A prediction with I think: will." },
     { s: "Look! The bus ___! Run! (leave)", answers: ["is going to leave", "is leaving"],
       explain: "We can see it happening: going to." }

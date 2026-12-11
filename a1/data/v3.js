@@ -123,7 +123,7 @@ window.SETS = [
       explain: "We wash the dishes." },
     { s: "Can you ___ your bed, please?", options: ["make", "do", "clean"], answer: 0,
       explain: "We say make the bed." },
-    { s: "My dad ___ dinner every evening.", options: ["cooks", "does", "washes"], answer: 0,
+    { s: "My dad ___ dinner every evening.", options: ["cooks", "sets", "washes"], answer: 0,
       explain: "We cook dinner." },
     { s: "I ___ the floor on Saturdays.", options: ["clean", "make", "cook"], answer: 0,
       explain: "We clean the floor (or the house)." },

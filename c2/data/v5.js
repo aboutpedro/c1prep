@@ -21,7 +21,7 @@ window.SETS = [
       explain: "dote on = love someone very much and show it." },
     { s: "He ___ the details of the plan in the meeting.", options: ["glossed over", "glossed up", "glossed out", "glossed off"], answer: 0,
       explain: "gloss over = deal with something quickly to hide problems." },
-    { s: "She ___ the chance to work abroad.", options: ["leapt at", "leapt on", "leapt up", "leapt over"], answer: 0,
+    { s: "She ___ the chance to work abroad.", options: ["leapt at", "leapt off", "leapt up", "leapt over"], answer: 0,
       explain: "leap at = accept eagerly." },
     { s: "We're ___ you to make the right decision.", options: ["banking on", "banking up", "banking in", "banking off"], answer: 0,
       explain: "bank on = rely on." }
@@ -35,7 +35,7 @@ window.SETS = [
   items: [
     { s: "We need to ___ the details before signing.", options: ["iron out", "iron off", "press out", "flatten out"], answer: 0,
       explain: "iron out = solve small problems." },
-    { s: "The scandal finally ___ after a few weeks.", options: ["blew over", "blew up", "blew out", "blew off"], answer: 0,
+    { s: "The scandal finally ___ and was forgotten after a few weeks.", options: ["blew over", "blew up", "blew out", "blew off"], answer: 0,
       explain: "blow over = pass without lasting effect." },
     { s: "The talks ___ when neither side would compromise.", options: ["broke down", "broke out", "broke off with", "broke in"], answer: 0,
       explain: "break down = fail." },
@@ -101,7 +101,7 @@ window.SETS = [
       explain: "take after = resemble a parent." },
     { s: "I ___ an old letter while tidying. (found by chance)", options: ["came across", "came by", "came round", "came over"], answer: 0,
       explain: "come across = find by chance." },
-    { s: "She ___ the rumour. (started)", options: ["put about", "put across", "put aside", "put up"], answer: 0,
+    { s: "She ___ the rumour. (spread)", options: ["put about", "put across", "put aside", "put up"], answer: 0,
       explain: "put about = spread (a rumour)." },
     { s: "The meeting was ___ until Friday. (postponed)", options: ["put off", "put out", "put away", "put by"], answer: 0,
       explain: "put off = postpone." },

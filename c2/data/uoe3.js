@@ -54,7 +54,7 @@ Many people find the experience [19] after only a few minutes. Without the subtl
 Such rooms were not, of course, built to test human [23]. Their purpose is altogether more [24]: engineers use them to measure the noise made by everything from washing machines to aircraft engines, and to test equipment such as microphones and hearing aids.`,
   gaps: {
     0: { stem: "SETTLE", answers: ["unsettling"] },
-    17: { stem: "ABSORB", answers: ["absorbent"], explain: "An adjective after 'highly': absorbent = able to take in (sound or liquid). Note the spelling: -b- stays, -ent ending." },
+    17: { stem: "ABSORB", answers: ["absorbent", "absorptive"], explain: "An adjective after 'highly': absorbent = able to take in (sound or liquid). Note the spelling: -b- stays, -ent ending." },
     18: { stem: "NOTICE", answers: ["unnoticed"], explain: "'Go unnoticed' = not be noticed. Note the double n: un + noticed." },
     19: { stem: "TOLERATE", answers: ["intolerable"], explain: "An adjective after 'find the experience': intolerable = too unpleasant to bear. The negative prefix is in-, and -ate becomes -able." },
     20: { stem: "ORIENT", answers: ["disorientation"], explain: "A noun after 'a sense of': disorientation = confusion about where you are." },
@@ -205,7 +205,7 @@ Countless remedies have been proposed, most of which remain [22]. Chewing gum ap
     18: { stem: "REPEAT", answers: ["repetitive"], explain: "An adjective before 'melodies': repetitive = repeating the same thing many times. Note the spelling change: repeat → repetitive." },
     19: { stem: "USUAL", answers: ["unusual"], explain: "An adjective after 'it is': 'Fortunately' shows that long episodes are rare, so the negative is needed." },
     20: { stem: "SUSCEPTIBLE", answers: ["susceptibility"], explain: "A noun after 'a markedly greater': susceptibility (to something) = the state of being easily affected by it." },
-    21: { stem: "OBSESS", answers: ["obsessive"], explain: "An adjective before 'tendencies': obsessive = unable to stop thinking about something." },
+    21: { stem: "OBSESS", answers: ["obsessive", "obsessional"], explain: "An adjective before 'tendencies': obsessive = unable to stop thinking about something." },
     22: { stem: "PROVE", answers: ["unproven", "unproved"], explain: "An adjective after 'remain': unproven = not shown to be true or effective." },
     23: { stem: "INTUITION", answers: ["counterintuitive", "counter-intuitive"], explain: "An adjective after 'rather': counterintuitive = the opposite of what you would expect." },
     24: { stem: "FINISH", answers: ["unfinished"], explain: "An adjective after 'an': unfinished = not completed. Note 'an' before a vowel." }

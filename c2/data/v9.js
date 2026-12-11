@@ -45,7 +45,7 @@ window.SETS = [
       explain: "whereupon = immediately after which." },
     { s: "He worked in silence ___ he should wake the baby.", options: ["lest", "unless", "least"], answer: 0,
       explain: "lest = so that … not, for fear that (formal)." },
-    { s: "The two cases are similar ___ as both involve fraud.", options: ["inasmuch", "insomuch", "in much"], answer: 0,
+    { s: "The two cases are similar ___ as both involve fraud.", options: ["inasmuch", "whereas", "in much"], answer: 0,
       explain: "inasmuch as = to the extent that, because." },
     { s: "Few people had heard of the product; ___ its failure.", options: ["hence", "thereby", "wherein"], answer: 0,
       explain: "hence + noun phrase = this explains." },
@@ -63,7 +63,7 @@ window.SETS = [
   items: [
     { s: "The trip was ___ for business, but he spent most of it on the beach.", options: ["ostensibly", "obviously", "ostentatiously"], answer: 0,
       explain: "ostensibly = officially, but probably not really. ostentatiously = in a showy way." },
-    { s: "By all ___, she was a remarkable teacher.", options: ["accounts", "means", "reports"], answer: 0,
+    { s: "By all ___, she was a remarkable teacher.", options: ["accounts", "means", "stories"], answer: 0,
       explain: "by all accounts = according to what everyone says." },
     { s: "The two phones are, to all ___ and purposes, identical.", options: ["intents", "intentions", "extents"], answer: 0,
       explain: "to all intents and purposes = in effect, practically." },

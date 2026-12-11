@@ -231,7 +231,7 @@
 
   /* start */
   const errors = { signin: "Please sign in to the teacher area first.", gone: "This set can’t be found.", kind: "This kind of exercise can’t be played as a live quiz. Choose a set of sentences, key word transformations, short texts or a text with gaps.",
-                   none: "Choose a set in the teacher area (Class screen → Live quiz)." };
+                   none: "Choose a set in the teacher area (Games → Live quiz)." };
   loadSet().then(([S, title]) => {
     QS = build(S);
     setTitle = title;

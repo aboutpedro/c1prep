@@ -45,7 +45,7 @@ window.SETS = [
       explain: "Trainers are sports shoes." },
     { s: "I can't see the screen with my ___ on. Can I take them off?", answers: ["sunglasses"],
       explain: "Sunglasses are dark glasses for when it's sunny." },
-    { s: "Take your ___. We're going to the beach.", answers: ["swimsuit"],
+    { s: "Take your ___. We're going swimming in the sea.", answers: ["swimsuit"],
       explain: "You wear a swimsuit to go swimming." },
     { s: "My ___ are too big. I need a belt.", answers: ["jeans"],
       explain: "Jeans are trousers made of blue cotton (denim)." },

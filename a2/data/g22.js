@@ -159,7 +159,7 @@ window.SETS = [
   items: [
     { s: "___ you help me with my homework?", answers: ["Can", "Could", "Would", "Will"],
       explain: "A request: Can you…? / Could you…?" },
-    { s: "___ I carry your bags? – Oh, thank you!", answers: ["Shall", "Can"],
+    { s: "___ I carry your bags? – Oh, thank you!", answers: ["Shall", "Can", "Could", "May"],
       explain: "An offer: Shall I…?" },
     { s: "___ you like a biscuit?", answers: ["Would"],
       explain: "An offer: Would you like…?" },

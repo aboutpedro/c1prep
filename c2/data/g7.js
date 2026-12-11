@@ -19,7 +19,7 @@ window.SETS = [
       explain: "regret + -ing = be sorry about a past action." },
     { s: "Try ___ the computer off and on again.", options: ["turning", "to turn", "turned"], answer: 0,
       explain: "try + -ing = do it as an experiment." },
-    { s: "I tried ___ the window, but it was stuck.", options: ["to open", "opening", "opened"], answer: 0,
+    { s: "I tried as hard as I could ___ the window, but it was stuck.", options: ["to open", "opening", "opened"], answer: 0,
       explain: "try + to = make an effort." },
     { s: "We stopped ___ a coffee on the way.", options: ["to have", "having", "had"], answer: 0,
       explain: "stop + to = stop in order to do something." },
@@ -55,7 +55,7 @@ window.SETS = [
       explain: "lucky + to + passive infinitive." },
     { s: "He resents ___ (treat) like a child.", answers: ["being treated"],
       explain: "resent + passive -ing." },
-    { s: "They expect ___ (pay) by the end of the month.", answers: ["to be paid"],
+    { s: "They expect ___ (pay) by the end of the month.", answers: ["to be paid", "to get paid"],
       explain: "expect + passive infinitive." },
     { s: "I don't remember ___ (ask) for my opinion.", answers: ["being asked", "having been asked"],
       explain: "remember + passive -ing for a past event." },
@@ -147,7 +147,7 @@ window.SETS = [
       explain: "let + object + infinitive without to." },
     { s: "I'd rather you ___ (not / tell) anyone.", answers: ["didn't tell", "did not tell"],
       explain: "would rather + subject + past." },
-    { s: "Would you mind ___ (I / sit) here?", answers: ["my sitting", "me sitting"],
+    { s: "Would you mind ___ (I / sit) here?", answers: ["my sitting", "me sitting", "if I sit", "if I sat"],
       explain: "mind + possessive / object + -ing." }
   ]
 },

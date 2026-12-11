@@ -37,7 +37,7 @@ window.SETS = [
       explain: "by and large = generally." },
     { s: "I'm sick and ___ of your excuses.", answers: ["tired"],
       explain: "sick and tired = very annoyed." },
-    { s: "We had to deal with all the odds and ___ at the end.", answers: ["ends"],
+    { s: "We had to deal with all the odds and ___ at the end.", answers: ["ends", "sods"],
       explain: "odds and ends = small things." },
     { s: "There are pros and ___ to both options.", answers: ["cons"],
       explain: "pros and cons = advantages and disadvantages." },

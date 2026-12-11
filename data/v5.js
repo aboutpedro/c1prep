@@ -61,7 +61,7 @@ window.SETS = [
   textTitle: "One missing word",
   intro: "Write one word in each gap.",
   items: [
-    { s: "Please keep me in the ___ – I don't want any surprises.", answers: ["loop"],
+    { s: "Please keep me in the ___ – I don't want any surprises.", answers: ["loop", "picture"],
       explain: "keep someone in the loop = keep them informed." },
     { s: "Opera isn't really my cup of ___.", answers: ["tea"],
       explain: "not my cup of tea = not something I like." },
@@ -79,7 +79,7 @@ window.SETS = [
       explain: "can't make head or tail of = can't understand at all." },
     { s: "Don't worry – we're all in the same ___.", answers: ["boat"],
       explain: "in the same boat = in the same difficult situation." },
-    { s: "Money is a bit ___ at the moment, so we're not going away.", answers: ["tight"],
+    { s: "Money is a bit ___ at the moment, so we're not going away.", answers: ["tight", "short"],
       explain: "money is tight = there isn't much." }
   ]
 },
@@ -131,7 +131,7 @@ window.SETS = [
       explain: "Mind your own business = it's none of your concern." },
     { s: "That new sofa cost an arm and a ___ (a lot of money).", answers: ["leg"],
       explain: "cost an arm and a leg = be very expensive." },
-    { s: "I've got a lot on my ___ (many things to deal with) at the moment.", answers: ["plate"],
+    { s: "I've got a lot on my ___ (many things to deal with) at the moment.", answers: ["plate", "hands"],
       explain: "have a lot on your plate = have a lot to deal with." },
     { s: "We need to get to the ___ (real cause) of the problem.", answers: ["bottom", "root", "heart"],
       explain: "get to the bottom / root / heart of something = find the real cause." },

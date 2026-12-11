@@ -63,7 +63,7 @@ window.SETS = [
       explain: "It was possible, but I didn't: could have said." },
     { s: "You ___ me you were in town! We could have met for lunch.", options: ["could have told", "could tell", "can tell"], answer: 0,
       explain: "Criticism: it was possible to tell me, but you didn't: could have told." },
-    { s: "You ___ me. I would have picked you up. (call)", answers: ["could have called"],
+    { s: "You ___ me. I would have picked you up. (call)", answers: ["could have called", "should have called"],
       explain: "It was possible, but you didn't: could have." },
     { s: "He ___ a doctor, but he became a musician. (be)", answers: ["could have been"],
       explain: "A possibility that didn't happen." },
@@ -71,7 +71,7 @@ window.SETS = [
       explain: "could have + past participle." },
     { s: "Be careful! You ___! (fall)", answers: ["could have fallen"],
       explain: "It was possible: could have fallen." },
-    { s: "They ___ the game, but they made too many mistakes. (win)", answers: ["could have won"],
+    { s: "They ___ the game, but they made too many mistakes. (win)", answers: ["could have won", "should have won"],
       explain: "could have + past participle." }
   ]
 },

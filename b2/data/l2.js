@@ -36,14 +36,17 @@ window.SETS = [
      {
       "s": "To weigh a chick, the team put it in a small ___.",
       "answers": [
-       "cloth bag"
+       "cloth bag",
+       "bag"
       ],
       "explain": "“We'd place it in a small cloth bag, weigh it and write down the figure.”"
      },
      {
       "s": "Puffins feed their chicks on fish called ___.",
       "answers": [
-       "sand eels"
+       "sand eels",
+       "sandeels",
+       "sand-eels"
       ],
       "explain": "“They feed their chicks on small fish called sand eels.”"
      },

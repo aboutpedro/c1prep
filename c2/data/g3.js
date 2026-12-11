@@ -81,9 +81,9 @@ window.SETS = [
   textTitle: "Implied and other conditionals",
   intro: "Choose the correct option or write one word in each gap.",
   items: [
-    { s: "Without your help, I ___ never have managed.", answers: ["would", "could"],
+    { s: "Without your help, I ___ never have managed.", answers: ["would", "could", "might"],
       explain: "without = if it hadn't been for; would / could + have." },
-    { s: "I'd have come to the party, ___ I was ill.", answers: ["but"],
+    { s: "I'd have come to the party, ___ I was ill.", answers: ["but", "only"],
       explain: "I'd have come, but… = I didn't come because…" },
     { s: "If ___, we'll postpone the meeting. (= if that is the case)", answers: ["so"],
       explain: "If so = if that is true." },
@@ -93,7 +93,7 @@ window.SETS = [
       explain: "But for + noun." },
     { s: "I'd rather you ___ tell anyone about this.", answers: ["didn't"],
       explain: "would rather + subject + past simple." },
-    { s: "Given more time, we ___ have done a better job.", answers: ["could", "would"],
+    { s: "Given more time, we ___ have done a better job.", answers: ["could", "would", "might"],
       explain: "Given = if we had been given." },
     { s: "___ it not been for the rescue team, they would have died.", answers: ["Had"],
       explain: "Had it not been for = If it hadn't been for." },
@@ -109,7 +109,7 @@ window.SETS = [
       explain: "If not = if he doesn't." },
     { s: "___ it not been for the delay, we'd be home by now.", options: ["Had", "Were", "Should"], answer: 0,
       explain: "Had it not been for = without." },
-    { s: "Given the chance, I ___ do it all again.", options: ["would", "will", "had"], answer: 0,
+    { s: "Given the chance, I ___ do it all again.", options: ["would", "am", "had"], answer: 0,
       explain: "Given the chance = if I were given the chance." }
   ]
 },
@@ -135,7 +135,7 @@ window.SETS = [
       explain: "Had + subject + past participle = If we had left." },
     { s: "If she ___ (not / speak) Japanese, she wouldn't have got the job.", answers: ["didn't speak", "hadn't spoken"],
       explain: "A permanent situation (she speaks Japanese), past result." },
-    { s: "Supposing the bridge ___ (collapse), what would happen?", answers: ["collapsed"],
+    { s: "Supposing the bridge ___ (collapse), what would happen?", answers: ["collapsed", "were to collapse", "was to collapse"],
       explain: "Supposing + past simple for an imaginary situation." },
     { s: "If I'd known you were vegetarian, I ___ (cook) something else.", answers: ["would have cooked", "'d have cooked"],
       explain: "Past condition, past result." },
@@ -157,7 +157,7 @@ window.SETS = [
   textTitle: "Rewrite the sentence",
   intro: "Complete the second sentence so that it means the same as the first. Use the word in brackets and between three and eight words.",
   items: [
-    { s: "If you need any assistance, please ask a member of staff. → Should ___ please ask a member of staff. (REQUIRE)", answers: ["you require any assistance,", "you require any assistance"],
+    { s: "If you need any assistance, please ask a member of staff. → Should ___ please ask a member of staff. (REQUIRE)", answers: ["you require any assistance,", "you require any assistance", "you require assistance"],
       explain: "Should + subject + verb (formal)." },
     { s: "We only finished on time because Maria helped us. → Had it ___ we wouldn't have finished on time. (NOT)", answers: ["not been for Maria's help,", "not been for Maria,", "not been for Maria's help"],
       explain: "Had it not been for + noun." },
@@ -173,7 +173,7 @@ window.SETS = [
       explain: "unless = if not." },
     { s: "Imagine you lost your job. What would you do? → Supposing ___, what would you do? (LOST)", answers: ["you lost your job"],
       explain: "Supposing + past simple." },
-    { s: "I'm not tall enough to reach the shelf. → If ___ reach the shelf. (TALLER)", answers: ["I were taller, I could", "I was taller, I could", "I were taller, I would"],
+    { s: "I'm not tall enough to reach the shelf. → If ___ reach the shelf. (TALLER)", answers: ["I were taller, I could", "I was taller, I could", "I were taller, I would", "I was taller, I would"],
       explain: "If + past simple for an unreal present." },
     { s: "I'll take a map because we might get lost. → I'll take a map ___ lost. (CASE)", answers: ["in case we get"],
       explain: "in case = as a precaution." },
@@ -185,7 +185,7 @@ window.SETS = [
       explain: "Should + subject + verb." },
     { s: "I didn't take the job, so I'm still living here. → If I ___ I wouldn't still be living here. (TAKEN)", answers: ["had taken the job,", "had taken the job"],
       explain: "Mixed conditional." },
-    { s: "We'll go ahead unless it rains. → We'll go ahead ___ rain. (PROVIDED)", answers: ["provided it doesn't", "provided that it doesn't", "provided there's no", "provided that there's no", "provided there is no"],
+    { s: "We'll go ahead unless it rains. → We'll go ahead ___ rain. (PROVIDED)", answers: ["provided it doesn't", "provided that it doesn't", "provided there's no", "provided that there's no", "provided there is no", "provided that there is no"],
       explain: "provided (that) + negative = unless." }
   ]
 }

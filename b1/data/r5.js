@@ -80,7 +80,7 @@ Many volunteers say the experience [25] their lives. 'I went to help other peopl
   textTitle: "The story of coffee",
   text: `There is a popular story about how coffee was [0]. It says that a goat farmer in Ethiopia noticed that his goats became very [21] after eating red berries from a certain bush. He tried the berries himself and found that they [22] him feel full of energy.
 
-Nobody knows if the story is true, but coffee [23] spread from Africa to Arabia, and then to the rest of the world. By the 1600s, coffee houses had become popular meeting [24] in Europe, where people went to talk about news and business.
+Nobody knows if the story is true, but coffee [23] spread from Africa to Arabia, and then to the rest of the world. By the late 1600s, coffee houses had become popular meeting [24] in Europe, where people went to talk about news and business.
 
 Today, [25] two billion cups of coffee are drunk every day. For many of us, it's hard to [26] starting the day without one.`,
   gaps: {
@@ -161,11 +161,11 @@ Food safety can be a worry, [24] experts say there are simple ways to choose a g
    "options": [
     "fallen",
     "lowered",
-    "reduced",
+    "missed",
     "dropped down"
    ],
    "answer": 0,
-   "explain": "the number has fallen (intransitive). Lower and reduce need an object; 'drop down' isn't used for numbers."
+   "explain": "the number has fallen (intransitive). Lower needs an object; 'drop down' isn't used for numbers."
   },
   "24": {
    "options": [

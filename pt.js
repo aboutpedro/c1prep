@@ -26,6 +26,7 @@
 .pt-tr { display: none; }
 html.pt-on .pt-tr { display: block; margin-top: .3em; color: var(--muted); font-style: italic; font-weight: 400; }
 html.pt-on .notes-list .pt-tr, html.pt-on .explain .pt-tr { margin-top: .15em; }
+html.pt-on .guide .note .pt-tr { margin-top: .1em; }
 .pt-item { border-top: 1px solid var(--border) !important; border-radius: 0 0 var(--r-md) var(--r-md) !important; margin-top: 4px; padding-top: 10px !important; white-space: normal !important; }
 .pt-item .pt-track { margin: 0 2px; }
 .pt-item[aria-checked="true"] .pt-track { background: var(--primary); border-color: var(--primary); }
@@ -68,7 +69,7 @@ html.pt-on .notes-list .pt-tr, html.pt-on .explain .pt-tr { margin-top: .15em; }
   };
   /* Blocks whose whole text is translated: the Portuguese goes inside, at the end. */
   const BLOCKS = [".lead", ".sec-note", ".card.instructions p", ".cta-text p", ".tb-text p", ".lc-desc", ".tile .desc", ".q-intro",
-    ".guide p:not(.ex-label)",
+    ".guide p:not(.ex-label)", ".guide .note",   /* .note: the short notes beside the grammar guide's examples */
     /* writing pages: the marking guide, the task instructions and points, the notes on the model answers */
     ".marking p", ".marking-list dt", ".marking-list dd", ".tabpanel > .card > p", ".tabpanel > .card .notes-box li",
     ".model-note", ".model-body .plain-list li"].join(",");

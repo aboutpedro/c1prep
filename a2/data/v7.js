@@ -39,7 +39,7 @@ window.SETS = [
       explain: "afraid of something." },
     { s: "Are you interested ___ art?", options: ["in", "on", "for"], answer: 0,
       explain: "interested in something." },
-    { s: "I'm tired ___ waiting. Let's go.", options: ["of", "from", "with"], answer: 0,
+    { s: "I'm tired ___ waiting. Let's go.", options: ["of", "on", "with"], answer: 0,
       explain: "tired of = bored with: I'm tired of waiting." },
     { s: "She's very different ___ her sister.", options: ["from", "of", "at"], answer: 0,
       explain: "different from someone or something." },

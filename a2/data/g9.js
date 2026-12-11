@@ -155,7 +155,7 @@ window.SETS = [
 {
   type: "sentences", shuffle: 1,
   textTitle: "Mixed practice",
-  intro: "Choose the correct option or complete the sentences with words from the box. Use each one once. There are two you don't need.",
+  intro: "Choose the correct option or complete the sentences. Use the words in the box to help you. You can use some words more than once.",
   bank: ["some", "any", "much", "many", "a lot of", "a few", "a little", "a piece of", "a bottle of", "how much", "how many", "too"],
   items: [
     { s: "___ water is there in the bottle?", answers: ["how much"],
@@ -168,8 +168,8 @@ window.SETS = [
       explain: "To count an uncountable noun like water, use a container: a bottle of water (or just some water)." },
     { s: "___ students are there in your class?", answers: ["how many"],
       explain: "Students is plural and countable: How many students?" },
-    { s: "I'm really busy. I don't have ___ free time.", answers: ["much", "a lot of"],
-      explain: "Time is uncountable, and this is a negative sentence: I don't have much time." },
+    { s: "I'm really busy. I don't have ___ free time.", answers: ["much", "a lot of", "any"],
+      explain: "Time is uncountable, and this is a negative sentence: I don't have much time (or any time)." },
     { s: "There were ___ people at the concert – about 20,000!", answers: ["a lot of", "lots of", "many"],
       explain: "A large number, in a positive sentence: a lot of people." },
     { s: "I only know ___ words in Japanese, like hello and thank you.", answers: ["a few"],

@@ -65,7 +65,7 @@ Emma`,
   gaps: {
     0: { answers: ["for"] },
     25: { answers: ["my"], explain: "it's my favourite colour (possessive adjective)." },
-    26: { answers: ["to"], explain: "wear something to a place: I wore it to school." },
+    26: { answers: ["to", "at"], explain: "wear something to a place: I wore it to school (I wore it at school is also possible)." },
     27: { answers: ["we"], explain: "We is the subject of 'went': Mum made a cake and we all went…" },
     28: { answers: ["are"], explain: "Present continuous for a future plan: When are you coming…?" },
     29: { answers: ["it"], explain: "it = my bedroom. Paint something + colour: painted it blue." },
@@ -117,7 +117,7 @@ Kate`,
     26: { answers: ["at"], explain: "at + clock times: at nine o'clock." },
     27: { answers: ["to"], explain: "Don't forget + to + verb." },
     28: { answers: ["but"], explain: "but shows a contrast: I'd love to come, but I can't get there by nine." },
-    29: { answers: ["Can", "Could", "Shall"], explain: "Can/Could I…? asks if something is possible or OK." },
+    29: { answers: ["Can", "Could", "Shall", "May"], explain: "Can/Could I…? asks if something is possible or OK." },
     30: { answers: ["there"], explain: "get there = arrive at that place (the beach)." }
   }
 },

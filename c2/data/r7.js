@@ -111,7 +111,7 @@ window.SETS = [
   questions: [
     { q: "was forced to slow down and benefited from it?", answer: "B", explain: "'My knee gave out… I'd have to cut my daily distance in half'; walking more slowly, he realised he'd been missing the point, and the second half was 'a much better one'. A mentions blisters, but they didn't change how she walked." },
     { q: "felt undeserving of a recognition they received?", answer: "D", explain: "'I felt like a bit of an impostor next to them… I almost felt I didn't deserve it.'" },
-    { q: "had no spiritual motive for undertaking the walk?", answer: "A", explain: "'I'm not religious, and I wasn't looking for any kind of spiritual experience.'" },
+    { q: "denies that religion played any part in their decision to do the walk?", answer: "A", explain: "'I'm not religious, and I wasn't looking for any kind of spiritual experience.'" },
     { q: "now plays a supporting role for others on the route?", answer: "E", explain: "'I've worked as a volunteer in one of the pilgrims' hostels… cooking, cleaning and patching up people's feet.'" },
     { q: "saw a family relationship strengthened by the experience?", answer: "C", explain: "'We came back far closer than we'd been for years.'" },
     { q: "has mixed feelings about the route's popularity?", answer: "E", explain: "'I'd be lying if I said I didn't miss the route as it was when I first walked it… some sections feel more like a theme park.'" },

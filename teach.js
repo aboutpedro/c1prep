@@ -1181,7 +1181,7 @@
       : S.wfilter === "returned" ? mine.filter((w) => w.returned_at) : mine;
     const n = (f) => (f === "tomark" ? mine.filter((w) => !w.returned_at) : f === "returned" ? mine.filter((w) => w.returned_at) : mine).length;
     host.innerHTML =
-      '<p class="small-note">Students in this class see “Send to my teacher” under every writing task on the site (A2 to C2) and under your own writing tasks. ' +
+      '<p class="small-note">Students in this class see “Send to my teacher” under every writing task on the site (A1 to C2) and under your own writing tasks. ' +
       "Their texts come here. You mark them with the four criteria of Cambridge’s writing assessment (0–5 each, 20 in all), comment on parts of the text, and return them.</p>" +
       '<div class="teach-bar"><select id="wr-filter" aria-label="Show">' + [["tomark", "To mark"], ["returned", "Returned"], ["all", "Everything"]].map(([v, l]) =>
         '<option value="' + v + '"' + (S.wfilter === v ? " selected" : "") + ">" + l + " (" + n(v) + ")</option>").join("") + "</select>" +
@@ -1715,7 +1715,7 @@
         const cl = (r.classes || []).filter((c) => !c.archived);
         $("#assign-out").innerHTML = cl.length ? '<div class="card teach-card"><p>Set “' + esc(E.title) + '” as homework for:</p><div class="teach-bar">' +
           cl.map((c) => '<button type="button" class="secondary small" data-cls="' + esc(c.id) + '">' + esc(c.name) + "</button>").join("") + "</div></div>"
-          : note("warn", "Make a class first (Classes and sets → New class).");
+          : note("warn", "Make a class first (Classes → New class).");
       });
       else if (act === "delset") twice(b, "Yes, delete the set", () => api("/api/sets/" + E.id + "/delete", {}).then((r) => {
         if (failed(r)) return;

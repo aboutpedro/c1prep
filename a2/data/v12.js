@@ -134,7 +134,7 @@ window.SETS = [
       explain: "switch off = stop." },
     { s: "My car ___ on the motorway.", options: ["broke down", "broke up", "broke out"], answer: 0,
       explain: "break down = stop working (a car or machine)." },
-    { s: "The teacher ___ the tests at the end of the class.", options: ["handed out", "handed in", "handed back up"], answer: 0,
+    { s: "The teacher ___ the tests at the end of the class.", options: ["handed out", "handed in", "handed up"], answer: 0,
       explain: "hand out = give to everyone in a group." },
     { s: "It was hot, so I ___ my jumper.", options: ["took off", "took out", "took away"], answer: 0,
       explain: "take off = remove clothes." }

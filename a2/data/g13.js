@@ -155,7 +155,7 @@ window.SETS = [
 {
   type: "sentences", shuffle: true,
   textTitle: "Word order: how, where, when",
-  intro: "Choose the correct sentence or write the missing words. Usually the order is: verb + object + how + where + when.",
+  intro: "Choose the correct sentence or write the missing words. Usually the order is: verb + object, then how / where, then when. After go, come, walk etc. the place usually comes first.",
   items: [
     { s: "___", options: ["I go to school by bus every day.", "I go every day to school by bus.", "I every day go to school by bus."], answer: 0,
       explain: "Place (to school), then how (by bus), then time (every day) at the end." },

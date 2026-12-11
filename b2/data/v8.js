@@ -124,7 +124,7 @@ window.SETS = [
       explain: "accommodation = a place to stay." },
     { s: "We spent the morning ___ in the old town.", answers: ["sightseeing"],
       explain: "go sightseeing = visit famous places as a tourist." },
-    { s: "Bali is a popular holiday ___.", answers: ["destination"],
+    { s: "Bali is a popular holiday ___.", answers: ["destination", "resort"],
       explain: "a destination = the place you travel to." },
     { s: "Have you ever lived ___?", answers: ["abroad"],
       explain: "abroad = in another country (no preposition before it)." },

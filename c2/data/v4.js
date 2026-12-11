@@ -30,7 +30,7 @@ window.SETS = [
 /* ---------------- Set 2 ---------------- */
 {
   type: "sentences",
-  textTitle: "Adjectives",
+  textTitle: "Adjectives and adverbs",
   intro: "Use the word in capitals to form a word that fits the gap.",
   items: [
     { s: "The damage to the painting is ___ (REPAIR).", answers: ["irreparable"],
@@ -39,7 +39,7 @@ window.SETS = [
       explain: "disappoint → disappointing → disappointingly." },
     { s: "She has an ___ (ENVY) reputation.", answers: ["enviable"],
       explain: "envy → enviable." },
-    { s: "The plan is ___ (PRACTICE): it would cost too much.", answers: ["impractical"],
+    { s: "The plan is ___ (PRACTICE): it would cost too much.", answers: ["impractical", "impracticable"],
       explain: "practice → practical → impractical." },
     { s: "His story was completely ___ (BELIEVE): nobody trusted him.", answers: ["unbelievable"],
       explain: "believe → believable → unbelievable." },
@@ -47,7 +47,7 @@ window.SETS = [
       explain: "compatible → incompatible." },
     { s: "It was a ___ (MEMORY) occasion.", answers: ["memorable"],
       explain: "memory → memorable." },
-    { s: "Children are naturally ___ (INQUIRE): they ask about everything.", answers: ["inquisitive"],
+    { s: "Children are naturally ___ (INQUIRE): they ask about everything.", answers: ["inquisitive", "inquiring"],
       explain: "inquire → inquisitive (= curious, asking questions)." },
     { s: "The building is of ___ (HISTORY) importance.", answers: ["historic", "historical"],
       explain: "history → historic (important in history) / historical (connected with history)." },
@@ -105,9 +105,9 @@ window.SETS = [
       explain: "modern → modernise." },
     { s: "He ___ (APPARENT) forgot the meeting.", answers: ["apparently"],
       explain: "apparent → apparently." },
-    { s: "We must ___ (LEGAL) the new rules first.", answers: ["legalise", "legalize"],
+    { s: "Several countries have voted to ___ (LEGAL) cannabis.", answers: ["legalise", "legalize"],
       explain: "legal → legalise." },
-    { s: "The weather was ___ (SEASON) warm for March.", answers: ["unseasonably"],
+    { s: "The weather was ___ (SEASON) warm for March.", answers: ["unseasonably", "unseasonally"],
       explain: "season → seasonable → unseasonably." }
   ]
 },

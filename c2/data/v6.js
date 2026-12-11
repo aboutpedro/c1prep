@@ -79,7 +79,7 @@ window.SETS = [
       explain: "an excuse = a reason given to avoid blame." },
     { s: "The team ___ with the decision.", options: ["disagreed", "denied", "refused", "rejected"], answer: 0,
       explain: "disagree with." },
-    { s: "She was ___ to admit she was wrong.", options: ["reluctant", "unwilling of", "reticent to", "averse to"], answer: 0,
+    { s: "She was ___ to admit she was wrong.", options: ["reluctant", "unwilling of", "hesitant of", "averse of"], answer: 0,
       explain: "reluctant to + infinitive." }
   ]
 },
@@ -125,7 +125,7 @@ window.SETS = [
       explain: "nestled = in a sheltered position." },
     { s: "Her latest film has been ___ by the critics.", options: ["acclaimed", "applauded at", "claimed", "exclaimed"], answer: 0,
       explain: "acclaimed = praised." },
-    { s: "The festival ___ thousands of visitors every year.", options: ["draws", "pulls", "hauls", "drags"], answer: 0,
+    { s: "The festival ___ thousands of visitors every year.", options: ["draws", "tows", "hauls", "drags"], answer: 0,
       explain: "draw visitors = attract them." },
     { s: "He ___ to the challenge with energy.", options: ["rose", "raised", "arose", "aroused"], answer: 0,
       explain: "rise to the challenge." },

@@ -42,7 +42,7 @@ The garden [31] won two prizes for the best school garden in the area. The stude
     28: { answers: ["one"], explain: "one of the most + adjective + plural noun." },
     29: { answers: ["which"], explain: "which (after a comma) adds information about the vegetables. 'That' isn't used after a comma." },
     30: { answers: ["when", "if", "whenever"], explain: "when = at times that." },
-    31: { answers: ["has"], explain: "Present perfect: has won (up to now)." },
+    31: { answers: ["has", "also", "even"], explain: "Present perfect: has won (up to now). (also or even + past simple won is possible too.)" },
     32: { answers: ["so"], explain: "so that = in order that." }
   }
 },
@@ -150,7 +150,8 @@ Last year, [31] than 500 people took part. To join, just ask at the front desk. 
     "take",
     "do",
     "have",
-    "join"
+    "join",
+    "attend"
    ],
    "explain": "take a class = attend a class as a student."
   },
@@ -286,7 +287,8 @@ Last year, [31] than 500 people took part. To join, just ask at the front desk. 
    "answers": [
     "when",
     "if",
-    "while"
+    "while",
+    "whenever"
    ],
    "explain": "when you're not using them = at the times you don't use them."
   },

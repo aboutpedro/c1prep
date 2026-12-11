@@ -65,13 +65,13 @@ window.SETS = [
       explain: "We have only two hands. For two, use each, not every." },
     { s: "I've eaten ___ the biscuits. Sorry!", answers: ["all"],
       explain: "all + the + plural." },
-    { s: "We go to the beach ___ summer.", answers: ["every", "each"],
+    { s: "We go to the beach ___ summer, usually in July.", answers: ["every", "each"],
       explain: "every + singular noun (each year)." },
     { s: "The children got a present ___.", answers: ["each"],
       explain: "each at the end = for every one of them." },
     { s: "___ student has their own computer.", answers: ["Every", "Each"],
       explain: "every / each + singular noun." },
-    { s: "I was busy ___ week.", answers: ["all"],
+    { s: "I was busy ___ last week.", answers: ["all"],
       explain: "all week = the whole week." }
   ]
 },
@@ -221,7 +221,7 @@ window.SETS = [
       explain: "bread is uncountable: some." },
     { s: "___ information on this website is wrong.", answers: ["The", "Some"],
       explain: "Particular information (on this website): the." },
-    { s: "She gave me ___ useful advice.", answers: ["some"],
+    { s: "She gave me ___ useful advice.", answers: ["some", "a lot of", "lots of", "very", "really"],
       explain: "advice is uncountable: some, never an." },
     { s: "I've got ___ homework to do tonight.", answers: ["some", "a lot of", "lots of"],
       explain: "homework is uncountable: some." }

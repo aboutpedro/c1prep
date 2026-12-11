@@ -122,7 +122,7 @@ window.SETS = [
       explain: "a foregone conclusion." },
     { s: "She knows very well that the plan has risks. → She is ___ the risks of the plan. (ACUTELY)", answers: ["acutely aware of"],
       explain: "acutely aware of." },
-    { s: "The story made a lot of people angry. → The story ___ anger. (WAVE)", answers: ["caused a wave of", "provoked a wave of", "sparked a wave of"],
+    { s: "The story made a lot of people angry. → The story ___ anger. (WAVE)", answers: ["caused a wave of", "provoked a wave of", "sparked a wave of", "triggered a wave of", "prompted a wave of", "led to a wave of", "created a wave of", "produced a wave of", "unleashed a wave of"],
       explain: "a wave of + feeling." },
     { s: "It's very unlikely that he'll come. → He's ___ come. (HIGHLY)", answers: ["highly unlikely to"],
       explain: "highly unlikely to." },
@@ -130,13 +130,13 @@ window.SETS = [
       explain: "take / accept the blame for." },
     { s: "The government has ended the ban. → The government has ___. (LIFTED)", answers: ["lifted the ban"],
       explain: "lift a ban." },
-    { s: "I felt a bit guilty about not calling her. → I felt ___ about not calling her. (PANG)", answers: ["a pang of guilt"],
+    { s: "I felt a bit guilty about not calling her. → I felt ___ about not calling her. (PANG)", answers: ["a pang of guilt", "a pang of conscience", "a slight pang of guilt", "a small pang of guilt", "a little pang of guilt"],
       explain: "a pang of guilt." },
     { s: "It's certain they'll find out soon. → It's only ___ they find out. (MATTER)", answers: ["a matter of time before", "a matter of time until", "a matter of time till"],
       explain: "a matter of time before / until." },
     { s: "The audience applauded her loudly. → She ___ applause. (ROUND)", answers: ["got a big round of", "got a huge round of", "got a loud round of", "got a thunderous round of", "got a rousing round of", "received a big round of", "received a huge round of", "received a loud round of", "received a thunderous round of", "received a rousing round of", "was given a big round of", "was given a huge round of", "was given a loud round of", "was given a thunderous round of", "was given a rousing round of"],
       explain: "a round of applause." },
-    { s: "The two companies compete fiercely. → There is ___ the two companies. (RIVALRY)", answers: ["a fierce rivalry between", "fierce rivalry between"],
+    { s: "The two companies compete fiercely. → There is ___ the two companies. (RIVALRY)", answers: ["a fierce rivalry between", "fierce rivalry between", "an intense rivalry between", "intense rivalry between", "a bitter rivalry between", "bitter rivalry between"],
       explain: "a fierce rivalry between." }
   ]
 }
